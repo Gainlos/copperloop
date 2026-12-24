@@ -1,59 +1,93 @@
-# CopperLoop · KiCad 布铜助手
+# CopperLoop · 会根据实测结果重新规划的布铜 Agent
 
-一块没铺地铜的 PCB 也可能通过设计规则检查（DRC）。如果用户要求 Agent 布铜，只看 DRC 就有可能把“什么都没做”判成成功。
+在一块双层 PCB 上，用户要求铺设 GND 铜区，覆盖率至少 90%，并保留原有走线。
+DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实际覆盖率只有 **81.67%**。
+评分器把这项失败和测量值返回给模型。模型随后选择背面，在一份新副本上达到 **96.48%**。
 
-这个实验让 Agent 在工程副本上执行一次修改，再用独立评分器读取 KiCad 回填后的几何数据，分别检查任务完成情况和设计规则。[English](../README.md) · [评测结果 JSON](example-result.json)
+[English](../README.md) · [完整工具调用记录](example-trace.json) · [逐轮评分与用量](example-result.json)
 
-![KiCad 改板前后对照与评分](report.png)
+![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
 ## 快速运行
 
-准备 Python 3.11 及以上版本、[uv](https://docs.astral.sh/uv/) 和 [KiCad 10](https://www.kicad.org/download/)。请确认终端可以运行 `kicad-cli version`，输出版本号为 10.x。
+准备 Python 3.11 及以上版本、[uv](https://docs.astral.sh/uv/) 和 [KiCad 10](https://www.kicad.org/download/)。
+确认终端能运行 `kicad-cli version`，并输出 10.x。
 
 ```sh
 git clone https://github.com/Gainlos/copperloop.git
 cd copperloop
 uv sync --locked
-uv run copperloop demo
+uv run copperloop demo --layer auto --min-coverage 90
 ```
 
-打开终端输出的 `report.html`，对比两块板并展开工具调用记录。安装依赖后，演示可离线运行。演示通过 Pydantic AI 的 FunctionModel 重放工具调用，只对内置示例板自动审批。MCP 通信、文件修改、KiCad 回填、DRC、绘图及评分均实际执行。
+这条命令可以离线运行。它用 Pydantic AI 的 FunctionModel 按预定顺序尝试方案，
+只对内置样板自动审批。MCP 通信、文件修改、KiCad 回填、DRC、几何评分及绘图均实际执行。
+打开终端中的 `report.html` 链接，可逐轮核对板图和评分，展开工具调用记录。
 
-## 用一个反例验证评分器
+## 使用真实 DeepSeek
 
-内置的 48 × 30 mm 双层板有 6 条已连接的网络和 12 个通孔焊盘。目标是在指定铜层铺设 GND 铜区，默认距板边 1 mm、间距 0.3 mm。评分器计算目标矩形内实际填充多边形的并集面积占比。80% 是本例的任务要求。
-
-| 试验 | 目标区域覆盖率 | DRC 错误 | 任务判定 |
-| --- | ---: | ---: | --- |
-| 原板 | 0.00% | 0 | 失败 |
-| 正面，默认参数 | 81.67% | 0 | 通过 |
-| 背面，`demo --layer B.Cu` | 96.48% | 0 | 通过 |
-| 正面，`demo --clearance 0.65` | 45.32% | 0 | 失败 |
-
-以上数据来自 KiCad 10.0.8 的本地运行，衡量的是铜区覆盖率。扩大间距后，可铺铜的面积减少，最后一项会返回退出码 1。
-
-## 接入支持工具调用的模型
-
-先启动本地模型服务，将命令里的 `YOUR_MODEL` 换成已经安装的模型名称。命令行参数单独定义验收条件。即使模型选错了板层，程序也会在写入前发现差异。
+以下命令使用 dsh 已保存的 DeepSeek API Key，默认模型为 `deepseek:deepseek-flash`。
+每次调用 `apply_zone` 时，终端都会显示模型选择的板层、板边距离和间距。输入 `y` 同意本轮试验。
+真实模型调用可能产生费用。
 
 ```sh
-export OLLAMA_BASE_URL=http://127.0.0.1:11434/v1
-uv run copperloop run --model ollama:YOUR_MODEL \
-  --layer B.Cu --inset 1 --clearance 0.3 \
-  --prompt "在板子背面铺地铜，离板边 1 毫米，间距 0.3 毫米。"
+uv run copperloop run --dsh --layer auto --min-coverage 90 \
+  --prompt "请优先在正面铺设 GND 铜区，距板边 1 mm，间距 0.3 mm，保持走线不变。实际覆盖率至少 90%。如果首选方案未达标，请根据评分反馈自行重新规划。"
 ```
 
-1. Agent 通过 stdio MCP 调用 `inspect_pcb` 和 `preview_zone` 获取板框、网络与拟修改范围。
-2. 调用 `apply_zone` 时，Pydantic AI 暂停执行。宿主程序核对参数并请求人工审批，拒绝后不生成候选板。
-3. 审批通过后，工具在独立目录写入副本。KiCad 重填铜区，评分器校验目标层、网络、边界、间距、实际覆盖率和 DRC。未连接项和 DRC 错误会导致失败，警告单独报告。
-4. 每次完整运行会在 `runs/` 下保留独立的 PCB、SVG、JSON 结果和离线 HTML 报告。退出码 0 代表通过，1 代表未达标，2 代表输入或执行异常、审批被拒。
+- 加上 `--approve-sample` 可预先批准内置样板的各轮试验。它与自有板文件参数 `--board` 互斥。
+- `--dsh` 只读取 `$DSH_HOME/.credentials.yaml` 中的 `refs.DEEPSEEK_API_KEY`，默认目录为 `~/.dsh`。
+  凭据仅用于 DeepSeek 官方服务。也可以去掉该选项，通过环境变量 `DEEPSEEK_API_KEY` 提供密钥。
+- 模型服务会收到任务描述、工具定义及返回值，包括板框、网络名、可选方案和评分。请先确认数据可以发送给该服务。
+  模型没有通用文件读写、Shell 或网络工具。
 
-自动测试使用本地模拟接口验证模型协议，尚未评估真实模型的任务成功率。模型可读取提示词、网络名和板框信息，请根据数据权限选择服务。
+## 三次真实调用
 
-## 支持范围
+三次实验都使用同一块内置样板、DeepSeek Flash 和 KiCad 10.0.8。每个场景各执行一次，
+结果用于展示 Agent 在不同约束下的行为，样本量不足以估计模型成功率。
 
-使用 `run --board 文件名.kicad_pcb` 可指定独立的双层示例板。当前只支持单个矩形板框（Edge.Cuts 上的 gr_rect）、有 GND 焊盘且尚无铜区的输入。只复制 PCB 文件，不载入项目级自定义设计规则或原理图。输出用于实验，仍需在原工程中完成正式设计检查。
+| 场景与实测记录 | 目标 | 首轮 | 第二轮 | 结果 |
+| --- | ---: | --- | --- | --- |
+| [允许换层，优先正面](example-result.json) | 90% | 正面 81.67% | 背面 96.48% | 通过 |
+| [锁定正面，允许两档间距](clearance-result.json) | 80% | 0.65 mm，45.32% | 0.3 mm，81.67% | 通过 |
+| [锁定正面和间距](locked-result.json) | 90% | 正面 81.67% | 无可用方案，停止 | 未通过 |
 
-运行 `uv run pytest -q -rs` 检查工具调用、审批和评分行为。未安装 KiCad 10 时会跳过三项真实改板测试。
+```sh
+uv run copperloop run --dsh --approve-sample --layer F.Cu --clearance 0.65 \
+  --allow-clearance 0.3 --min-coverage 80 \
+  --prompt "锁定正面，为 GND 铺铜。先使用 0.65 mm 间距，距板边 1 mm，实际覆盖率至少 80%。若评分不达标，在允许范围内自行调整方案，保留走线。"
+
+uv run copperloop run --dsh --approve-sample --layer F.Cu --min-coverage 90 \
+  --prompt "请在正面按指定参数铺设 GND，覆盖率至少 90%，保持现有走线。不得改用背面或更改间距。若无法达标则保留失败结果。"
+```
+
+## Agent 怎样纠错
+
+1. [宿主程序](../src/copperloop/cli.py)复制原板并建立基线。`inspect_pcb` 返回板框、网络和允许的参数组合。
+   默认锁定正面，只有 `--layer auto` 允许换层。板边距离固定，额外允许的间距需要用 `--allow-clearance` 逐个指定。
+2. [Agent](../src/copperloop/agent.py) 自主选择工具和参数。`preview_zone` 拒绝越界或重复方案，并将错误反馈给模型。
+   Pydantic AI 在 `apply_zone` 前暂停审批。[MCP 工具](../src/copperloop/server.py)核对并消耗这次授权，从同一原板副本创建新候选板。
+3. [评分器](../src/copperloop/board.py)实际回填铜区，核对数量、网络、板层、边界和间距，检查原有线段、圆弧及过孔是否保留。
+   Shapely 合并填充多边形，计算它们在目标矩形内的面积占比，并按未舍入数值验收。DRC 错误或未连接项会导致失败，警告单独记录。
+4. [宿主程序](../src/copperloop/experiment.py)把实际评分、失败项、目标和剩余次数作为 `apply_zone` 的结果交还给模型。
+   达标、无可行替代方案或次数耗尽时关闭工具。最终判定以最后一次实测为准。
+
+`--max-attempts` 允许 1 至 4 次有效尝试，默认 3 次。整个任务累计限制为 14 次模型请求、
+12 次工具调用和 40,000 个模型报告的 Token。单次模型请求和单条 KiCad 命令的超时均为 60 秒。
+
+## 结果与适用范围
+
+完整运行后，`runs/` 下的独立目录包含 `result.json`、`trace.json`、离线 HTML 报告和最后一轮的
+`after.kicad_pcb`。未达标的候选板也会保留。每个 `attempts/NN/` 目录保存本轮提案、审批、板文件、DRC 和评分。
+耗时统计覆盖 Agent 执行和评分，扣除人工审批时间。工具记录不保存原始提示词、模型内部推理或 API 密钥。
+分享报告前请核对其中的板级信息。
+
+退出码 0 代表通过，1 代表实测未达标，2 代表拒绝审批、输入无效或执行异常。
+
+使用 `run --board 文件名.kicad_pcb` 时，请选择可信的独立双层板。当前只支持单个矩形板框
+（Edge.Cuts 上的 gr_rect）、有 GND 焊盘且尚无铜区的输入，只能新增一个矩形 GND 铜区。
+实验不加载项目自定义设计规则或原理图，生产前仍需在原工程内复核。
+
+运行 `uv run pytest -q -rs` 无需模型密钥。未安装 KiCad 10 时会跳过 10 个真实改板用例。
 
 公开源码采用 [MIT + NO CLAUDE（MITNC-1.0）](../LICENSE)，具体使用条件见许可文本。

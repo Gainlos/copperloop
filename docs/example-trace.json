@@ -1,0 +1,171 @@
+[
+  {
+    "tool": "inspect_pcb",
+    "args": {}
+  },
+  {
+    "tool": "inspect_pcb",
+    "outcome": "success",
+    "result": {
+      "bounds_mm": [
+        100.0,
+        80.0,
+        148.0,
+        110.0
+      ],
+      "nets": [
+        "+3V3",
+        "CLK",
+        "CS",
+        "GND",
+        "MISO",
+        "MOSI"
+      ],
+      "pad_count": 12,
+      "task": {
+        "plans": [
+          {
+            "layer": "F.Cu",
+            "net": "GND",
+            "inset_mm": 1.0,
+            "clearance_mm": 0.3
+          },
+          {
+            "layer": "B.Cu",
+            "net": "GND",
+            "inset_mm": 1.0,
+            "clearance_mm": 0.3
+          }
+        ],
+        "min_coverage": 90.0,
+        "max_attempts": 3
+      }
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "args": {
+      "net": "GND",
+      "layer": "F.Cu",
+      "inset_mm": 1.0,
+      "clearance_mm": 0.3
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "layer": "F.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "bounds_mm": [
+        101.0,
+        81.0,
+        147.0,
+        109.0
+      ],
+      "area_mm2": 1288.0
+    }
+  },
+  {
+    "tool": "apply_zone",
+    "args": {}
+  },
+  {
+    "tool": "apply_zone",
+    "outcome": "success",
+    "result": {
+      "attempt": 1,
+      "plan": {
+        "layer": "F.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "grade": {
+        "passed": false,
+        "checks": {
+          "one_target_zone": true,
+          "boundary_and_clearance": true,
+          "minimum_coverage": false,
+          "drc_clean": true,
+          "routing_preserved": true
+        },
+        "coverage_pct": 81.67,
+        "errors": 0,
+        "warnings": 0,
+        "unconnected": 0
+      },
+      "failed_checks": [
+        "minimum_coverage"
+      ],
+      "required_coverage_pct": 90.0,
+      "attempts_remaining": 1
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "args": {
+      "net": "GND",
+      "layer": "B.Cu",
+      "inset_mm": 1.0,
+      "clearance_mm": 0.3
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "layer": "B.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "bounds_mm": [
+        101.0,
+        81.0,
+        147.0,
+        109.0
+      ],
+      "area_mm2": 1288.0
+    }
+  },
+  {
+    "tool": "apply_zone",
+    "args": {}
+  },
+  {
+    "tool": "apply_zone",
+    "outcome": "success",
+    "result": {
+      "attempt": 2,
+      "plan": {
+        "layer": "B.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "grade": {
+        "passed": true,
+        "checks": {
+          "one_target_zone": true,
+          "boundary_and_clearance": true,
+          "minimum_coverage": true,
+          "drc_clean": true,
+          "routing_preserved": true
+        },
+        "coverage_pct": 96.48,
+        "errors": 0,
+        "warnings": 0,
+        "unconnected": 0
+      },
+      "failed_checks": [],
+      "required_coverage_pct": 90.0,
+      "attempts_remaining": 0
+    }
+  }
+]

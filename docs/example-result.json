@@ -1,8 +1,26 @@
 {
   "kicad": "10.0.8",
-  "planner": "scripted",
+  "planner": "deepseek:deepseek-flash",
+  "task": {
+    "plans": [
+      {
+        "layer": "F.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      {
+        "layer": "B.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      }
+    ],
+    "min_coverage": 90.0,
+    "max_attempts": 3
+  },
   "goal": {
-    "layer": "F.Cu",
+    "layer": "B.Cu",
     "net": "GND",
     "inset_mm": 1.0,
     "clearance_mm": 0.3
@@ -12,8 +30,9 @@
     "checks": {
       "one_target_zone": false,
       "boundary_and_clearance": false,
-      "filled_at_least_80_percent": false,
-      "drc_clean": true
+      "minimum_coverage": false,
+      "drc_clean": true,
+      "routing_preserved": true
     },
     "coverage_pct": 0.0,
     "errors": 0,
@@ -25,12 +44,77 @@
     "checks": {
       "one_target_zone": true,
       "boundary_and_clearance": true,
-      "filled_at_least_80_percent": true,
-      "drc_clean": true
+      "minimum_coverage": true,
+      "drc_clean": true,
+      "routing_preserved": true
     },
-    "coverage_pct": 81.67,
+    "coverage_pct": 96.48,
     "errors": 0,
     "warnings": 0,
     "unconnected": 0
-  }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "layer": "F.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "grade": {
+        "passed": false,
+        "checks": {
+          "one_target_zone": true,
+          "boundary_and_clearance": true,
+          "minimum_coverage": false,
+          "drc_clean": true,
+          "routing_preserved": true
+        },
+        "coverage_pct": 81.67,
+        "errors": 0,
+        "warnings": 0,
+        "unconnected": 0
+      },
+      "failed_checks": [
+        "minimum_coverage"
+      ],
+      "required_coverage_pct": 90.0,
+      "attempts_remaining": 1
+    },
+    {
+      "attempt": 2,
+      "plan": {
+        "layer": "B.Cu",
+        "net": "GND",
+        "inset_mm": 1.0,
+        "clearance_mm": 0.3
+      },
+      "grade": {
+        "passed": true,
+        "checks": {
+          "one_target_zone": true,
+          "boundary_and_clearance": true,
+          "minimum_coverage": true,
+          "drc_clean": true,
+          "routing_preserved": true
+        },
+        "coverage_pct": 96.48,
+        "errors": 0,
+        "warnings": 0,
+        "unconnected": 0
+      },
+      "failed_checks": [],
+      "required_coverage_pct": 90.0,
+      "attempts_remaining": 0
+    }
+  ],
+  "usage": {
+    "requests": 6,
+    "tool_calls": 5,
+    "input_tokens": 7898,
+    "output_tokens": 1396,
+    "elapsed_seconds": 11.02
+  },
+  "approval": "manual"
 }

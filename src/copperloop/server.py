@@ -13,8 +13,9 @@ def build_server(run: Path):
     server = FastMCP("CopperLoop", log_level="ERROR")
     source = run / "before.kicad_pcb"
     preview = run / "proposal.json"
-    candidate = run / "after.kicad_pcb"
+    attempts = run / "attempts"
     inspected = False
+    count = 0
 
     @server.tool()
     def inspect_pcb() -> dict:
@@ -38,15 +39,21 @@ def build_server(run: Path):
 
     @server.tool()
     def apply_zone() -> dict:
-        """Request approval to write the previewed zone into a new working copy, once."""
+        """Request approval for a fresh copy. Read the returned grade before deciding what to do next."""
+        nonlocal count
         if not preview.exists():
             raise ValueError("Call preview_zone first")
         plan = Pour.model_validate_json(preview.read_text(encoding="utf-8"))
         permit = run / "approved.json"
         if not permit.is_file() or Pour.model_validate_json(permit.read_bytes()) != plan:
             raise ValueError("No matching approval. Stop and ask for review.")
-        write_candidate(source, candidate, plan)
-        return {"written": candidate.name, "verified": False}
+        folder = attempts / f"{count + 1:02d}"
+        folder.mkdir(parents=True, exist_ok=False)
+        write_candidate(source, folder / "after.kicad_pcb", plan)
+        preview.rename(folder / preview.name)
+        permit.rename(folder / permit.name)
+        count += 1
+        return {"attempt": count, "plan": plan.model_dump()}
 
     return server
 

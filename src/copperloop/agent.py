@@ -1,14 +1,16 @@
-"""Pydantic AI + real MCP over stdio. Only the planner is replaced in demo mode."""
+"""Tool-driven planning with human approval and feedback from KiCad."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from time import monotonic
 
 from fastmcp.client.transports import StdioTransport
-from pydantic_ai import Agent, DeferredToolRequests, DeferredToolResults, UsageLimits
+from pydantic_ai import Agent, DeferredToolRequests, DeferredToolResults, ModelRetry, UsageLimits
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.messages import (
     ModelResponse,
@@ -17,35 +19,43 @@ from pydantic_ai.messages import (
     ToolReturnPart,
 )
 from pydantic_ai.models.function import FunctionModel
+from pydantic_ai.tool_manager import ToolManager
 
 from .board import Pour
+from .experiment import Task, record_attempt
 
-INSTRUCTIONS = """You are the planner in a KiCad PCB experiment. Use the three provided tools
-sequentially, one per turn. Inspect the PCB first. If it supports the requested operation, preview
-the GND zone with the requested parameters in millimetres, then request apply_zone. If the
-operation is not supported, explain why and stop. Never invent approval or verification results.
-After a successful write, stop calling tools. An independent process will refill and check the board."""
+INSTRUCTIONS = """You are the PCB planner. Use one tool at a time. Inspect the PCB first.
+The task constraints returned by inspect_pcb are authoritative. Select an allowed plan
+consistent with the user's intent, preview it, then call apply_zone to request review.
+The operator alone can approve. Each approved attempt starts from the original board.
+Examine the actual grade returned by apply_zone. If a check failed and attempts remain,
+reconsider the plan based on the failed checks and measurements, preview a different
+allowed plan and request review again. Never repeat a measured plan or relax constraints.
+If passed, out of attempts, or the request conflicts with the task, stop. Summarize the
+measured outcome honestly. Do not infer coverage from planned area or DRC alone."""
 
 
-def replay(plan: Pour) -> FunctionModel:
-    """A predictable test double. Does not parse or claim to understand natural language."""
+def replay(task: Task) -> FunctionModel:
+    """Deterministic offline fixture. Live runs never use this plan selection."""
 
     def next_turn(messages, info):
         returns = [p for msg in messages for p in msg.parts if isinstance(p, ToolReturnPart)]
-        steps = [
-            ToolCallPart("inspect_pcb", {}),
-            ToolCallPart("preview_zone", plan.model_dump()),
-            ToolCallPart("apply_zone", {}),
-        ]
-        if len(returns) >= len(steps):
-            return ModelResponse(parts=[TextPart("Handing off to the board verifier.")])
-        return ModelResponse(parts=[steps[len(returns)]])
+        if not returns:
+            call = ToolCallPart("inspect_pcb", {})
+        elif returns[-1].tool_name == "preview_zone":
+            call = ToolCallPart("apply_zone", {})
+        else:
+            attempts = [p.content for p in returns if p.tool_name == "apply_zone"]
+            if not task.budget(attempts):
+                return ModelResponse(parts=[TextPart("Replay complete.")])
+            call = ToolCallPart("preview_zone", task.remaining(attempts)[0].model_dump())
+        return ModelResponse(parts=[call])
 
     return FunctionModel(next_turn, model_name="scripted-demo")
 
 
 def save_trace(run, messages):
-    """Keep tool evidence only. Do not record hidden reasoning, prompts or credentials."""
+    """Record tools only, omitting prompts, model prose and hidden reasoning."""
     trace = []
     for msg in messages:
         for part in msg.parts:
@@ -58,48 +68,95 @@ def save_trace(run, messages):
     (run / "trace.json").write_text(json.dumps(trace, indent=2, default=str), encoding="utf-8")
 
 
-async def execute(run: Path, task: str, goal: Pour, model, approve: Callable[[Pour], bool]):
+async def execute(
+    run: Path, prompt: str, task: Task, model, approve: Callable[[Pour], bool]
+) -> dict | None:
+    attempts = []
+    proposal = run / "proposal.json"
+    review_seconds = 0.0
+    start = monotonic()
+
+    async def process(ctx, call_tool, name, args):
+        if name == "preview_zone":
+            proposal.unlink(missing_ok=True)
+            try:
+                task.validate_preview(Pour.model_validate(args), attempts)
+            except ValueError as exc:
+                raise ModelRetry(str(exc)) from exc
+        result = await call_tool(name, args)
+        if name == "inspect_pcb":
+            return {**result, "task": task.model_dump()}
+        if name != "apply_zone":
+            return result
+        plan = Pour.model_validate(result["plan"])
+        task.validate_preview(plan, attempts)
+        if result["attempt"] != len(attempts) + 1:
+            raise RuntimeError("Unexpected attempt number")
+        # The host measures the worker's saved file before returning control to the model.
+        record = await asyncio.to_thread(record_attempt, run, task, attempts, plan)
+        attempts.append(record)
+        grade = record["grade"]
+        print(
+            f"Attempt {len(attempts)} · {plan.layer} · {grade['coverage_pct']:.2f}% fill "
+            f"(target {task.min_coverage:g}%) · " + (", ".join(record["failed_checks"]) or "PASS"),
+            flush=True,
+        )
+        return record
+
     worker = StdioTransport(
         sys.executable,
         ["-m", "copperloop.server", str(run.resolve())],
         keep_alive=False,
     )
-    server = MCPToolset(worker, init_timeout=20, read_timeout=30)
-    tools = server.approval_required(lambda ctx, tool, args: tool.name == "apply_zone")
+    server = MCPToolset(worker, init_timeout=20, read_timeout=30, process_tool_call=process)
+    tools = server.filtered(lambda ctx, tool: task.budget(attempts) > 0)
     agent = Agent(
         model,
-        toolsets=[tools],
+        toolsets=[tools.approval_required(lambda ctx, tool, args: tool.name == "apply_zone")],
         instructions=INSTRUCTIONS,
         output_type=[str, DeferredToolRequests],
+        model_settings={"timeout": 60, "max_tokens": 1600, "parallel_tool_calls": False},
         retries=2,
     )
-    limits = UsageLimits(request_limit=8, tool_calls_limit=10)
-    async with agent:
-        result = await agent.run(task, usage_limits=limits)
-        save_trace(run, result.all_messages())
-        if not isinstance(result.output, DeferredToolRequests):
-            raise RuntimeError(f"No edit requested. Planner response: {result.output}")
-        pending = result.output.approvals
-        if len(pending) != 1 or pending[0].tool_name != "apply_zone":
-            raise ValueError("Expected exactly one pending apply_zone call")
-        proposal = run / "proposal.json"
-        if not proposal.is_file():
-            raise ValueError("Cannot approve an edit without a preview")
-        preview = Pour.model_validate_json(proposal.read_bytes())
-        if preview != goal:
-            raise ValueError(f"Preview conflicts with the requested goal: {preview}")
-        if not approve(preview):
-            return False
-        (run / "approved.json").write_text(preview.model_dump_json(indent=2), encoding="utf-8")
-        result = await agent.run(
-            message_history=result.all_messages(),
-            usage=result.usage,
-            usage_limits=limits,
-            deferred_tool_results=DeferredToolResults(approvals={pending[0].tool_call_id: True}),
-        )
-        save_trace(run, result.all_messages())
-        if isinstance(result.output, DeferredToolRequests):
-            raise RuntimeError("Second write request refused")
-    if not (run / "after.kicad_pcb").is_file():
-        raise ValueError("No candidate produced")
-    return True
+    limits = UsageLimits(request_limit=14, tool_calls_limit=12, total_tokens_limit=40000)
+    with ToolManager.parallel_execution_mode("sequential"):
+        async with agent:
+            result = await agent.run(prompt, usage_limits=limits)
+            save_trace(run, result.all_messages())
+            while isinstance(result.output, DeferredToolRequests):
+                pending = result.output.approvals
+                if len(pending) != 1 or pending[0].tool_name != "apply_zone":
+                    raise ValueError("Expected exactly one pending apply_zone call")
+                if not proposal.is_file():
+                    raise ValueError("Cannot approve an edit without a fresh preview")
+                preview = Pour.model_validate_json(proposal.read_bytes())
+                task.validate_preview(preview, attempts)
+                review_start = monotonic()
+                if not approve(preview):
+                    return None
+                review_seconds += monotonic() - review_start
+                (run / "approved.json").write_text(
+                    preview.model_dump_json(indent=2), encoding="utf-8"
+                )
+                result = await agent.run(
+                    message_history=result.all_messages(),
+                    usage=result.usage,
+                    usage_limits=limits,
+                    deferred_tool_results=DeferredToolResults(
+                        approvals={pending[0].tool_call_id: True}
+                    ),
+                )
+                save_trace(run, result.all_messages())
+    if not attempts:
+        raise RuntimeError("The planner stopped without producing a graded candidate.")
+    usage = result.usage
+    return {
+        "attempts": attempts,
+        "usage": {
+            "requests": usage.requests,
+            "tool_calls": usage.tool_calls,
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+            "elapsed_seconds": round(monotonic() - start - review_seconds, 2),
+        },
+    }

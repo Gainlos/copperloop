@@ -1,4 +1,4 @@
-"""Run one independent KiCad trial."""
+"""Run a bounded, independently graded KiCad experiment."""
 
 import argparse
 import asyncio
@@ -9,7 +9,11 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import mkdtemp
 
-from .board import Pour, grade, inspect_board, kicad, plot, read_board, refill, target_rect
+from pydantic_ai.exceptions import AgentRunError, ModelHTTPError, UsageLimitExceeded
+
+from .board import Pour, inspect_board, kicad, plot
+from .experiment import Task, measure
+from .models import DEFAULT_MODEL, live_model
 from .report import render
 
 SAMPLE = Path(__file__).with_name("bridge.kicad_pcb")
@@ -26,12 +30,35 @@ def arguments(argv):
             else "Live model and manual approval",
         )
         item.add_argument("--out", type=Path, default=Path("runs"))
-        item.add_argument("--layer", choices=["F.Cu", "B.Cu"], default="F.Cu")
+        item.add_argument(
+            "--layer",
+            choices=["F.Cu", "B.Cu", "auto"],
+            default="F.Cu",
+            help="Lock the layer (default F.Cu) or allow either side with auto",
+        )
         item.add_argument("--inset", type=float, default=1.0, help="Inset in mm")
         item.add_argument("--clearance", type=float, default=0.3, help="Clearance in mm")
+        item.add_argument(
+            "--allow-clearance",
+            type=float,
+            action="append",
+            default=[],
+            help="Additional permitted clearance in mm (repeatable)",
+        )
+        item.add_argument("--min-coverage", type=float, default=80, help="Required fill percentage")
+        item.add_argument("--max-attempts", type=int, default=3, help="1–4 approved trials")
         if name == "run":
-            item.add_argument("--model", required=True, help="Pydantic AI model identifier")
-            item.add_argument("--board", type=Path, default=SAMPLE)
+            item.add_argument("--model", default=DEFAULT_MODEL, help=f"Default {DEFAULT_MODEL}")
+            item.add_argument(
+                "--dsh", action="store_true", help="Use the DeepSeek API key from dsh"
+            )
+            source = item.add_mutually_exclusive_group()
+            source.add_argument("--board", type=Path, default=SAMPLE)
+            source.add_argument(
+                "--approve-sample",
+                action="store_true",
+                help="Pre-authorize writes on the bundled test fixture only",
+            )
             item.add_argument("--prompt", help="Natural-language task. Must agree with the flags.")
     return parser.parse_args(argv)
 
@@ -42,15 +69,25 @@ def confirm(plan: Pour) -> bool:
         f"clearance {plan.clearance_mm} mm."
     )
     try:
-        return input("Write a new board copy? [y/N] ").strip().lower() in ("y", "yes")
+        return input("Write a fresh board copy? [y/N] ").strip().lower() in ("y", "yes")
     except EOFError:
         return False
+
+
+def make_task(args) -> Task:
+    layers = ("F.Cu", "B.Cu") if args.layer == "auto" else (args.layer,)
+    plans = tuple(
+        Pour(layer=layer, inset_mm=args.inset, clearance_mm=clearance)
+        for clearance in dict.fromkeys([args.clearance, *args.allow_clearance])
+        for layer in layers
+    )
+    return Task(plans=plans, min_coverage=args.min_coverage, max_attempts=args.max_attempts)
 
 
 def trial(args) -> int:
     from .agent import execute, replay
 
-    goal = Pour(layer=args.layer, inset_mm=args.inset, clearance_mm=args.clearance)
+    task = make_task(args)
     demo = args.command == "demo"
     original = SAMPLE if demo else args.board
     if original.suffix != ".kicad_pcb" or not original.is_file():
@@ -58,48 +95,71 @@ def trial(args) -> int:
     version = kicad("version", cwd=Path.cwd())
     if not version.startswith("10."):
         raise RuntimeError(f"Expected KiCad 10.x, found {version}")
+    model = replay(task) if demo else live_model(args.model, dsh=args.dsh)
     args.out.mkdir(parents=True, exist_ok=True)
     run = Path(mkdtemp(prefix=datetime.now().strftime("%Y%m%d-%H%M%S-"), dir=args.out)).resolve()
     print(f"Workspace: {run}", flush=True)
     before = run / "before.kicad_pcb"
-    after = run / "after.kicad_pcb"
     shutil.copyfile(original, before)
-    baseline = refill(before)
+    first = measure(before, before, task.plans[0], task)
     inspect_board(before)
-    target = target_rect(read_board(before), goal)
-    first = grade(before, goal, target, baseline)
-    plot(before, goal.layer)
-    task = getattr(args, "prompt", None) or (
-        f"Pour {goal.net} on {goal.layer} with a {goal.inset_mm} mm board inset "
-        f"and {goal.clearance_mm} mm clearance."
+    prompt = getattr(args, "prompt", None) or (
+        f"Pour GND with at least {task.min_coverage:g}% fill. Prefer {task.plans[0].layer} "
+        f"and {args.clearance:g} mm clearance. Keep existing routing. "
+        "If needed, reconsider your choice within the allowed parameters."
     )
+    preapproved = demo or args.approve_sample
     if demo:
         print("Offline scripted planner · auto-approval restricted to the bundled board")
+    elif preapproved:
+        print(f"Live model · {args.model} · pre-approved fixture copies only", flush=True)
     else:
-        print("Live model · manual approval required for the working copy")
-    model = replay(goal) if demo else args.model
-    applied = asyncio.run(execute(run, task, goal, model, (lambda _: True) if demo else confirm))
-    if not applied:
-        print("Declined. No candidate was written.")
+        print(f"Live model · {args.model} · approval required for each copy", flush=True)
+    outcome = asyncio.run(
+        execute(run, prompt, task, model, (lambda _: True) if preapproved else confirm)
+    )
+    if outcome is None:
+        print("Declined. No further edits. Any previously approved trials remain in attempts/.")
         return 2
-    last = grade(after, goal, target, refill(after))
-    plot(after, goal.layer)
+
+    attempts = outcome["attempts"]
+    goal = Pour.model_validate(attempts[-1]["plan"])
+    last = attempts[-1]["grade"]
+    folder = run / "attempts" / f"{len(attempts):02d}"
+    for filename in ("after.kicad_pcb", "after.drc.json"):
+        shutil.copyfile(folder / filename, run / filename)
+    plot(before, attempts[0]["plan"]["layer"])
+    plot(run / "after.kicad_pcb", goal.layer)
+    for attempt in attempts[:-1]:
+        plot(
+            run / "attempts" / f"{attempt['attempt']:02d}" / "after.kicad_pcb",
+            attempt["plan"]["layer"],
+        )
+    if demo:
+        # FunctionModel estimates tokens. Never present them as provider measurements.
+        outcome["usage"]["input_tokens"] = outcome["usage"]["output_tokens"] = None
     summary = {
         "kicad": version,
         "planner": "scripted" if demo else args.model,
+        "approval": "fixture" if preapproved else "manual",
+        "task": task.model_dump(),
         "goal": goal.model_dump(),
         "before": first,
         "after": last,
+        **outcome,
     }
     (run / "result.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     render(run, summary)
     print(f"Report: {(run / 'report.html').as_uri()}")
-    for label, row in [("Before", first), ("After", last)]:
-        print(
-            f"{label:6s} | {'PASS' if row['passed'] else 'FAIL'} | "
-            f"fill {row['coverage_pct']:.2f}% | {row['errors']} errors | "
-            f"{row['warnings']} warnings | {row['unconnected']} unconnected"
-        )
+    u = outcome["usage"]
+    print(
+        f"{u['requests']} model turns · {u['tool_calls']} tools · {u['elapsed_seconds']:.2f}s excluding approval"
+    )
+    if not demo:
+        print(f"Tokens: {u['input_tokens']} input · {u['output_tokens']} output")
+    print(
+        f"{last['errors']} DRC errors · {last['warnings']} warnings · {last['unconnected']} unconnected"
+    )
     return 0 if last["passed"] else 1
 
 
@@ -107,6 +167,18 @@ def main(argv=None) -> int:
     args = arguments(argv)
     try:
         return trial(args)
+    except ModelHTTPError as exc:
+        print(
+            f"Model endpoint returned HTTP {exc.status_code}. Check model and credentials.",
+            file=sys.stderr,
+        )
+    except UsageLimitExceeded:
+        print("Planner exceeded the request, tool or token budget.", file=sys.stderr)
+    except AgentRunError as exc:
+        print(
+            f"Agent stopped ({type(exc).__name__}). Check the endpoint and tool trace.",
+            file=sys.stderr,
+        )
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"copperloop: {exc}", file=sys.stderr)
-        return 2
+    return 2

@@ -1,0 +1,63 @@
+"""Task constraints and independent measurements shared by the host and the report."""
+
+import json
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from .board import Pour, grade, read_board, refill, target_rect
+
+
+class Task(BaseModel):
+    """Finite, operator-approved search space. The planner cannot edit this object."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+    plans: tuple[Pour, ...] = Field(min_length=1)
+    min_coverage: float = Field(default=80, gt=0, le=100)
+    max_attempts: int = Field(default=3, ge=1, le=4)
+
+    def remaining(self, attempts: list[dict]) -> list[Pour]:
+        tried = [attempt["plan"] for attempt in attempts]
+        return [plan for plan in self.plans if plan.model_dump() not in tried]
+
+    def budget(self, attempts: list[dict]) -> int:
+        if attempts and attempts[-1]["grade"]["passed"]:
+            return 0
+        return min(self.max_attempts - len(attempts), len(self.remaining(attempts)))
+
+    def validate_preview(self, plan: Pour, attempts: list[dict]):
+        if plan not in self.plans:
+            raise ValueError(
+                "Preview conflicts with task constraints. Use only the permitted plans."
+            )
+        if not self.budget(attempts) or plan not in self.remaining(attempts):
+            raise ValueError("No budget for this plan. Do not repeat a graded proposal.")
+
+
+def measure(board: Path, source: Path, plan: Pour, task: Task) -> dict:
+    """Always derive the target from the original, and the fill from the saved artifact."""
+    drc = refill(board)
+    return grade(
+        board,
+        plan,
+        target_rect(read_board(source), plan),
+        drc,
+        min_coverage=task.min_coverage,
+        original=source,
+    )
+
+
+def record_attempt(run: Path, task: Task, previous: list[dict], plan: Pour) -> dict:
+    number = len(previous) + 1
+    folder = run / "attempts" / f"{number:02d}"
+    score = measure(folder / "after.kicad_pcb", run / "before.kicad_pcb", plan, task)
+    record = {
+        "attempt": number,
+        "plan": plan.model_dump(),
+        "grade": score,
+        "failed_checks": [k for k, ok in score["checks"].items() if not ok],
+        "required_coverage_pct": task.min_coverage,
+    }
+    record["attempts_remaining"] = task.budget([*previous, record])
+    (folder / "grade.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    return record

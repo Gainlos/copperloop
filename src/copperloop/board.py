@@ -11,7 +11,7 @@ from typing import Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
-from sexpdata import Symbol, loads
+from sexpdata import Symbol, dumps, loads
 from shapely import Polygon, box, union_all
 
 
@@ -111,7 +111,20 @@ def polygon(node):
     return Polygon([(p[1], p[2]) for p in xy]).buffer(0)
 
 
-def grade(board: Path, expected: Pour, target, drc: dict) -> dict:
+def routing(root):
+    """Compare normalized tracks, arcs and vias irrespective of their file order."""
+    return sorted(dumps(item) for tag in ("segment", "arc", "via") for item in children(root, tag))
+
+
+def grade(
+    board: Path,
+    expected: Pour,
+    target,
+    drc: dict,
+    *,
+    min_coverage: float = 80,
+    original: Path | None = None,
+) -> dict:
     """Trust actual refilled geometry and DRC, never model claims or planned area."""
     root = read_board(board)
     zones = children(root, "zone")
@@ -145,9 +158,11 @@ def grade(board: Path, expected: Pour, target, drc: dict) -> dict:
     checks = {
         "one_target_zone": len(zones) == len(matching) == 1,
         "boundary_and_clearance": correct,
-        "filled_at_least_80_percent": coverage >= 0.80,
+        "minimum_coverage": coverage >= min_coverage / 100,
         "drc_clean": errors == 0 and unconnected == 0,
     }
+    if original is not None:
+        checks["routing_preserved"] = routing(root) == routing(read_board(original))
     return {
         "passed": all(checks.values()),
         "checks": checks,

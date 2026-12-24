@@ -102,3 +102,19 @@ def test_cli_timeout(tmp_path):
         pytest.raises(RuntimeError, match="timed out"),
     ):
         kicad("version", cwd=tmp_path)
+
+
+@pytest.mark.parametrize("entity", ["segment", "arc", "via"])
+def test_routing_changes_fail_independently(filled, tmp_path, entity):
+    source = tmp_path / "source.kicad_pcb"
+    source.write_text(filled.read_text().replace("(zone ", f"({entity} (net 1)) (zone "))
+    result = grade(filled, Pour(), TARGET, CLEAN, original=source)
+    assert not result["checks"]["routing_preserved"]
+    assert not result["passed"]
+
+
+def test_threshold_checked_before_rounding(filled):
+    filled.write_text(filled.read_text().replace("(xy 11 ", "(xy 10.99999 ", 4))
+    result = grade(filled, Pour(), TARGET, CLEAN, min_coverage=100)
+    assert result["coverage_pct"] == 100
+    assert not result["checks"]["minimum_coverage"]

@@ -1,6 +1,6 @@
 [project]
 name = "copperloop"
-version = "0.1.0"
+version = "0.2.0"
 description = "A reviewable KiCad copper-pour agent with an independent board verifier."
 readme = "README.md"
 license = "LicenseRef-MITNC-1.0"
@@ -9,6 +9,7 @@ requires-python = ">=3.11"
 dependencies = [
     "pydantic-ai-slim[mcp,openai]>=1.107.12,<2",
     "pydantic>=2.12,<3",
+    "pyyaml>=6.0.2,<7",
     "fastmcp-slim[client]>=3.4,<4",
     "sexpdata>=1.0.2,<2",
     "mcp>=1.12,<2",

@@ -27,3 +27,18 @@ def filled(tmp_path):
     """
     )
     return path
+
+
+@pytest.fixture
+def fake_kicad(monkeypatch):
+    """Model only KiCad's refill on the 12 mm unit board. Grade real polygons."""
+
+    def refill(path):
+        content = path.read_text()
+        layer = "F.Cu" if '(layer "F.Cu")' in content else "B.Cu"
+        right = 7 if layer == "F.Cu" else 11
+        face = f'(filled_polygon (layer "{layer}") (pts (xy 1 1)(xy {right} 1)(xy {right} 11)(xy 1 11)))'
+        path.write_text(content.replace("(polygon ", face + "\n(polygon "))
+        return {"violations": [], "unconnected_items": []}
+
+    monkeypatch.setattr("copperloop.experiment.refill", refill)
