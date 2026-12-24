@@ -3,9 +3,10 @@
 import json
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .board import Pour, grade, read_board, refill, target_rect
+from .scoring import Rubric
 
 
 class Task(BaseModel):
@@ -15,6 +16,18 @@ class Task(BaseModel):
     plans: tuple[Pour, ...] = Field(min_length=1)
     min_coverage: float = Field(default=80, gt=0, le=100)
     max_attempts: int = Field(default=3, ge=1, le=4)
+
+    rubric: Rubric = Rubric()
+
+    @model_validator(mode="after")
+    def validate_plans(self):
+        if len(set(self.plans)) != len(self.plans):
+            raise ValueError("Duplicate permitted plan")
+        if self.rubric.preferred_layer and self.rubric.preferred_layer not in {
+            p.layer for p in self.plans
+        }:
+            raise ValueError("Preferred layer must be allowed")
+        return self
 
     def remaining(self, attempts: list[dict]) -> list[Pour]:
         tried = [attempt["plan"] for attempt in attempts]
@@ -36,8 +49,10 @@ class Task(BaseModel):
 
 def measure(board: Path, source: Path, plan: Pour, task: Task) -> dict:
     """Always derive the target from the original, and the fill from the saved artifact."""
+    if plan not in task.plans:
+        raise ValueError("Cannot score an unauthorized proposal")
     drc = refill(board)
-    return grade(
+    result = grade(
         board,
         plan,
         target_rect(read_board(source), plan),
@@ -45,6 +60,7 @@ def measure(board: Path, source: Path, plan: Pour, task: Task) -> dict:
         min_coverage=task.min_coverage,
         original=source,
     )
+    return {**result, **task.rubric.points(result, plan, task.min_coverage)}
 
 
 def record_attempt(run: Path, task: Task, previous: list[dict], plan: Pour) -> dict:

@@ -77,3 +77,38 @@ def test_feedback_loop(tmp_path, options, expected_layers, passed):
     assert (folder / "after.kicad_pcb").read_bytes() == (trial / "after.kicad_pcb").read_bytes()
     html = (folder / "report.html").read_text()
     assert html.count("data:image/svg+xml;base64,") == 1 + len(expected_layers)
+
+
+def test_ambiguous_pair_and_exhaustive_labels(tmp_path):
+    from copperloop.benchmark.dataset import load
+    from copperloop.board import inspect_board
+
+    a, b = load().select(["cl-17", "cl-18"])
+    assert main(["bench", "verify", "--out", str(tmp_path), "--case", a.id, "--case", b.id]) == 0
+    (root,) = tmp_path.iterdir()
+    assert inspect_board(root / a.id / "before.kicad_pcb") == inspect_board(
+        root / b.id / "before.kicad_pcb"
+    )
+    result = json.loads((root / "verification.json").read_text())
+    assert result["plan_count"] == 12
+    assert [[p["layer"] for p in c["plans"] if p["passed"]] for c in result["cases"]] == [
+        ["F.Cu"],
+        ["B.Cu"],
+    ]
+
+
+def test_batch_reuses_agent_and_writes_reports(tmp_path):
+    assert main(["bench", "run", "--out", str(tmp_path), "--case", "cl-13", "--case", "cl-06"]) == 0
+    (root,) = tmp_path.iterdir()
+    summary = json.loads((root / "summary.json").read_text())
+    metrics = summary["metrics"]
+    assert metrics["tasks"] == metrics["passed"] == metrics["exhausted"] == 1
+    assert metrics["mean_score"] == 90
+    assert metrics["recovery_pct"] == 100
+    for case in summary["cases"]:
+        result = json.loads((root / case["id"] / "result.json").read_text())
+        assert result["after"]["score"] == case["score"]
+        trace = (root / case["id"] / "trace.json").read_text()
+        assert "solution_indices" not in trace and "score" in trace
+        assert f"{case['id']}/report.html" in (root / "index.html").read_text()
+        assert "Score out of 100" in (root / case["id"] / "report.html").read_text()

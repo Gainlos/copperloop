@@ -1,8 +1,6 @@
 """Run a bounded, independently graded KiCad experiment."""
 
 import argparse
-import asyncio
-import json
 import shutil
 import sys
 from datetime import datetime
@@ -11,10 +9,10 @@ from tempfile import mkdtemp
 
 from pydantic_ai.exceptions import AgentRunError, ModelHTTPError, UsageLimitExceeded
 
-from .board import Pour, inspect_board, kicad, plot
-from .experiment import Task, measure
+from .board import Pour
+from .experiment import Task
 from .models import DEFAULT_MODEL, live_model
-from .report import render
+from .trial import kicad_version, run_trial
 
 SAMPLE = Path(__file__).with_name("bridge.kicad_pcb")
 
@@ -60,6 +58,26 @@ def arguments(argv):
                 help="Pre-authorize writes on the bundled test fixture only",
             )
             item.add_argument("--prompt", help="Natural-language task. Must agree with the flags.")
+    bench = cmd.add_parser("bench", help="List, verify or evaluate the built-in test suite")
+    actions = bench.add_subparsers(dest="action", required=True)
+    for action in ("list", "verify", "run"):
+        item = actions.add_parser(action)
+        item.add_argument(
+            "--case", dest="cases", action="append", default=[], help="Case ID (repeatable)"
+        )
+        if action != "list":
+            item.add_argument("--out", type=Path, default=Path("runs"))
+        if action == "run":
+            item.add_argument(
+                "--strategy",
+                choices=["fixed", "density", "single", "feedback"],
+                default="fixed",
+                help="Offline fixed order or track density, live single attempt or feedback",
+            )
+            item.add_argument("--model", help=f"Live model, defaults to {DEFAULT_MODEL}")
+            item.add_argument(
+                "--dsh", action="store_true", help="Read the dsh DeepSeek key for live runs"
+            )
     return parser.parse_args(argv)
 
 
@@ -85,24 +103,20 @@ def make_task(args) -> Task:
 
 
 def trial(args) -> int:
-    from .agent import execute, replay
+    from .agent import replay
 
     task = make_task(args)
     demo = args.command == "demo"
     original = SAMPLE if demo else args.board
     if original.suffix != ".kicad_pcb" or not original.is_file():
         raise ValueError("Expected an existing .kicad_pcb file")
-    version = kicad("version", cwd=Path.cwd())
-    if not version.startswith("10."):
-        raise RuntimeError(f"Expected KiCad 10.x, found {version}")
+    version = kicad_version()
     model = replay(task) if demo else live_model(args.model, dsh=args.dsh)
     args.out.mkdir(parents=True, exist_ok=True)
     run = Path(mkdtemp(prefix=datetime.now().strftime("%Y%m%d-%H%M%S-"), dir=args.out)).resolve()
     print(f"Workspace: {run}", flush=True)
     before = run / "before.kicad_pcb"
     shutil.copyfile(original, before)
-    first = measure(before, before, task.plans[0], task)
-    inspect_board(before)
     prompt = getattr(args, "prompt", None) or (
         f"Pour GND with at least {task.min_coverage:g}% fill. Prefer {task.plans[0].layer} "
         f"and {args.clearance:g} mm clearance. Keep existing routing. "
@@ -115,43 +129,21 @@ def trial(args) -> int:
         print(f"Live model · {args.model} · pre-approved fixture copies only", flush=True)
     else:
         print(f"Live model · {args.model} · approval required for each copy", flush=True)
-    outcome = asyncio.run(
-        execute(run, prompt, task, model, (lambda _: True) if preapproved else confirm)
+    summary = run_trial(
+        run,
+        prompt,
+        task,
+        model,
+        "scripted" if demo else args.model,
+        version,
+        confirm=None if preapproved else confirm,
     )
-    if outcome is None:
+    if summary is None:
         print("Declined. No further edits. Any previously approved trials remain in attempts/.")
         return 2
-
-    attempts = outcome["attempts"]
-    goal = Pour.model_validate(attempts[-1]["plan"])
-    last = attempts[-1]["grade"]
-    folder = run / "attempts" / f"{len(attempts):02d}"
-    for filename in ("after.kicad_pcb", "after.drc.json"):
-        shutil.copyfile(folder / filename, run / filename)
-    plot(before, attempts[0]["plan"]["layer"])
-    plot(run / "after.kicad_pcb", goal.layer)
-    for attempt in attempts[:-1]:
-        plot(
-            run / "attempts" / f"{attempt['attempt']:02d}" / "after.kicad_pcb",
-            attempt["plan"]["layer"],
-        )
-    if demo:
-        # FunctionModel estimates tokens. Never present them as provider measurements.
-        outcome["usage"]["input_tokens"] = outcome["usage"]["output_tokens"] = None
-    summary = {
-        "kicad": version,
-        "planner": "scripted" if demo else args.model,
-        "approval": "fixture" if preapproved else "manual",
-        "task": task.model_dump(),
-        "goal": goal.model_dump(),
-        "before": first,
-        "after": last,
-        **outcome,
-    }
-    (run / "result.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    render(run, summary)
+    last = summary["after"]
     print(f"Report: {(run / 'report.html').as_uri()}")
-    u = outcome["usage"]
+    u = summary["usage"]
     print(
         f"{u['requests']} model turns · {u['tool_calls']} tools · {u['elapsed_seconds']:.2f}s excluding approval"
     )
@@ -166,6 +158,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "bench":
+            from .benchmark.runner import benchmark
+
+            return benchmark(args)
         return trial(args)
     except ModelHTTPError as exc:
         print(

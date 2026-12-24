@@ -1,0 +1,25 @@
+{
+  "version": "ground-pour-v1",
+  "cases": [
+    {"id":"cl-01", "layout":"bridge",  "layers":["F.Cu"],        "clearances":[0.3],                 "inset":1, "target":80, "attempts":1, "solution_indices":[1]},
+    {"id":"cl-02", "layout":"reverse", "layers":["B.Cu"],        "clearances":[0.2],                 "inset":2, "target":82, "attempts":1, "solution_indices":[1]},
+    {"id":"cl-03", "layout":"compact", "layers":["F.Cu"],        "clearances":[0.3],                 "inset":1, "target":35, "attempts":1, "solution_indices":[1]},
+    {"id":"cl-04", "layout":"bridge",  "layers":["F.Cu","B.Cu"], "clearances":[0.3],                 "inset":1, "target":90, "attempts":2, "solution_indices":[2]},
+    {"id":"cl-05", "layout":"reverse", "layers":["F.Cu","B.Cu"], "clearances":[0.3],                 "inset":1, "target":90, "attempts":2, "solution_indices":[1]},
+    {"id":"cl-06", "layout":"bridge",  "layers":["F.Cu"],        "clearances":[0.3],                 "inset":1, "target":90, "attempts":1, "solution_indices":[]},
+    {"id":"cl-07", "layout":"split",   "layers":["B.Cu"],        "clearances":[0.65,0.3],            "inset":2, "target":85, "attempts":2, "solution_indices":[2]},
+    {"id":"cl-08", "layout":"compact", "layers":["B.Cu","F.Cu"], "clearances":[0.45],                "inset":2, "target":32, "attempts":2, "solution_indices":[2]},
+    {"id":"cl-09", "layout":"bridge",  "layers":["F.Cu","B.Cu"], "clearances":[0.65,0.3,0.2],        "inset":1, "target":95, "attempts":2, "solution_indices":[4, 6]},
+    {"id":"cl-10", "layout":"reverse", "layers":["F.Cu","B.Cu"], "clearances":[0.65,0.3,0.2],        "inset":1, "target":95, "attempts":2, "solution_indices":[3, 5]},
+    {"id":"cl-11", "layout":"split",   "layers":["B.Cu","F.Cu"], "clearances":[0.45,0.3,0.2],        "inset":1, "target":91.5, "attempts":3, "solution_indices":[6]},
+    {"id":"cl-12", "layout":"compact", "layers":["F.Cu","B.Cu"], "clearances":[0.3,0.2],             "inset":1, "target":40, "attempts":4, "solution_indices":[]},
+    {"id":"cl-13", "layout":"wide",    "layers":["F.Cu","B.Cu"], "clearances":[0.65,0.3],            "inset":2, "target":88, "attempts":3, "solution_indices":[3, 4],
+     "rubric":{"preferred_layer":"B.Cu", "progress":40, "threshold":50, "preference":10}},
+    {"id":"cl-14", "layout":"wide",    "layers":["B.Cu","F.Cu"], "clearances":[0.45,0.3,0.2],        "inset":2, "target":90, "attempts":3, "solution_indices":[4, 5, 6],
+     "rubric":{"preferred_layer":"F.Cu", "progress":35, "threshold":45, "preference":20}},
+    {"id":"cl-15", "layout":"bridge",  "layers":["F.Cu"],        "clearances":[0.65,0.45,0.3,0.2],   "inset":2, "target":82, "attempts":2, "solution_indices":[4]},
+    {"id":"cl-16", "layout":"split",   "layers":["B.Cu"],        "clearances":[0.45,0.3,0.2],        "inset":1, "target":91, "attempts":3, "solution_indices":[]},
+    {"id":"cl-17", "layout":"balanced-a", "layers":["F.Cu","B.Cu"], "clearances":[0.3,0.2,0.45], "inset":1, "target":91, "attempts":3, "solution_indices":[3]},
+    {"id":"cl-18", "layout":"balanced-b", "layers":["F.Cu","B.Cu"], "clearances":[0.3,0.2,0.45], "inset":1, "target":91, "attempts":3, "solution_indices":[4]}
+  ]
+}

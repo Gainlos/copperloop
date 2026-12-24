@@ -1,0 +1,628 @@
+{
+  "dataset": "ground-pour-v1",
+  "kicad": "10.0.8",
+  "plan_count": 63,
+  "cases": [
+    {
+      "id": "cl-01",
+      "layout": "bridge",
+      "target_pct": 80.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-02",
+      "layout": "reverse",
+      "target_pct": 82.0,
+      "inset_mm": 2.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 83.44,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-03",
+      "layout": "compact",
+      "target_pct": 35.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 37.43,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-04",
+      "layout": "bridge",
+      "target_pct": 90.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": false,
+          "score": 45.37
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-05",
+      "layout": "reverse",
+      "target_pct": 90.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": false,
+          "score": 45.37
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-06",
+      "layout": "bridge",
+      "target_pct": 90.0,
+      "inset_mm": 1.0,
+      "solutions": 0,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": false,
+          "score": 45.37
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-07",
+      "layout": "split",
+      "target_pct": 85.0,
+      "inset_mm": 2.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 38.44,
+          "passed": false,
+          "score": 22.61
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 85.67,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-08",
+      "layout": "compact",
+      "target_pct": 32.0,
+      "inset_mm": 2.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 21.0,
+          "passed": false,
+          "score": 32.81
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 35.78,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-09",
+      "layout": "bridge",
+      "target_pct": 95.0,
+      "inset_mm": 1.0,
+      "solutions": 2,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 45.32,
+          "passed": false,
+          "score": 23.85
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 94.28,
+          "passed": false,
+          "score": 49.62
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": false,
+          "score": 42.98
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 85.29,
+          "passed": false,
+          "score": 44.89
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 97.04,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-10",
+      "layout": "reverse",
+      "target_pct": 95.0,
+      "inset_mm": 1.0,
+      "solutions": 2,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 94.28,
+          "passed": false,
+          "score": 49.62
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 45.32,
+          "passed": false,
+          "score": 23.85
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "passed": false,
+          "score": 42.98
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 97.04,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 85.29,
+          "passed": false,
+          "score": 44.89
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-11",
+      "layout": "split",
+      "target_pct": 91.5,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.26,
+          "passed": false,
+          "score": 25.83
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 67.01,
+          "passed": false,
+          "score": 36.62
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 87.27,
+          "passed": false,
+          "score": 47.69
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 90.88,
+          "passed": false,
+          "score": 49.66
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 89.67,
+          "passed": false,
+          "score": 49.0
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 92.66,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-12",
+      "layout": "compact",
+      "target_pct": 40.0,
+      "inset_mm": 1.0,
+      "solutions": 0,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 37.43,
+          "passed": false,
+          "score": 46.79
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 24.28,
+          "passed": false,
+          "score": 30.35
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 38.0,
+          "passed": false,
+          "score": 47.49
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 24.74,
+          "passed": false,
+          "score": 30.92
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-13",
+      "layout": "wide",
+      "target_pct": 88.0,
+      "inset_mm": 2.0,
+      "solutions": 2,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 74.16,
+          "passed": false,
+          "score": 33.71
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 66.82,
+          "passed": false,
+          "score": 30.37
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 92.47,
+          "passed": true,
+          "score": 90.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.02,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-14",
+      "layout": "wide",
+      "target_pct": 90.0,
+      "inset_mm": 2.0,
+      "solutions": 3,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 68.3,
+          "passed": false,
+          "score": 26.56
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 75.73,
+          "passed": false,
+          "score": 29.45
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.02,
+          "passed": false,
+          "score": 34.62
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 92.47,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 90.76,
+          "passed": true,
+          "score": 80.0
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 93.77,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-15",
+      "layout": "bridge",
+      "target_pct": 82.0,
+      "inset_mm": 2.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 38.44,
+          "passed": false,
+          "score": 23.44
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 40.62,
+          "passed": false,
+          "score": 24.77
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 79.36,
+          "passed": false,
+          "score": 48.39
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 83.44,
+          "passed": true,
+          "score": 100.0
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-16",
+      "layout": "split",
+      "target_pct": 91.0,
+      "inset_mm": 1.0,
+      "solutions": 0,
+      "plans": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.26,
+          "passed": false,
+          "score": 25.97
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 87.27,
+          "passed": false,
+          "score": 47.95
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 89.67,
+          "passed": false,
+          "score": 49.27
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-17",
+      "layout": "balanced-a",
+      "target_pct": 91.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.95,
+          "passed": false,
+          "score": 49.43
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 88.07,
+          "passed": false,
+          "score": 48.39
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 91.73,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 90.47,
+          "passed": false,
+          "score": 49.71
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 66.55,
+          "passed": false,
+          "score": 36.57
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.66,
+          "passed": false,
+          "score": 26.19
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "cl-18",
+      "layout": "balanced-b",
+      "target_pct": 91.0,
+      "inset_mm": 1.0,
+      "solutions": 1,
+      "plans": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 88.07,
+          "passed": false,
+          "score": 48.39
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.95,
+          "passed": false,
+          "score": 49.43
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 90.47,
+          "passed": false,
+          "score": 49.71
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 91.73,
+          "passed": true,
+          "score": 100.0
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.66,
+          "passed": false,
+          "score": 26.19
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 66.55,
+          "passed": false,
+          "score": 36.57
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

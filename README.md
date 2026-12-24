@@ -3,7 +3,7 @@
 **A PCB agent that can change its plan after KiCad grades its work.** DeepSeek calls
 tools over MCP, KiCad refills a fresh board copy, and an independent Python verifier
 returns the measurements to the same agent. [中文说明](docs/zh.md) ·
-[Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json)
+[Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json) · [v0.3 benchmark](docs/benchmark/README.md)
 
 On the example PCB, both sides pass the design rule check (DRC). Only the back meets
 a 90% ground-fill target. In a live run, DeepSeek tried the front, received **81.67%**
@@ -29,6 +29,30 @@ The **offline replay** uses a scripted Pydantic AI FunctionModel and pre-approve
 the bundled board. The MCP worker, edits, KiCad, geometry checks and plots run locally.
 Open the printed `report.html` link to compare every attempt and expand the tool trace.
 
+### v0.3 · Run the benchmark
+
+The [ground-pour dataset](src/copperloop/benchmark/cases.json) has **18 tasks on
+7 synthetic layouts**. It includes 15 feasible tasks and 3 negative controls.
+In one pair the boards expose identical observations, yet the only valid choices
+are on opposite sides. The independent verifier checks all 63 permitted task–plan
+combinations against the labels.
+
+```sh
+uv run copperloop bench list
+uv run copperloop bench verify
+uv run copperloop bench run --strategy density
+```
+
+DeepSeek Flash solved 9 of 15 feasible tasks on the first try and all 15 within
+budget. A simple track-density rule also solved all 15, with 13 first-try passes.
+These are single runs on related synthetic layouts.
+
+All three commands run without a model key. The batch report links each task to its
+board plots, score breakdown and tool trace. Read the [scoring rules, measured baselines
+and limitations](docs/benchmark/README.md) before comparing strategies. Use
+`--strategy feedback --case cl-17 --case cl-18` with a configured provider to
+try the ambiguous pair. Live API usage may incur charges.
+
 ### Live DeepSeek
 
 With `DEEPSEEK_API_KEY` set in your environment, run the following command. If you
@@ -47,10 +71,10 @@ uv run copperloop run --layer auto --min-coverage 90 \
 - Review each proposed edit in the terminal. For a hands-free run on the bundled
   fixture, pass `--approve-sample`. The CLI rejects combining it with `--board`.
 - The provider receives the task, tool definitions and results including the board
-  bounds, pad net names, available plans and grades. Use only boards cleared for this
+  bounds, pad net names, estimated routing area, available plans and grades. Use only boards cleared for this
   purpose. The agent has no general file, shell or network tools.
 
-### Three live checks
+### Three single-board checks from v0.2
 
 Each row records one DeepSeek Flash run on the **same synthetic PCB** with KiCad
 10.0.8. These examples show behavior under different constraints. They do not
@@ -122,7 +146,7 @@ uv run pytest -q -rs
 uv build --wheel
 ```
 
-Tests use local chat protocol stubs and require no API key. The ten
+Tests use local chat protocol stubs and require no API key. The twelve
 [KiCad integration cases](tests/test_end_to_end.py) run when KiCad 10 is on PATH.
 
 Source available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE).

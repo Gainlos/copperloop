@@ -35,7 +35,13 @@ If passed, out of attempts, or the request conflicts with the task, stop. Summar
 measured outcome honestly. Do not infer coverage from planned area or DRC alone."""
 
 
-def replay(task: Task) -> FunctionModel:
+def density_choice(remaining: list[Pour], inspection: dict, preferred: str | None) -> Pour:
+    """Prefer small clearances, then a requested side, then less signal routing."""
+    areas = inspection["non_ground_track_area_estimate_mm2"]
+    return min(remaining, key=lambda p: (p.clearance_mm, p.layer != preferred, areas[p.layer]))
+
+
+def replay(task: Task, *, density: bool = False) -> FunctionModel:
     """Deterministic offline fixture. Live runs never use this plan selection."""
 
     def next_turn(messages, info):
@@ -48,7 +54,13 @@ def replay(task: Task) -> FunctionModel:
             attempts = [p.content for p in returns if p.tool_name == "apply_zone"]
             if not task.budget(attempts):
                 return ModelResponse(parts=[TextPart("Replay complete.")])
-            call = ToolCallPart("preview_zone", task.remaining(attempts)[0].model_dump())
+            remaining = task.remaining(attempts)
+            plan = (
+                density_choice(remaining, returns[0].content, task.rubric.preferred_layer)
+                if density
+                else remaining[0]
+            )
+            call = ToolCallPart("preview_zone", plan.model_dump())
         return ModelResponse(parts=[call])
 
     return FunctionModel(next_turn, model_name="scripted-demo")

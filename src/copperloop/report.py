@@ -58,6 +58,17 @@ def render(run: Path, summary: dict):
     for key, label in LABELS.items():
         cells = "".join(f"<td>{badge(grade['checks'][key])}</td>" for grade in grades)
         rows += f'<tr><th scope="row">{label.format(target=target)}</th>{cells}</tr>'
+    for key, label in (
+        ("progress", "Fill progress"),
+        ("threshold", "Coverage target"),
+        ("preference", f"Preferred layer · {summary['task']['rubric']['preferred_layer']}"),
+    ):
+        weight = summary["task"]["rubric"][key]
+        if weight:
+            cells = "".join(f"<td>{grade['points'][key]:g} / {weight}</td>" for grade in grades)
+            rows += f'<tr><th scope="row">{label}</th>{cells}</tr>'
+    totals = "".join(f"<td><b>{grade['score']:.2f}</b></td>" for grade in grades)
+    rows += f'<tr><th scope="row"><b>Score out of 100</b></th>{totals}</tr>'
     trace = json.loads((run / "trace.json").read_text(encoding="utf-8"))
     calls = [entry for entry in trace if "args" in entry]
     usage = summary["usage"]

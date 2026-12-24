@@ -73,7 +73,20 @@ def inspect_board(path: Path):
         raise ValueError("Expected a pad on GND")
     if children(root, "zone"):
         raise ValueError("Start with a zone-free board. Existing zones are not edited.")
-    return {"bounds_mm": outline(root).bounds, "nets": nets, "pad_count": len(pads)}
+    # A routing-density cue for choosing a side before the first refill.
+    # Width times length double-counts intersections and is not actual fill.
+    tracks = {"F.Cu": 0.0, "B.Cu": 0.0}
+    for seg in children(root, "segment"):
+        layer = child(seg, "layer")[1]
+        if layer in tracks and child(seg, "net")[1] != "GND":
+            length = math.dist(child(seg, "start")[1:], child(seg, "end")[1:])
+            tracks[layer] += length * child(seg, "width")[1]
+    return {
+        "bounds_mm": outline(root).bounds,
+        "nets": nets,
+        "pad_count": len(pads),
+        "non_ground_track_area_estimate_mm2": {k: round(v, 2) for k, v in tracks.items()},
+    }
 
 
 def target_rect(root, plan: Pour):
@@ -167,6 +180,7 @@ def grade(
         "passed": all(checks.values()),
         "checks": checks,
         "coverage_pct": round(coverage * 100, 2),
+        "coverage_raw_pct": coverage * 100,
         "errors": errors,
         "warnings": warnings,
         "unconnected": unconnected,

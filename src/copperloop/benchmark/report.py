@@ -1,0 +1,73 @@
+"""Offline overview. Link each case to its actual PCB plots, checks and trace."""
+
+from html import escape
+from pathlib import Path
+from string import Template
+
+LABELS = {
+    "passed": "Pass",
+    "failed": "Miss",
+    "error": "Error",
+    "exhausted": "Exhausted",
+    "unexpected_pass": "Unexpected pass",
+    "inconclusive": "Inconclusive",
+}
+
+
+def row_html(row):
+    status = row["status"]
+    name = escape(row["id"])
+    link = name if row["error"] else f'<a href="{name}/report.html">{name} ↗</a>'
+    attempts = row["attempts"]
+    steps = " <span class='arrow'>→</span> ".join(
+        f'<span class="step">{escape(a["layer"])} · {a["clearance_mm"]:g} mm <b>{a["coverage_pct"]:.2f}%</b></span>'
+        for a in attempts
+    )
+    if row["error"]:
+        steps = escape(row["error"])
+    score = "—" if row["category"] == "control" else f"{row['score']:.2f}"
+    return f"""<tr><th scope="row">{link}</th><td>{escape(row["layout"])}</td>
+        <td>{row["target_pct"]:g}%</td><td>{len(attempts)}/{row["budget"]}</td><td>{steps}</td>
+        <td>{score}</td><td><span class="{status} mark">{LABELS[status]}</span></td></tr>"""
+
+
+def render(root: Path, summary: dict):
+    metrics = summary["metrics"]
+    rows = summary["cases"]
+    sections = ""
+    for category, title in (
+        ("fixed", "Fixed configuration"),
+        ("choice", "Two options"),
+        ("search", "Budgeted search"),
+        ("control", "Negative controls"),
+    ):
+        group = [row for row in rows if row["category"] == category]
+        if group:
+            sections += f'<tr class="group"><th colspan="7">{title} · {len(group)}</th></tr>'
+            sections += "".join(row_html(row) for row in group)
+    template = Template(Path(__file__).with_name("overview.html").read_text(encoding="utf-8"))
+    usage = metrics["reported_usage"]
+    tokens = ""
+    if usage["input_tokens"] is not None:
+        tokens = f" · {usage['input_tokens']:,} in / {usage['output_tokens']:,} out tokens"
+
+    def ratio(numerator, denominator):
+        return f"{numerator} / {denominator}" if denominator else "—"
+
+    page = template.substitute(
+        solved=ratio(metrics["passed"], metrics["tasks"]),
+        first=ratio(metrics["first_passed"], metrics["tasks"]),
+        recovery=ratio(metrics["recovered"], metrics["recovery_opportunities"]),
+        controls=ratio(metrics["exhausted"], metrics["controls"]),
+        errors=metrics["errors"],
+        rows=sections,
+        dataset=escape(summary["dataset"]),
+        strategy=escape(summary["strategy"]),
+        planner=escape(summary["planner"]),
+        kicad=escape(summary["kicad"]),
+        count=len(rows),
+        tokens=tokens,
+        score="—" if metrics["mean_score"] is None else f"{metrics['mean_score']:.2f}",
+        seconds=usage["elapsed_seconds"] or 0,
+    )
+    (root / "index.html").write_text(page, encoding="utf-8")

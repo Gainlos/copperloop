@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>CopperLoop · Benchmark</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172d2a;background:#f6f9f8;font-variant-numeric:tabular-nums}
+body{margin:0 auto;width:min(1260px,94%)}
+header,footer,.intro{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccdfd8;padding:18px 0}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.mono,.step,.mark,td:nth-last-child(2),a,footer{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.mono,footer,p,thead th{color:#536e65}
+h1{font-size:clamp(29px,4vw,38px);letter-spacing:-1.4px;line-height:1.25;margin:0}
+p{margin:5px 0 0}.intro{padding:22px 0}
+a{color:#096859;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 18px}
+.card,.table{border:1px solid #d1e0dc;background:white;border-radius:12px}
+.card{padding:13px 18px;font-size:14px;color:#48635c}
+.card:first-child{background:#115f52;border-color:#115f52;color:white}
+strong{display:block;font-size:29px;font-weight:600;letter-spacing:-1px;line-height:1.3}
+.table{overflow:auto}table{text-align:left;border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 14px;border-bottom:1px solid #e1ebe7;white-space:nowrap}
+thead th{font-size:13px;font-weight:600;padding-block:12px}
+.group th{background:#edf4f1;font-size:13px;padding-block:6px;color:#355d53}
+tbody tr:last-child td,tbody tr:last-child th{border:none}
+td:nth-child(5){white-space:normal;min-width:270px}.step{font-size:12px;color:#547169;white-space:nowrap}.step b{color:#1c423a}
+.arrow{color:#73958c}.mark{font-size:12px;font-weight:bold;padding:4px 7px;border-radius:5px}
+.passed{background:#dcf5e9;color:#09684f}.exhausted{background:#e8eff7;color:#30537e}
+.failed,.inconclusive{background:#ffebdd;color:#963b0c}.error,.unexpected_pass{background:#feeced;color:#98203e}
+tr:hover td{background:#f6faf9}
+footer{padding:16px 0 30px;font-size:12px}
+@media(max-width:840px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding:10px 12px}.card:first-child{grid-column:1/-1}strong{font-size:23px}.mono{font-size:11px}th,td{padding:8px}.intro{padding:16px 0}}
+@media(max-width:700px){
+ thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ table,tbody{display:block}tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border-bottom:1px solid #d5e1dc;padding:10px 12px}
+ th,td{padding:0;border:none;font-size:13px}.group{padding:0}.group th{flex:1;padding:8px 12px}
+ td:nth-child(3)::before{content:"Target "}td:nth-child(4)::after{content:" tries"}
+ td:nth-child(5){flex-basis:100%;min-width:0;order:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:4px 0}
+ td:nth-child(6){order:2}td:nth-child(6)::before{content:"Score "}td:last-child{order:3;margin-left:auto}
+ .arrow{display:none}.step{display:block;flex:1 1 100%}.step::before{content:"→ ";color:#73958c}
+}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#115f52"/><path d="M24 9H12l-5 5v5l5 5h11m-9-8h10" fill="none" stroke="#f3faf5" stroke-width="2.5"/><g fill="#fbc594"><circle cx="24" cy="9" r="2.5"/><circle cx="24" cy="24" r="2.5"/><circle cx="24" cy="16" r="2.5"/></g></svg>CopperLoop</div>
+<div class="mono">$dataset &nbsp; / &nbsp; KiCad $kicad</div></header>
+<div class="intro"><div><h1>Ground pour benchmark</h1>
+<p>$count cases · $strategy strategy · $planner</p></div><a href="summary.json">View JSON ↗</a></div>
+<div class="cards">
+<div class="card">Solved<strong>$solved</strong></div>
+<div class="card">First attempt<strong>$first</strong></div>
+<div class="card">Recovered on retry<strong>$recovery</strong></div>
+<div class="card">Mean score<strong>$score</strong></div>
+<div class="card">Controls exhausted<strong>$controls</strong></div></div>
+<div class="table" tabindex="0" role="region" aria-label="Case results">
+<table><thead><tr><th>Case</th><th>Layout</th><th>Target</th><th>Tries</th><th>Layer · clearance · measured fill</th><th>Score</th><th>Outcome</th></tr></thead>
+<tbody>$rows</tbody></table></div>
+<footer><span>Controls are excluded from completion and score. Select a case to inspect the board and tool trace.</span>
+<span>$errors errors · $seconds s active$tokens</span></footer>
+</body></html>

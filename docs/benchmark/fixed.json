@@ -1,0 +1,666 @@
+{
+  "dataset": "ground-pour-v1",
+  "kicad": "10.0.8",
+  "strategy": "fixed",
+  "planner": "scripted",
+  "selected": 18,
+  "metrics": {
+    "tasks": 15,
+    "passed": 9,
+    "success_pct": 60.0,
+    "first_passed": 4,
+    "first_pass_pct": 26.67,
+    "mean_score": 74.68,
+    "recovered": 5,
+    "recovery_opportunities": 11,
+    "recovery_pct": 45.45,
+    "controls": 3,
+    "exhausted": 3,
+    "unexpected_passes": 0,
+    "inconclusive": 0,
+    "errors": 0,
+    "usage_observations": 18,
+    "reported_usage": {
+      "requests": 114,
+      "tool_calls": 96,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 24.78
+    }
+  },
+  "cases": [
+    {
+      "id": "cl-01",
+      "layout": "bridge",
+      "category": "fixed",
+      "target_pct": 80.0,
+      "budget": 1,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": true,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.87
+      }
+    },
+    {
+      "id": "cl-02",
+      "layout": "reverse",
+      "category": "fixed",
+      "target_pct": 82.0,
+      "budget": 1,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": true,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 83.44,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.87
+      }
+    },
+    {
+      "id": "cl-03",
+      "layout": "compact",
+      "category": "fixed",
+      "target_pct": 35.0,
+      "budget": 1,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": true,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 37.43,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.65
+      }
+    },
+    {
+      "id": "cl-04",
+      "layout": "bridge",
+      "category": "choice",
+      "target_pct": 90.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "score": 45.37,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.38
+      }
+    },
+    {
+      "id": "cl-05",
+      "layout": "reverse",
+      "category": "choice",
+      "target_pct": 90.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": true,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 96.48,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.57
+      }
+    },
+    {
+      "id": "cl-06",
+      "layout": "bridge",
+      "category": "control",
+      "target_pct": 90.0,
+      "budget": 1,
+      "status": "exhausted",
+      "error": null,
+      "score": 45.37,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 81.67,
+          "score": 45.37,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.85
+      }
+    },
+    {
+      "id": "cl-07",
+      "layout": "split",
+      "category": "choice",
+      "target_pct": 85.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 38.44,
+          "score": 22.61,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 85.67,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.16
+      }
+    },
+    {
+      "id": "cl-08",
+      "layout": "compact",
+      "category": "choice",
+      "target_pct": 32.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 21.0,
+          "score": 32.81,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 35.78,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 0.89
+      }
+    },
+    {
+      "id": "cl-09",
+      "layout": "bridge",
+      "category": "search",
+      "target_pct": 95.0,
+      "budget": 2,
+      "status": "failed",
+      "error": null,
+      "score": 49.62,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 45.32,
+          "score": 23.85,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 94.28,
+          "score": 49.62,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.39
+      }
+    },
+    {
+      "id": "cl-10",
+      "layout": "reverse",
+      "category": "search",
+      "target_pct": 95.0,
+      "budget": 2,
+      "status": "failed",
+      "error": null,
+      "score": 23.85,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 94.28,
+          "score": 49.62,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 45.32,
+          "score": 23.85,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.13
+      }
+    },
+    {
+      "id": "cl-11",
+      "layout": "split",
+      "category": "search",
+      "target_pct": 91.5,
+      "budget": 3,
+      "status": "failed",
+      "error": null,
+      "score": 47.69,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.26,
+          "score": 25.83,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 67.01,
+          "score": 36.62,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 87.27,
+          "score": 47.69,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 2.0
+      }
+    },
+    {
+      "id": "cl-12",
+      "layout": "compact",
+      "category": "control",
+      "target_pct": 40.0,
+      "budget": 4,
+      "status": "exhausted",
+      "error": null,
+      "score": 30.92,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 37.43,
+          "score": 46.79,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 24.28,
+          "score": 30.35,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 38.0,
+          "score": 47.49,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 24.74,
+          "score": 30.92,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 10,
+        "tool_calls": 9,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 2.29
+      }
+    },
+    {
+      "id": "cl-13",
+      "layout": "wide",
+      "category": "search",
+      "target_pct": 88.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 90.0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 74.16,
+          "score": 33.71,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 66.82,
+          "score": 30.37,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 92.47,
+          "score": 90.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.96
+      }
+    },
+    {
+      "id": "cl-14",
+      "layout": "wide",
+      "category": "search",
+      "target_pct": 90.0,
+      "budget": 3,
+      "status": "failed",
+      "error": null,
+      "score": 34.62,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 68.3,
+          "score": 26.56,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 75.73,
+          "score": 29.45,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.02,
+          "score": 34.62,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.71
+      }
+    },
+    {
+      "id": "cl-15",
+      "layout": "bridge",
+      "category": "search",
+      "target_pct": 82.0,
+      "budget": 2,
+      "status": "failed",
+      "error": null,
+      "score": 24.77,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.65,
+          "coverage_pct": 38.44,
+          "score": 23.44,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 40.62,
+          "score": 24.77,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.43
+      }
+    },
+    {
+      "id": "cl-16",
+      "layout": "split",
+      "category": "control",
+      "target_pct": 91.0,
+      "budget": 3,
+      "status": "exhausted",
+      "error": null,
+      "score": 49.27,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.45,
+          "coverage_pct": 47.26,
+          "score": 25.97,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 87.27,
+          "score": 47.95,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 89.67,
+          "score": 49.27,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.93
+      }
+    },
+    {
+      "id": "cl-17",
+      "layout": "balanced-a",
+      "category": "search",
+      "target_pct": 91.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100.0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.95,
+          "score": 49.43,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 88.07,
+          "score": 48.39,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 91.73,
+          "score": 100.0,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.99
+      }
+    },
+    {
+      "id": "cl-18",
+      "layout": "balanced-b",
+      "category": "search",
+      "target_pct": 91.0,
+      "budget": 3,
+      "status": "failed",
+      "error": null,
+      "score": 49.71,
+      "first_pass": false,
+      "attempts": [
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 88.07,
+          "score": 48.39,
+          "passed": false
+        },
+        {
+          "layer": "B.Cu",
+          "clearance_mm": 0.3,
+          "coverage_pct": 89.95,
+          "score": 49.43,
+          "passed": false
+        },
+        {
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 90.47,
+          "score": 49.71,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 8,
+        "tool_calls": 7,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.71
+      }
+    }
+  ]
+}
