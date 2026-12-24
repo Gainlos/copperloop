@@ -1,0 +1,507 @@
+[
+  {
+    "tool": "inspect_pcb",
+    "args": {}
+  },
+  {
+    "tool": "inspect_pcb",
+    "outcome": "success",
+    "result": {
+      "zones": [
+        {
+          "uuid": "00000000-0000-0000-0000-000000000000",
+          "net": "GND",
+          "layers": [
+            "In1.Cu"
+          ],
+          "clearance_mm": 0.508,
+          "bounds_mm": [
+            30.75,
+            35.5,
+            86.75,
+            86.5
+          ]
+        },
+        {
+          "uuid": "00000000-0000-0000-0000-00005f6e8270",
+          "net": "+3V3",
+          "layers": [
+            "In2.Cu"
+          ],
+          "clearance_mm": 0.508,
+          "bounds_mm": [
+            30.75,
+            35.5,
+            86.75,
+            86.5
+          ]
+        }
+      ],
+      "footprints": 54,
+      "vias": 67,
+      "bounds_mm": [
+        30.75,
+        35.5,
+        86.75,
+        86.5
+      ],
+      "copper_layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "edge_margin_mm": 0.5,
+      "nets": [
+        "+12V",
+        "+3.3VA",
+        "+3V3",
+        "+5V",
+        "BOOT0",
+        "BUCK_BST",
+        "BUCK_EN",
+        "BUCK_FB",
+        "BUCK_IN",
+        "BUCK_SW",
+        "GND",
+        "HSE_IN",
+        "HSE_OUT",
+        "I2C1_SCL",
+        "I2C1_SDA",
+        "LED_STATUS",
+        "NRST",
+        "Net-(C13-Pad1)",
+        "Net-(C14-Pad1)",
+        "Net-(C16-Pad1)",
+        "Net-(D1-Pad1)",
+        "Net-(D3-Pad1)",
+        "Net-(D4-Pad1)",
+        "Net-(F1-Pad1)",
+        "Net-(J2-Pad7)",
+        "Net-(J2-Pad8)",
+        "Net-(J5-Pad4)",
+        "Net-(J5-Pad6)",
+        "Net-(R4-Pad2)",
+        "Net-(R7-Pad1)",
+        "Net-(U2-Pad10)",
+        "Net-(U2-Pad11)",
+        "Net-(U2-Pad14)",
+        "Net-(U2-Pad15)",
+        "Net-(U2-Pad17)",
+        "Net-(U2-Pad2)",
+        "Net-(U2-Pad20)",
+        "Net-(U2-Pad21)",
+        "Net-(U2-Pad22)",
+        "Net-(U2-Pad23)",
+        "Net-(U2-Pad24)",
+        "Net-(U2-Pad25)",
+        "Net-(U2-Pad26)",
+        "Net-(U2-Pad27)",
+        "Net-(U2-Pad28)",
+        "Net-(U2-Pad3)",
+        "Net-(U2-Pad33)",
+        "Net-(U2-Pad34)",
+        "Net-(U2-Pad35)",
+        "Net-(U2-Pad36)",
+        "Net-(U2-Pad37)",
+        "Net-(U2-Pad38)",
+        "Net-(U2-Pad39)",
+        "Net-(U2-Pad4)",
+        "Net-(U2-Pad40)",
+        "Net-(U2-Pad41)",
+        "Net-(U2-Pad42)",
+        "Net-(U2-Pad43)",
+        "Net-(U2-Pad50)",
+        "Net-(U2-Pad51)",
+        "Net-(U2-Pad52)",
+        "Net-(U2-Pad53)",
+        "Net-(U2-Pad54)",
+        "Net-(U2-Pad56)",
+        "Net-(U2-Pad57)",
+        "Net-(U2-Pad61)",
+        "Net-(U2-Pad62)",
+        "Net-(U2-Pad8)",
+        "Net-(U2-Pad9)",
+        "SWCLK",
+        "SWDIO",
+        "SWO",
+        "USART3_RX",
+        "USART3_TX",
+        "USB_CONN_D+",
+        "USB_CONN_D-",
+        "USB_D+",
+        "USB_D-"
+      ],
+      "task": {
+        "reference": "C11",
+        "min_area_mm2": 48.0,
+        "min_coverage": 85.0,
+        "max_area_mm2": 90.0,
+        "radius_mm": 7.0,
+        "layer": "auto",
+        "protect_net": null,
+        "gap_mm": null,
+        "max_attempts": 3,
+        "min_clearance_mm": 0.2,
+        "max_clearance_mm": 0.8,
+        "rubric": {
+          "progress": 50,
+          "threshold": 50,
+          "preference": 0,
+          "preferred_layer": null
+        }
+      }
+    }
+  },
+  {
+    "tool": "locate_component",
+    "args": {
+      "reference": "C11"
+    }
+  },
+  {
+    "tool": "locate_component",
+    "outcome": "success",
+    "result": {
+      "reference": "C11",
+      "at": [
+        41,
+        64.765
+      ],
+      "pad_count": 2,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            41.0,
+            65.25
+          ],
+          "net": "+3.3VA",
+          "sides": [
+            "F.Cu"
+          ]
+        },
+        {
+          "number": "2",
+          "at": [
+            41.0,
+            64.28
+          ],
+          "net": "GND",
+          "sides": [
+            "F.Cu"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "tool": "find_vias",
+    "args": {
+      "x": 41,
+      "y": 64.765,
+      "net": "GND"
+    }
+  },
+  {
+    "tool": "find_vias",
+    "outcome": "success",
+    "result": {
+      "count": 42,
+      "vias": [
+        {
+          "net": "GND",
+          "at": [
+            41,
+            63.525
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 1.24
+        },
+        {
+          "net": "GND",
+          "at": [
+            42.25,
+            63.525
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 1.76071
+        },
+        {
+          "net": "GND",
+          "at": [
+            41.5,
+            67.575
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 2.85414
+        },
+        {
+          "net": "GND",
+          "at": [
+            37.275,
+            64
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 3.80274
+        },
+        {
+          "net": "GND",
+          "at": [
+            40.625,
+            59.9
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 4.87943
+        },
+        {
+          "net": "GND",
+          "at": [
+            36.375,
+            62.1
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 5.33787
+        },
+        {
+          "net": "GND",
+          "at": [
+            41.475,
+            58.025
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 6.75672
+        },
+        {
+          "net": "GND",
+          "at": [
+            39.75,
+            58
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 6.87951
+        },
+        {
+          "net": "GND",
+          "at": [
+            45.775,
+            70.5
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 7.46263
+        },
+        {
+          "net": "GND",
+          "at": [
+            41.55,
+            55
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 9.78048
+        }
+      ]
+    }
+  },
+  {
+    "tool": "inspect_region",
+    "args": {
+      "region": [
+        35.5,
+        57.5,
+        46.5,
+        69.5
+      ],
+      "clearance_mm": 0.25
+    }
+  },
+  {
+    "tool": "inspect_region",
+    "outcome": "success",
+    "result": {
+      "region": [
+        35.5,
+        57.5,
+        46.5,
+        69.5
+      ],
+      "area_mm2": 132.0,
+      "inside_edge_margin": true,
+      "layers": {
+        "F.Cu": {
+          "obstacle_count": 63,
+          "examples": [
+            {
+              "type": "pad",
+              "net": "+3V3",
+              "bounds_mm": [
+                41.93,
+                58.705,
+                42.57,
+                59.295
+              ]
+            },
+            {
+              "type": "pad",
+              "net": "+3.3VA",
+              "bounds_mm": [
+                40.68,
+                64.955,
+                41.32,
+                65.545
+              ]
+            },
+            {
+              "type": "pad",
+              "net": "+3.3VA",
+              "bounds_mm": [
+                41.93,
+                64.94,
+                42.57,
+                65.53
+              ]
+            },
+            {
+              "type": "pad",
+              "net": "HSE_IN",
+              "bounds_mm": [
+                37.72,
+                57.68,
+                38.31,
+                58.32
+              ]
+            }
+          ],
+          "blocked_estimate_mm2": 50.519
+        },
+        "B.Cu": {
+          "obstacle_count": 3,
+          "examples": [
+            {
+              "type": "via",
+              "net": "+3V3",
+              "bounds_mm": [
+                38.6,
+                65.325,
+                39.4,
+                66.125
+              ]
+            },
+            {
+              "type": "via",
+              "net": "+3V3",
+              "bounds_mm": [
+                38.625,
+                66.875,
+                39.425,
+                67.675
+              ]
+            },
+            {
+              "type": "via",
+              "net": "+3V3",
+              "bounds_mm": [
+                41.85,
+                59.35,
+                42.65,
+                60.15
+              ]
+            }
+          ],
+          "blocked_estimate_mm2": 3.978
+        }
+      }
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "args": {
+      "action": "local",
+      "net": "GND",
+      "layer": "B.Cu",
+      "region": [
+        37.25,
+        59.5,
+        44.75,
+        66.85
+      ],
+      "clearance_mm": 0.25
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "action": "local",
+        "layer": "B.Cu",
+        "net": "GND",
+        "clearance_mm": 0.25,
+        "region": [
+          37.25,
+          59.5,
+          44.75,
+          66.85
+        ]
+      },
+      "existing_zone": false
+    }
+  },
+  {
+    "tool": "apply_zone",
+    "args": {}
+  },
+  {
+    "tool": "apply_zone",
+    "outcome": "success",
+    "result": {
+      "attempt": 1,
+      "plan": {
+        "action": "local",
+        "layer": "B.Cu",
+        "net": "GND",
+        "clearance_mm": 0.25,
+        "region": [
+          37.25,
+          59.5,
+          44.75,
+          66.85
+        ]
+      },
+      "grade": {
+        "passed": true,
+        "checks": {
+          "board_preserved": true,
+          "zones_preserved": true,
+          "requested_edit": true,
+          "locality": true,
+          "drc_clean": true,
+          "anchor_connected": true,
+          "connected_area": true,
+          "minimum_coverage": true
+        },
+        "coverage_pct": 95.46,
+        "connected_mm2": 52.62257,
+        "window_mm2": 55.125,
+        "anchor_mm": [
+          41,
+          63.525
+        ],
+        "per_layer_pct": {
+          "B.Cu": 95.46
+        },
+        "outside_mm2": 0.0,
+        "score": 100,
+        "points": {
+          "progress": 50,
+          "threshold": 50
+        },
+        "errors": 0,
+        "warnings": 54,
+        "unconnected": 0
+      },
+      "failed_checks": [],
+      "required_coverage_pct": 85.0,
+      "attempts_remaining": 0
+    }
+  }
+]

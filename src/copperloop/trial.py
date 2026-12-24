@@ -8,7 +8,9 @@ from pathlib import Path
 
 from .board import Pour, inspect_board, kicad, plot
 from .experiment import Task, measure
+from .planning.objective import OpenTask
 from .real.dataset import EditTask
+from .real.edit import Edit
 from .real.grading import grade_edit
 from .real.sources import copy_rules
 from .report import render
@@ -40,18 +42,20 @@ def plot_trials(run, attempts):
 def run_trial(
     run: Path,
     prompt: str,
-    task: Task,
+    task: Task | OpenTask,
     model,
     planner: str,
     version: str,
     *,
-    confirm: Callable[[Pour], bool] | None,
+    confirm: Callable[[Pour | Edit], bool] | None,
 ) -> dict | None:
     """Run against an isolated before.kicad_pcb. Only built-in fixtures can omit review."""
     from .agent import execute
 
     before = run / "before.kicad_pcb"
-    if isinstance(task, EditTask):
+    if isinstance(task, OpenTask):
+        first = None
+    elif isinstance(task, EditTask):
         drc = json.loads(before.with_suffix(".drc.json").read_bytes())
         first = grade_edit(before, before, task.plans[0], task, drc)
     else:
@@ -63,7 +67,9 @@ def run_trial(
     if outcome is None:
         return None
     attempts = outcome["attempts"]
-    goal = type(task.plans[0]).model_validate(attempts[-1]["plan"])
+    if isinstance(task, OpenTask):
+        drc = json.loads(before.with_suffix(".drc.json").read_bytes())
+        first = grade_edit(before, before, Edit.model_validate(attempts[0]["plan"]), task, drc)
     last = attempts[-1]["grade"]
     folder = run / "attempts" / f"{len(attempts):02d}"
     for filename in ("after.kicad_pcb", "after.drc.json"):
@@ -78,7 +84,7 @@ def run_trial(
         "planner": planner,
         "approval": "fixture" if preapproved else "manual",
         "task": task.model_dump(),
-        "goal": goal.model_dump(),
+        "goal": attempts[-1]["plan"],
         "before": first,
         "after": last,
         **outcome,

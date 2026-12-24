@@ -137,10 +137,14 @@ def error_counts(drc):
     )
 
 
-def materialize_real(case: RealCase, folder: Path, cache: Path):
-    drc = prepare(folder, case.layout, cache)
+def prepare_clean(layout: str, folder: Path, cache: Path):
+    drc = prepare(folder, layout, cache)
     if error_counts(drc) != (0, 0):
         raise ValueError("Unmodified upstream board must be DRC clean and connected")
+
+
+def materialize_real(case: RealCase, folder: Path, cache: Path):
+    prepare_clean(case.layout, folder, cache)
     if case.repair:
         before = folder / "before.kicad_pcb"
         original = folder / "original.kicad_pcb"

@@ -3,7 +3,7 @@
 **A PCB agent that can change its plan after KiCad grades its work.** DeepSeek calls
 tools over MCP, KiCad refills a fresh board copy, and an independent Python verifier
 returns the measurements to the same agent. [中文说明](docs/zh.md) ·
-[Real KiCad projects](docs/real/README.md) · [Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json) · [v0.3 benchmark](docs/benchmark/README.md)
+[Open planning](docs/planning/README.md) · [Real KiCad projects](docs/real/README.md) · [Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json) · [v0.3 benchmark](docs/benchmark/README.md)
 
 On the example PCB, both sides pass the design rule check (DRC). Only the back meets
 a 90% ground-fill target. In a live run, DeepSeek tried the front, received **81.67%**
@@ -28,6 +28,31 @@ uv run copperloop demo --layer auto --min-coverage 90
 The **offline replay** uses a scripted Pydantic AI FunctionModel and pre-approves
 the bundled board. The MCP worker, edits, KiCad, geometry checks and plots run locally.
 Open the printed `report.html` link to compare every attempt and expand the tool trace.
+
+### v0.4 · Let the planner choose the pour
+
+Name a component and set physical goals. The planner queries the board over MCP,
+finds the nearest ground via and decides **where to pour, on which side, and at
+what clearance**. There is no list of candidate rectangles or parameter choices.
+KiCad measures the result. The verifier counts only contiguous fill reaching the
+target via and checks both its absolute area and its fraction of the rectangle.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop plan --project stm32 --near C11 --min-area 48 --min-coverage 85 --max-area 90 --radius 7
+uv run copperloop bench verify --suite open
+```
+
+After fetching the pinned inputs these commands run offline. Add
+`--strategy feedback --dsh` to the `plan` command for a live, billable run with
+your local dsh credentials. The open mode supports one outer-layer GND rectangle
+on an isolated copy of the STM32F4 or Caldera fixture.
+
+[DeepSeek's C11 trace](docs/planning/op-01-tools.json) shows how it chose a
+7.50 × 7.35 mm back-side pour with 0.25 mm clearance and reached **95.46%**.
+An initial Caldera run hit the token limit. A separate run with shorter tool
+responses passed. Read the [results and offline replay instructions](docs/planning/README.md)
+for both batches and the four-case heuristic baseline.
 
 ### v0.3.1 · Edit copper on real boards
 

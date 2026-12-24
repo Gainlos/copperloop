@@ -1,0 +1,401 @@
+[
+  {
+    "tool": "inspect_pcb",
+    "args": {}
+  },
+  {
+    "tool": "inspect_pcb",
+    "outcome": "success",
+    "result": {
+      "zones": [],
+      "footprints": 69,
+      "vias": 17,
+      "bounds_mm": [
+        89.0,
+        56.5,
+        204.75,
+        160.5
+      ],
+      "copper_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "edge_margin_mm": 0.5,
+      "nets": [
+        "GND",
+        "P002",
+        "P006",
+        "P008",
+        "P009",
+        "P010",
+        "P011",
+        "P017",
+        "P020",
+        "P022",
+        "P024",
+        "P029",
+        "P031",
+        "P100",
+        "P104",
+        "P106",
+        "P111",
+        "P113",
+        "P115",
+        "RAW",
+        "RST",
+        "VCC",
+        "fifth_bottom",
+        "fifth_home",
+        "fifth_mod",
+        "fifth_num",
+        "fifth_top",
+        "first_bottom",
+        "first_home",
+        "first_mod",
+        "first_num",
+        "first_top",
+        "fourth_bottom",
+        "fourth_home",
+        "fourth_mod",
+        "fourth_num",
+        "fourth_top",
+        "pos",
+        "second_bottom",
+        "second_home",
+        "second_mod",
+        "second_num",
+        "second_top",
+        "sixth_bottom",
+        "sixth_home",
+        "sixth_mod",
+        "sixth_num",
+        "sixth_top",
+        "third_bottom",
+        "third_home",
+        "third_mod",
+        "third_num",
+        "third_top"
+      ],
+      "task": {
+        "reference": "B1",
+        "min_area_mm2": 32.0,
+        "min_coverage": 50.0,
+        "max_area_mm2": 100.0,
+        "radius_mm": 8.0,
+        "layer": "auto",
+        "protect_net": "RST",
+        "gap_mm": 0.35,
+        "max_attempts": 3,
+        "min_clearance_mm": 0.2,
+        "max_clearance_mm": 0.8
+      }
+    }
+  },
+  {
+    "tool": "locate_component",
+    "args": {
+      "reference": "B1",
+      "include_pads": true
+    }
+  },
+  {
+    "tool": "locate_component",
+    "outcome": "success",
+    "result": {
+      "reference": "B1",
+      "at": [
+        202.75,
+        90.95
+      ],
+      "pad_count": 6,
+      "pads": [
+        {
+          "number": "",
+          "at": [
+            204.125,
+            90.95
+          ],
+          "net": "",
+          "sides": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        },
+        {
+          "number": "",
+          "at": [
+            201.375,
+            90.95
+          ],
+          "net": "",
+          "sides": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        },
+        {
+          "number": "1",
+          "at": [
+            203.6,
+            88.325
+          ],
+          "net": "GND",
+          "sides": [
+            "B.Cu"
+          ]
+        },
+        {
+          "number": "1",
+          "at": [
+            203.6,
+            93.575
+          ],
+          "net": "GND",
+          "sides": [
+            "B.Cu"
+          ]
+        },
+        {
+          "number": "2",
+          "at": [
+            201.9,
+            88.325
+          ],
+          "net": "RST",
+          "sides": [
+            "B.Cu"
+          ]
+        },
+        {
+          "number": "2",
+          "at": [
+            201.9,
+            93.575
+          ],
+          "net": "RST",
+          "sides": [
+            "B.Cu"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "tool": "find_vias",
+    "args": {
+      "x": 202.75,
+      "y": 90.95,
+      "radius_mm": 8
+    }
+  },
+  {
+    "tool": "find_vias",
+    "outcome": "success",
+    "result": {
+      "count": 3,
+      "vias": [
+        {
+          "net": "RST",
+          "at": [
+            199.2,
+            88.325
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 4.4151
+        },
+        {
+          "net": "GND",
+          "at": [
+            199,
+            87
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 5.44656
+        },
+        {
+          "net": "pos",
+          "at": [
+            199.2,
+            96
+          ],
+          "diameter_mm": 0.8,
+          "distance_mm": 6.17292
+        }
+      ]
+    }
+  },
+  {
+    "tool": "inspect_region",
+    "args": {
+      "region": [
+        191.5,
+        79.5,
+        204.25,
+        94.5
+      ],
+      "clearance_mm": 0.35
+    }
+  },
+  {
+    "tool": "inspect_region",
+    "outcome": "success",
+    "result": {
+      "region": [
+        191.5,
+        79.5,
+        204.25,
+        94.5
+      ],
+      "area_mm2": 191.25,
+      "inside_edge_margin": true,
+      "layers": {
+        "F.Cu": {
+          "obstacle_count": 22,
+          "examples": [
+            {
+              "type": "pad",
+              "net": "P031",
+              "bounds_mm": [
+                200.661,
+                82.421,
+                202.439,
+                84.199
+              ]
+            },
+            {
+              "type": "pad",
+              "net": "P031",
+              "bounds_mm": [
+                200.95,
+                80.7,
+                202.15,
+                81.6
+              ]
+            }
+          ],
+          "blocked_estimate_mm2": 60.982
+        },
+        "B.Cu": {
+          "obstacle_count": 26,
+          "examples": [
+            {
+              "type": "pad",
+              "net": "P031",
+              "bounds_mm": [
+                200.661,
+                82.421,
+                202.439,
+                84.199
+              ]
+            },
+            {
+              "type": "pad",
+              "net": "P031",
+              "bounds_mm": [
+                200.95,
+                80.7,
+                202.15,
+                81.6
+              ]
+            }
+          ],
+          "blocked_estimate_mm2": 84.763
+        }
+      }
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "args": {
+      "action": "local",
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        192.8,
+        83.0,
+        203.8,
+        92.0
+      ],
+      "clearance_mm": 0.4
+    }
+  },
+  {
+    "tool": "preview_zone",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "action": "local",
+        "layer": "F.Cu",
+        "net": "GND",
+        "clearance_mm": 0.4,
+        "region": [
+          192.8,
+          83.0,
+          203.8,
+          92.0
+        ]
+      },
+      "existing_zone": false
+    }
+  },
+  {
+    "tool": "apply_zone",
+    "args": {}
+  },
+  {
+    "tool": "apply_zone",
+    "outcome": "success",
+    "result": {
+      "attempt": 1,
+      "plan": {
+        "action": "local",
+        "layer": "F.Cu",
+        "net": "GND",
+        "clearance_mm": 0.4,
+        "region": [
+          192.8,
+          83.0,
+          203.8,
+          92.0
+        ]
+      },
+      "grade": {
+        "passed": true,
+        "checks": {
+          "board_preserved": true,
+          "zones_preserved": true,
+          "requested_edit": true,
+          "locality": true,
+          "drc_clean": true,
+          "anchor_connected": true,
+          "connected_area": true,
+          "via_gap": true,
+          "minimum_coverage": true
+        },
+        "coverage_pct": 68.33,
+        "connected_mm2": 67.64919,
+        "window_mm2": 99.0,
+        "anchor_mm": [
+          199,
+          87
+        ],
+        "via_gap_mm": 0.4005,
+        "per_layer_pct": {
+          "F.Cu": 68.33
+        },
+        "outside_mm2": 0.0,
+        "score": 100,
+        "points": {
+          "progress": 50,
+          "threshold": 50
+        },
+        "errors": 0,
+        "warnings": 33,
+        "unconnected": 0
+      },
+      "failed_checks": [],
+      "required_coverage_pct": 50.0,
+      "attempts_remaining": 0
+    }
+  }
+]

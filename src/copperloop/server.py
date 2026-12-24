@@ -7,15 +7,18 @@ from typing import Literal
 from mcp.server.fastmcp import FastMCP
 
 from .board import Pour, inspect_board, read_board, target_rect, write_candidate
+from .planning.geometry import Layout
 from .real.edit import Edit, describe, edit_board, select
 
 
-def build_server(run: Path, *, real: bool = False):
+def build_server(run: Path, *, real: bool = False, spatial: bool = False):
+    real = real or spatial
     kind = Edit if real else Pour
     server = FastMCP("CopperLoop", log_level="ERROR")
     source = run / "before.kicad_pcb"
     preview = run / "proposal.json"
     attempts = run / "attempts"
+    layout = Layout(read_board(source)) if spatial else None
     inspected = False
     count = 0
 
@@ -23,9 +26,34 @@ def build_server(run: Path, *, real: bool = False):
     def inspect_pcb() -> dict:
         """Inspect the input PCB and task constraints in mm. Call first."""
         nonlocal inspected
-        info = describe(read_board(source)) if real else inspect_board(source)
+        if layout:
+            info = layout.info
+        else:
+            info = describe(read_board(source)) if real else inspect_board(source)
         inspected = True
         return info
+
+    if spatial:
+
+        @server.tool()
+        def locate_component(reference: str, include_pads: bool = False) -> dict:
+            """Find the component origin by reference (mm), optionally include up to 12 pads."""
+            details = layout.locate(reference)
+            if not include_pads:
+                details.pop("pads")
+            return details
+
+        @server.tool()
+        def find_vias(
+            x: float, y: float, net: str | None = None, radius_mm: float | None = None
+        ) -> dict:
+            """Get up to 4 nearest through vias by center distance. Omit radius to search the board."""
+            return layout.near((x, y), net, radius_mm)
+
+        @server.tool()
+        def inspect_region(region: list[float], clearance_mm: float = 0.25) -> dict:
+            """Compare F.Cu/B.Cu obstacles in [xmin,ymin,xmax,ymax] mm. Pad, track and via estimates, not final fill."""
+            return layout.region(region, clearance_mm)
 
     def preview_plan(plan):
         if not inspected:
@@ -40,7 +68,21 @@ def build_server(run: Path, *, real: bool = False):
         preview.write_text(plan.model_dump_json(indent=2), encoding="utf-8")
         return {"plan": plan.model_dump(), **details}
 
-    if real:
+    if spatial:
+
+        @server.tool(name="preview_zone")
+        def preview_local(
+            action: Literal["local"],
+            net: Literal["GND"],
+            layer: Literal["F.Cu", "B.Cu"],
+            region: list[float],
+            clearance_mm: float,
+        ) -> dict:
+            """Preview your own GND rectangle [xmin,ymin,xmax,ymax] and clearance in mm, up to 3 decimals."""
+            return preview_plan(
+                Edit(action=action, net=net, layer=layer, region=region, clearance_mm=clearance_mm)
+            )
+    elif real:
 
         @server.tool(name="preview_zone")
         def preview_edit(
@@ -91,4 +133,6 @@ def build_server(run: Path, *, real: bool = False):
 
 
 if __name__ == "__main__":
-    build_server(Path(sys.argv[1]), real="--real" in sys.argv[2:]).run(transport="stdio")
+    build_server(
+        Path(sys.argv[1]), real="--real" in sys.argv[2:], spatial="--spatial" in sys.argv[2:]
+    ).run(transport="stdio")

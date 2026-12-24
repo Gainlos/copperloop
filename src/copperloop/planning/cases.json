@@ -1,0 +1,9 @@
+{
+  "version":"open-pour-v1",
+  "cases":[
+    {"id":"op-01","layout":"stm32","objective":{"reference":"C11","min_area_mm2":48,"min_coverage":85,"max_area_mm2":90,"radius_mm":7}},
+    {"id":"op-02","layout":"caldera","objective":{"reference":"B1","min_area_mm2":32,"min_coverage":50,"max_area_mm2":100,"radius_mm":8,"protect_net":"RST","gap_mm":0.35}},
+    {"id":"op-03","layout":"stm32","objective":{"reference":"C9","min_area_mm2":40,"min_coverage":77,"max_area_mm2":95,"radius_mm":8,"protect_net":"+3V3","gap_mm":0.35}},
+    {"id":"op-04","layout":"stm32","objective":{"reference":"R6","min_area_mm2":90,"min_coverage":97.5,"max_area_mm2":155,"radius_mm":10}}
+  ]
+}

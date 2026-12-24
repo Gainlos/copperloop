@@ -18,18 +18,22 @@ LABELS = {
 }
 
 
-def image(path, region=None):
+def image(path, region=None, view=None, anchor=None):
     # Preserve geometry and embed as an image, never as executable inline SVG.
     svg = path.read_text(encoding="utf-8")
     for color in ("#C83434", "#4D7FC4"):
         svg = svg.replace(color, "#11685D")
     if region:
-        x, y, u, v = region
+        x, y, u, v = view or region
         w, h = u - x, v - y
         pad = max(w, h) * 0.22
         viewport = f'width="{w + 2 * pad}mm" height="{h + 2 * pad}mm" viewBox="{x - pad} {y - pad} {w + 2 * pad} {h + 2 * pad}"'
         svg = re.sub(r'width="[^"]+mm" height="[^"]+mm" viewBox="[^"]+"', viewport, svg, count=1)
+        x, y, u, v = region
+        w, h = u - x, v - y
         border = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#ff922f" stroke-width="0.12" stroke-dasharray="0.35 0.18"/>'
+        if anchor:
+            border += f'<circle cx="{anchor[0]}" cy="{anchor[1]}" r="0.56" fill="none" stroke="#fcbd32" stroke-width="0.16"/>'
         svg = svg.replace("</svg>", border + "</svg>")
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
@@ -38,7 +42,7 @@ def badge(passed):
     return '<span class="ok">Pass</span>' if passed else '<span class="fail">Fail</span>'
 
 
-def card(title, plan, grade, path, target, *, original=False, side=None):
+def card(title, plan, grade, path, target, *, original=False, side=None, view=None):
     side = side or plan["layer"]
     layer = escape(side)
     coverage = grade.get("per_layer_pct", {}).get(side, grade["coverage_pct"])
@@ -49,7 +53,7 @@ def card(title, plan, grade, path, target, *, original=False, side=None):
     label = "" if original else badge(grade["passed"])
     return f"""<article class="{state}">
     <div class="label"><h2>{title} <span class="mono">/ {layer}</span></h2>{label}</div>
-    <div class="plot"><img src="{image(path, plan.get("region"))}" alt="{title} on {layer} plotted by KiCad"></div>
+    <div class="plot"><img src="{image(path, plan.get("region"), view, grade.get("anchor_mm"))}" alt="{title} on {layer} plotted by KiCad"></div>
     <div class="measurement"><div><strong>{coverage:.2f}%</strong><span>{note}</span></div>
     <div class="meter"><i style="width:{coverage}%"></i><b style="left:{target}%"></b></div>
     </div></article>"""
@@ -59,6 +63,14 @@ def render(run: Path, summary: dict):
     attempts, after = summary["attempts"], summary["after"]
     target = summary["task"]["min_coverage"]
     first = attempts[0]["plan"]
+
+    view = None
+    if "connected_mm2" in after:
+        coords = [a["plan"]["region"] for a in attempts]
+        view = [
+            fn(vals)
+            for fn, vals in zip((min, min, max, max), zip(*coords, strict=True), strict=True)
+        ]
 
     def cards_for(side=None):
         suffix = f".{side}.svg" if side else ".svg"
@@ -70,6 +82,7 @@ def render(run: Path, summary: dict):
                 run / f"before{suffix}",
                 target,
                 original=True,
+                view=view,
                 side=side,
             )
         ]
@@ -83,13 +96,14 @@ def render(run: Path, summary: dict):
                     folder / f"after{suffix}",
                     target,
                     side=side,
+                    view=view,
                 )
             )
         return '<div class="cards">' + "".join(cards) + "</div>"
 
     cards = cards_for()
     for side in after.get("per_layer_pct", {}):
-        if side != first["layer"]:
+        if side != first["layer"] and "connected_mm2" not in after:
             cards += f'<details class="layer"><summary>Compare {escape(side)} on the same zone</summary>{cards_for(side)}</details>'
 
     grades = [summary["before"], *[item["grade"] for item in attempts]]
@@ -103,6 +117,8 @@ def render(run: Path, summary: dict):
         cells = "".join(f"<td>{badge(grade['checks'][key])}</td>" for grade in grades)
         rows += f'<tr><th scope="row">{label.format(target=target)}</th>{cells}</tr>'
     guard = summary["task"].get("guard")
+    if summary["task"].get("protect_net"):
+        guard = {"net": summary["task"]["protect_net"], "gap_mm": summary["task"]["gap_mm"]}
     if action:
         if guard:
             values = [
@@ -113,7 +129,25 @@ def render(run: Path, summary: dict):
         if action == "cutout":
             cells = "".join(f"<td>{g['outside_mm2']:.6f}</td>" for g in grades)
             rows += f'<tr><th scope="row">Change beyond edge tolerance (mm²)</th>{cells}</tr>'
+        if "connected_mm2" in after:
+            for name, get_value in (
+                (
+                    "Proposed bounds (mm)",
+                    lambda i, g: (
+                        "—"
+                        if not i
+                        else ", ".join(f"{v:g}" for v in attempts[i - 1]["plan"]["region"])
+                    ),
+                ),
+                ("Rectangle area (mm²)", lambda i, g: "—" if not i else f"{g['window_mm2']:.2f}"),
+                ("Via-connected copper (mm²)", lambda i, g: f"{g['connected_mm2']:.2f}"),
+                ("Connected coverage", lambda i, g: f"{g['coverage_pct']:.2f}%"),
+            ):
+                cells = "".join(f"<td>{get_value(i, g)}</td>" for i, g in enumerate(grades))
+                rows += f'<tr><th scope="row">{name}</th>{cells}</tr>'
         for layer in after["per_layer_pct"]:
+            if "connected_mm2" in after:
+                continue
             cells = "".join(f"<td>{g['per_layer_pct'].get(layer, 0):.2f}%</td>" for g in grades)
             metric = "Window cleared" if action == "cutout" else "Zone fill"
             rows += f'<tr><th scope="row">{metric} · {escape(layer)}</th>{cells}</tr>'
@@ -160,6 +194,11 @@ def render(run: Path, summary: dict):
             )
         objective += " · Window (mm) " + ", ".join(f"{v:g}" for v in first["region"])
         explanation += " The dashed outline marks the requested window."
+    if "connected_mm2" in after:
+        task = summary["task"]
+        title = f"Open pour near {escape(task['reference'])}"
+        objective = f"GND via ({after['anchor_mm'][0]:g}, {after['anchor_mm'][1]:g}) mm · ≥ {task['min_area_mm2']:g} mm² connected · ≥ {target:g}% fill"
+        explanation = "Dashed rectangles show the proposed bounds at a common scale. Only fill connected to the circled GND via counts."
     if action:
         title = f"{escape(run.name)} · {title}"
     if guard:

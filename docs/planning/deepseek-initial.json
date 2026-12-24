@@ -1,0 +1,120 @@
+{
+  "dataset": "open-pour-v1",
+  "kicad": "10.0.8",
+  "strategy": "feedback",
+  "planner": "deepseek:deepseek-flash",
+  "selected": 2,
+  "metrics": {
+    "tasks": 2,
+    "passed": 1,
+    "success_pct": 50.0,
+    "first_passed": 1,
+    "first_pass_pct": 50.0,
+    "mean_score": 50.0,
+    "recovered": 0,
+    "recovery_opportunities": 0,
+    "recovery_pct": null,
+    "controls": 0,
+    "exhausted": 0,
+    "unexpected_passes": 0,
+    "inconclusive": 0,
+    "errors": 1,
+    "usage_observations": 1,
+    "reported_usage": {
+      "requests": 7,
+      "tool_calls": 6,
+      "input_tokens": 22515,
+      "output_tokens": 3362,
+      "elapsed_seconds": 15.17
+    }
+  },
+  "cases": [
+    {
+      "id": "op-01",
+      "objective": {
+        "reference": "C11",
+        "min_area_mm2": 48.0,
+        "min_coverage": 85.0,
+        "max_area_mm2": 90.0,
+        "radius_mm": 7.0,
+        "layer": "auto",
+        "protect_net": null,
+        "gap_mm": null,
+        "max_attempts": 3,
+        "min_clearance_mm": 0.2,
+        "max_clearance_mm": 0.8,
+        "rubric": {
+          "progress": 50,
+          "threshold": 50,
+          "preference": 0,
+          "preferred_layer": null
+        }
+      },
+      "layout": "stm32",
+      "category": "open",
+      "target_pct": 85.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "region": [
+            37.25,
+            59.5,
+            44.75,
+            66.85
+          ],
+          "connected_mm2": 52.62257,
+          "via_gap_mm": null,
+          "layer": "B.Cu",
+          "clearance_mm": 0.25,
+          "coverage_pct": 95.46,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 7,
+        "tool_calls": 6,
+        "input_tokens": 22515,
+        "output_tokens": 3362,
+        "elapsed_seconds": 15.17
+      }
+    },
+    {
+      "id": "op-02",
+      "objective": {
+        "reference": "B1",
+        "min_area_mm2": 32.0,
+        "min_coverage": 50.0,
+        "max_area_mm2": 100.0,
+        "radius_mm": 8.0,
+        "layer": "auto",
+        "protect_net": "RST",
+        "gap_mm": 0.35,
+        "max_attempts": 3,
+        "min_clearance_mm": 0.2,
+        "max_clearance_mm": 0.8,
+        "rubric": {
+          "progress": 50,
+          "threshold": 50,
+          "preference": 0,
+          "preferred_layer": null
+        }
+      },
+      "layout": "caldera",
+      "category": "open",
+      "target_pct": 50.0,
+      "budget": 3,
+      "status": "error",
+      "error": "UsageLimitExceeded",
+      "score": 0,
+      "first_pass": null,
+      "attempts": [],
+      "usage": null
+    }
+  ]
+}

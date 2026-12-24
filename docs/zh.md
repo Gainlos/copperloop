@@ -4,7 +4,7 @@
 DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实际覆盖率只有 **81.67%**。
 评分器把这项失败和测量值返回给模型。模型随后选择背面，在一份新副本上达到 **96.48%**。
 
-[English](../README.md) · [真实工程评测](real/README.md) · [v0.3 评测集](#v03-评测集) · [完整工具调用记录](example-trace.json) · [逐轮评分与用量](example-result.json)
+[English](../README.md) · [开放式规划](planning/README.md) · [真实工程评测](real/README.md) · [v0.3 评测集](#v03-评测集) · [完整工具调用记录](example-trace.json) · [逐轮评分与用量](example-result.json)
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
@@ -23,6 +23,53 @@ uv run copperloop demo --layer auto --min-coverage 90
 这条命令可以离线运行。它用 Pydantic AI 的 FunctionModel 按预定顺序尝试方案，
 只对内置样板自动审批。MCP 通信、文件修改、KiCad 回填、DRC、几何评分及绘图均实际执行。
 打开终端中的 `report.html` 链接，可逐轮核对板图和评分，展开工具调用记录。
+
+## v0.4 开放式规划
+
+给定元件位号和验收目标，Agent 通过 MCP 自主查询 PCB 数据，定位最近的 GND 过孔，
+比较正反面障碍，自行确定矩形边界、板层和间距。[任务文件](../src/copperloop/planning/cases.json)中没有候选方案和答案坐标。
+本版支持在 STM32F4 和 Caldera 键盘工程的独立副本上新增一个外层矩形地铜区。
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop plan --project stm32 --near C11 --min-area 48 --min-coverage 85 --max-area 90 --radius 7
+uv run copperloop bench list --suite open
+uv run copperloop bench verify --suite open
+```
+
+上面的 `plan` 命令要求与目标过孔连成一片的铜至少 48 mm²，覆盖矩形的 85% 以上。
+矩形面积上限为 90 mm²，每个角距目标过孔最多 7 mm。默认为离线规划器。若要使用真实模型，
+可以在 `plan` 命令后加上 `--strategy feedback --dsh`。以下示例额外要求避让 RST 过孔，会产生模型调用费用。
+
+```sh
+uv run copperloop plan --project caldera --near B1 --min-area 32 --min-coverage 50 \
+  --protect-net RST --gap 0.35 --strategy feedback --dsh
+```
+
+每轮先校验范围，再在新副本上回填，重读保存的铜区多边形并执行 DRC。评分器只统计覆盖目标过孔的连通片，
+同时验收面积和覆盖率。矩形距板边至少 0.5 mm，间距支持 0.2–0.8 mm，坐标和间距最多保留 3 位小数。
+默认允许 3 次改板，失败后可调整位置、大小、板层和间距。覆盖率和绝对面积必须同时达标。
+设计规则错误、断线、间距不足和越界会阻止通过。
+
+| 实测 | 规划结果 | 验收 |
+| --- | --- | --- |
+| [DeepSeek 首批 C11](planning/op-01-tools.json) | 背面 7.50 × 7.35 mm，间距 0.25 mm | 连通面积 52.62 mm²，覆盖率 95.46% |
+| [DeepSeek 首批 B1](planning/deepseek-initial.json) | 改板前触发 40,000 Token 限制 | 记为执行失败 |
+| [DeepSeek 单独复测 B1](planning/op-02-tools.json) | 正面 11 × 9 mm，间距 0.40 mm | 连通面积 67.65 mm²，覆盖率 68.33%，RST 间距 0.4005 mm |
+
+复测前缩短了 MCP 返回内容并调整了查询提示，Token 限额保持不变。仅两道题做了真实模型验证。
+[离线规划器](planning/spatial.json)在 4 道题上共改板 8 次，2 道首轮通过，2 道根据反馈调整两次后通过。
+C9 和 R6 的阈值根据探测结果设定，目的是覆盖重试路径，样本不足以用于模型排名。
+
+以下命令按记录从原始工程重新生成候选板并校验实测分数，无需模型密钥。`--replay` 只支持有完整改板记录的内置开放题。
+
+```sh
+uv run copperloop bench verify --suite open --replay docs/planning/deepseek-initial.json --case op-01
+uv run copperloop bench verify --suite open --replay docs/planning/deepseek-retry.json
+uv run copperloop bench verify --suite open --replay docs/planning/spatial.json
+```
+
+[完整方法与限制](planning/README.md) · [上游工程与许可](real/README.md)
 
 ## v0.3.1 真实工程评测
 

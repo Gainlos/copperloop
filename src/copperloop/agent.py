@@ -10,7 +10,15 @@ from pathlib import Path
 from time import monotonic
 
 from fastmcp.client.transports import StdioTransport
-from pydantic_ai import Agent, DeferredToolRequests, DeferredToolResults, ModelRetry, UsageLimits
+from pydantic_ai import (
+    Agent,
+    DeferredToolRequests,
+    DeferredToolResults,
+    ModelRetry,
+    RunUsage,
+    UsageLimits,
+    capture_run_messages,
+)
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.messages import (
     ModelResponse,
@@ -21,8 +29,10 @@ from pydantic_ai.messages import (
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.tool_manager import ToolManager
 
-from .board import Pour
+from .board import Pour, read_board
 from .experiment import Task, record_attempt
+from .planning.geometry import Layout
+from .planning.objective import OpenTask
 from .real.edit import Edit
 
 INSTRUCTIONS = """You are the PCB planner. Use one tool at a time. Inspect the PCB first.
@@ -82,30 +92,58 @@ def save_trace(run, messages):
     (run / "trace.json").write_text(json.dumps(trace, indent=2, default=str), encoding="utf-8")
 
 
+OPEN_INSTRUCTIONS = """You plan one connected rectangular ground pour on a real PCB. Use one tool at a time.
+Call inspect_pcb first. Locate the component, then find_vias near its origin. An unfiltered query
+can identify both the target GND via and the protected via. Use inspect_region to compare both
+outer layers in one call. Aim for one region query per trial and proceed promptly to preview.
+Choose your own coordinates and clearance in mm to 3 decimal places. All four corners must be within
+radius_mm of the selected GND via. Keep the whole rectangle inside the board edge margin and within
+the area limits. Choose a permitted outer layer. For a protected net measure the gap from the via rim.
+Estimates cannot predict connected area. Preview your design with preview_zone, then call apply_zone
+to request approval and measure it. Inspect the grade. If it failed and attempts remain, revise the
+geometry, layer or clearance using the feedback. Each trial starts from the same input. Never repeat
+a measured plan. Stop on pass or budget exhaustion and summarize the measured result honestly."""
+
+
 async def execute(
-    run: Path, prompt: str, task: Task, model, approve: Callable[[Pour], bool]
+    run: Path, prompt: str, task: Task | OpenTask, model, approve: Callable[[Pour | Edit], bool]
 ) -> dict | None:
-    kind = type(task.plans[0])
+    spatial = isinstance(task, OpenTask)
+    layout = Layout(read_board(run / "before.kicad_pcb")) if spatial else None
+    if spatial:
+        task.targets(layout)
+    kind = Edit if spatial else type(task.plans[0])
     real = kind is Edit
     attempts = []
     proposal = run / "proposal.json"
     review_seconds = 0.0
     start = monotonic()
 
+    def validate(plan):
+        if spatial:
+            task.validate_preview(plan, attempts, layout)
+        else:
+            task.validate_preview(plan, attempts)
+
     async def process(ctx, call_tool, name, args):
         if name == "preview_zone":
             proposal.unlink(missing_ok=True)
             try:
-                task.validate_preview(kind.model_validate(args), attempts)
+                validate(kind.model_validate(args))
             except ValueError as exc:
                 raise ModelRetry(str(exc)) from exc
         result = await call_tool(name, args)
         if name == "inspect_pcb":
-            return {**result, "task": task.model_dump()}
+            return {
+                **result,
+                "task": task.model_dump(exclude_none=True, exclude={"rubric"})
+                if spatial
+                else task.model_dump(),
+            }
         if name != "apply_zone":
             return result
         plan = kind.model_validate(result["plan"])
-        task.validate_preview(plan, attempts)
+        validate(plan)
         if result["attempt"] != len(attempts) + 1:
             raise RuntimeError("Unexpected attempt number")
         # The host measures the worker's saved file before returning control to the model.
@@ -122,7 +160,12 @@ async def execute(
 
     worker = StdioTransport(
         sys.executable,
-        ["-m", "copperloop.server", str(run.resolve()), *(["--real"] if real else [])],
+        [
+            "-m",
+            "copperloop.server",
+            str(run.resolve()),
+            *(["--spatial"] if spatial else ["--real"] if real else []),
+        ],
         keep_alive=False,
     )
     server = MCPToolset(worker, init_timeout=20, read_timeout=30, process_tool_call=process)
@@ -130,7 +173,9 @@ async def execute(
     agent = Agent(
         model,
         toolsets=[tools.approval_required(lambda ctx, tool, args: tool.name == "apply_zone")],
-        instructions=INSTRUCTIONS
+        instructions=OPEN_INSTRUCTIONS
+        if spatial
+        else INSTRUCTIONS
         + (
             " This is a real PCB. Use exactly one of the allowed edits. Clearance changes preserve "
             "zone boundaries. A cutout requires an empty window on every layer of the named zone. "
@@ -142,10 +187,41 @@ async def execute(
         model_settings={"timeout": 60, "max_tokens": 1600, "parallel_tool_calls": False},
         retries=2,
     )
-    limits = UsageLimits(request_limit=14, tool_calls_limit=12, total_tokens_limit=40000)
+    limits = UsageLimits(
+        request_limit=20 if spatial else 14,
+        tool_calls_limit=18 if spatial else 12,
+        total_tokens_limit=40000,
+    )
+    usage = RunUsage()
+
+    def usage_stats():
+        return {
+            "requests": usage.requests,
+            "tool_calls": usage.tool_calls,
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+            "elapsed_seconds": round(monotonic() - start - review_seconds, 2),
+        }
+
+    async def invoke(*args, **kwargs):
+        with capture_run_messages() as messages:
+            try:
+                return await agent.run(*args, **kwargs, usage=usage, usage_limits=limits)
+            except Exception:
+                # Keep bounded tool evidence even if the provider or a usage limit stops the loop.
+                # Never persist exception bodies, user prompts or reasoning.
+                if messages:
+                    save_trace(run, messages)
+                if spatial:
+                    (run / "partial.json").write_text(
+                        json.dumps({"attempts": attempts, "usage": usage_stats()}, indent=2),
+                        encoding="utf-8",
+                    )
+                raise
+
     with ToolManager.parallel_execution_mode("sequential"):
         async with agent:
-            result = await agent.run(prompt, usage_limits=limits)
+            result = await invoke(prompt)
             save_trace(run, result.all_messages())
             while isinstance(result.output, DeferredToolRequests):
                 pending = result.output.approvals
@@ -154,7 +230,7 @@ async def execute(
                 if not proposal.is_file():
                     raise ValueError("Cannot approve an edit without a fresh preview")
                 preview = kind.model_validate_json(proposal.read_bytes())
-                task.validate_preview(preview, attempts)
+                validate(preview)
                 review_start = monotonic()
                 if not approve(preview):
                     return None
@@ -162,10 +238,8 @@ async def execute(
                 (run / "approved.json").write_text(
                     preview.model_dump_json(indent=2), encoding="utf-8"
                 )
-                result = await agent.run(
+                result = await invoke(
                     message_history=result.all_messages(),
-                    usage=result.usage,
-                    usage_limits=limits,
                     deferred_tool_results=DeferredToolResults(
                         approvals={pending[0].tool_call_id: True}
                     ),
@@ -173,14 +247,4 @@ async def execute(
                 save_trace(run, result.all_messages())
     if not attempts:
         raise RuntimeError("The planner stopped without producing a graded candidate.")
-    usage = result.usage
-    return {
-        "attempts": attempts,
-        "usage": {
-            "requests": usage.requests,
-            "tool_calls": usage.tool_calls,
-            "input_tokens": usage.input_tokens,
-            "output_tokens": usage.output_tokens,
-            "elapsed_seconds": round(monotonic() - start - review_seconds, 2),
-        },
-    }
+    return {"attempts": attempts, "usage": usage_stats()}

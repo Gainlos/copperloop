@@ -53,10 +53,10 @@ footer{padding:16px 0 30px;font-size:12px}
 <div class="card">First attempt<strong>$first</strong></div>
 <div class="card">Recovered on retry<strong>$recovery</strong></div>
 <div class="card">Mean score<strong>$score</strong></div>
-<div class="card">Controls exhausted<strong>$controls</strong></div></div>
+<div class="card">$controls_label<strong>$controls</strong></div></div>
 <div class="table" tabindex="0" role="region" aria-label="Case results">
 <table><thead><tr><th>Case</th><th>Layout</th><th>Target</th><th>Tries</th><th>Layer · clearance · measured %</th><th>Score</th><th>Outcome</th></tr></thead>
 <tbody>$rows</tbody></table></div>
-<footer><span>Controls are excluded from completion and score. Select a case to inspect the board and tool trace.</span>
+<footer><span>$caption</span>
 <span>$errors errors · $seconds s active$tokens</span></footer>
 </body></html>

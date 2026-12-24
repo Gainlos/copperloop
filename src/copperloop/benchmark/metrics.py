@@ -2,12 +2,13 @@
 
 from statistics import fmean
 
+from ..planning.dataset import OpenCase
 from ..real.dataset import RealCase
 from .dataset import Case
 
 
 def result_row(
-    case: Case | RealCase, budget: int, outcome: dict | None, *, error: str | None = None
+    case: Case | RealCase | OpenCase, budget: int, outcome: dict | None, *, error: str | None = None
 ) -> dict:
     attempts = outcome["attempts"] if outcome else []
     last = attempts[-1]["grade"] if attempts else None
@@ -38,6 +39,11 @@ def result_row(
     return {
         "id": case.id,
         **({"operation": case.action} if isinstance(case, RealCase) else {}),
+        **(
+            {"objective": case.objective.model_dump(mode="json")}
+            if isinstance(case, OpenCase)
+            else {}
+        ),
         "layout": case.layout,
         "category": case.category,
         "target_pct": case.target,
@@ -48,7 +54,20 @@ def result_row(
         "first_pass": attempts[0]["grade"]["passed"] if attempts else None,
         "attempts": [
             {
-                **({"failed_checks": a["failed_checks"]} if isinstance(case, RealCase) else {}),
+                **(
+                    {"failed_checks": a["failed_checks"]}
+                    if isinstance(case, (RealCase, OpenCase))
+                    else {}
+                ),
+                **(
+                    {
+                        "region": a["plan"]["region"],
+                        "connected_mm2": a["grade"]["connected_mm2"],
+                        "via_gap_mm": a["grade"].get("via_gap_mm"),
+                    }
+                    if isinstance(case, OpenCase)
+                    else {}
+                ),
                 "layer": a["plan"]["layer"],
                 "clearance_mm": a["plan"]["clearance_mm"],
                 "coverage_pct": a["grade"]["coverage_pct"],

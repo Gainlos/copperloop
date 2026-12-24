@@ -1,0 +1,88 @@
+{
+  "dataset": "open-pour-v1",
+  "kicad": "10.0.8",
+  "strategy": "feedback",
+  "planner": "deepseek:deepseek-flash",
+  "selected": 1,
+  "metrics": {
+    "tasks": 1,
+    "passed": 1,
+    "success_pct": 100.0,
+    "first_passed": 1,
+    "first_pass_pct": 100.0,
+    "mean_score": 100.0,
+    "recovered": 0,
+    "recovery_opportunities": 0,
+    "recovery_pct": null,
+    "controls": 0,
+    "exhausted": 0,
+    "unexpected_passes": 0,
+    "inconclusive": 0,
+    "errors": 0,
+    "usage_observations": 1,
+    "reported_usage": {
+      "requests": 7,
+      "tool_calls": 6,
+      "input_tokens": 19673,
+      "output_tokens": 3622,
+      "elapsed_seconds": 16.01
+    }
+  },
+  "cases": [
+    {
+      "id": "op-02",
+      "objective": {
+        "reference": "B1",
+        "min_area_mm2": 32.0,
+        "min_coverage": 50.0,
+        "max_area_mm2": 100.0,
+        "radius_mm": 8.0,
+        "layer": "auto",
+        "protect_net": "RST",
+        "gap_mm": 0.35,
+        "max_attempts": 3,
+        "min_clearance_mm": 0.2,
+        "max_clearance_mm": 0.8,
+        "rubric": {
+          "progress": 50,
+          "threshold": 50,
+          "preference": 0,
+          "preferred_layer": null
+        }
+      },
+      "layout": "caldera",
+      "category": "open",
+      "target_pct": 50.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "region": [
+            192.8,
+            83.0,
+            203.8,
+            92.0
+          ],
+          "connected_mm2": 67.64919,
+          "via_gap_mm": 0.4005,
+          "layer": "F.Cu",
+          "clearance_mm": 0.4,
+          "coverage_pct": 68.33,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 7,
+        "tool_calls": 6,
+        "input_tokens": 19673,
+        "output_tokens": 3622,
+        "elapsed_seconds": 16.01
+      }
+    }
+  ]
+}

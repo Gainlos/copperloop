@@ -62,25 +62,55 @@ def arguments(argv):
     actions = bench.add_subparsers(dest="action", required=True)
     from .real.sources import DEFAULT_CACHE
 
+    plan = cmd.add_parser("plan", help="Plan a local GND pour near a component on a pinned board")
+    plan.set_defaults(action="run", suite="open", cases=[])
+    plan.add_argument("--project", choices=["stm32", "caldera"], required=True)
+    plan.add_argument("--near", required=True, help="Footprint reference, e.g. C11")
+    plan.add_argument(
+        "--min-area", type=float, required=True, help="Minimum via-connected fill in mm²"
+    )
+    plan.add_argument("--max-area", type=float, default=100.0, help="Maximum rectangle area in mm²")
+    plan.add_argument("--min-coverage", type=float, default=65.0)
+    plan.add_argument(
+        "--radius", type=float, default=8.0, help="Maximum distance from via to corners in mm"
+    )
+    plan.add_argument("--protect-net")
+    plan.add_argument("--gap", type=float, help="Minimum gap to protected via rim in mm")
+    plan.add_argument("--layer", choices=["F.Cu", "B.Cu", "auto"], default="auto")
+    plan.add_argument("--max-attempts", type=int, default=3)
+    plan.add_argument("--strategy", choices=["spatial", "single", "feedback"], default="spatial")
+    plan.add_argument("--model")
+    plan.add_argument("--dsh", action="store_true")
+    plan.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
+    plan.add_argument("--out", type=Path, default=Path("runs"))
+
     fetch = actions.add_parser("fetch", help="Fetch and verify the pinned GitHub PCBs")
     fetch.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     for action in ("list", "verify", "run"):
         item = actions.add_parser(action)
-        item.add_argument("--suite", choices=["synthetic", "real"], default="synthetic")
+        item.add_argument("--suite", choices=["synthetic", "real", "open"], default="synthetic")
         item.add_argument(
-            "--cache", type=Path, default=DEFAULT_CACHE, help="Pinned PCB files for --suite real"
+            "--cache",
+            type=Path,
+            default=DEFAULT_CACHE,
+            help="Pinned inputs for real and open suites",
         )
         item.add_argument(
             "--case", dest="cases", action="append", default=[], help="Case ID (repeatable)"
         )
         if action != "list":
             item.add_argument("--out", type=Path, default=Path("runs"))
+        if action == "verify":
+            item.add_argument(
+                "--replay",
+                type=Path,
+                help="Rebuild measured edits from an open suite summary without a model",
+            )
         if action == "run":
             item.add_argument(
                 "--strategy",
-                choices=["fixed", "smallest", "density", "single", "feedback"],
-                default="fixed",
-                help="Offline fixed order, smallest clearance or track density, live single attempt or feedback",
+                choices=["fixed", "smallest", "density", "spatial", "single", "feedback"],
+                help="Offline fixed, smallest, density or spatial. Live single or feedback.",
             )
             item.add_argument("--model", help=f"Live model, defaults to {DEFAULT_MODEL}")
             item.add_argument(
@@ -166,7 +196,7 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
-        if args.command == "bench":
+        if args.command in ("bench", "plan"):
             from .benchmark.runner import benchmark
 
             return benchmark(args)

@@ -1,13 +1,19 @@
 """Task constraints and independent measurements shared by the host and the report."""
 
+from __future__ import annotations
+
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .board import Pour, grade, read_board, refill, target_rect
 from .real.edit import Edit
 from .scoring import Rubric
+
+if TYPE_CHECKING:
+    from .planning.objective import OpenTask
 
 
 class Task(BaseModel):
@@ -64,7 +70,9 @@ def measure(board: Path, source: Path, plan: Pour, task: Task) -> dict:
     return {**result, **task.rubric.points(result, plan, task.min_coverage)}
 
 
-def record_attempt(run: Path, task: Task, previous: list[dict], plan: Pour | Edit) -> dict:
+def record_attempt(
+    run: Path, task: Task | OpenTask, previous: list[dict], plan: Pour | Edit
+) -> dict:
     number = len(previous) + 1
     folder = run / "attempts" / f"{number:02d}"
     if isinstance(plan, Edit):

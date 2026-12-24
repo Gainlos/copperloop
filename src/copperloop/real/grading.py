@@ -5,9 +5,11 @@ from copy import deepcopy
 from pathlib import Path
 
 from sexpdata import dumps
-from shapely import Point, box
+from shapely import Point, box, get_parts
 
 from ..board import child, children, polygon, read_board, refill
+from ..planning.geometry import Layout
+from ..planning.objective import OpenTask
 from .dataset import EditTask, error_counts
 from .edit import Edit, clearance, fill, layers, planes, select
 
@@ -18,6 +20,7 @@ LABELS = {
     "requested_edit": "Correct net, layer, clearance and boundary",
     "locality": "Copper change confined to the requested scope",
     "anchor_connected": "New fill reaches the specified ground via",
+    "connected_area": "Minimum area in one piece at the target via",
     "via_gap": "Fill respects the required gap to the protected via",
     "drc_clean": "No DRC errors or unconnected items",
     "minimum_coverage": "Measured target reached on every required layer",
@@ -92,11 +95,16 @@ def via_gap(root, zone, guard):
     return min(distances)
 
 
-def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask, drc: dict) -> dict:
+def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask | OpenTask, drc: dict) -> dict:
     """Read saved polygons only. Never accept the planner's fill estimate."""
-    if plan not in task.plans:
-        raise ValueError("Edit outside task constraints")
     base = read_board(before)
+    spatial = isinstance(task, OpenTask)
+    if spatial:
+        anchor, guard = task.validate_preview(plan, [], Layout(base))
+    else:
+        if plan not in task.plans:
+            raise ValueError("Edit outside task constraints")
+        anchor, guard = task.anchor, task.guard
     candidate = read_board(after)
     original = planes(base)
     current = planes(candidate)
@@ -120,6 +128,7 @@ def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask, drc: dict)
         "locality": False,
         "drc_clean": not errors and not unconnected,
     }
+    connected = 0.0
     zone = None
     measurements = {}
     outside = 0.0
@@ -140,8 +149,19 @@ def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask, drc: dict)
                 and polygon(child(zone, "polygon")).symmetric_difference(window).area <= AREA_EPS
             )
             checks["locality"] = outside <= AREA_EPS and not area.is_empty
-            checks["anchor_connected"] = anchor_ok(base, plan, task.anchor, area)
-            measurements[plan.layer] = 100 * area.intersection(window).area / window.area
+            checks["anchor_connected"] = anchor_ok(base, plan, anchor, area)
+            if spatial:
+                connected = max(
+                    (
+                        p.area
+                        for p in get_parts(area.intersection(window))
+                        if p.covers(Point(*anchor))
+                    ),
+                    default=0.0,
+                )
+                measurements[plan.layer] = 100 * connected / window.area
+            else:
+                measurements[plan.layer] = 100 * area.intersection(window).area / window.area
     elif zid in current:
         zone = current[zid]
         expected = deepcopy(source)
@@ -178,18 +198,24 @@ def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask, drc: dict)
                 outside += old.symmetric_difference(new).difference(window.buffer(seam)).area
             checks["locality"] = outside <= AREA_EPS
     extra = {}
-    if task.guard:
-        gap = via_gap(base, zone, task.guard)
-        checks["via_gap"] = gap is not None and gap >= task.guard.gap_mm
+    if spatial:
+        checks["connected_area"] = connected >= task.min_area_mm2
+        extra.update(
+            connected_mm2=round(connected, 5), window_mm2=round(window.area, 5), anchor_mm=anchor
+        )
+    if guard:
+        gap = via_gap(base, zone, guard)
+        checks["via_gap"] = gap is not None and gap >= guard.gap_mm
         extra["via_gap_mm"] = round(gap, 5) if gap is not None else None
     coverage = min(measurements.values(), default=0)
     checks["minimum_coverage"] = coverage >= task.min_coverage
     passed = all(checks.values())
-    valid = all(v for k, v in checks.items() if k != "minimum_coverage")
+    valid = all(v for k, v in checks.items() if k not in ("minimum_coverage", "connected_area"))
+    progress = min(1, coverage / task.min_coverage)
+    if spatial:
+        progress = min(progress, connected / task.min_area_mm2)
     points = {
-        "progress": round(task.rubric.progress * min(1, coverage / task.min_coverage), 2)
-        if valid
-        else 0,
+        "progress": round(task.rubric.progress * progress, 2) if valid else 0,
         "threshold": task.rubric.threshold if passed else 0,
     }
     return {
@@ -207,7 +233,9 @@ def grade_edit(before: Path, after: Path, plan: Edit, task: EditTask, drc: dict)
     }
 
 
-def measure_edit(board: Path, source: Path, plan: Edit, task: EditTask):
-    if plan not in task.plans:
+def measure_edit(board: Path, source: Path, plan: Edit, task: EditTask | OpenTask):
+    if isinstance(task, OpenTask):
+        task.validate_preview(plan, [], Layout(read_board(source)))
+    elif plan not in task.plans:
         raise ValueError("Edit outside task constraints")
     return grade_edit(source, board, plan, task, refill(board))
