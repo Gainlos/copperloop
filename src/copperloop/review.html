@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>CopperLoop · Ground pour review</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172d2a;background:#f8faf8}
+body,h1,h2,p,ol{margin:0}
+main,header{width:min(1120px,92%);margin:auto}
+header,.row,.stats,.tools,summary{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px 0;border-bottom:1px solid #d2e0da}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.7px;font-weight:730}
+.mono,ol,.stats{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#475c56}
+.row{padding:27px 0 24px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.45px;line-height:1.25;font-weight:670}
+h1 span{vertical-align:middle;margin-left:4px}
+.row p{color:#546d66;margin-top:7px}
+.stats{gap:25px}
+.stats b{font-size:18px;font-weight:550;color:#182e29;display:block;line-height:1.5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,section{background:white;border:1px solid #d5e1dc;border-radius:13px;overflow:hidden}
+.label{display:flex;justify-content:space-between;align-items:center;padding:13px 19px;border-bottom:1px solid #e4ece9}
+h2{font-size:16px;font-weight:650;letter-spacing:-.25px}
+.label b{color:#11685d}
+.plot{display:grid;place-items:center;padding:20px;background:radial-gradient(#e0e8e4 .85px,transparent 1px) 0 0/12px 12px,#fcfdfc}
+img{display:block;width:100%;max-height:232px;object-fit:contain}
+section{margin-top:20px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:8px 19px}
+th{font-weight:500}
+thead th{color:#48635c;background:#f3f7f5;padding-block:11px}
+thead th:first-child{width:60%}
+tbody tr{border-top:1px solid #e6efeb}
+.ok,.fail{font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:3px 9px;display:inline-block;letter-spacing:0;border-radius:5px}
+.ok{background:#dcf5e9;color:#09684f}
+.fail{background:#ffebdd;color:#a13f0c}
+.tools{flex-wrap:wrap;padding:16px 0}
+ol{list-style:none;display:flex;gap:9px;flex-wrap:wrap;padding:0}
+li+li:before{content:"→";margin-right:9px;color:#698c81}
+summary{cursor:pointer;padding:12px 18px;border:1px solid #d5e1dc;border-radius:10px;background:white;font-weight:540}
+summary::after{content:"+"}details[open] summary::after{content:"−"}
+pre{overflow:auto;max-height:440px;padding:20px;background:#112b28;color:#c7f8e7;border-radius:10px}
+footer{font-size:13px;color:#587269;margin:15px 0 32px}
+@media(max-width:670px){
+ .pair{grid-template-columns:1fr;gap:12px}header{align-items:start;flex-direction:column;gap:6px}
+ .row{padding-top:19px}.stats{gap:18px}.stats b{font-size:15px}
+ th,td{padding:8px;font-size:12px}.plot{padding:14px}img{max-height:180px}
+ .tools{gap:5px}.mono,ol{font-size:11px}h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">
+<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#115f52"/><path d="M24 9H12l-5 5v5l5 5h11m-9-8h10" fill="none" stroke="#f3faf5" stroke-width="2.5"/><g fill="#fbc594"><circle cx="24" cy="9" r="2.5"/><circle cx="24" cy="16" r="2.5"/><circle cx="24" cy="24" r="2.5"/></g></svg>
+CopperLoop</div><div class="mono">$planner &nbsp; / &nbsp; KiCad $kicad</div></header>
+<main>
+<div class="row"><div><h1>Ground pour review $status</h1>
+<p>Add a GND zone and verify the refilled board.</p></div>
+<div class="stats"><div>Layer<b>$layer</b></div><div>Edge inset<b>$inset mm</b></div><div>Clearance<b>$clearance mm</b></div></div></div>
+<div class="pair">
+<article><div class="label"><h2>Before</h2><span class="mono"><b>$initial%</b> zone fill</span></div>
+<div class="plot"><img src="$original" alt="Input PCB plotted by KiCad"></div></article>
+<article><div class="label"><h2>After</h2><span class="mono"><b>$final%</b> zone fill</span></div>
+<div class="plot"><img src="$candidate" alt="Candidate PCB plotted after zone refill"></div></article>
+</div>
+<section aria-label="Board checks"><table>
+<thead><tr><th>Acceptance check</th><th>Before</th><th>After</th></tr></thead>
+<tbody>$rows</tbody></table></section>
+<div class="tools"><ol>$steps</ol><span class="mono">$approval</span></div>
+<details><summary>Tool trace ($count calls)</summary><pre>$trace</pre></details>
+<footer>Candidate DRC · $errors errors · $warnings warnings · $unconnected unconnected. Coverage is measured inside the requested rectangle. The threshold belongs to this task.</footer>
+</main>
+</body></html>

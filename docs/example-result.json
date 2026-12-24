@@ -1,0 +1,36 @@
+{
+  "kicad": "10.0.8",
+  "planner": "scripted",
+  "goal": {
+    "layer": "F.Cu",
+    "net": "GND",
+    "inset_mm": 1.0,
+    "clearance_mm": 0.3
+  },
+  "before": {
+    "passed": false,
+    "checks": {
+      "one_target_zone": false,
+      "boundary_and_clearance": false,
+      "filled_at_least_80_percent": false,
+      "drc_clean": true
+    },
+    "coverage_pct": 0.0,
+    "errors": 0,
+    "warnings": 0,
+    "unconnected": 0
+  },
+  "after": {
+    "passed": true,
+    "checks": {
+      "one_target_zone": true,
+      "boundary_and_clearance": true,
+      "filled_at_least_80_percent": true,
+      "drc_clean": true
+    },
+    "coverage_pct": 81.67,
+    "errors": 0,
+    "warnings": 0,
+    "unconnected": 0
+  }
+}
