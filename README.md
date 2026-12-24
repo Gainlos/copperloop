@@ -3,7 +3,7 @@
 **A PCB agent that can change its plan after KiCad grades its work.** DeepSeek calls
 tools over MCP, KiCad refills a fresh board copy, and an independent Python verifier
 returns the measurements to the same agent. [中文说明](docs/zh.md) ·
-[Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json) · [v0.3 benchmark](docs/benchmark/README.md)
+[Real KiCad projects](docs/real/README.md) · [Tool trace](docs/example-trace.json) · [Measured result](docs/example-result.json) · [v0.3 benchmark](docs/benchmark/README.md)
 
 On the example PCB, both sides pass the design rule check (DRC). Only the back meets
 a 90% ground-fill target. In a live run, DeepSeek tried the front, received **81.67%**
@@ -29,7 +29,30 @@ The **offline replay** uses a scripted Pydantic AI FunctionModel and pre-approve
 the bundled board. The MCP worker, edits, KiCad, geometry checks and plots run locally.
 Open the printed `report.html` link to compare every attempt and expand the tool trace.
 
-### v0.3 · Run the benchmark
+### v0.3.1 · Edit copper on real boards
+
+The [real-board suite](docs/real/README.md) has **13 tasks on three pinned GitHub
+projects**. Change an inner plane, cut a window on both layers or repair a ground
+connection with a local pour. The verifier measures actual fill, via gaps, edits
+outside the requested region and connectivity.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop bench verify --suite real
+uv run copperloop bench run --suite real --strategy smallest
+```
+
+Only the first command downloads project files. The other two run offline.
+Open the report for **rz-10** and **rz-11** to see the repair and the cutout that
+breaks connectivity. For a live run, use `--strategy feedback` with a configured
+DeepSeek key. API charges may apply.
+
+In one run per case, DeepSeek Flash solved **8/12** on its first attempt and
+**12/12** with retries. The smallest-clearance rule solved **10/12** immediately,
+then recovered on both via-gap tasks. The negative control is tracked separately.
+[Inspect the measurements, upstream credits and limits](docs/real/README.md).
+
+### v0.3 · Synthetic benchmark
 
 The [ground-pour dataset](src/copperloop/benchmark/cases.json) has **18 tasks on
 7 synthetic layouts**. It includes 15 feasible tasks and 3 negative controls.
@@ -148,6 +171,7 @@ uv build --wheel
 
 Tests use local chat protocol stubs and require no API key. The twelve
 [KiCad integration cases](tests/test_end_to_end.py) run when KiCad 10 is on PATH.
+The [repair integration test](tests/test_real.py) also requires `bench fetch`.
 
 Source available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE).
 See the [upstream license project](https://github.com/the-shop/mitnc) for the template.

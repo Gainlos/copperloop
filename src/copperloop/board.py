@@ -219,7 +219,7 @@ def refill(board: Path) -> dict:
     return json.loads(drc.read_text(encoding="utf-8"))
 
 
-def plot(board: Path, layer: str):
+def plot(board: Path, layer: str, *, full_page: bool = False, suffix: str = ".svg"):
     kicad(
         "pcb",
         "export",
@@ -227,11 +227,11 @@ def plot(board: Path, layer: str):
         "--mode-single",
         "--exclude-drawing-sheet",
         "--page-size-mode",
-        "2",
+        "1" if full_page else "2",
         "--layers",
         f"{layer},Edge.Cuts",
         "-o",
-        board.with_suffix(".svg").name,
+        board.with_suffix(suffix).name,
         board.name,
         cwd=board.parent,
     )

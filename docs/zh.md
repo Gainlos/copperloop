@@ -4,7 +4,7 @@
 DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实际覆盖率只有 **81.67%**。
 评分器把这项失败和测量值返回给模型。模型随后选择背面，在一份新副本上达到 **96.48%**。
 
-[English](../README.md) · [v0.3 评测集](#v03-评测集) · [完整工具调用记录](example-trace.json) · [逐轮评分与用量](example-result.json)
+[English](../README.md) · [真实工程评测](real/README.md) · [v0.3 评测集](#v03-评测集) · [完整工具调用记录](example-trace.json) · [逐轮评分与用量](example-result.json)
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
@@ -24,11 +24,58 @@ uv run copperloop demo --layer auto --min-coverage 90
 只对内置样板自动审批。MCP 通信、文件修改、KiCad 回填、DRC、几何评分及绘图均实际执行。
 打开终端中的 `report.html` 链接，可逐轮核对板图和评分，展开工具调用记录。
 
+## v0.3.1 真实工程评测
+
+[real-zones-v1](../src/copperloop/real/cases.json) 在三套开源工程上设计了 13 道题。
+其中 6 道修改已有铜区，6 道新增局部布铜或修复连接，另有 1 道专门测试评分器能否识别断线。
+板图来自上游，任务、区域、阈值和故障由 CopperLoop 设定。
+
+| 上游工程 | 任务 |
+| --- | --- |
+| [STM32F4 参考板](https://github.com/pms67/STM32F4-Reference-PCB) | 调整内层电源和地平面，局部挖空，在指定窗口补铜恢复连接 |
+| [MIDI4MiSTer](https://github.com/KabukiFlux/MIDI4MiSTer) | 修改横跨正反面的同一个 `/GND` 铜区，分别验收每一层，检查输入信号过孔间距 |
+| [Caldera 键盘](https://github.com/christianselig/caldera-keyboard) | 在 10 × 12 mm 窗口内铺地铜，连接指定过孔，并在限定题目中避让复位信号 |
+
+```sh
+uv run copperloop bench list --suite real
+uv run copperloop bench fetch
+uv run copperloop bench verify --suite real
+uv run copperloop bench run --suite real --strategy smallest
+```
+
+只有 `fetch` 下载项目文件。程序按[固定提交和 SHA-256](../src/copperloop/real/sources.json)核对内容，缓存到 `runs/upstream/`。
+其余命令可以离线运行。`verify` 对 13 份未修改输入和 30 个允许方案逐个验收。每次尝试都从独立副本开始。
+STM32 按独立板默认设置检查，MIDI 和 Caldera 会带上对应的工程配置。警告单独统计，结果不能替代投产前的原工程复核。
+
+**建议先看两组对照。** 打开终端输出的 `index.html`，点击题号可查看每轮板图、评分、实测值和工具调用。
+
+- `rz-11` 在 STM32 内层地平面挖空 8 × 5 mm 窗口。窗口已经清空，但产生 1 个未连接项，边缘容差外还有 0.002239 mm² 的铜变化，得 0 分。`rz-10` 从这一故障副本出发，补铜后覆盖率达 99.72%，未连接项归零。
+- `rz-13` 在键盘上要求覆盖率至少 45%，铜面离 RST 过孔外缘至少 0.30 mm。最小间距规则先得到 53.84% 的覆盖率，但实测间距仅 0.2005 mm，得 0 分。第二轮覆盖率降到 48.26%，间距增至 0.4005 mm，满足两项约束。
+
+以下命令通过 dsh 读取 DeepSeek 密钥，会产生真实模型调用。去掉 `--case` 即可跑全部 13 题。
+
+```sh
+uv run copperloop bench run --suite real --strategy feedback --dsh --case rz-13
+```
+
+| 策略 | 首轮通过 | 最终通过 | 有解题改板次数 | 正确拒绝反例 |
+| --- | ---: | ---: | ---: | ---: |
+| [固定顺序](real/fixed.json) | 2/12 | 12/12 | 26 | 1/1 |
+| [最小间距优先](real/smallest.json) | 10/12 | 12/12 | 14 | 1/1 |
+| [DeepSeek Flash 反馈重试](real/feedback.json) | 8/12 | 12/12 | 16 | 1/1 |
+
+以上结果来自 KiCad 10.0.8，每种策略每题仅执行一次。DeepSeek 分两批执行了互不重叠的 11 题和 2 题，
+共 63 次请求，含反例在内输入 91,700 个 Token、输出 14,237 个 Token。
+每题有 1 到 3 个允许方案，重试次数足够遍历。最终通过率相同，最小间距优先平均尝试次数最少。
+这套数据可用于回归测试，样本规模和搜索空间尚不足以判断通用 PCB 设计能力。
+
+[评分与上游许可](real/README.md) · [全部方案实测数据](real/verification.json)
+
 ## v0.3 评测集
 
 [ground-pour-v1](../src/copperloop/benchmark/cases.json) 从同一电路生成 7 种布局，共 18 题。
 其中 15 题有解，3 题在允许的参数组合内无解。前者按完成率和得分统计，后者单独检查是否试完所有方案。
-所有评测只会修改内置样板的独立副本。
+该合成评测集只修改内置样板的独立副本。
 
 ```sh
 uv run copperloop bench list
@@ -137,6 +184,6 @@ uv run copperloop run --dsh --approve-sample --layer F.Cu --min-coverage 90 \
 （Edge.Cuts 上的 gr_rect）、有 GND 焊盘且尚无铜区的输入，只能新增一个矩形 GND 铜区。
 实验不加载项目自定义设计规则或原理图，生产前仍需在原工程内复核。
 
-运行 `uv run pytest -q -rs` 无需模型密钥。未安装 KiCad 10 时会跳过 12 个真实改板用例。
+运行 `uv run pytest -q -rs` 无需模型密钥。其中 12 个合成板集成用例需要 KiCad 10，另有一个真实板修复测试还需先运行 `bench fetch`。
 
 公开源码采用 [MIT + NO CLAUDE（MITNC-1.0）](../LICENSE)，具体使用条件见许可文本。

@@ -23,6 +23,7 @@ from pydantic_ai.tool_manager import ToolManager
 
 from .board import Pour
 from .experiment import Task, record_attempt
+from .real.edit import Edit
 
 INSTRUCTIONS = """You are the PCB planner. Use one tool at a time. Inspect the PCB first.
 The task constraints returned by inspect_pcb are authoritative. Select an allowed plan
@@ -41,7 +42,7 @@ def density_choice(remaining: list[Pour], inspection: dict, preferred: str | Non
     return min(remaining, key=lambda p: (p.clearance_mm, p.layer != preferred, areas[p.layer]))
 
 
-def replay(task: Task, *, density: bool = False) -> FunctionModel:
+def replay(task: Task, *, density: bool = False, smallest: bool = False) -> FunctionModel:
     """Deterministic offline fixture. Live runs never use this plan selection."""
 
     def next_turn(messages, info):
@@ -55,12 +56,13 @@ def replay(task: Task, *, density: bool = False) -> FunctionModel:
             if not task.budget(attempts):
                 return ModelResponse(parts=[TextPart("Replay complete.")])
             remaining = task.remaining(attempts)
-            plan = (
-                density_choice(remaining, returns[0].content, task.rubric.preferred_layer)
-                if density
-                else remaining[0]
-            )
-            call = ToolCallPart("preview_zone", plan.model_dump())
+            if density:
+                plan = density_choice(remaining, returns[0].content, task.rubric.preferred_layer)
+            elif smallest:
+                plan = min(remaining, key=lambda p: p.clearance_mm)
+            else:
+                plan = remaining[0]
+            call = ToolCallPart("preview_zone", plan.model_dump(mode="json"))
         return ModelResponse(parts=[call])
 
     return FunctionModel(next_turn, model_name="scripted-demo")
@@ -83,6 +85,8 @@ def save_trace(run, messages):
 async def execute(
     run: Path, prompt: str, task: Task, model, approve: Callable[[Pour], bool]
 ) -> dict | None:
+    kind = type(task.plans[0])
+    real = kind is Edit
     attempts = []
     proposal = run / "proposal.json"
     review_seconds = 0.0
@@ -92,7 +96,7 @@ async def execute(
         if name == "preview_zone":
             proposal.unlink(missing_ok=True)
             try:
-                task.validate_preview(Pour.model_validate(args), attempts)
+                task.validate_preview(kind.model_validate(args), attempts)
             except ValueError as exc:
                 raise ModelRetry(str(exc)) from exc
         result = await call_tool(name, args)
@@ -100,7 +104,7 @@ async def execute(
             return {**result, "task": task.model_dump()}
         if name != "apply_zone":
             return result
-        plan = Pour.model_validate(result["plan"])
+        plan = kind.model_validate(result["plan"])
         task.validate_preview(plan, attempts)
         if result["attempt"] != len(attempts) + 1:
             raise RuntimeError("Unexpected attempt number")
@@ -108,8 +112,9 @@ async def execute(
         record = await asyncio.to_thread(record_attempt, run, task, attempts, plan)
         attempts.append(record)
         grade = record["grade"]
+        metric = "window cleared" if real and plan.action == "cutout" else "fill"
         print(
-            f"Attempt {len(attempts)} · {plan.layer} · {grade['coverage_pct']:.2f}% fill "
+            f"Attempt {len(attempts)} · {plan.layer} · {grade['coverage_pct']:.2f}% {metric} "
             f"(target {task.min_coverage:g}%) · " + (", ".join(record["failed_checks"]) or "PASS"),
             flush=True,
         )
@@ -117,7 +122,7 @@ async def execute(
 
     worker = StdioTransport(
         sys.executable,
-        ["-m", "copperloop.server", str(run.resolve())],
+        ["-m", "copperloop.server", str(run.resolve()), *(["--real"] if real else [])],
         keep_alive=False,
     )
     server = MCPToolset(worker, init_timeout=20, read_timeout=30, process_tool_call=process)
@@ -125,7 +130,14 @@ async def execute(
     agent = Agent(
         model,
         toolsets=[tools.approval_required(lambda ctx, tool, args: tool.name == "apply_zone")],
-        instructions=INSTRUCTIONS,
+        instructions=INSTRUCTIONS
+        + (
+            " This is a real PCB. Use exactly one of the allowed edits. Clearance changes preserve "
+            "zone boundaries. A cutout requires an empty window on every layer of the named zone. "
+            "For a local pour choose the clearance to fill the requested rectangle and connect its via."
+            if real
+            else ""
+        ),
         output_type=[str, DeferredToolRequests],
         model_settings={"timeout": 60, "max_tokens": 1600, "parallel_tool_calls": False},
         retries=2,
@@ -141,7 +153,7 @@ async def execute(
                     raise ValueError("Expected exactly one pending apply_zone call")
                 if not proposal.is_file():
                     raise ValueError("Cannot approve an edit without a fresh preview")
-                preview = Pour.model_validate_json(proposal.read_bytes())
+                preview = kind.model_validate_json(proposal.read_bytes())
                 task.validate_preview(preview, attempts)
                 review_start = monotonic()
                 if not approve(preview):

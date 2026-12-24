@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .board import Pour, grade, read_board, refill, target_rect
+from .real.edit import Edit
 from .scoring import Rubric
 
 
@@ -29,16 +30,16 @@ class Task(BaseModel):
             raise ValueError("Preferred layer must be allowed")
         return self
 
-    def remaining(self, attempts: list[dict]) -> list[Pour]:
+    def remaining(self, attempts: list[dict]) -> list[Pour | Edit]:
         tried = [attempt["plan"] for attempt in attempts]
-        return [plan for plan in self.plans if plan.model_dump() not in tried]
+        return [plan for plan in self.plans if plan.model_dump(mode="json") not in tried]
 
     def budget(self, attempts: list[dict]) -> int:
         if attempts and attempts[-1]["grade"]["passed"]:
             return 0
         return min(self.max_attempts - len(attempts), len(self.remaining(attempts)))
 
-    def validate_preview(self, plan: Pour, attempts: list[dict]):
+    def validate_preview(self, plan: Pour | Edit, attempts: list[dict]):
         if plan not in self.plans:
             raise ValueError(
                 "Preview conflicts with task constraints. Use only the permitted plans."
@@ -63,13 +64,18 @@ def measure(board: Path, source: Path, plan: Pour, task: Task) -> dict:
     return {**result, **task.rubric.points(result, plan, task.min_coverage)}
 
 
-def record_attempt(run: Path, task: Task, previous: list[dict], plan: Pour) -> dict:
+def record_attempt(run: Path, task: Task, previous: list[dict], plan: Pour | Edit) -> dict:
     number = len(previous) + 1
     folder = run / "attempts" / f"{number:02d}"
-    score = measure(folder / "after.kicad_pcb", run / "before.kicad_pcb", plan, task)
+    if isinstance(plan, Edit):
+        from .real.grading import measure_edit
+
+        score = measure_edit(folder / "after.kicad_pcb", run / "before.kicad_pcb", plan, task)
+    else:
+        score = measure(folder / "after.kicad_pcb", run / "before.kicad_pcb", plan, task)
     record = {
         "attempt": number,
-        "plan": plan.model_dump(),
+        "plan": plan.model_dump(mode="json"),
         "grade": score,
         "failed_checks": [k for k, ok in score["checks"].items() if not ok],
         "required_coverage_pct": task.min_coverage,

@@ -1,0 +1,1263 @@
+{
+  "dataset": "real-zones-v1",
+  "kicad": "10.0.8",
+  "plan_count": 30,
+  "cases": [
+    {
+      "id": "rz-01",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 80.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "In1.Cu",
+            "net": "GND",
+            "clearance_mm": 0.75,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 79.9,
+            "per_layer_pct": {
+              "In1.Cu": 79.9
+            },
+            "outside_mm2": 0.0,
+            "score": 49.94,
+            "points": {
+              "progress": 49.94,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "In1.Cu",
+            "net": "GND",
+            "clearance_mm": 0.6,
+            "region": null
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 80.97,
+            "per_layer_pct": {
+              "In1.Cu": 80.97
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-02",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 80.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "In2.Cu",
+            "net": "+3V3",
+            "clearance_mm": 0.6,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 77.94,
+            "per_layer_pct": {
+              "In2.Cu": 77.94
+            },
+            "outside_mm2": 0.0,
+            "score": 48.71,
+            "points": {
+              "progress": 48.71,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "In2.Cu",
+            "net": "+3V3",
+            "clearance_mm": 0.35,
+            "region": null
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 81.5,
+            "per_layer_pct": {
+              "In2.Cu": 81.5
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-03",
+      "project": "midi",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 64.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.75,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 52.65,
+            "per_layer_pct": {
+              "F.Cu": 52.65,
+              "B.Cu": 75.35
+            },
+            "outside_mm2": 0.0,
+            "score": 41.13,
+            "points": {
+              "progress": 41.13,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.35,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 62.13,
+            "per_layer_pct": {
+              "F.Cu": 62.13,
+              "B.Cu": 82.47
+            },
+            "outside_mm2": 0.0,
+            "score": 48.54,
+            "points": {
+              "progress": 48.54,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.25,
+            "region": null
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 66.9,
+            "per_layer_pct": {
+              "F.Cu": 66.9,
+              "B.Cu": 84.28
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-04",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 100.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "cutout",
+            "layer": "In2.Cu",
+            "net": "+3V3",
+            "clearance_mm": 0.508,
+            "region": [
+              63.0,
+              70.0,
+              69.0,
+              78.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 100.0,
+            "per_layer_pct": {
+              "In2.Cu": 100.0
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 57,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-05",
+      "project": "midi",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 100.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "cutout",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.5,
+            "region": [
+              177.0,
+              76.0,
+              182.0,
+              82.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 100.0,
+            "per_layer_pct": {
+              "F.Cu": 100.0,
+              "B.Cu": 100.0
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-06",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 65.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.6,
+            "region": [
+              33.0,
+              51.0,
+              49.0,
+              60.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 48.14,
+            "per_layer_pct": {
+              "F.Cu": 48.14
+            },
+            "outside_mm2": 0.0,
+            "score": 37.03,
+            "points": {
+              "progress": 37.03,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.35,
+            "region": [
+              33.0,
+              51.0,
+              49.0,
+              60.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 60.72,
+            "per_layer_pct": {
+              "F.Cu": 60.72
+            },
+            "outside_mm2": 0.0,
+            "score": 46.71,
+            "points": {
+              "progress": 46.71,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.2,
+            "region": [
+              33.0,
+              51.0,
+              49.0,
+              60.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 69.08,
+            "per_layer_pct": {
+              "F.Cu": 69.08
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-07",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 98.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.75,
+            "region": [
+              40.0,
+              61.0,
+              53.0,
+              72.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 96.89,
+            "per_layer_pct": {
+              "B.Cu": 96.89
+            },
+            "outside_mm2": 0.0,
+            "score": 49.43,
+            "points": {
+              "progress": 49.43,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.45,
+            "region": [
+              40.0,
+              61.0,
+              53.0,
+              72.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 98.39,
+            "per_layer_pct": {
+              "B.Cu": 98.39
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.2,
+            "region": [
+              40.0,
+              61.0,
+              53.0,
+              72.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 99.19,
+            "per_layer_pct": {
+              "B.Cu": 99.19
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-08",
+      "project": "caldera",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 50.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.65,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 42.32,
+            "per_layer_pct": {
+              "F.Cu": 42.32
+            },
+            "outside_mm2": 0.0,
+            "score": 42.32,
+            "points": {
+              "progress": 42.32,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.4,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 48.26,
+            "per_layer_pct": {
+              "F.Cu": 48.26
+            },
+            "outside_mm2": 0.0,
+            "score": 48.26,
+            "points": {
+              "progress": 48.26,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.2,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 53.84,
+            "per_layer_pct": {
+              "F.Cu": 53.84
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-09",
+      "project": "caldera",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 55.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.65,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 30.37,
+            "per_layer_pct": {
+              "B.Cu": 30.37
+            },
+            "outside_mm2": 0.0,
+            "score": 27.61,
+            "points": {
+              "progress": 27.61,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.4,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 43.12,
+            "per_layer_pct": {
+              "B.Cu": 43.12
+            },
+            "outside_mm2": 0.0,
+            "score": 39.2,
+            "points": {
+              "progress": 39.2,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "B.Cu",
+            "net": "GND",
+            "clearance_mm": 0.2,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 60.07,
+            "per_layer_pct": {
+              "B.Cu": 60.07
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-10",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 1,
+      "target_pct": 99.5,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "In1.Cu",
+            "net": "GND",
+            "clearance_mm": 0.75,
+            "region": [
+              65.0,
+              40.0,
+              73.0,
+              45.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 98.78,
+            "per_layer_pct": {
+              "In1.Cu": 98.78
+            },
+            "outside_mm2": 0.0,
+            "score": 49.64,
+            "points": {
+              "progress": 49.64,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "In1.Cu",
+            "net": "GND",
+            "clearance_mm": 0.508,
+            "region": [
+              65.0,
+              40.0,
+              73.0,
+              45.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 99.72,
+            "per_layer_pct": {
+              "In1.Cu": 99.72
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 54,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-11",
+      "project": "stm32",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 100.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "cutout",
+            "layer": "In1.Cu",
+            "net": "GND",
+            "clearance_mm": 0.508,
+            "region": [
+              65.0,
+              40.0,
+              73.0,
+              45.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": false,
+              "drc_clean": false,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 100.0,
+            "per_layer_pct": {
+              "In1.Cu": 100.0
+            },
+            "outside_mm2": 0.002239,
+            "score": 0,
+            "points": {
+              "progress": 0,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 55,
+            "unconnected": 1
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-12",
+      "project": "midi",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 60.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.75,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "via_gap": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 52.65,
+            "via_gap_mm": 0.7505,
+            "per_layer_pct": {
+              "F.Cu": 52.65,
+              "B.Cu": 75.35
+            },
+            "outside_mm2": 0.0,
+            "score": 43.88,
+            "points": {
+              "progress": 43.88,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.35,
+            "region": null
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "via_gap": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 62.13,
+            "via_gap_mm": 0.3505,
+            "per_layer_pct": {
+              "F.Cu": 62.13,
+              "B.Cu": 82.47
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "clearance",
+            "layer": "F.Cu",
+            "net": "/GND",
+            "clearance_mm": 0.25,
+            "region": null
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "via_gap": false,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 66.9,
+            "via_gap_mm": 0.2505,
+            "per_layer_pct": {
+              "F.Cu": 66.9,
+              "B.Cu": 84.28
+            },
+            "outside_mm2": 0.0,
+            "score": 0,
+            "points": {
+              "progress": 0,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 28,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    },
+    {
+      "id": "rz-13",
+      "project": "caldera",
+      "noop_score": 0,
+      "input_unconnected": 0,
+      "target_pct": 45.0,
+      "plans": [
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.65,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "via_gap": true,
+              "minimum_coverage": false
+            },
+            "coverage_pct": 42.32,
+            "via_gap_mm": 0.6505,
+            "per_layer_pct": {
+              "F.Cu": 42.32
+            },
+            "outside_mm2": 0.0,
+            "score": 47.02,
+            "points": {
+              "progress": 47.02,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.4,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": true,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "via_gap": true,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 48.26,
+            "via_gap_mm": 0.4005,
+            "per_layer_pct": {
+              "F.Cu": 48.26
+            },
+            "outside_mm2": 0.0,
+            "score": 100,
+            "points": {
+              "progress": 50,
+              "threshold": 50
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        },
+        {
+          "plan": {
+            "action": "local",
+            "layer": "F.Cu",
+            "net": "GND",
+            "clearance_mm": 0.2,
+            "region": [
+              192.0,
+              80.0,
+              202.0,
+              92.0
+            ]
+          },
+          "grade": {
+            "passed": false,
+            "checks": {
+              "board_preserved": true,
+              "zones_preserved": true,
+              "requested_edit": true,
+              "locality": true,
+              "drc_clean": true,
+              "anchor_connected": true,
+              "via_gap": false,
+              "minimum_coverage": true
+            },
+            "coverage_pct": 53.84,
+            "via_gap_mm": 0.2005,
+            "per_layer_pct": {
+              "F.Cu": 53.84
+            },
+            "outside_mm2": 0.0,
+            "score": 0,
+            "points": {
+              "progress": 0,
+              "threshold": 0
+            },
+            "errors": 0,
+            "warnings": 33,
+            "unconnected": 0
+          }
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

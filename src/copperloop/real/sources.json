@@ -1,0 +1,31 @@
+{
+  "stm32": {
+    "repo": "pms67/STM32F4-Reference-PCB",
+    "commit": "e0d1d8de53d43a6b82d834afdee54867cc44e89b",
+    "license": "MIT",
+    "files": {
+      "STM32F4_REV2.kicad_pcb": "2ea95580a42cf9b917a8d2fee8f18bfa3f69e32837296c0ce9fe6c3b1a72a197",
+      "LICENSE": "e05ba71750ca1f266d1c7e69e9e089c6743c515c93469e45772329de6d8befd0"
+    }
+  },
+  "midi": {
+    "repo": "KabukiFlux/MIDI4MiSTer",
+    "commit": "ec68313e4b5a2be382f41cdfd56340fd08b3e9e6",
+    "license": "MIT",
+    "files": {
+      "kicad/MIDI_4_MiSTer.kicad_pcb": "279a9e437719641dd8e98f224b432d716d9d2ed66ce6165d07f32f2cc34ef07b",
+      "kicad/MIDI_4_MiSTer.kicad_pro": "23b3da5d8dfcfdf2152ab461938ea633ed18a887febb9f7bab858748ad0428f7",
+      "LICENSE": "479cae27957e7e18b7d00443725c65750442a8600893667310c3f77dbfb7a981"
+    }
+  },
+  "caldera": {
+    "repo": "christianselig/caldera-keyboard",
+    "commit": "2676d8d55ad5af841f4b7cc96bdcaa75f8723952",
+    "license": "MIT",
+    "files": {
+      "ergogen/output/pcbs/left_finished.kicad_pcb": "3ce2cc9a48824cf4906ee9bec9a85262534fc241f22aaee30ea111f26d283b9a",
+      "ergogen/output/pcbs/left.kicad_pro": "4157213923ffa50e821db6e33185d2ddf2ca1e739cc4ccc0ca42ccfc64d303f4",
+      "LICENSE": "2d53331a31e158a75d1111150e944d39d21a478dbde9600ef351afb63eceb10b"
+    }
+  }
+}

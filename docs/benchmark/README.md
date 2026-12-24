@@ -5,7 +5,7 @@ a feasible answer. Three are negative controls. All boards are synthetic variati
 of the same two-connector circuit. This is a small regression suite for tool use
 and verification. It does not estimate performance across production PCB projects.
 
-[中文说明](../zh.md#v03-评测集) · [Case definitions](../../src/copperloop/benchmark/cases.json) ·
+[Real board suite](../real/README.md) · [中文说明](../zh.md#v03-评测集) · [Case definitions](../../src/copperloop/benchmark/cases.json) ·
 [Measured reference](verification.json) · [Scoring code](../../src/copperloop/scoring.py)
 
 ## Reproduce

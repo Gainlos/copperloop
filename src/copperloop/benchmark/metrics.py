@@ -2,11 +2,13 @@
 
 from statistics import fmean
 
-from ..board import Pour
+from ..real.dataset import RealCase
 from .dataset import Case
 
 
-def result_row(case: Case, budget: int, outcome: dict | None, *, error: str | None = None) -> dict:
+def result_row(
+    case: Case | RealCase, budget: int, outcome: dict | None, *, error: str | None = None
+) -> dict:
     attempts = outcome["attempts"] if outcome else []
     last = attempts[-1]["grade"] if attempts else None
     if error:
@@ -14,10 +16,19 @@ def result_row(case: Case, budget: int, outcome: dict | None, *, error: str | No
     elif not last:
         raise ValueError("No grade or execution error supplied")
     elif case.control:
-        tried = {Pour.model_validate(a["plan"]) for a in attempts}
-        exhausted = tried == set(case.task().plans) and all(
-            a["failed_checks"] == ["minimum_coverage"] for a in attempts
-        )
+        plans = case.task().plans
+        tried = {type(plans[0]).model_validate(a["plan"]) for a in attempts}
+        if isinstance(case, RealCase):
+            exhausted = tried == set(plans) and all(
+                set(a["failed_checks"]) == {"drc_clean", "locality"}
+                and a["grade"]["unconnected"] == 1
+                and a["grade"]["errors"] == 0
+                for a in attempts
+            )
+        else:
+            exhausted = tried == set(plans) and all(
+                a["failed_checks"] == ["minimum_coverage"] for a in attempts
+            )
         if any(a["grade"]["passed"] for a in attempts):
             status = "unexpected_pass"
         else:
@@ -26,6 +37,7 @@ def result_row(case: Case, budget: int, outcome: dict | None, *, error: str | No
         status = "passed" if last["passed"] else "failed"
     return {
         "id": case.id,
+        **({"operation": case.action} if isinstance(case, RealCase) else {}),
         "layout": case.layout,
         "category": case.category,
         "target_pct": case.target,
@@ -36,6 +48,7 @@ def result_row(case: Case, budget: int, outcome: dict | None, *, error: str | No
         "first_pass": attempts[0]["grade"]["passed"] if attempts else None,
         "attempts": [
             {
+                **({"failed_checks": a["failed_checks"]} if isinstance(case, RealCase) else {}),
                 "layer": a["plan"]["layer"],
                 "clearance_mm": a["plan"]["clearance_mm"],
                 "coverage_pct": a["grade"]["coverage_pct"],

@@ -19,10 +19,14 @@ def row_html(row):
     name = escape(row["id"])
     link = name if row["error"] else f'<a href="{name}/report.html">{name} ↗</a>'
     attempts = row["attempts"]
-    steps = " <span class='arrow'>→</span> ".join(
-        f'<span class="step">{escape(a["layer"])} · {a["clearance_mm"]:g} mm <b>{a["coverage_pct"]:.2f}%</b></span>'
-        for a in attempts
-    )
+
+    def step(item):
+        reasons = {"via_gap": "via gap", "drc_clean": "DRC", "locality": "scope"}
+        note = " + ".join(reasons[k] for k in item.get("failed_checks", []) if k in reasons)
+        warning = f" <em>{note}</em>" if note else ""
+        return f'<span class="step">{escape(item["layer"])} · {item["clearance_mm"]:g} mm <b>{item["coverage_pct"]:.2f}%</b>{warning}</span>'
+
+    steps = " <span class='arrow'>→</span> ".join(step(a) for a in attempts)
     if row["error"]:
         steps = escape(row["error"])
     score = "—" if row["category"] == "control" else f"{row['score']:.2f}"
@@ -39,6 +43,10 @@ def render(root: Path, summary: dict):
         ("fixed", "Fixed configuration"),
         ("choice", "Two options"),
         ("search", "Budgeted search"),
+        ("clearance", "Existing plane · clearance"),
+        ("cutout", "Existing plane · window cleared"),
+        ("local", "Local pour · window fill"),
+        ("repair", "Local repair · restore connectivity"),
         ("control", "Negative controls"),
     ):
         group = [row for row in rows if row["category"] == category]
@@ -55,6 +63,9 @@ def render(root: Path, summary: dict):
         return f"{numerator} / {denominator}" if denominator else "—"
 
     page = template.substitute(
+        heading="Zone editing benchmark"
+        if summary["dataset"] == "real-zones-v1"
+        else "Ground pour benchmark",
         solved=ratio(metrics["passed"], metrics["tasks"]),
         first=ratio(metrics["first_passed"], metrics["tasks"]),
         recovery=ratio(metrics["recovered"], metrics["recovery_opportunities"]),

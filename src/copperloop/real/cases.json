@@ -1,0 +1,18 @@
+{
+  "version": "real-zones-v1",
+  "cases": [
+    {"id":"rz-01","layout":"stm32","action":"clearance","net":"GND","layer":"In1.Cu","clearances":[0.75,0.6],"target":80,"solutions":[2]},
+    {"id":"rz-02","layout":"stm32","action":"clearance","net":"+3V3","layer":"In2.Cu","clearances":[0.6,0.35],"target":80,"solutions":[2]},
+    {"id":"rz-03","layout":"midi","action":"clearance","net":"/GND","layer":"F.Cu","clearances":[0.75,0.35,0.25],"target":64,"solutions":[3]},
+    {"id":"rz-04","layout":"stm32","action":"cutout","net":"+3V3","layer":"In2.Cu","region":[63,70,69,78],"clearances":[0.508],"target":100,"solutions":[1]},
+    {"id":"rz-05","layout":"midi","action":"cutout","net":"/GND","layer":"F.Cu","region":[177,76,182,82],"clearances":[0.5],"target":100,"solutions":[1]},
+    {"id":"rz-06","layout":"stm32","action":"local","net":"GND","layer":"F.Cu","region":[33,51,49,60],"anchor":[35.875,54.25],"clearances":[0.6,0.35,0.2],"target":65,"solutions":[3]},
+    {"id":"rz-07","layout":"stm32","action":"local","net":"GND","layer":"B.Cu","region":[40,61,53,72],"anchor":[41,63.525],"clearances":[0.75,0.45,0.2],"target":98,"solutions":[2,3]},
+    {"id":"rz-08","layout":"caldera","action":"local","net":"GND","layer":"F.Cu","region":[192,80,202,92],"anchor":[199,87],"clearances":[0.65,0.4,0.2],"target":50,"solutions":[3]},
+    {"id":"rz-09","layout":"caldera","action":"local","net":"GND","layer":"B.Cu","region":[192,80,202,92],"anchor":[199,87],"clearances":[0.65,0.4,0.2],"target":55,"solutions":[3]},
+    {"id":"rz-10","layout":"stm32","action":"local","net":"GND","layer":"In1.Cu","region":[65,40,73,45],"anchor":[70.125,41.45],"clearances":[0.75,0.508],"target":99.5,"repair":true,"solutions":[2]},
+    {"id":"rz-11","layout":"stm32","action":"cutout","net":"GND","layer":"In1.Cu","region":[65,40,73,45],"clearances":[0.508],"target":100,"solutions":[]},
+    {"id":"rz-12","layout":"midi","action":"clearance","net":"/GND","layer":"F.Cu","clearances":[0.75,0.35,0.25],"target":60,"guard":{"net":"/MiSTer_USR_MIDI_IN","at":[148.84915,82.26085],"gap_mm":0.3},"solutions":[2]},
+    {"id":"rz-13","layout":"caldera","action":"local","net":"GND","layer":"F.Cu","region":[192,80,202,92],"anchor":[199,87],"clearances":[0.65,0.4,0.2],"target":45,"guard":{"net":"RST","at":[199.2,88.325],"gap_mm":0.3},"solutions":[2]}
+  ]
+}

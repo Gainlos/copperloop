@@ -60,8 +60,16 @@ def arguments(argv):
             item.add_argument("--prompt", help="Natural-language task. Must agree with the flags.")
     bench = cmd.add_parser("bench", help="List, verify or evaluate the built-in test suite")
     actions = bench.add_subparsers(dest="action", required=True)
+    from .real.sources import DEFAULT_CACHE
+
+    fetch = actions.add_parser("fetch", help="Fetch and verify the pinned GitHub PCBs")
+    fetch.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     for action in ("list", "verify", "run"):
         item = actions.add_parser(action)
+        item.add_argument("--suite", choices=["synthetic", "real"], default="synthetic")
+        item.add_argument(
+            "--cache", type=Path, default=DEFAULT_CACHE, help="Pinned PCB files for --suite real"
+        )
         item.add_argument(
             "--case", dest="cases", action="append", default=[], help="Case ID (repeatable)"
         )
@@ -70,9 +78,9 @@ def arguments(argv):
         if action == "run":
             item.add_argument(
                 "--strategy",
-                choices=["fixed", "density", "single", "feedback"],
+                choices=["fixed", "smallest", "density", "single", "feedback"],
                 default="fixed",
-                help="Offline fixed order or track density, live single attempt or feedback",
+                help="Offline fixed order, smallest clearance or track density, live single attempt or feedback",
             )
             item.add_argument("--model", help=f"Live model, defaults to {DEFAULT_MODEL}")
             item.add_argument(

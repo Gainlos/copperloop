@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-<title>CopperLoop · GND pour review</title>
+<title>CopperLoop · $title</title>
 <style>
 *{box-sizing:border-box}
 :root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172d2a;background:#f6f9f8}
@@ -20,6 +20,7 @@ h1 span{vertical-align:middle;margin-left:4px}
 .row p{color:#546d66;margin-top:6px}
 .stats{justify-content:end;max-width:310px;gap:5px 15px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+.layer,.layer .cards{margin-top:14px}
 article,section{background:white;border:1px solid #d5e1dc;border-radius:13px;overflow:hidden}
 article{--ink:#587269}
 .pass{--ink:#0b7662;border-color:#96c9b9}
@@ -62,15 +63,15 @@ footer{font-size:13px;color:#587269;margin:15px 0 32px}
 <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#115f52"/><path d="M24 9H12l-5 5v5l5 5h11m-9-8h10" fill="none" stroke="#f3faf5" stroke-width="2.5"/><g fill="#fbc594"><circle cx="24" cy="9" r="2.5"/><circle cx="24" cy="24" r="2.5"/><circle cx="24" cy="16" r="2.5"/></g></svg>
 CopperLoop</div><div class="mono">$planner &nbsp; / &nbsp; KiCad $kicad</div></header>
 <main>
-<div class="row"><div><h1>Ground pour review $status</h1>
-<p>GND &nbsp;·&nbsp; $target% minimum fill &nbsp;·&nbsp; $inset mm edge inset &nbsp;·&nbsp; Preserve routing</p></div>
+<div class="row"><div><h1>$title $status</h1>
+<p>$objective</p></div>
 <div class="stats"><span>$turns model turns</span><span>$seconds s active</span>$tokens</div></div>
-<div class="cards">$cards</div>
+$cards
 <section aria-label="Board checks"><table>
 <thead><tr><th>Acceptance check</th><th>Input</th>$headings</tr></thead>
 <tbody>$rows</tbody></table></section>
 <div class="tools"><ol>$steps</ol><span class="mono">$approval</span></div>
 <details><summary>Tool trace ($count calls)</summary><pre>$trace</pre></details>
-<footer>Final DRC · $errors errors · $warnings warnings · $unconnected unconnected. Each trial starts from the input. Fill is measured inside the target rectangle.</footer>
+<footer>Final DRC · $errors errors · $warnings warnings · $unconnected unconnected. Each trial starts from the input. $explanation</footer>
 </main>
 </body></html>

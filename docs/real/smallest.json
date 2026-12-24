@@ -1,0 +1,433 @@
+{
+  "dataset": "real-zones-v1",
+  "kicad": "10.0.8",
+  "strategy": "smallest",
+  "planner": "scripted",
+  "selected": 13,
+  "metrics": {
+    "tasks": 12,
+    "passed": 12,
+    "success_pct": 100.0,
+    "first_passed": 10,
+    "first_pass_pct": 83.33,
+    "mean_score": 100.0,
+    "recovered": 2,
+    "recovery_opportunities": 2,
+    "recovery_pct": 100.0,
+    "controls": 1,
+    "exhausted": 1,
+    "unexpected_passes": 0,
+    "inconclusive": 0,
+    "errors": 0,
+    "usage_observations": 13,
+    "reported_usage": {
+      "requests": 56,
+      "tool_calls": 43,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 19.98
+    }
+  },
+  "cases": [
+    {
+      "id": "rz-01",
+      "operation": "clearance",
+      "layout": "stm32",
+      "category": "clearance",
+      "target_pct": 80.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "In1.Cu",
+          "clearance_mm": 0.6,
+          "coverage_pct": 80.97,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.36
+      }
+    },
+    {
+      "id": "rz-02",
+      "operation": "clearance",
+      "layout": "stm32",
+      "category": "clearance",
+      "target_pct": 80.0,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "In2.Cu",
+          "clearance_mm": 0.35,
+          "coverage_pct": 81.5,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.3
+      }
+    },
+    {
+      "id": "rz-03",
+      "operation": "clearance",
+      "layout": "midi",
+      "category": "clearance",
+      "target_pct": 64.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.25,
+          "coverage_pct": 66.9,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.63
+      }
+    },
+    {
+      "id": "rz-04",
+      "operation": "cutout",
+      "layout": "stm32",
+      "category": "cutout",
+      "target_pct": 100.0,
+      "budget": 1,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "In2.Cu",
+          "clearance_mm": 0.508,
+          "coverage_pct": 100.0,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.34
+      }
+    },
+    {
+      "id": "rz-05",
+      "operation": "cutout",
+      "layout": "midi",
+      "category": "cutout",
+      "target_pct": 100.0,
+      "budget": 1,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.5,
+          "coverage_pct": 100.0,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.59
+      }
+    },
+    {
+      "id": "rz-06",
+      "operation": "local",
+      "layout": "stm32",
+      "category": "local",
+      "target_pct": 65.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 69.08,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.34
+      }
+    },
+    {
+      "id": "rz-07",
+      "operation": "local",
+      "layout": "stm32",
+      "category": "local",
+      "target_pct": 98.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 99.19,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.23
+      }
+    },
+    {
+      "id": "rz-08",
+      "operation": "local",
+      "layout": "caldera",
+      "category": "local",
+      "target_pct": 50.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 53.84,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.25
+      }
+    },
+    {
+      "id": "rz-09",
+      "operation": "local",
+      "layout": "caldera",
+      "category": "local",
+      "target_pct": 55.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "B.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 60.07,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.25
+      }
+    },
+    {
+      "id": "rz-10",
+      "operation": "local",
+      "layout": "stm32",
+      "category": "repair",
+      "target_pct": 99.5,
+      "budget": 2,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": true,
+      "attempts": [
+        {
+          "failed_checks": [],
+          "layer": "In1.Cu",
+          "clearance_mm": 0.508,
+          "coverage_pct": 99.72,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.29
+      }
+    },
+    {
+      "id": "rz-11",
+      "operation": "cutout",
+      "layout": "stm32",
+      "category": "control",
+      "target_pct": 100.0,
+      "budget": 1,
+      "status": "exhausted",
+      "error": null,
+      "score": 0,
+      "first_pass": false,
+      "attempts": [
+        {
+          "failed_checks": [
+            "locality",
+            "drc_clean"
+          ],
+          "layer": "In1.Cu",
+          "clearance_mm": 0.508,
+          "coverage_pct": 100.0,
+          "score": 0,
+          "passed": false
+        }
+      ],
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.3
+      }
+    },
+    {
+      "id": "rz-12",
+      "operation": "clearance",
+      "layout": "midi",
+      "category": "clearance",
+      "target_pct": 60.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": false,
+      "attempts": [
+        {
+          "failed_checks": [
+            "via_gap"
+          ],
+          "layer": "F.Cu",
+          "clearance_mm": 0.25,
+          "coverage_pct": 66.9,
+          "score": 0,
+          "passed": false
+        },
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.35,
+          "coverage_pct": 62.13,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 2.92
+      }
+    },
+    {
+      "id": "rz-13",
+      "operation": "local",
+      "layout": "caldera",
+      "category": "local",
+      "target_pct": 45.0,
+      "budget": 3,
+      "status": "passed",
+      "error": null,
+      "score": 100,
+      "first_pass": false,
+      "attempts": [
+        {
+          "failed_checks": [
+            "via_gap"
+          ],
+          "layer": "F.Cu",
+          "clearance_mm": 0.2,
+          "coverage_pct": 53.84,
+          "score": 0,
+          "passed": false
+        },
+        {
+          "failed_checks": [],
+          "layer": "F.Cu",
+          "clearance_mm": 0.4,
+          "coverage_pct": 48.26,
+          "score": 100,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 2.18
+      }
+    }
+  ]
+}
