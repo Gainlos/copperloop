@@ -1,6 +1,6 @@
 [project]
 name = "copperloop"
-version = "0.5.4"
+version = "0.5.5"
 description = "KiCad agent benchmarks for copper pours, routing and component placement with independent verification."
 readme = "README.md"
 license = "LicenseRef-MITNC-1.0"
@@ -14,6 +14,7 @@ dependencies = [
     "sexpdata>=1.0.2,<2",
     "mcp>=1.12,<2",
     "shapely>=2.1,<3",
+    "numpy>=2,<3",
 ]
 
 [project.scripts]

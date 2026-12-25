@@ -12,6 +12,21 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.5 · Joint placement of up to ten components
+
+[Four new tasks](docs/joint/README.md) place 3, 5, 8 and 10 parts around a fixed
+buck converter. In P9, DeepSeek's first layout connected all seven nets. The
+fuse connection still measured **13.094 mm** against a 3.8 mm limit. On retry,
+the agent prioritized the ferrite bead and input capacitor and changed its search
+objective. The same router measured **2.063 mm**.
+
+Both the agent and an offline rule guided the solver to 4/4 passes. Fixed-order
+search passed 3/4. Each combination ran once on the same board. After
+`uv run copperloop bench fetch`, reproduce all five policies' measured results
+with `uv run copperloop place replay docs/joint/summary.json` without model access.
+
+[Tool trace](docs/joint/hybrid-tools.json) · [All measurements](docs/joint/summary.json)
+
 ## v0.5.4 · Agent-guided placement
 
 [DeepSeek now configures the solver](docs/cooperation/README.md). When the first

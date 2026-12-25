@@ -51,7 +51,7 @@ def test_goals_cannot_relax_host_limits():
 
 def test_solver_rebuilds_every_pose_from_public_data():
     rows, inputs = load_replay(DOCS / "summary.json")
-    assert set(rows) == set(TASKS)
+    assert set(rows) == {"P1", "P2", "P3", "P4", "P5"}
     for key, modes in rows.items():
         assert set(modes) == {"search", "adaptive", "hybrid", "agent"}
         for mode in ("adaptive", "hybrid"):

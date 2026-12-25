@@ -15,7 +15,7 @@ class NoPath(ValueError):
 
 class Policy(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
-    order: list[str] = Field(min_length=2, max_length=3)
+    order: list[str] = Field(min_length=2, max_length=4)
     step_mm: float = Field(default=0.2, ge=0.125, le=0.4)
     bend_cost: float = Field(default=0.25, ge=0, le=2)
     via_cost: float = Field(default=2, ge=0, le=10)

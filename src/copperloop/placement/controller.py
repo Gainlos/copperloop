@@ -1,4 +1,4 @@
-"""Direct-coordinate planners. No strategy receives source poses or reference lengths."""
+"""Coordinate and solver-based planners. No strategy receives source poses or reference lengths."""
 
 import json
 
@@ -6,7 +6,7 @@ from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolRetu
 from pydantic_ai.models.function import FunctionModel
 
 from ..competition.controller import run_planner
-from .dataset import LIMIT, Goal, Plan
+from .dataset import LIMIT, Goal, JointGoal, Plan
 from .search import plans, solve_goal
 
 COOPERATIVE = ("adaptive", "hybrid")
@@ -35,6 +35,62 @@ If a check fails use measurements to correct the placement, up to three complete
 Each uses a fresh input. Stop when passed or remaining is zero. Call one tool at a time."""
 
 
+JOINT_INSTRUCTIONS = """Call inspect_placement, then solve_group with a goal. You direct a joint
+beam search. The solver chooses all positions and rotations. Several pin pairs may share a net.
+Each pair has its own max_span, and max_route limits the entire routed tree once. All must pass.
+Use objective shortest to minimize total pad distances, minimax to reduce the worst distance,
+or balanced to penalize differences. span_cap_mm and balance_mm are optional tighter preferences.
+Use scope global first. The first array may name zero or more movable references to prioritize.
+Earlier components consume space. The solver delays a component until a linked pin is anchored.
+After feedback, consider a new global search prioritizing parts on failed links or nets, including
+their neighbors. For small errors refine explores within 0.25 mm at fixed rotations. The grading
+order never changes. Use one tool at a time, at most three proposals. Stop on pass or no attempts."""
+
+
+def joint_feedback(view, record, remaining):
+    """Report failing pairs and whole trees separately, without reference placements."""
+    failed = []
+    for link, s in zip(view["links"], record["spans"], strict=True):
+        if s["span"] > link["max_span"]:
+            failed.append(
+                dict(pin=link["pin"], target=link["target"], span=s["span"], limit=link["max_span"])
+            )
+    limits = {link["net"]: link["max_route"] for link in view["links"]}
+    probe = record["probe"]
+    blocked = {}
+    if probe:
+        for name, net in probe["nets"].items():
+            if not net["within_limit"] or not net["valid"]:
+                blocked[name] = dict(
+                    length=net["length_mm"] if net["connected"] else None, limit=limits[name]
+                )
+    return dict(
+        passed=record["passed"],
+        plan=record["plan"],
+        goal=record.get("goal"),
+        issues=record["issues"],
+        checks=record["checks"],
+        failed_pairs=failed,
+        failed_nets=blocked,
+        remaining=remaining,
+    )
+
+
+def rule_goal(view, prior):
+    """Reorder the connected subgraph implicated by measured failures."""
+    priority = []
+    if prior:
+        for item in sorted(prior["failed_pairs"], key=lambda x: x["limit"] - x["span"]):
+            priority.extend([item["pin"], item["target"]])
+        for link in view["links"]:
+            if link["net"] in prior["failed_nets"]:
+                priority.extend([link["pin"], link["target"]])
+    names = [p.split(".")[0] for p in priority]
+    first = list(dict.fromkeys(n for n in names if n in view["moving"]))
+    repeated = prior and first == prior["goal"]["first"]
+    return JointGoal(objective="shortest", scope="refine" if repeated else "global", first=first)
+
+
 def baseline(mode):
     choices = []
 
@@ -45,6 +101,9 @@ def baseline(mode):
         elif mode == "adaptive":
             if len(replies) > 1 and not replies[-1]["remaining"]:
                 part = TextPart("Finished.")
+            elif len(replies[0]["moving"]) > 2:
+                goal = rule_goal(replies[0], replies[-1] if len(replies) > 1 else None)
+                part = ToolCallPart("solve_group", {"goal": goal.model_dump(mode="json")})
             else:
                 view = replies[0]
                 balanced = view["max_span_delta"] is not None or view["max_route_delta"] is not None
@@ -81,6 +140,10 @@ def submit_goal(problem, folder, goal, history):
     plan = solve_goal(problem.view, goal, history)
     record = problem.submit(folder, plan)
     record["goal"] = goal.model_dump(mode="json")
+    if isinstance(goal, JointGoal):
+        from .joint import placement_order
+
+        record["order"] = placement_order(problem.view, "search", goal)
     return record
 
 
@@ -88,7 +151,9 @@ async def execute(folder, problem, mode, model):
     path = folder / "observation.json"
     path.write_text(json.dumps(problem.view, indent=2) + "\n", encoding="utf-8")
     cooperative = mode in COOPERATIVE
-    tool = "solve_placement" if cooperative else "place_components"
+    group = len(problem.view["moving"]) > 2
+    goal_type = JointGoal if group else Goal
+    tool = ("solve_group" if group else "solve_placement") if cooperative else "place_components"
     inspected = False
     records = []
 
@@ -108,8 +173,8 @@ async def execute(folder, problem, mode, model):
             return data
         dest = folder / f"{len(records) + 1:02}"
         if cooperative:
-            goal = Goal.model_validate(data)
-            if goal != Goal.model_validate(args["goal"]):
+            goal = goal_type.model_validate(data)
+            if goal != goal_type.model_validate(args["goal"]):
                 raise ValueError("MCP worker changed search goal")
             record = submit_goal(problem, dest, goal, records)
         else:
@@ -118,6 +183,8 @@ async def execute(folder, problem, mode, model):
                 raise ValueError("MCP worker changed placement")
             record = problem.submit(dest, plan)
         records.append(record)
+        if group:
+            return joint_feedback(problem.view, record, remaining())
         return feedback(record, remaining())
 
     return await run_planner(
@@ -125,7 +192,7 @@ async def execute(folder, problem, mode, model):
         records,
         model,
         baseline(mode),
-        SOLVER_INSTRUCTIONS if cooperative else INSTRUCTIONS,
+        (JOINT_INSTRUCTIONS if group else SOLVER_INSTRUCTIONS) if cooperative else INSTRUCTIONS,
         problem.task.prompt,
         ["copperloop.placement.server", str(path.resolve())],
         allowed,

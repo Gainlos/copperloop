@@ -7,7 +7,7 @@ from shapely import box
 
 from ..board import children, read_board
 from ..planning.geometry import pads
-from .board import courtyard, ref
+from .board import courtyard, pins, ref
 
 
 def outline(shape):
@@ -35,6 +35,7 @@ def objects(root, moving, area, selected):
 
 def render(root, data):
     source = read_board(root / "unrouted.kicad_pcb")
+    signals = {name: net for name, (_, net) in pins(source).items()}
     scenes = {}
     for key, item in data["inputs"].items():
         obs = item["observation"]
@@ -48,7 +49,12 @@ def render(root, data):
         for path in sorted((root / key).rglob("placed.kicad_pcb")):
             name = path.parent.relative_to(root / key).as_posix()
             poses[name] = objects(read_board(path), moving, area, True)
-        scenes[key] = dict(bounds=bounds, fixed=objects(source, moving, area, False), poses=poses)
+        scenes[key] = dict(
+            bounds=bounds,
+            fixed=objects(source, moving, area, False),
+            terminals={name: signals[name] for name in obs["fixed_pins"]},
+            poses=poses,
+        )
     payload = json.dumps(dict(**data, scenes=scenes), ensure_ascii=False, separators=(",", ":"))
     template = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
     (root / "index.html").write_text(

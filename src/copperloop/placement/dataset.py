@@ -11,7 +11,7 @@ LIMIT = 3
 
 class Pose(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, frozen=True)
-    ref: str = Field(pattern=r"^[A-Z][0-9]{1,3}$")
+    ref: str = Field(pattern=r"^[A-Z]{1,3}[0-9]{1,3}$")
     x: float = Field(ge=0, le=100)
     y: float = Field(ge=0, le=100)
     angle: Literal[0, 90, 180, 270]
@@ -25,7 +25,7 @@ class Pose(BaseModel):
 
 class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    placements: list[Pose] = Field(min_length=1, max_length=2)
+    placements: list[Pose] = Field(min_length=1, max_length=10)
 
     def check(self, task):
         if sorted(p.ref for p in self.placements) != sorted(task.refs):
@@ -109,6 +109,71 @@ TASKS["P5"] = replace(
 )
 
 
+# Every pair has a pad-center limit. Multiple pairs on the same net share
+# one budget for the complete tree. The first pair sets the probe pin order.
+_SWITCH = (
+    Link("C4.2", "U1.1", 2.6, 3.0),
+    Link("C4.1", "U1.6", 2.6, 13.5),
+    Link("L1.1", "U1.6", 7.0, 13.5),
+    Link("D2.1", "L1.1", 4.0, 13.5),
+)
+_DIVIDERS = (
+    Link("R1.2", "U1.4", 2.9, 6.25),
+    Link("R2.1", "R1.2", 2.4, 6.25),
+    Link("R3.2", "U1.3", 2.9, 5.5),
+    Link("R4.1", "R3.2", 2.4, 5.5),
+    Link("R5.1", "R4.2", 2.5, 2.75),
+    Link("R1.1", "U1.5", 4.1, 11.0),
+)
+_FILTER = (
+    Link("C1.1", "U1.5", 4.0, 11.0),
+    Link("FB1.1", "C1.1", 3.3, 11.0),
+    Link("FB1.2", "F1.1", 3.5, 3.8),
+)
+_POWER_START = (("C4", 64, 68.5, 0), ("L1", 63.25, 72.25, 0), ("D2", 62.5, 65.5, 180))
+_RESISTORS = tuple(
+    (f"R{i + 1}", 74.5, round(69.95 + 1.6 * i, 2), 180 if i % 2 else 0) for i in range(5)
+)
+JOINT = {
+    t.id: t
+    for t in (
+        Task(
+            "P6",
+            "开关节点",
+            "固定 U1，联合放置 C4、L1、D2。兼顾自举连接和开关节点的四个焊盘。",
+            (59.5, 63, 69, 76),
+            _POWER_START,
+            _SWITCH,
+        ),
+        Task(
+            "P7",
+            "使能与反馈",
+            "联合放置 R1 至 R5，接通使能、反馈、分压和输入网络，保留固定电源器件。",
+            (71.5, 66.5, 79, 78.5),
+            _RESISTORS,
+            _DIVIDERS,
+        ),
+        Task(
+            "P8",
+            "降压电路",
+            "联合放置开关节点的三个器件及五颗电阻。六条网络共享空间，所有分支均须连通。",
+            (59.5, 63, 79, 78.5),
+            _POWER_START + _RESISTORS,
+            _SWITCH + _DIVIDERS,
+        ),
+        Task(
+            "P9",
+            "输入滤波与降压",
+            "围绕固定 U1 联合放置十个器件。输入滤波、开关和反馈网络都须满足各自的距离及试布预算。",
+            (59.5, 62.5, 79, 78.5),
+            _POWER_START + _RESISTORS + (("C1", 70.25, 66.9, 180), ("FB1", 70.35, 63.65, 0)),
+            _SWITCH + _DIVIDERS + _FILTER,
+        ),
+    )
+}
+TASKS.update(JOINT)
+
+
 class Goal(BaseModel):
     """Search preferences on top of immutable task limits, never editable acceptance criteria."""
 
@@ -117,3 +182,13 @@ class Goal(BaseModel):
     scope: Literal["global", "refine"]
     span_cap_mm: float | None = Field(default=None, gt=0, le=20)
     balance_mm: float | None = Field(default=None, ge=0, le=10)
+
+
+class JointGoal(Goal):
+    """Solver priorities are distinct from the evaluator's fixed routing order."""
+
+    first: list[str] = Field(default_factory=list, max_length=10)
+
+    def check(self, movable):
+        if len(set(self.first)) != len(self.first) or not set(self.first).issubset(movable):
+            raise ValueError("Prioritize distinct movable references only")

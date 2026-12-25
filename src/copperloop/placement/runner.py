@@ -11,11 +11,11 @@ from ..real.sources import SOURCES
 from ..trial import kicad_version
 from .board import current, move, prepare_board
 from .controller import COOPERATIVE, LIVE, MODES, execute, submit_goal
-from .dataset import LIMIT, TASKS, Goal, Plan, Pose
+from .dataset import JOINT, LIMIT, TASKS, Goal, JointGoal, Plan, Pose
 from .grade import grade, measure
 from .search import observation
 
-DATASET = "placement-0.5.4"
+DATASET = "placement-0.5.5"
 
 
 def arguments(cmd):
@@ -103,7 +103,7 @@ def load_replay(path):
     try:
         data = json.loads(path.read_bytes())
         if (
-            data["dataset"] not in (DATASET, "placement-0.5.3")
+            data["dataset"] not in (DATASET, "placement-0.5.4", "placement-0.5.3")
             or data["source"] != SOURCES["stm32"]["commit"]
         ):
             raise ValueError("Expected pinned placement evidence")
@@ -118,11 +118,16 @@ def load_replay(path):
             attempts = row["attempts"]
             if row["error"] or not isinstance(attempts, list) or not 1 <= len(attempts) <= LIMIT:
                 raise ValueError("Expected completed runs within budget")
+            if data["dataset"] != DATASET and key in JOINT:
+                raise ValueError("Unexpected joint layout for legacy data")
             if data["dataset"] == "placement-0.5.3" and (mode in COOPERATIVE or key == "P5"):
                 raise ValueError("Unexpected legacy task")
             for i, a in enumerate(attempts):
                 if mode in COOPERATIVE:
-                    goal = Goal.model_validate(a["goal"])
+                    goal_type = JointGoal if key in JOINT else Goal
+                    goal = goal_type.model_validate(a["goal"])
+                    if key in JOINT:
+                        goal.check(TASKS[key].refs)
                     if not i and goal.scope != "global":
                         raise ValueError("First search must be global")
                 elif "goal" in a:
@@ -145,7 +150,10 @@ def replay(problem, folder, prior):
             raise ValueError("Extra placement after passing")
         dest = folder / f"{i:02}"
         if prior["mode"] in COOPERATIVE:
-            attempts.append(submit_goal(problem, dest, Goal.model_validate(a["goal"]), attempts))
+            goal_type = JointGoal if problem.task.id in JOINT else Goal
+            attempts.append(
+                submit_goal(problem, dest, goal_type.model_validate(a["goal"]), attempts)
+            )
         else:
             attempts.append(problem.submit(dest, Plan.model_validate(a["plan"])))
     row = result(problem.task.id, prior["mode"], attempts)

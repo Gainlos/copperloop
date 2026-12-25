@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from .dataset import Goal, Plan, Pose
+from .dataset import Goal, JointGoal, Plan, Pose
 
 
 def build(path):
@@ -25,6 +25,12 @@ def build(path):
     @server.tool()
     def solve_placement(goal: Goal) -> dict:
         """Configure placement search. The host solves, runs KiCad and returns measurements."""
+        return goal.model_dump(mode="json")
+
+    @server.tool()
+    def solve_group(goal: JointGoal) -> dict:
+        """Set a search objective and optionally prioritize movable references with first."""
+        goal.check(json.loads(path.read_bytes())["moving"])
         return goal.model_dump(mode="json")
 
     return server

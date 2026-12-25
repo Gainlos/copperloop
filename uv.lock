@@ -422,11 +422,13 @@ wheels = [
 
 [[package]]
 name = "copperloop"
-version = "0.5.4"
+version = "0.5.5"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp-slim", extra = ["client"] },
     { name = "mcp" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pydantic" },
     { name = "pydantic-ai-slim", extra = ["mcp", "openai"] },
     { name = "pyyaml" },
@@ -444,6 +446,7 @@ dev = [
 requires-dist = [
     { name = "fastmcp-slim", extras = ["client"], specifier = ">=3.4,<4" },
     { name = "mcp", specifier = ">=1.12,<2" },
+    { name = "numpy", specifier = ">=2,<3" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pydantic-ai-slim", extras = ["mcp", "openai"], specifier = ">=1.107.12,<2" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },

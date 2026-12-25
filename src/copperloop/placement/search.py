@@ -119,6 +119,10 @@ def cost(view, points, goal=None):
 def plans(view, mode, goal: Goal | None = None, previous=()):
     """Center-first packing, or keep the best partial placements by pin distance."""
     x, y, u, v = view["window"]
+    if len(view["moving"]) > 2:
+        from .joint import batch_plans
+
+        return batch_plans(view, mode, goal, previous)
     center = ((x + u) / 2, (y + v) / 2)
     anchors = {}
     if goal and goal.scope == "refine":

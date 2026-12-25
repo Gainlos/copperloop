@@ -37,7 +37,7 @@ nav.compact{gap:4px}
 .compact button{font-size:12px;padding:5px 8px}
 #brief{background:#f1f6f4;padding:10px 16px;line-height:1.7}
 .canvas{flex:1;display:grid;align-content:center;overflow:hidden;background:#0d292d radial-gradient(#ffffff15 1px,transparent 1px);background-size:16px 16px}
-#board{width:100%;height:clamp(345px,44vh,510px)}
+#board{width:100%;height:clamp(400px,51vh,570px)}
 .legend{padding:10px 16px;gap:14px}
 i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--swatch);margin-right:5px}
 #points{font-size:29px;font-weight:650;letter-spacing:-1px}
@@ -50,17 +50,27 @@ th,td{padding:4px 0;text-align:right}th:first-child,td:first-child{text-align:le
 th{color:var(--muted);font-size:12px;font-weight:500}
 #extra{font-size:13px;margin:5px 0}
 footer{margin-top:13px}
+#nets button{font:12px ui-monospace,monospace;padding:5px 6px}
+#nets td{padding:2px 0}
+#nets tr.active td{background:#f2f8f5}
+#pairs{background:#f2f8f5}
+#pairs td{padding:3px 6px}
+#netHint{margin-top:6px}
+#order{font:12px/1.65 ui-monospace,monospace;color:var(--green)}
+#goal p{font-size:13px;margin:3px 0}
 summary{cursor:pointer;color:var(--green)}
 @media(max-width:960px){.layout{grid-template-columns:1fr}main{padding:14px}#board{height:365px}}
 @media(max-width:735px){
 main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-#modes button{font-size:12px;padding:7px}#modes .between{display:grid;gap:0}#modes small{font-size:11px}
+#modes button{font-size:12px;padding:7px}#modes .between{gap:3px}#modes small{font-size:11px}
+#modes strong{font-size:17px}#modes button:last-child:nth-child(odd){grid-column:1/-1}
+#modes button:last-child:nth-child(odd) .between{float:left;margin-right:6px}
 #tasks{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tasks button{padding:6px 3px;font-size:12px}
 #board{height:310px}.bar,aside{padding:12px}.legend{gap:7px;padding:9px}
 }
 </style>
 <main>
-<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.4</small></div><code id="version"></code></header>
+<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.5</small></div><code id="version"></code></header>
 <h1>元器件布局评测</h1>
 <small>STM32F4 REV2 &nbsp; · &nbsp; 局部布局与关键网络试布 &nbsp; · &nbsp; 点击策略比较元件位置、方向和实际线长</small>
 <nav id="modes" aria-label="策略"></nav>
@@ -75,9 +85,12 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 <aside aria-live="polite">
 <div class="between"><div><small id="label"></small><div id="points"></div></div><div><b id="verdict"></b><br><small id="drc"></small></div></div>
 <div id="message"></div><div id="goal" class="block" hidden></div>
-<div class="block"><table><thead><tr><th>元器件</th><th>X / mm</th><th>Y / mm</th><th>旋转</th></tr></thead><tbody id="parts"></tbody></table></div>
-<div class="block"><table><thead><tr><th>目标焊盘</th><th>直距 / 上限</th><th>试布 / 上限</th></tr></thead><tbody id="nets"></tbody></table>
-<div id="extra"></div><small>单位 mm · 试布长度含该网络所有分支</small></div>
+<div class="block">
+<table><thead><tr><th>关键网络</th><th>直距合格</th><th>试布 / 上限</th></tr></thead><tbody id="nets"></tbody></table>
+<div id="extra"></div><small>单位 mm · 每条网络的试布长度含所有分支</small>
+<div class="between" id="netHint"><small>点网络名查看焊盘直距与上限</small><nav id="reset" class="compact"></nav></div>
+<table><tbody id="pairs"></tbody></table></div>
+<details class="block" id="coordinates"><summary>元件坐标与旋转角度</summary><table><thead><tr><th>元器件</th><th>X / mm</th><th>Y / mm</th><th>旋转</th></tr></thead><tbody id="parts"></tbody></table></details>
 <div id="usage" class="block"></div>
 <details class="block"><summary>计分与检查明细</summary><p id="checks"></p><p>任一硬条件失败计零分。通过后得 60 分基础分，焊盘直距总和、试布总长相对原板布局各占 20 分，上限 100 分。</p></details>
 </aside>
@@ -89,8 +102,8 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 const $=id=>document.getElementById(id), D=JSON.parse($("data").textContent)
 const names={pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置",adaptive:"规则 + 求解器",hybrid:"Agent + 求解器"}
 const labels={preserved:"设计保留",window:"布局窗口",board_edge:"板边距离",courtyards:"元件间距",design_rules:"设计规则",proximity:"焊盘直距",balance:"两侧距离差",routable:"关键网连通",route_budget:"试布长度"}
-const colors=["#78cdff","#ffa8c0"],fmt=n=>String(+n.toFixed(3))
-let mode=D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],key=D.inputs.P5?"P5":"P3",tab=null,layer="route"
+const colors=["#78cdff","#ffa8c0","#ffcd66","#a8e36d","#d3abff","#6ce9ea","#ff9562"],fmt=n=>String(+n.toFixed(3))
+let mode=D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],selected=null,key=D.inputs.P9?"P9":D.inputs.P5?"P5":"P3",tab=null,layer="route"
 $("version").textContent=(D.model||(D.action==="replay"?"REPLAY":"OFFLINE"))+"  /  KiCad "+D.kicad
 function button(id,active,label,select){
   const b=document.createElement("button")
@@ -100,7 +113,10 @@ function button(id,active,label,select){
   $(id).append(b)
   return b
 }
-function draw(obs,a,path){
+function draw(obs,a,path,nets){
+  const visible=obs.links.filter(l=>!selected||l.net===selected)
+  const involved=new Set(visible.flatMap(l=>[l.pin,l.target]))
+  const active=new Set([...involved].map(p=>p.split(".")[0]))
   const s=D.scenes[key],svg=$("board"),[x,y,u,v]=s.bounds
   const [l,t,r,b]=obs.window,m=Math.max(v-y,u-x)/30
   const rect=(x,y,w,h,style)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+style+'/>'
@@ -118,40 +134,45 @@ function draw(obs,a,path){
   const parts=s.poses[path],captions=[]
   for(const o of parts){
     const bad=a.issues.overlaps.flat().includes(o.name)||a.issues.outside.includes(o.name)
-    const c=bad?"#ff9276":"#5eeacc"
+    const c=bad?"#ff9276":!selected||active.has(o.name)?"#5eeacc":"#688d93"
     html+=poly(o.body,'stroke="'+c+'" stroke-width=".065" fill="'+c+'" fill-opacity=".23"')
     for(const [n,p] of o.pads)html+=poly(p,'fill="'+c+'" fill-opacity=".64"')
     const cx=Math.min(...o.body.map(p=>p[0])),right=Math.max(...o.body.map(p=>p[0]))
     const bottom=Math.max(...o.body.map(p=>p[1])),top=Math.min(...o.body.map(p=>p[1]))
-    captions.push(text((cx+right)/2,(bottom+top)/2+.105,o.name,"#fff",.365))
+    captions.push(text((cx+right)/2,(bottom+top)/2+.105,o.name,!selected||active.has(o.name)?"#fff":"#93adb2",.4))
   }
-  for(const [i,span] of a.spans.entries()){
-    const tracks=a.probe?.nets[span.net].tracks||[],color=colors[i]
+  const rendered=new Set()
+  for(const span of a.spans){
+    if(selected&&selected!==span.net)continue
+    const tracks=a.probe?.nets[span.net].tracks||[],color=colors[nets.indexOf(span.net)]
     if(layer==="route"&&tracks.length){
-      for(const [,a,b,w] of tracks)html+=line(a,b,color,w)
-    }else html+=line(span.a,span.b,color,.075,'stroke-dasharray=".13 .12"')
+      if(!rendered.has(span.net))for(const [,a,b,w] of tracks)html+=line(a,b,color,w)
+      rendered.add(span.net)
+    }else if(layer==="span"||!a.probe)html+=line(span.a,span.b,color,.075,'stroke-dasharray=".13 .12"')
     html+=dot(span.a,color)+dot(span.b,color)
   }
   for(const [name,xy] of Object.entries(obs.fixed_pins)){
-    if(!a.spans.some(s=>s.b[0]===xy[0]&&s.b[1]===xy[1]))html+=dot(xy,"#d0dfe1")
+    if(selected&&selected!==s.terminals[name])continue
+    if(!involved.has(name))html+=dot(xy,colors[nets.indexOf(s.terminals[name])])
     const px=Math.max(x+.72,Math.min(u-.72,xy[0]))
     captions.push(text(px,xy[1]-.22,name,"#f0f7f5",.29))
   }
-  html+=text((l+r)/2,t-.27,(r-l)+" × "+(b-t)+" mm","#dfc082",m*.83)
+  html+=text(l+Math.min(4.2*m,(r-l)/2),t-.27,(r-l)+" × "+(b-t)+" mm","#dfc082",m*.75)
   svg.innerHTML=html+captions.join("")+'</g>'
 }
 function render(){
-  for(const k of ["modes","tasks","rounds","layers","parts","nets"])$(k).replaceChildren()
+  for(const k of ["modes","tasks","rounds","layers","parts","nets","pairs","reset"])$(k).replaceChildren()
   for(const [id,o] of Object.entries(D.metrics)){
     const b=button("modes",mode===id,"",()=>{mode=id;tab=null})
     b.innerHTML='<div class="between"><b>'+names[id]+'</b><strong>'+o.passed+'/'+o.tasks+'</strong></div><small>合法 '+o.legal+'/'+o.tasks+' · 提交 '+o.attempts+' 次 · 均分 '+fmt(o.mean_score)+'</small>'
     b.title="最终通过数 / 任务数"
   }
   const rows=D.cases.filter(r=>r.mode===mode),row=rows.find(r=>r.case===key)||rows[0]
+  if(key!==row.case)selected=null
   key=row.case
   const item=D.inputs[key],obs=item.observation
   for(const r of rows){
-    const b=button("tasks",r.case===key,r.case+"  "+D.inputs[r.case].title,()=>{key=r.case;tab=null})
+    const b=button("tasks",r.case===key,r.case+"  "+D.inputs[r.case].title,()=>{key=r.case;tab=null;selected=null})
     b.style.setProperty("--dot",r.passed?"#52cba5":"#ed8b70")
     b.title=r.passed?"通过":"未通过"
   }
@@ -165,14 +186,17 @@ function render(){
     const btn=button("layers",(a.probe?layer:"span")===id,label,()=>{layer=id})
     btn.disabled=id==="route"&&!a.probe
   }
-  draw(obs,a,tab)
-  $("title").textContent=key+"  ·  "+item.title
-  $("brief").textContent=item.prompt
+  const nets=[...new Set(obs.links.map(l=>l.net))]
+  draw(obs,a,tab,nets)
+  $("title").textContent=key+"  ·  "+item.title+"  ·  "+Object.keys(obs.moving).length+" 个元件"
+  $("brief").textContent=obs.links.length+" 对焊盘 · "+nets.length+" 条网络 · "+item.prompt
   $("label").textContent=(tab.includes("/")?names[mode]+" · ":"")+title+"得分"
   $("points").textContent=fmt(a.score)+" / 100"
   $("verdict").textContent=a.passed?"✓ 验收通过":a.legal?"布局合法 · 未通过":"布局不合法"
   $("verdict").className=a.passed?"pass":"fail"
-  $("drc").textContent="放置后 "+a.errors+" 个错误 · "+a.opens+" 处未连接"
+  const connected=Object.values(a.probe?.nets||{}).filter(n=>n.connected).length
+  $("drc").textContent=a.probe?"试布后 "+a.probe.errors+" 个错误 · 接通 "+connected+"/"+nets.length+" 条":"放置后 "+a.errors+" 个错误"
+
   let reason=[]
   if(a.issues.outside.length)reason.push(a.issues.outside.join("、")+" 超出窗口")
   for(const pair of a.issues.overlaps)reason.push(pair.join(" 与 ")+" 发生重叠")
@@ -191,11 +215,29 @@ function render(){
     $("parts").append(tr)
   }
   const value=(n,max)=>'<td class="'+(n!=null&&n<=max?"pass":"fail")+'">'+(n==null?"—":fmt(n))+" / "+max+'</td>'
-  for(const [i,l] of obs.links.entries()){
-    const n=a.probe?.nets[l.net],tr=document.createElement("tr")
-    tr.innerHTML='<td><i style="--swatch:'+colors[i]+'"></i>'+l.pin+" → "+l.target+'</td>'+value(a.spans[i].span,l.max_span)+value(n?.connected?n.length_mm:null,l.max_route)
+  for(const [i,net] of nets.entries()){
+    const n=a.probe?.nets[net],tr=document.createElement("tr")
+    const links=obs.links.map((l,j)=>({...l,d:a.spans[j].span})).filter(l=>l.net===net)
+    const count=links.filter(l=>l.d<=l.max_span).length
+    tr.className=net===selected?"active":""
+    tr.innerHTML='<td></td><td class="'+(count===links.length?"pass":"fail")+'">'+count+' / '+links.length+"</td>"+value(n?.connected?n.length_mm:null,links[0].max_route)
+    const btn=document.createElement("button")
+    btn.textContent=net
+    const swatch=document.createElement("i")
+    swatch.style.setProperty("--swatch",colors[i])
+    btn.prepend(swatch)
+    btn.setAttribute("aria-pressed",net===selected)
+    btn.onclick=()=>{selected=selected===net?null:net;render()}
+    tr.cells[0].append(btn)
     $("nets").append(tr)
+    for(const l of links){
+      if(selected?net!==selected:obs.links.length>2&&l.d<=l.max_span)continue
+      const pair=document.createElement("tr")
+      pair.innerHTML='<td><i style="--swatch:'+colors[i]+'"></i>'+l.pin+" → "+l.target+'</td>'+value(l.d,l.max_span)
+      $("pairs").append(pair)
+    }
   }
+  if(selected)button("reset",false,"全部网络",()=>{selected=null})
   const ext=$("extra")
   ext.textContent=""
   if(obs.max_span_delta!=null)ext.textContent="两侧直距差 "+fmt(a.span_delta)+" mm · 上限 "+obs.max_span_delta+" mm"
@@ -214,16 +256,27 @@ function render(){
     const desc=document.createElement("p")
     desc.textContent=text.join(" · ")
     goal.append(heading,desc)
+    if(a.order){
+      const order=document.createElement("div")
+      order.id="order"
+      order.textContent="放置顺序  "+a.order.join(" → ")
+      order.title="指定优先元件  "+(g.first.join("、")||"无")
+      goal.append(order)
+    }
     const prev=row.attempts[row.attempts.indexOf(a)-1]
     if(prev){
       const hint=document.createElement("small")
       hint.textContent="上一轮未通过 · "+Object.keys(prev.checks).filter(k=>!prev.checks[k]).map(k=>labels[k]).join("、")+(prev.probe&&obs.max_route_delta!=null?" · 长度差 "+fmt(prev.probe.delta)+" mm":"")
+      if(a.order&&prev.probe){
+        const failed=Object.entries(prev.probe.nets).filter(([,n])=>!n.within_limit||!n.valid)
+        hint.textContent+=failed.map(([k,n])=>" · "+k+" "+(n.connected?fmt(n.length_mm)+" mm":"未连通")).join("")
+      }
       goal.append(hint)
     }
   }
   const u=row.usage
   $("usage").textContent=row.error?"执行异常 · "+row.error:names[mode]+" · 全题 "+row.attempts.length+" 次提交 · "+(u?u.elapsed_seconds+" s"+(u.input_tokens==null?"":" · "+(u.input_tokens+u.output_tokens).toLocaleString()+" tokens"):row.match?"重放一致":"重放有差异")
-  $("checks").textContent=Object.entries(a.checks).map(([k,v])=>(v?"✓ ":"✕ ")+labels[k]).join(" · ")+(a.probe?"。试布后 "+a.probe.errors+" 个错误，"+a.probe.opens+" 处未连接。":"")
+  $("checks").textContent=Object.entries(a.checks).map(([k,v])=>(v?"✓ ":"✕ ")+labels[k]).join(" · ")+"。整板放置后 "+a.opens+" 处未连接"+(a.probe?"，试布后 "+a.probe.opens+" 处未连接。":"。")
 }
 render()
 </script>

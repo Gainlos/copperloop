@@ -29,10 +29,14 @@ def links(root, task):
 def probe(root, task, spans, folder, opens):
     """Run the same router in work-order order. Earlier nets block subsequent nets."""
     trial = root.copy()
-    specs = []
+    specs = {}
     all_pins = pins(root)
     for link, span in zip(task.links, spans, strict=True):
         signal = span["net"]
+        if signal in specs:
+            if specs[signal][2].max_route != link.max_route:
+                raise ValueError("Expected a single routing budget per net")
+            continue
         points = {p: xy for p, (xy, n) in all_pins.items() if n == signal}
         order = [link.target, *sorted(set(points) - {link.pin, link.target}), link.pin]
         x, y, u, v = task.window
@@ -40,7 +44,7 @@ def probe(root, task, spans, folder, opens):
         window = (min(x, *xs) - 1, min(y, *ys) - 1, max(u, *xs) + 1, max(v, *ys) + 1)
         case = Case(f"{task.id}.{signal}", "Placement probe", signal, WIDTH, window)
         scene = Scene(trial, case, pin_count=len(order))
-        specs.append((case, len(order), link))
+        specs[signal] = (case, len(order), link)
         try:
             route = solve(scene, Policy(order=order, step_mm=STEP))
         except NoPath:
@@ -51,7 +55,7 @@ def probe(root, task, spans, folder, opens):
     bare = [actual[0], *(o for o in actual[1:] if str(o[0]) != "segment")]
     layout = Layout(actual)
     nets = {}
-    for case, size, link in specs:
+    for case, size, link in specs.values():
         scene = Scene(actual, case, layout=layout, pin_count=size)
         copper = geometry(actual, case)
         _, _, connected, spec, clear = evaluate(scene, copper)
@@ -69,7 +73,7 @@ def probe(root, task, spans, folder, opens):
         same_board(root, bare)
         and all(net(track) in nets for track in children(actual, "segment"))
         and not errors
-        and remaining == opens - sum(size - 1 for _, size, _ in specs)
+        and remaining == opens - sum(size - 1 for _, size, _ in specs.values())
         and all(n["connected"] and n["valid"] for n in nets.values())
         and not any(
             v["type"] == "track_dangling" and not v.get("excluded") for v in drc["violations"]
