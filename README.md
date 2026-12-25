@@ -12,6 +12,24 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.0 · Automatic routing
+
+Can a model reconnect a signal without seeing the missing copper?
+[Four real-board tasks](docs/routing/README.md) compare model-drawn paths with
+model-configured A* under the same KiCad checks. In one DeepSeek Flash run the
+two strategies passed **1/4** and **4/4** respectively. A fixed, offline A*
+policy also passed 4/4. The sample is too small to attribute a gain to the model.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop route replay docs/routing/deepseek.json
+```
+
+Replay requires KiCad 10 and no model credentials. Open the printed local report
+to switch between attempts, reference tracks and front/back layers.
+
+![Measured NRST layer transitions on the original STM32 board](docs/routing/review.png)
+
 ## Try it
 
 Install Python 3.11+, [uv](https://docs.astral.sh/uv/) and [KiCad 10](https://www.kicad.org/download/).

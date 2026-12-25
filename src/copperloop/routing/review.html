@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopperLoop · 自动布线评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17352f;--muted:#61766f;--line:#d7e1dc;--green:#116954;--red:#ac432c}
+body{margin:0;background:#f3f6f2;color:var(--ink);font:14px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:24px 30px}
+header,.line,.spread,nav,.groups{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+b{font-weight:650}
+strong{font-size:19px;letter-spacing:-.6px}
+small,.small,footer{font-size:12px;color:var(--muted)}
+code,.mono{font:12px ui-monospace,monospace}
+.logo{color:#fff;background:var(--green);border-radius:8px;padding:6px}
+h1{font-size:27px;letter-spacing:-.7px;margin:0}
+h2{margin:0;font-size:18px}
+.intro{margin:21px 0}
+.groups{gap:22px}
+.groups b{font-size:20px;margin-left:8px}
+#levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));margin-bottom:18px}
+button{font:inherit;border:1px solid transparent;border-radius:7px;padding:6px 11px;background:#eef2ef;color:#4a625c;cursor:pointer}
+button:hover{background:#dbece6}
+button[aria-pressed=true]{background:#175e50;color:#fff}
+button:focus-visible{outline:3px solid #de9637}
+#levels button{background:white;border:1px solid var(--line);padding:12px 16px;text-align:left;color:var(--ink)}
+#levels button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#e6f4ee}
+#levels .mono{color:var(--green);font-weight:700;margin-right:7px}
+#levels small{display:block;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:16px}
+article,aside{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+article{display:flex;flex-direction:column}
+.bar{padding:15px 18px}
+#canvas{flex:1;display:grid;place-items:center;background-color:#112b30;background-image:radial-gradient(#ffffff1a 1px,transparent 1px);background-size:17px 17px;overflow:hidden}
+#board{width:100%;height:clamp(310px,46vh,510px)}
+.legend{display:flex;gap:15px;flex-wrap:wrap;padding:14px 18px;font-size:12px;color:#526963}
+.legend span:before,.dot:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--color);margin-right:5px}
+aside{padding:18px}
+#score{font-weight:660;font-size:34px;letter-spacing:-1px;line-height:1.2}
+.ok{color:var(--green)}
+.fail{color:var(--red)}
+.block{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+#checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:right;padding:4px 0}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+#status{margin-top:6px}
+#attempts{margin-top:12px;gap:5px}
+#attempts button,#layers button{font-size:12px;padding:5px 9px}
+details{margin-top:12px;font-size:12px}
+pre{max-height:185px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+summary{cursor:pointer;color:var(--green)}
+footer{padding:16px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px}#board{height:330px}.groups{gap:14px}.groups b{font-size:17px}}
+@media(max-width:500px){#levels{grid-template-columns:1fr 1fr}#levels button{padding:9px}h1{font-size:23px}.bar{padding:12px}}
+</style>
+<main>
+<header>
+<div class="line"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; ROUTING &nbsp; 05</small></div>
+<code id="source"></code>
+</header>
+<div class="spread intro"><div><h1>自动布线评测</h1><small>STM32F4 REV2 &nbsp; · &nbsp; 固定布局 &nbsp; · &nbsp; 单网络修复</small></div><div class="groups" id="overview"></div></div>
+<nav id="levels" aria-label="选择任务"></nav>
+<div class="grid">
+<article>
+<div class="spread bar"><div><h2 id="net"></h2><small id="spec"></small></div><nav id="layers" aria-label="选择图层"></nav></div>
+<div id="canvas"><svg id="board" role="img" aria-label="目标网络走线与周围铜对象"></svg></div>
+<div class="legend"><span style="--color:#20bb9b">顶层</span><span style="--color:#cc83fb">底层</span><span style="--color:#e9ad48">目标焊盘</span><span style="--color:#718b91">其他铜对象</span><span style="--color:#f26a57">违规位置</span></div>
+</article>
+<aside>
+<nav id="modes" aria-label="选择策略"></nav>
+<nav id="attempts" aria-label="选择提交"></nav>
+<div class="spread block"><div><small id="label"></small><div id="score"></div></div><div id="verdict"></div></div>
+<div id="checks" class="block"></div><div id="status" class="small"></div>
+<div class="block"><table><thead><tr><th>质量指标</th><th>本次</th><th>原板</th><th>得分</th></tr></thead><tbody id="quality"></tbody></table></div>
+<div class="small block" id="usage"></div>
+<details id="evidence"><summary>工具参数与路径坐标</summary><pre id="params"></pre></details>
+<details id="details"><summary>评分说明与诊断</summary><p id="diagnosis"></p>连通性 40 分、设计规则 20 分、原设计保留 10 分，线长、过孔和拐点占 15、10 和 5 分。任一必过项失败，正式成绩为 0。图中红圈标出 KiCad 前五项违规涉及的对象位置。</details>
+</aside>
+</div>
+<footer>板图依据保存后的铜对象重绘。灰色障碍物为几何近似，红色条带为 L3 附加顶层禁布区。此评测不验证信号完整性、时序或生产可用性。</footer>
+</main>
+<script type="application/json" id="data">__ROUTING_DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id)
+const names={direct:"直接布线",astar:"A* 辅助"}, levels={L1:"直连",L2:"绕障",L3:"换层",L4:"多端连接"}
+const checks={connected:"全网连通",design_rules:"设计规则",preserved:"原设计保留",task_constraints:"任务约束"}
+let level=D.cases[0].level,mode=D.cases[0].mode,tab=null,layer=-1
+const rows=()=>D.cases.filter(r=>r.level===level)
+const fmt=n=>(+n.toFixed(3)).toString()
+function button(parent,text,active,fn){
+  const b=document.createElement("button")
+  b.textContent=text
+  b.setAttribute("aria-pressed",active)
+  b.onclick=fn
+  $(parent).append(b)
+  return b
+}
+$("source").textContent=D.planner+"   /   KiCad "+D.kicad
+for(const [key,m] of Object.entries(D.metrics)){
+  const group=document.createElement("div")
+  group.innerHTML=names[key]+"<b>"+m.passed+"/"+m.tasks+"</b><div class='small'>平均 "+fmt(m.mean_score)+" 分 · "+m.submissions+" 次提交</div>"
+  $("overview").append(group)
+}
+function paint(s,g){
+  const [x,y,u,v]=s.center_window_mm, w=u-x,h=v-y, scale=Math.max(w,h)/36
+  const svg=$("board")
+  svg.setAttribute("viewBox",[x-scale*2,y-scale*2,w+4*scale,h+4*scale].join(" "))
+  let html='<defs><clipPath id="cut"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath></defs><g clip-path="url(#cut)">'
+  const poly=(p,color)=>'<polygon points="'+p.map(a=>a.join(",")).join(" ")+'" fill="'+color+'"/>'
+  const circle=(a,b,r,c,fill)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+scale*.11+'"/>'
+  for(const i of [1,0])if((layer<0||layer===i)&&s.obstacles[i]){
+    for(const p of s.obstacles[i])html+=poly(p,i===0?"#38575d":"#614d79")
+  }
+  if(s.front_keepout&&layer!==1){
+    const [a,b,c,d]=s.front_keepout
+    html+=poly([[a,b],[a,d],[c,d],[c,b]],"#e57963")
+  }
+  if(layer!==1)for(const p of s.pads)html+=poly(p,"#ffc767")
+  for(const [side,a,b,width] of g.copper.tracks){
+    const back=side==="B.Cu"
+    if(layer>=0&&Number(back)!==layer)continue
+    html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(back?"#d096ff":"#35f1c3")+'" stroke-width="'+width+'" stroke-linecap="round"/>'
+  }
+  for(const [[a,b],size,drill] of g.copper.vias)html+=circle(a,b,size/2,"#fff","#ffe09b")+circle(a,b,drill/2,"#ffc767","#112b30")
+  for(const issue of g.issues)for(const pos of issue.at)html+=circle(pos.x,pos.y,scale*.58,"#ff7863","#ff78631a")
+  html+="</g>"
+  for(const [pin,[a,b]] of Object.entries(s.pins)){
+    const t=b-y<scale*2.4?b+scale*2:b-scale*1.65
+    const l=Math.min(u-scale*1.5,Math.max(x+scale*1.5,a))
+    html+='<text x="'+l+'" y="'+t+'" font-size="'+scale*1.23+'" text-anchor="middle" font-family="monospace" fill="#fff" stroke="#10292e" stroke-width="'+scale*.35+'" paint-order="stroke">'+pin+'</text>'
+  }
+  svg.innerHTML=html
+}
+function render(){
+  for(const id of ["levels","modes","attempts","layers"])$(id).replaceChildren()
+  for(const k of Object.keys(D.scenes)){
+    const b=button("levels","",level===k,()=>{level=k;tab=null;layer=-1;render()})
+    const rs=D.cases.filter(r=>r.level===k)
+    b.innerHTML='<span class="mono">'+k+'</span><b>'+levels[k]+'</b><small>'+rs.map(r=>names[r.mode]+' '+fmt(r.score)).join(" &nbsp; · &nbsp; ")+'</small>'
+  }
+  const row=rows().find(r=>r.mode===mode)||rows()[0],s=D.scenes[level]
+  mode=row.mode
+  const ctrl=D.controls[level],ref=ctrl.reference,tries=row.attempts
+  if(tab===null)tab=tries.length?tries.length-1:"broken"
+  const record=tries[tab],g=ctrl[tab]||record?.grade||ctrl.broken
+  for(const r of rows())button("modes",names[r.mode],mode===r.mode,()=>{mode=r.mode;tab=null;render()})
+  const add=(key,name)=>button("attempts",name,tab===key,()=>{tab=key;render()})
+  add("broken","断线");add("reference","原板")
+  tries.forEach((a,i)=>add(i,"第 "+(i+1)+" 次"))
+  if(s.obstacles.length>1)for(const [i,l] of [[-1,"双层"],[0,"顶层"],[1,"底层"]])button("layers",l,i===layer,()=>{layer=i;render()})
+  $("net").textContent=s.net
+  $("spec").textContent=Object.keys(s.pins).join("  ·  ")+"   /   线宽 "+s.width_mm+" mm"
+  paint(s,g)
+  $("label").textContent=tab==="broken"?"断线对照":tab==="reference"?"原板对照":record?.rejected?"提交被拒，显示断线输入":"本次得分"
+  $("score").textContent=fmt(g.score)
+  $("evidence").hidden=!record
+  const policy=record?.policy
+  $("params").textContent=record?[
+    policy?"route_astar  ·  "+policy.order.join(" → "):row.mode==="direct"?"submit_paths":"A*",
+    policy?"步长 "+policy.step_mm+" mm  ·  拐点代价 "+policy.bend_cost+"  ·  过孔代价 "+policy.via_cost:"",
+    ...(record.paths||[]).map((path,i)=>"路径 "+(i+1)+"  ·  mm\n"+path.map(([x,y,z])=>(z?"B":"F")+" ("+x+", "+y+")").join(" → "))
+  ].filter(Boolean).join("\n"):""
+  $("verdict").textContent=g.passed?"✓ 通过":"✕ 未通过"
+  $("verdict").className=g.passed?"ok":"fail"
+  $("checks").innerHTML=Object.entries(checks).map(([k,v])=>g.checks[k]?'<span class="ok">✓ '+v+'</span>':'<span class="fail">✕ '+v+'</span>').join("")
+  $("status").textContent=g.pin_pairs.join("/")+" 对连通  ·  "+g.errors+" 个 DRC 错误  ·  "+g.unconnected+" 处未连接"
+  if(record?.rejected){
+    $("verdict").textContent="✕ 未写板"
+    $("status").textContent=record.rejected
+  }else if(!tries.length&&tab==="broken"){
+    $("label").textContent="无提交，显示断线输入"
+  }
+  $("quality").innerHTML=[["length_mm","线长 mm",15],["via_count","过孔",10],["bends","拐点",5]].map(([k,t,n])=>"<tr><td>"+t+"</td><td>"+fmt(g.metrics[k])+"</td><td>"+fmt(ref.metrics[k])+"</td><td>"+fmt(g.points[k])+"/"+n+"</td></tr>").join("")
+  const a=row.usage
+  $("usage").textContent=(row.error?"执行错误 "+row.error+" · 任务计 0 分 · ":"")+(a?names[mode]+"合计 "+a.tool_calls+" 次调用  ·  "+a.elapsed_seconds+" s"+(a.input_tokens===null?"":"  ·  "+(a.input_tokens+a.output_tokens).toLocaleString()+" tokens"):(row.match?"离线复核一致":"离线复核有差异"))
+  if(row.drc_count_differences?.length)$("usage").textContent+=" · "+row.drc_count_differences.length+" 次 DRC 错误条数有差异"
+  $("diagnosis").textContent=(record?.rejected||"")+" 诊断分 "+fmt(g.diagnostic)+" · "+g.warnings+" 项警告 · "+(g.clearance?"间距合规":"间距不足")+" "+[...new Set(g.issues.map(i=>i.type))].join(", ")
+}
+render()
+</script>
+</html>

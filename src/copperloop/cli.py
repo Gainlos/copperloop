@@ -116,6 +116,9 @@ def arguments(argv):
             item.add_argument(
                 "--dsh", action="store_true", help="Read the dsh DeepSeek key for live runs"
             )
+    from .routing.runner import arguments as route_arguments
+
+    route_arguments(cmd)
     return parser.parse_args(argv)
 
 
@@ -196,6 +199,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "route":
+            from .routing.runner import run
+
+            return run(args)
         if args.command in ("bench", "plan"):
             from .benchmark.runner import benchmark
 

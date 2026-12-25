@@ -1,0 +1,1785 @@
+{
+  "dataset": "routing-0.5.0",
+  "kicad": "10.0.8",
+  "source": "e0d1d8de53d43a6b82d834afdee54867cc44e89b",
+  "planner": "offline",
+  "budget": 3,
+  "controls": {
+    "L1": {
+      "reference": {
+        "passed": true,
+        "points": {
+          "connectivity": 40.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 15,
+          "via_count": 10,
+          "bends": 5
+        },
+        "diagnostic": 100.0,
+        "score": 100.0,
+        "checks": {
+          "connected": true,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": true
+        },
+        "errors": 0,
+        "unconnected": 0,
+        "warnings": 54,
+        "pin_pairs": [
+          1,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 2.0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [
+            [
+              "F.Cu",
+              [
+                43.5,
+                70.0375
+              ],
+              [
+                41.5,
+                70.0375
+              ],
+              0.5
+            ]
+          ],
+          "vias": []
+        }
+      },
+      "broken": {
+        "passed": false,
+        "points": {
+          "connectivity": 0.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "diagnostic": 30.0,
+        "score": 0,
+        "checks": {
+          "connected": false,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": false
+        },
+        "errors": 0,
+        "unconnected": 1,
+        "warnings": 54,
+        "pin_pairs": [
+          0,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [],
+          "vias": []
+        }
+      }
+    },
+    "L2": {
+      "reference": {
+        "passed": true,
+        "points": {
+          "connectivity": 40.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 15,
+          "via_count": 10,
+          "bends": 5
+        },
+        "diagnostic": 100.0,
+        "score": 100.0,
+        "checks": {
+          "connected": true,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": true
+        },
+        "errors": 0,
+        "unconnected": 0,
+        "warnings": 54,
+        "pin_pairs": [
+          1,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 14.838824,
+          "via_count": 0,
+          "bends": 6
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [
+            [
+              "F.Cu",
+              [
+                48.25,
+                57.075
+              ],
+              [
+                48.25,
+                58.275
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                40.75,
+                56.65
+              ],
+              [
+                37.72,
+                53.62
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                45.875,
+                58.65
+              ],
+              [
+                43.875,
+                56.65
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                43.875,
+                56.65
+              ],
+              [
+                40.75,
+                56.65
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                48.25,
+                58.275
+              ],
+              [
+                47.875,
+                58.65
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                47.875,
+                58.65
+              ],
+              [
+                45.875,
+                58.65
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                37.72,
+                53.62
+              ],
+              [
+                37.72,
+                52.75
+              ],
+              0.3
+            ]
+          ],
+          "vias": []
+        }
+      },
+      "broken": {
+        "passed": false,
+        "points": {
+          "connectivity": 0.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "diagnostic": 30.0,
+        "score": 0,
+        "checks": {
+          "connected": false,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": false
+        },
+        "errors": 0,
+        "unconnected": 1,
+        "warnings": 54,
+        "pin_pairs": [
+          0,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [],
+          "vias": []
+        }
+      }
+    },
+    "L3": {
+      "reference": {
+        "passed": true,
+        "points": {
+          "connectivity": 40.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 15,
+          "via_count": 10,
+          "bends": 5
+        },
+        "diagnostic": 100.0,
+        "score": 100.0,
+        "checks": {
+          "connected": true,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": true
+        },
+        "errors": 0,
+        "unconnected": 0,
+        "warnings": 54,
+        "pin_pairs": [
+          1,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 28.45412,
+          "via_count": 2,
+          "bends": 4
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [
+            [
+              "F.Cu",
+              [
+                49.5,
+                62
+              ],
+              [
+                52.55,
+                58.95
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                59.7,
+                42.96
+              ],
+              [
+                59.71,
+                42.95
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                59.7,
+                44.8
+              ],
+              [
+                59.7,
+                42.96
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                53.5,
+                51
+              ],
+              [
+                59.7,
+                44.8
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                44.325,
+                62
+              ],
+              [
+                49.5,
+                62
+              ],
+              0.3
+            ],
+            [
+              "B.Cu",
+              [
+                53.5,
+                58
+              ],
+              [
+                53.5,
+                51
+              ],
+              0.3
+            ],
+            [
+              "B.Cu",
+              [
+                52.55,
+                58.95
+              ],
+              [
+                53.5,
+                58
+              ],
+              0.3
+            ]
+          ],
+          "vias": [
+            [
+              [
+                53.5,
+                51
+              ],
+              0.8,
+              0.4,
+              [
+                "F.Cu",
+                "B.Cu"
+              ]
+            ],
+            [
+              [
+                52.55,
+                58.95
+              ],
+              0.8,
+              0.4,
+              [
+                "F.Cu",
+                "B.Cu"
+              ]
+            ]
+          ]
+        }
+      },
+      "broken": {
+        "passed": false,
+        "points": {
+          "connectivity": 0.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "diagnostic": 30.0,
+        "score": 0,
+        "checks": {
+          "connected": false,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": false
+        },
+        "errors": 0,
+        "unconnected": 1,
+        "warnings": 54,
+        "pin_pairs": [
+          0,
+          1
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [],
+          "vias": []
+        }
+      }
+    },
+    "L4": {
+      "reference": {
+        "passed": true,
+        "points": {
+          "connectivity": 40.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 15,
+          "via_count": 10,
+          "bends": 5
+        },
+        "diagnostic": 100.0,
+        "score": 100.0,
+        "checks": {
+          "connected": true,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": true
+        },
+        "errors": 0,
+        "unconnected": 0,
+        "warnings": 54,
+        "pin_pairs": [
+          3,
+          3
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 9.474716,
+          "via_count": 0,
+          "bends": 3
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [
+            [
+              "F.Cu",
+              [
+                44.325,
+                61
+              ],
+              [
+                38.25,
+                61
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                38.25,
+                61
+              ],
+              [
+                37.65,
+                60.4
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                37.65,
+                58.365
+              ],
+              [
+                38.015,
+                58
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                37.65,
+                59.9
+              ],
+              [
+                37.65,
+                58.365
+              ],
+              0.3
+            ],
+            [
+              "F.Cu",
+              [
+                37.65,
+                60.4
+              ],
+              [
+                37.65,
+                59.9
+              ],
+              0.3
+            ]
+          ],
+          "vias": []
+        }
+      },
+      "broken": {
+        "passed": false,
+        "points": {
+          "connectivity": 0.0,
+          "design_rules": 20,
+          "preservation": 10,
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "diagnostic": 30.0,
+        "score": 0,
+        "checks": {
+          "connected": false,
+          "design_rules": true,
+          "preserved": true,
+          "task_constraints": false
+        },
+        "errors": 0,
+        "unconnected": 2,
+        "warnings": 54,
+        "pin_pairs": [
+          0,
+          3
+        ],
+        "clearance": true,
+        "metrics": {
+          "length_mm": 0,
+          "via_count": 0,
+          "bends": 0
+        },
+        "issues": [],
+        "copper": {
+          "tracks": [],
+          "vias": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "level": "L1",
+      "mode": "direct",
+      "passed": true,
+      "score": 100.0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                43.5,
+                70.0375,
+                0
+              ],
+              [
+                41.5,
+                70.0375,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": true,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 20,
+              "preservation": 10,
+              "length_mm": 15,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 100.0,
+            "score": 100.0,
+            "checks": {
+              "connected": true,
+              "design_rules": true,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": true,
+            "metrics": {
+              "length_mm": 2.0,
+              "via_count": 0,
+              "bends": 0
+            },
+            "issues": [],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    43.5,
+                    70.0375
+                  ],
+                  [
+                    41.5,
+                    70.0375
+                  ],
+                  0.5
+                ]
+              ],
+              "vias": []
+            }
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.18
+      },
+      "error": null
+    },
+    {
+      "level": "L1",
+      "mode": "astar",
+      "passed": true,
+      "score": 100.0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                43.5,
+                70.0375,
+                0
+              ],
+              [
+                41.5,
+                70.0375,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": true,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 20,
+              "preservation": 10,
+              "length_mm": 15,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 100.0,
+            "score": 100.0,
+            "checks": {
+              "connected": true,
+              "design_rules": true,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": true,
+            "metrics": {
+              "length_mm": 2.0,
+              "via_count": 0,
+              "bends": 0
+            },
+            "issues": [],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    43.5,
+                    70.0375
+                  ],
+                  [
+                    41.5,
+                    70.0375
+                  ],
+                  0.5
+                ]
+              ],
+              "vias": []
+            }
+          },
+          "policy": {
+            "order": [
+              "D4.1",
+              "R9.2"
+            ],
+            "step_mm": 0.2,
+            "bend_cost": 0.25,
+            "via_cost": 2
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.21
+      },
+      "error": null
+    },
+    {
+      "level": "L2",
+      "mode": "direct",
+      "passed": false,
+      "score": 0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                37.72,
+                52.75,
+                0
+              ],
+              [
+                48.25,
+                57.075,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": false,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 0,
+              "preservation": 10,
+              "length_mm": 15,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 80.0,
+            "score": 0,
+            "checks": {
+              "connected": true,
+              "design_rules": false,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 10,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": false,
+            "metrics": {
+              "length_mm": 11.383608,
+              "via_count": 0,
+              "bends": 0
+            },
+            "issues": [
+              {
+                "type": "shorting_items",
+                "at": [
+                  {
+                    "x": 46.0,
+                    "y": 55.0
+                  },
+                  {
+                    "x": 37.72,
+                    "y": 52.75
+                  }
+                ]
+              },
+              {
+                "type": "clearance",
+                "at": [
+                  {
+                    "x": 41.55,
+                    "y": 55.0
+                  },
+                  {
+                    "x": 37.72,
+                    "y": 52.75
+                  }
+                ]
+              },
+              {
+                "type": "tracks_crossing",
+                "at": [
+                  {
+                    "x": 46.75,
+                    "y": 57.075
+                  },
+                  {
+                    "x": 37.72,
+                    "y": 52.75
+                  }
+                ]
+              },
+              {
+                "type": "shorting_items",
+                "at": [
+                  {
+                    "x": 37.72,
+                    "y": 52.75
+                  },
+                  {
+                    "x": 47.75,
+                    "y": 57.075
+                  }
+                ]
+              },
+              {
+                "type": "solder_mask_bridge",
+                "at": [
+                  {
+                    "x": 37.72,
+                    "y": 52.75
+                  },
+                  {
+                    "x": 42.425,
+                    "y": 55.0
+                  }
+                ]
+              }
+            ],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    37.72,
+                    52.75
+                  ],
+                  [
+                    48.25,
+                    57.075
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": []
+            }
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.19
+      },
+      "error": null
+    },
+    {
+      "level": "L2",
+      "mode": "astar",
+      "passed": true,
+      "score": 99.375,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                37.72,
+                52.75,
+                0
+              ],
+              [
+                37.8,
+                52.75,
+                0
+              ],
+              [
+                37.8,
+                52.8,
+                0
+              ],
+              [
+                42.0,
+                57.0,
+                0
+              ],
+              [
+                42.6,
+                57.0,
+                0
+              ],
+              [
+                42.6,
+                57.2,
+                0
+              ],
+              [
+                43.6,
+                58.2,
+                0
+              ],
+              [
+                48.25,
+                58.2,
+                0
+              ],
+              [
+                48.25,
+                57.075,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": true,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 20,
+              "preservation": 10,
+              "length_mm": 15,
+              "via_count": 10,
+              "bends": 4.375
+            },
+            "diagnostic": 99.375,
+            "score": 99.375,
+            "checks": {
+              "connected": true,
+              "design_rules": true,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": true,
+            "metrics": {
+              "length_mm": 14.058911,
+              "via_count": 0,
+              "bends": 7
+            },
+            "issues": [],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    37.8,
+                    52.8
+                  ],
+                  [
+                    42,
+                    57
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.72,
+                    52.75
+                  ],
+                  [
+                    37.8,
+                    52.75
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    42.6,
+                    57.2
+                  ],
+                  [
+                    43.6,
+                    58.2
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    48.25,
+                    58.2
+                  ],
+                  [
+                    48.25,
+                    57.075
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    43.6,
+                    58.2
+                  ],
+                  [
+                    48.25,
+                    58.2
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    42.6,
+                    57
+                  ],
+                  [
+                    42.6,
+                    57.2
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.8,
+                    52.75
+                  ],
+                  [
+                    37.8,
+                    52.8
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    42,
+                    57
+                  ],
+                  [
+                    42.6,
+                    57
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": []
+            }
+          },
+          "policy": {
+            "order": [
+              "R7.2",
+              "U2.60"
+            ],
+            "step_mm": 0.2,
+            "bend_cost": 0.25,
+            "via_cost": 2
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.22
+      },
+      "error": null
+    },
+    {
+      "level": "L3",
+      "mode": "direct",
+      "passed": false,
+      "score": 0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                59.71,
+                42.95,
+                0
+              ],
+              [
+                44.325,
+                62.0,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": false,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 0,
+              "preservation": 10,
+              "length_mm": 0,
+              "via_count": 0,
+              "bends": 0
+            },
+            "diagnostic": 50.0,
+            "score": 0,
+            "checks": {
+              "connected": true,
+              "design_rules": false,
+              "preserved": true,
+              "task_constraints": false
+            },
+            "errors": 10,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": false,
+            "metrics": {
+              "length_mm": 24.486746,
+              "via_count": 0,
+              "bends": 0
+            },
+            "issues": [
+              {
+                "type": "tracks_crossing",
+                "at": [
+                  {
+                    "x": 50.0,
+                    "y": 55.0
+                  },
+                  {
+                    "x": 59.71,
+                    "y": 42.95
+                  }
+                ]
+              },
+              {
+                "type": "tracks_crossing",
+                "at": [
+                  {
+                    "x": 49.25,
+                    "y": 57.075
+                  },
+                  {
+                    "x": 59.71,
+                    "y": 42.95
+                  }
+                ]
+              },
+              {
+                "type": "clearance",
+                "at": [
+                  {
+                    "x": 59.71,
+                    "y": 42.95
+                  },
+                  {
+                    "x": 44.325,
+                    "y": 61.5
+                  }
+                ]
+              },
+              {
+                "type": "solder_mask_bridge",
+                "at": [
+                  {
+                    "x": 59.71,
+                    "y": 42.95
+                  },
+                  {
+                    "x": 50.97,
+                    "y": 53.25
+                  }
+                ]
+              },
+              {
+                "type": "solder_mask_bridge",
+                "at": [
+                  {
+                    "x": 59.71,
+                    "y": 42.95
+                  },
+                  {
+                    "x": 44.325,
+                    "y": 61.0
+                  }
+                ]
+              }
+            ],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    59.71,
+                    42.95
+                  ],
+                  [
+                    44.325,
+                    62
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": []
+            }
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.16
+      },
+      "error": null
+    },
+    {
+      "level": "L3",
+      "mode": "astar",
+      "passed": true,
+      "score": 100.0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                59.71,
+                42.95,
+                0
+              ],
+              [
+                59.6,
+                42.95,
+                0
+              ],
+              [
+                59.6,
+                44.8,
+                0
+              ],
+              [
+                59.6,
+                44.8,
+                1
+              ],
+              [
+                59.6,
+                48.2,
+                1
+              ],
+              [
+                45.8,
+                62.0,
+                1
+              ],
+              [
+                45.8,
+                62.0,
+                0
+              ],
+              [
+                44.325,
+                62.0,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": true,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 20,
+              "preservation": 10,
+              "length_mm": 15,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 100.0,
+            "score": 100.0,
+            "checks": {
+              "connected": true,
+              "design_rules": true,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              1,
+              1
+            ],
+            "clearance": true,
+            "metrics": {
+              "length_mm": 26.351147,
+              "via_count": 2,
+              "bends": 2
+            },
+            "issues": [],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    59.71,
+                    42.95
+                  ],
+                  [
+                    59.6,
+                    42.95
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    45.8,
+                    62
+                  ],
+                  [
+                    44.325,
+                    62
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    59.6,
+                    42.95
+                  ],
+                  [
+                    59.6,
+                    44.8
+                  ],
+                  0.3
+                ],
+                [
+                  "B.Cu",
+                  [
+                    59.6,
+                    48.2
+                  ],
+                  [
+                    45.8,
+                    62
+                  ],
+                  0.3
+                ],
+                [
+                  "B.Cu",
+                  [
+                    59.6,
+                    44.8
+                  ],
+                  [
+                    59.6,
+                    48.2
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": [
+                [
+                  [
+                    59.6,
+                    44.8
+                  ],
+                  0.8,
+                  0.4,
+                  [
+                    "F.Cu",
+                    "B.Cu"
+                  ]
+                ],
+                [
+                  [
+                    45.8,
+                    62
+                  ],
+                  0.8,
+                  0.4,
+                  [
+                    "F.Cu",
+                    "B.Cu"
+                  ]
+                ]
+              ]
+            }
+          },
+          "policy": {
+            "order": [
+              "J2.10",
+              "U2.7"
+            ],
+            "step_mm": 0.2,
+            "bend_cost": 0.25,
+            "via_cost": 2
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.51
+      },
+      "error": null
+    },
+    {
+      "level": "L4",
+      "mode": "direct",
+      "passed": false,
+      "score": 0,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                38.015,
+                58.0,
+                0
+              ],
+              [
+                44.325,
+                61.0,
+                0
+              ],
+              [
+                37.65,
+                59.9,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": false,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 0,
+              "preservation": 10,
+              "length_mm": 10.335,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 75.335,
+            "score": 0,
+            "checks": {
+              "connected": true,
+              "design_rules": false,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 12,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              3,
+              3
+            ],
+            "clearance": false,
+            "metrics": {
+              "length_mm": 13.751882,
+              "via_count": 0,
+              "bends": 1
+            },
+            "issues": [
+              {
+                "type": "clearance",
+                "at": [
+                  {
+                    "x": 40.625,
+                    "y": 59.9
+                  },
+                  {
+                    "x": 38.015,
+                    "y": 58.0
+                  }
+                ]
+              },
+              {
+                "type": "shorting_items",
+                "at": [
+                  {
+                    "x": 39.35,
+                    "y": 59.9
+                  },
+                  {
+                    "x": 44.325,
+                    "y": 61.0
+                  }
+                ]
+              },
+              {
+                "type": "shorting_items",
+                "at": [
+                  {
+                    "x": 39.35,
+                    "y": 58.365
+                  },
+                  {
+                    "x": 38.015,
+                    "y": 58.0
+                  }
+                ]
+              },
+              {
+                "type": "clearance",
+                "at": [
+                  {
+                    "x": 39.75,
+                    "y": 58.0
+                  },
+                  {
+                    "x": 38.015,
+                    "y": 58.0
+                  }
+                ]
+              },
+              {
+                "type": "clearance",
+                "at": [
+                  {
+                    "x": 39.75,
+                    "y": 58.0
+                  },
+                  {
+                    "x": 38.015,
+                    "y": 58.0
+                  }
+                ]
+              }
+            ],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    38.015,
+                    58
+                  ],
+                  [
+                    44.325,
+                    61
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    44.325,
+                    61
+                  ],
+                  [
+                    37.65,
+                    59.9
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": []
+            }
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.18
+      },
+      "error": null
+    },
+    {
+      "level": "L4",
+      "mode": "astar",
+      "passed": true,
+      "score": 99.689,
+      "attempts": [
+        {
+          "paths": [
+            [
+              [
+                38.015,
+                58.0,
+                0
+              ],
+              [
+                38.015,
+                61.0,
+                0
+              ],
+              [
+                44.325,
+                61.0,
+                0
+              ]
+            ],
+            [
+              [
+                38.015,
+                59.9,
+                0
+              ],
+              [
+                37.65,
+                59.9,
+                0
+              ]
+            ]
+          ],
+          "grade": {
+            "passed": true,
+            "points": {
+              "connectivity": 40.0,
+              "design_rules": 20,
+              "preservation": 10,
+              "length_mm": 14.689,
+              "via_count": 10,
+              "bends": 5
+            },
+            "diagnostic": 99.689,
+            "score": 99.689,
+            "checks": {
+              "connected": true,
+              "design_rules": true,
+              "preserved": true,
+              "task_constraints": true
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": 54,
+            "pin_pairs": [
+              3,
+              3
+            ],
+            "clearance": true,
+            "metrics": {
+              "length_mm": 9.675,
+              "via_count": 0,
+              "bends": 1
+            },
+            "issues": [],
+            "copper": {
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    38.015,
+                    58
+                  ],
+                  [
+                    38.015,
+                    61
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    38.015,
+                    59.9
+                  ],
+                  [
+                    37.65,
+                    59.9
+                  ],
+                  0.3
+                ],
+                [
+                  "F.Cu",
+                  [
+                    38.015,
+                    61
+                  ],
+                  [
+                    44.325,
+                    61
+                  ],
+                  0.3
+                ]
+              ],
+              "vias": []
+            }
+          },
+          "policy": {
+            "order": [
+              "C15.1",
+              "U2.5",
+              "Y1.1"
+            ],
+            "step_mm": 0.2,
+            "bend_cost": 0.25,
+            "via_cost": 2
+          }
+        }
+      ],
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.18
+      },
+      "error": null
+    }
+  ],
+  "metrics": {
+    "direct": {
+      "tasks": 4,
+      "passed": 1,
+      "success_rate": 0.25,
+      "mean_score": 25.0,
+      "errors": 0,
+      "submissions": 4,
+      "recovered": 0,
+      "requests": 12,
+      "tool_calls": 8,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 4.71
+    },
+    "astar": {
+      "tasks": 4,
+      "passed": 4,
+      "success_rate": 1.0,
+      "mean_score": 99.766,
+      "errors": 0,
+      "submissions": 4,
+      "recovered": 0,
+      "requests": 12,
+      "tool_calls": 8,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 5.12
+    }
+  }
+}

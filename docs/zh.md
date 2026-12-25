@@ -8,6 +8,23 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.5.0 · L1–L4 自动布线评测
+
+在同一块 STM32 板上固定元件位置，每次删除一个网络的走线和过孔。模型可以直接给出路径坐标，也可以决定连接顺序、网格步长和代价，让 A* 求解。评分器独立检查 KiCad 保存的结果。短路、未连通、原设计被改动或违反任务约束都会使正式分归零。
+
+[查看任务定义、评分公式和重放方法](routing/README.md) · [DeepSeek 实测](routing/deepseek.json) · [离线对照](routing/offline.json)
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop route verify
+uv run copperloop route replay docs/routing/deepseek.json
+uv run copperloop route run --mode both
+```
+
+下载完成后，上述验证、重放和离线对照都不调用模型。加上 `--live --dsh` 才会用本地 dsh 凭据运行 DeepSeek。每次运行的独立目录里有 `summary.json`。在运行和重放报告 `index.html` 中可以切换两种策略、原板、断线输入、每轮提交和 L3 的顶底层。
+
+这轮实测中，直接给坐标只通过了 L1，A* 辅助四题全过。离线默认参数的 A* 也通过了四题，暂时无法证明模型选参带来提升。第一轮试跑曾因查询过多导致两题未提交，详见[原始试跑记录](routing/initial.json)。
+
 ## 快速运行
 
 准备 Python 3.11 及以上版本、[uv](https://docs.astral.sh/uv/) 和 [KiCad 10](https://www.kicad.org/download/)。
