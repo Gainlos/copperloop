@@ -10,12 +10,12 @@ from ..policies import add_policy_commands, checkpoint, select_policies
 from ..real.sources import SOURCES
 from ..trial import kicad_version
 from .board import current, move, prepare_board
-from .controller import MODES, execute
-from .dataset import LIMIT, TASKS, Plan, Pose
+from .controller import COOPERATIVE, LIVE, MODES, execute, submit_goal
+from .dataset import LIMIT, TASKS, Goal, Plan, Pose
 from .grade import grade, measure
 from .search import observation
 
-DATASET = "placement-0.5.3"
+DATASET = "placement-0.5.4"
 
 
 def arguments(cmd):
@@ -102,7 +102,10 @@ def aggregate(rows):
 def load_replay(path):
     try:
         data = json.loads(path.read_bytes())
-        if data["dataset"] != DATASET or data["source"] != SOURCES["stm32"]["commit"]:
+        if (
+            data["dataset"] not in (DATASET, "placement-0.5.3")
+            or data["source"] != SOURCES["stm32"]["commit"]
+        ):
             raise ValueError("Expected pinned placement evidence")
         rows = data["cases"]
         if not isinstance(rows, list) or not 1 <= len(rows) <= len(MODES) * len(TASKS):
@@ -115,7 +118,15 @@ def load_replay(path):
             attempts = row["attempts"]
             if row["error"] or not isinstance(attempts, list) or not 1 <= len(attempts) <= LIMIT:
                 raise ValueError("Expected completed runs within budget")
-            for a in attempts:
+            if data["dataset"] == "placement-0.5.3" and (mode in COOPERATIVE or key == "P5"):
+                raise ValueError("Unexpected legacy task")
+            for i, a in enumerate(attempts):
+                if mode in COOPERATIVE:
+                    goal = Goal.model_validate(a["goal"])
+                    if not i and goal.scope != "global":
+                        raise ValueError("First search must be global")
+                elif "goal" in a:
+                    raise ValueError("Unexpected solver goal")
                 Plan.model_validate(a["plan"]).check(TASKS[key])
             prior.setdefault(key, {})[mode] = row
         if not isinstance(data["inputs"], dict) or set(prior) != set(data["inputs"]):
@@ -132,7 +143,11 @@ def replay(problem, folder, prior):
     for i, a in enumerate(prior["attempts"], 1):
         if attempts and attempts[-1]["passed"]:
             raise ValueError("Extra placement after passing")
-        attempts.append(problem.submit(folder / f"{i:02}", Plan.model_validate(a["plan"])))
+        dest = folder / f"{i:02}"
+        if prior["mode"] in COOPERATIVE:
+            attempts.append(submit_goal(problem, dest, Goal.model_validate(a["goal"]), attempts))
+        else:
+            attempts.append(problem.submit(dest, Plan.model_validate(a["plan"])))
     row = result(problem.task.id, prior["mode"], attempts)
     row["match"] = all(v == prior.get(k) for k, v in row.items() if k != "usage")
     return row
@@ -145,7 +160,7 @@ async def run(args):
         for t in tasks:
             print(f"{t.id} · {t.title} · {t.prompt}")
         return 0
-    modes, model = select_policies(args, MODES)
+    modes, model = select_policies(args, MODES, LIVE)
     data = dict(
         dataset=DATASET,
         source=SOURCES["stm32"]["commit"],
@@ -174,7 +189,7 @@ async def run(args):
                 row = replay(problem, folder, prior[key][mode])
                 row["match"] &= data["inputs"][key] == expected[key]
             else:
-                outcome = await execute(folder, problem, mode, model if mode == "agent" else None)
+                outcome = await execute(folder, problem, mode, model if mode in LIVE else None)
                 row = result(key, mode, *outcome)
             data["cases"].append(row)
             checkpoint(root, data, aggregate)

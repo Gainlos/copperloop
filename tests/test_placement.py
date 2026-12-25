@@ -19,7 +19,7 @@ from copperloop.placement.board import (
     placement_checks,
     same_board,
 )
-from copperloop.placement.controller import MODES, feedback
+from copperloop.placement.controller import feedback
 from copperloop.placement.dataset import TASKS, Plan, Pose
 from copperloop.placement.grade import grade, measure
 from copperloop.placement.runner import aggregate, load_replay, replay
@@ -141,7 +141,9 @@ def test_scoring_limits():
 
 def test_calibration_and_physical_counterexample(evidence):
     rows, inputs = load_replay(DOCS / "summary.json")
-    assert set(rows) == set(TASKS) and all(set(m) == set(MODES) for m in rows.values())
+    assert set(rows) == {"P1", "P2", "P3", "P4"} and all(
+        set(m) == {"pack", "search", "agent"} for m in rows.values()
+    )
     assert aggregate(evidence["cases"]) == evidence["metrics"]
     for item in inputs.values():
         assert item["reference"]["passed"]
@@ -154,7 +156,7 @@ def test_calibration_and_physical_counterexample(evidence):
     assert inputs["P3"]["reference"]["opens"] - inputs["P3"]["reference"]["probe"]["opens"] == 4
 
 
-@pytest.mark.parametrize("key", TASKS)
+@pytest.mark.parametrize("key", ["P1", "P2", "P3", "P4"])
 def test_placers_only_need_public_geometry(evidence, key):
     view = evidence["inputs"][key]["observation"]
     assert not {"initial", "reference", "solutions", "placements"} & view.keys()

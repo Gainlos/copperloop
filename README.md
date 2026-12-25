@@ -12,6 +12,17 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.4 · Agent-guided placement
+
+[DeepSeek now configures the solver](docs/cooperation/README.md). When the first
+USB routing probe missed its 0.05 mm limit, the agent requested local refinement.
+The measured mismatch fell from 0.15 mm to zero. The agent and an offline rule
+policy both passed 5/5 tasks. Fixed-grid search passed 4/5.
+
+After fetching the boards, run
+`uv run copperloop place replay docs/cooperation/summary.json`
+to reconstruct all 20 results without model access.
+
 ## v0.5.3 · Component placement
 
 Can a legal placement still make routing fail its length budget?

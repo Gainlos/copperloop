@@ -8,6 +8,20 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.5.4 · Agent 与布局求解器协作
+
+Agent 选择搜索目标、距离偏好和搜索范围。求解器计算位置与角度，评分器独立检查保存的板文件和试布结果。P5 把 USB 试布长度差上限收紧至 0.05 mm。DeepSeek 首轮实测 0.15 mm，随后改用局部细化，第二轮降至 0 mm。离线规则与 Agent 协作策略均通过 5/5，固定网格搜索通过 4/5，模型直接给坐标通过 0/5。每种组合仅运行一次。
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop place replay docs/cooperation/summary.json
+uv run copperloop place run --mode adaptive --case P5
+```
+
+打开报告切换 P5 的两轮提交，查看搜索参数与实际线长。使用 `place run --mode hybrid --live --dsh` 单独运行付费协作实验。`--live` 不指定策略时会同时调用直接放置和协作两种模型策略。
+
+[对照与计分说明](cooperation/README.md) · [完整结果](cooperation/summary.json) · [P5 工具调用记录](cooperation/hybrid-tools.json)
+
 ## v0.5.3 · 元器件自动布局评测
 
 在 STM32F4 工程副本上移除走线、过孔和铜区，每题允许移动一到两个元件并按 90° 旋转。四道题分别测试单颗电容、指示灯与限流电阻、晶振负载电容和 USB 保护芯片。评分器检查完整封装边界、元件重叠、板边距离、焊盘间距和原设计保留情况，再用同一个 A* 路由器试布关键网络，由 KiCad 检查保存后的板文件。

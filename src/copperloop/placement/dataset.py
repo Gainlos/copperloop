@@ -1,6 +1,6 @@
 """Placement briefs. All dimensions and budgets are benchmark assumptions in mm."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -98,3 +98,22 @@ TASKS = {
         ),
     )
 }
+
+
+TASKS["P5"] = replace(
+    TASKS["P4"],
+    id="P5",
+    title="USB 精细等长",
+    prompt="调整 U3 的方向和位置，缩短 J5 侧两条走线。实际试布长度差必须不超过 0.05 mm。",
+    routed_balance=0.05,
+)
+
+
+class Goal(BaseModel):
+    """Search preferences on top of immutable task limits, never editable acceptance criteria."""
+
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, frozen=True)
+    objective: Literal["shortest", "balanced", "minimax"]
+    scope: Literal["global", "refine"]
+    span_cap_mm: float | None = Field(default=None, gt=0, le=20)
+    balance_mm: float | None = Field(default=None, ge=0, le=10)

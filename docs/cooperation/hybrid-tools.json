@@ -1,0 +1,253 @@
+[
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "inspect_placement",
+    "outcome": "success",
+    "result": {
+      "window": [
+        71,
+        47,
+        80.5,
+        58
+      ],
+      "moving": {
+        "U3": {
+          "size": [
+            3.8,
+            3.6
+          ],
+          "offsets": {
+            "U3.1": [
+              -1.1,
+              -0.95
+            ],
+            "U3.2": [
+              -1.1,
+              0
+            ],
+            "U3.3": [
+              -1.1,
+              0.95
+            ],
+            "U3.4": [
+              1.1,
+              0.95
+            ],
+            "U3.5": [
+              1.1,
+              0
+            ],
+            "U3.6": [
+              1.1,
+              -0.95
+            ]
+          }
+        }
+      },
+      "obstacles": [],
+      "fixed_pins": {
+        "J5.2": [
+          81.9,
+          52.9
+        ],
+        "J5.3": [
+          81.9,
+          52.25
+        ]
+      },
+      "links": [
+        {
+          "pin": "U3.3",
+          "target": "J5.3",
+          "max_span": 5.5,
+          "max_route": 6.5,
+          "net": "USB_CONN_D+"
+        },
+        {
+          "pin": "U3.1",
+          "target": "J5.2",
+          "max_span": 5.5,
+          "max_route": 6.5,
+          "net": "USB_CONN_D-"
+        }
+      ],
+      "max_span_delta": null,
+      "max_route_delta": 0.05
+    }
+  },
+  {
+    "tool": "solve_placement",
+    "args": {
+      "goal": {
+        "objective": "balanced",
+        "scope": "global",
+        "span_cap_mm": 5.5,
+        "balance_mm": 0.05
+      }
+    }
+  },
+  {
+    "tool": "solve_placement",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "U3",
+            "x": 78.5,
+            "y": 52.5,
+            "angle": 180
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": false
+      },
+      "legal": true,
+      "passed": false,
+      "spans": [
+        {
+          "net": "USB_CONN_D+",
+          "a": [
+            79.6,
+            51.55
+          ],
+          "b": [
+            81.9,
+            52.25
+          ],
+          "span": 2.404163
+        },
+        {
+          "net": "USB_CONN_D-",
+          "a": [
+            79.6,
+            53.45
+          ],
+          "b": [
+            81.9,
+            52.9
+          ],
+          "span": 2.364847
+        }
+      ],
+      "span_total": 4.76901,
+      "span_delta": 0.039316,
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "goal": {
+        "objective": "balanced",
+        "scope": "global",
+        "span_cap_mm": 5.5,
+        "balance_mm": 0.05
+      },
+      "route_mm": {
+        "USB_CONN_D+": 3.0,
+        "USB_CONN_D-": 2.85
+      },
+      "route_delta": 0.15,
+      "remaining": 2
+    }
+  },
+  {
+    "tool": "solve_placement",
+    "args": {
+      "goal": {
+        "balance_mm": 0.05,
+        "objective": "balanced",
+        "scope": "refine",
+        "span_cap_mm": 5.5
+      }
+    }
+  },
+  {
+    "tool": "solve_placement",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "U3",
+            "x": 78.6,
+            "y": 52.575,
+            "angle": 180
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": true
+      },
+      "legal": true,
+      "passed": true,
+      "spans": [
+        {
+          "net": "USB_CONN_D+",
+          "a": [
+            79.7,
+            51.625
+          ],
+          "b": [
+            81.9,
+            52.25
+          ],
+          "span": 2.287056
+        },
+        {
+          "net": "USB_CONN_D-",
+          "a": [
+            79.7,
+            53.525
+          ],
+          "b": [
+            81.9,
+            52.9
+          ],
+          "span": 2.287056
+        }
+      ],
+      "span_total": 4.574112,
+      "span_delta": 0.0,
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "goal": {
+        "objective": "balanced",
+        "scope": "refine",
+        "span_cap_mm": 5.5,
+        "balance_mm": 0.05
+      },
+      "route_mm": {
+        "USB_CONN_D+": 2.825,
+        "USB_CONN_D-": 2.825
+      },
+      "route_delta": 0.0,
+      "remaining": 0
+    }
+  }
+]

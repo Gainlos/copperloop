@@ -28,15 +28,15 @@ def add_policy_commands(cmd, name, description, tasks, modes):
             )
 
 
-def select_policies(args, available):
-    modes = available[:-1]
+def select_policies(args, available, live_modes=("agent",)):
+    modes = tuple(m for m in available if m not in live_modes)
     model = None
     if args.action == "run":
-        if not args.live and (args.dsh or args.model or args.mode == "agent"):
+        if not args.live and (args.dsh or args.model or args.mode in live_modes):
             raise ValueError("Add --live to authorize model access")
         if args.live:
-            if args.mode not in ("all", "agent"):
-                raise ValueError("Use --live with agent or all")
+            if args.mode not in ("all", *live_modes):
+                raise ValueError("Use --live with a model policy or all")
             model = live_model(args.model or DEFAULT_MODEL, dsh=args.dsh)
             modes = available
         if args.mode != "all":

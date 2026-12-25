@@ -53,14 +53,14 @@ footer{margin-top:13px}
 summary{cursor:pointer;color:var(--green)}
 @media(max-width:960px){.layout{grid-template-columns:1fr}main{padding:14px}#board{height:365px}}
 @media(max-width:735px){
-main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 #modes button{font-size:12px;padding:7px}#modes .between{display:grid;gap:0}#modes small{font-size:11px}
 #tasks{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tasks button{padding:6px 3px;font-size:12px}
 #board{height:310px}.bar,aside{padding:12px}.legend{gap:7px;padding:9px}
 }
 </style>
 <main>
-<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.3</small></div><code id="version"></code></header>
+<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.4</small></div><code id="version"></code></header>
 <h1>元器件布局评测</h1>
 <small>STM32F4 REV2 &nbsp; · &nbsp; 局部布局与关键网络试布 &nbsp; · &nbsp; 点击策略比较元件位置、方向和实际线长</small>
 <nav id="modes" aria-label="策略"></nav>
@@ -74,7 +74,7 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(3,minmax
 </article>
 <aside aria-live="polite">
 <div class="between"><div><small id="label"></small><div id="points"></div></div><div><b id="verdict"></b><br><small id="drc"></small></div></div>
-<div id="message"></div>
+<div id="message"></div><div id="goal" class="block" hidden></div>
 <div class="block"><table><thead><tr><th>元器件</th><th>X / mm</th><th>Y / mm</th><th>旋转</th></tr></thead><tbody id="parts"></tbody></table></div>
 <div class="block"><table><thead><tr><th>目标焊盘</th><th>直距 / 上限</th><th>试布 / 上限</th></tr></thead><tbody id="nets"></tbody></table>
 <div id="extra"></div><small>单位 mm · 试布长度含该网络所有分支</small></div>
@@ -87,10 +87,10 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(3,minmax
 <script id="data" type="application/json">__PLACEMENT_DATA__</script>
 <script>
 const $=id=>document.getElementById(id), D=JSON.parse($("data").textContent)
-const names={pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置"}
+const names={pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置",adaptive:"规则 + 求解器",hybrid:"Agent + 求解器"}
 const labels={preserved:"设计保留",window:"布局窗口",board_edge:"板边距离",courtyards:"元件间距",design_rules:"设计规则",proximity:"焊盘直距",balance:"两侧距离差",routable:"关键网连通",route_budget:"试布长度"}
 const colors=["#78cdff","#ffa8c0"],fmt=n=>String(+n.toFixed(3))
-let mode=D.metrics.search?"search":Object.keys(D.metrics)[0],key="P3",tab=null,layer="route"
+let mode=D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],key=D.inputs.P5?"P5":"P3",tab=null,layer="route"
 $("version").textContent=(D.model||(D.action==="replay"?"REPLAY":"OFFLINE"))+"  /  KiCad "+D.kicad
 function button(id,active,label,select){
   const b=document.createElement("button")
@@ -201,6 +201,26 @@ function render(){
   if(obs.max_span_delta!=null)ext.textContent="两侧直距差 "+fmt(a.span_delta)+" mm · 上限 "+obs.max_span_delta+" mm"
   if(obs.max_route_delta!=null&&a.probe)ext.textContent="试布长度差 "+fmt(a.probe.delta)+" mm · 上限 "+obs.max_route_delta+" mm"
   ext.className=a.checks.balance===false||(obs.max_route_delta!=null&&a.probe?.delta>obs.max_route_delta)?"fail":""
+  const goal=$("goal")
+  goal.hidden=!a.goal
+  goal.replaceChildren()
+  if(a.goal){
+    const g=a.goal,objective={balanced:"平衡焊盘距离",shortest:"最小化总距离",minimax:"最小化最远距离"}[g.objective]
+    const text=[objective,g.scope==="refine"?"局部细化 0.025 mm":"全局搜索 0.25 mm"]
+    if(g.span_cap_mm!=null)text.push("直距目标 ≤ "+g.span_cap_mm+" mm")
+    if(g.balance_mm!=null)text.push("直距差目标 ≤ "+g.balance_mm+" mm")
+    const heading=document.createElement("b")
+    heading.textContent=mode==="hybrid"?"Agent 设置的搜索目标":"规则设置的搜索目标"
+    const desc=document.createElement("p")
+    desc.textContent=text.join(" · ")
+    goal.append(heading,desc)
+    const prev=row.attempts[row.attempts.indexOf(a)-1]
+    if(prev){
+      const hint=document.createElement("small")
+      hint.textContent="上一轮未通过 · "+Object.keys(prev.checks).filter(k=>!prev.checks[k]).map(k=>labels[k]).join("、")+(prev.probe&&obs.max_route_delta!=null?" · 长度差 "+fmt(prev.probe.delta)+" mm":"")
+      goal.append(hint)
+    }
+  }
   const u=row.usage
   $("usage").textContent=row.error?"执行异常 · "+row.error:names[mode]+" · 全题 "+row.attempts.length+" 次提交 · "+(u?u.elapsed_seconds+" s"+(u.input_tokens==null?"":" · "+(u.input_tokens+u.output_tokens).toLocaleString()+" tokens"):row.match?"重放一致":"重放有差异")
   $("checks").textContent=Object.entries(a.checks).map(([k,v])=>(v?"✓ ":"✕ ")+labels[k]).join(" · ")+(a.probe?"。试布后 "+a.probe.errors+" 个错误，"+a.probe.opens+" 处未连接。":"")
