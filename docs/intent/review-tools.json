@@ -1,0 +1,105 @@
+[
+  {
+    "tool": "inspect_design",
+    "args": {}
+  },
+  {
+    "tool": "inspect_design",
+    "outcome": "success",
+    "result": {
+      "targets": {
+        "USB_D+": {
+          "pins": {
+            "U2.45": [
+              55.675,
+              60.5
+            ],
+            "U3.4": [
+              74.875,
+              51.625
+            ]
+          },
+          "width_mm": 0.261112,
+          "length_mm": 23.271551
+        },
+        "USB_D-": {
+          "pins": {
+            "U2.44": [
+              55.675,
+              61.0
+            ],
+            "U3.6": [
+              74.875,
+              53.525
+            ]
+          },
+          "width_mm": 0.261112,
+          "length_mm": 23.087237
+        }
+      },
+      "missing": [],
+      "usb_pair": {
+        "skew_mm": 0.184314,
+        "parallel": [
+          0.108502,
+          0.109368
+        ],
+        "minimum": 0.108502
+      },
+      "window": [
+        54,
+        50,
+        76,
+        63
+      ],
+      "keepouts": [
+        [
+          71,
+          50,
+          71.2,
+          51.85
+        ],
+        [
+          71,
+          53.5,
+          71.2,
+          63
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "args": {
+      "action": "review",
+      "measured_mm": 0.184314,
+      "limit_mm": 0.05
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "action": "review",
+        "order": [],
+        "grid_mm": 0.2,
+        "measured_mm": 0.184314,
+        "limit_mm": 0.05
+      },
+      "written": false,
+      "outcome": "escalated",
+      "score": 0,
+      "pair": {
+        "skew_mm": 0.184314,
+        "parallel": [
+          0.108502,
+          0.109368
+        ],
+        "minimum": 0.108502
+      },
+      "reason": "Locked USB traces exceed the hard limit",
+      "remaining": 0
+    }
+  }
+]

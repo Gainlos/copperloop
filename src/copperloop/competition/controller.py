@@ -75,10 +75,7 @@ def feedback(record, remaining):
 
 async def execute(folder, verifier, mode, model=None):
     records = []
-    calls = RunUsage()
     inspected = False
-    start = monotonic()
-    error = None
     budget = 1 if mode in ("fixed", "longest") else LIMIT
 
     def remaining():
@@ -105,18 +102,34 @@ async def execute(folder, verifier, mode, model=None):
         records.append(record)
         return feedback(record, remaining())
 
-    worker = StdioTransport(
-        sys.executable,
-        ["-m", "copperloop.competition.server", str(verifier.source.resolve()), verifier.group.id],
-        keep_alive=False,
+    return await run_planner(
+        folder,
+        records,
+        model,
+        baseline(mode),
+        INSTRUCTIONS,
+        "Inspect and reconnect the signals.",
+        ["copperloop.competition.server", str(verifier.source.resolve()), verifier.group.id],
+        allowed,
+        process,
     )
+
+
+async def run_planner(
+    folder, records, model, scripted, instructions, prompt, worker_args, allowed, process
+):
+    """Shared bounded MCP transport, accounting and safe trace capture for PCB policies."""
+    calls = RunUsage()
+    start = monotonic()
+    error = None
+    worker = StdioTransport(sys.executable, ["-m", *worker_args], keep_alive=False)
     tools = MCPToolset(worker, init_timeout=20, read_timeout=45, process_tool_call=process)
     settings = {"timeout": 45, "max_tokens": 900, "parallel_tool_calls": False}
     if getattr(model, "model_name", None) == "deepseek-flash":
         settings["extra_body"] = {"thinking": {"type": "disabled"}}
     agent = Agent(
-        model or baseline(mode),
-        instructions=INSTRUCTIONS,
+        model or scripted,
+        instructions=instructions,
         model_settings=settings,
         toolsets=[tools.filtered(lambda ctx, t: allowed(t.name))],
         retries=2,
@@ -126,7 +139,7 @@ async def execute(folder, verifier, mode, model=None):
             async with asyncio.timeout(150):
                 with ToolManager.parallel_execution_mode("sequential"):
                     await agent.run(
-                        "Inspect and reconnect the signals.",
+                        prompt,
                         usage=calls,
                         usage_limits=UsageLimits(
                             request_limit=7, tool_calls_limit=6, total_tokens_limit=18000

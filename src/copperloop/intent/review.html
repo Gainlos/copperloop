@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CopperLoop · 布线需求评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#1d342f;--muted:#5d746e;--accent:#116151;--line:#d6e1dc;--bad:#b64c36}
+body{margin:0;background:#f3f6f3;color:var(--fg);font:14px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:20px 26px}
+header,nav,.row,.spread,.legend{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{background:var(--accent);color:white;padding:6px;border-radius:8px}
+strong{font-size:19px;letter-spacing:-.5px}
+code,.mono{font:12px ui-monospace,monospace}
+small,footer,.notes{color:var(--muted);font-size:12px}
+h1{font-size:26px;letter-spacing:-.7px;margin:16px 0 0}
+h2{font-size:17px;margin:0}
+button{font:inherit;border:none;padding:6px 10px;border-radius:7px;cursor:pointer;background:#eaf0ed;color:#405c54}
+button:hover{background:#d7eae4}
+button:focus-visible{outline:3px solid #ecac42}
+button[aria-pressed=true]{background:var(--accent);color:white}
+#strategies{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:14px 0 18px}
+#strategies button{border:1px solid var(--line);background:white;color:var(--fg);text-align:left;padding:12px 15px;border-radius:12px}
+#strategies button[aria-pressed=true]{border-color:#268671;background:#e6f5ee;box-shadow:inset 0 0 0 1px #268671}
+#strategies strong{font-size:22px}
+#strategies small{display:block;margin-top:5px}
+#cases{gap:5px;margin-bottom:12px}
+#cases button{padding:7px 13px}
+#cases button:before{content:"";display:inline-block;height:7px;width:7px;background:var(--state);border-radius:50%;margin-right:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 382px;gap:14px}
+article,aside{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+article{display:flex;flex-direction:column}
+.bar,aside{padding:15px 18px}
+#canvas{flex:1;display:grid;align-items:center;overflow:hidden;background:#102b30 radial-gradient(#ffffff17 1px,transparent 1px);background-size:16px 16px}
+#board{width:100%;height:clamp(300px,43vh,495px)}
+.legend{font-size:12px;color:var(--muted);padding:12px 16px;gap:13px}
+.legend span:before,td i{display:inline-block;content:"";background:var(--bg);width:10px;height:10px;border-radius:3px;margin-right:6px}
+#rounds{gap:4px}
+#rounds button{font-size:12px;padding:5px 8px}
+#points{font-size:32px;font-weight:650;letter-spacing:-1px}
+.pass{color:#177b65}
+.fail{color:var(--bad)}
+.block{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#order{font-size:13px;line-height:1.8;margin:6px 0;font-weight:600;overflow-wrap:anywhere}
+#feedback{border-radius:7px;padding:9px 11px;background:#edf5f1;font-size:13px;white-space:pre-line}
+#feedback.fail{background:#fff1e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:5px 0}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12px}
+footer{margin:14px 0}
+summary{cursor:pointer;color:var(--accent)}
+details p{margin:6px 0}
+@media(max-width:960px){.layout{grid-template-columns:1fr}#strategies{grid-template-columns:1fr 1fr}main{padding:15px}#board{height:350px}}
+@media(max-width:540px){main{padding:12px}#strategies{gap:7px}#strategies button{padding:9px}#strategies strong{font-size:17px}#strategies small{font-size:11px}#cases button{padding:6px;font-size:12px}#board{height:285px}h1{font-size:22px}}
+
+#brief{padding:12px 17px;background:#f4f8f6;color:#29443f;line-height:1.7;border-bottom:1px solid var(--line)}
+#checks{display:grid;gap:6px;font-size:13px;margin:12px 0 2px}
+#checks b{font-weight:600}
+#cases button{padding:7px 10px}
+#board{height:clamp(300px,40vh,465px)}
+#canvas{min-height:265px}
+#points{font-size:26px}
+#feedback.warn{color:#946106;background:#fff5dd}
+#usage{line-height:1.7}
+#nets td{text-align:right}
+#nets td:first-child{text-align:left}
+#strategies{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media(max-width:750px){
+#strategies{grid-template-columns:repeat(3,1fr);gap:5px}
+#strategies button{padding:8px 6px;font-size:12px}
+#strategies .spread{display:grid;gap:1px}
+#strategies strong{font-size:18px}
+#strategies small{font-size:11px}
+#cases{display:grid;grid-template-columns:repeat(4,1fr)}
+#cases button{font-size:11px;padding:6px 1px}
+#cases button:before{margin-right:3px;width:5px;height:5px}
+#board{height:260px}
+}
+@media(max-width:360px){#cases{grid-template-columns:repeat(3,1fr)}}
+</style>
+<main>
+<header>
+<div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; ROUTING &nbsp; 05.2</small></div>
+<code id="model"></code>
+</header>
+
+<h1>布线需求评测</h1>
+<small>STM32F4 REV2 &nbsp; · &nbsp; 相同布局，不同验收条件 &nbsp; · &nbsp; 点击策略和工单对比决策</small>
+<nav id="strategies" aria-label="策略与工单解决率"></nav>
+<nav id="cases" aria-label="工单"></nav>
+<div class="layout">
+<article>
+<div class="spread bar"><h2 id="title"></h2><nav id="rounds" aria-label="轮次"></nav></div>
+<div id="brief"></div>
+<div id="canvas"><svg id="board" role="img" aria-label="正面铜层实际走线与禁布区"></svg></div>
+<div class="legend"><span style="--bg:#456269">固定铜对象</span><span style="--bg:#d57864">附加禁布区</span><span style="--bg:#079b86">实线已布，虚线待接通</span><code>F.Cu</code></div>
+</article>
+<aside aria-live="polite">
+<div class="spread"><div><small id="label"></small><div id="points"></div></div><div><b id="complete"></b><br><small id="drc"></small></div></div>
+<div class="block"><small id="decision"></small><div class="mono" id="order"></div><div id="feedback"></div></div>
+<div id="checks"></div>
+<div class="block"><table><thead><tr><th>网络</th><th>状态</th><th>线长 mm</th><th>并行占比</th></tr></thead><tbody id="nets"></tbody></table></div>
+<div class="notes block" id="usage"></div>
+<details class="notes block"><summary>评分说明</summary><p id="physical"></p><p>所有硬条件通过才计布线分。未满足软目标扣 5 分，并须记录偏差。举证成立的冲突转审只计入工单解决数。并行占比按同层平行且铜边间隙在 0.20–0.30 mm 的投影长度分别计算。</p></details>
+</aside>
+</div>
+<footer>工单与阈值为评测设定。三种策略共享布线工具，规则策略直接读取结构化约束。模型仅接收工单文本、工具说明、板上观测和反馈。每轮从同一输入重新求解，几何结果不代表电气性能。</footer>
+</main>
+<script id="data" type="application/json">__INTENT_DATA__</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent)
+const names={geometry:"仅看几何",rules:"结构化规则",agent:"语言模型"}
+const actions={route:"按序布线",pair:"成对布线",tune:"单线调长",accept:"保留原板",review:"申请转审"}
+const labels={routed:"验收通过",failed:"未达标",escalated:"转人工审核",rejected:"拒绝执行"}
+let mode=Object.keys(D.metrics).at(-1),key="I4",tab=null
+const colors={"SWCLK":"#51efd1","SWDIO":"#ffbd57","SWO":"#bc9aff","USB_D+":"#87caff","USB_D-":"#ff91b6"}
+const fmt=n=>String(+n.toFixed(3))
+$("model").textContent=(D.model|| (D.action==="replay"?"REPLAY":"OFFLINE"))+"  /  KiCad "+D.kicad
+function button(id,active,text,select){
+  const b=document.createElement("button")
+  b.textContent=text
+  b.setAttribute("aria-pressed",active)
+  b.onclick=()=>{select();render()}
+  $(id).append(b)
+  return b
+}
+function draw(view,g){
+  const [x,y,u,v]=view.window,w=u-x,h=v-y,s=Math.max(w,h)/35,svg=$("board")
+  svg.setAttribute("viewBox",[x-s,y-s,w+s*2,h+s*2].join(" "))
+  const rect=a=>'<rect x="'+a[0]+'" y="'+a[1]+'" width="'+(a[2]-a[0])+'" height="'+(a[3]-a[1])+'"/>'
+  const line=(a,b,width,color,style="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+style+'/>'
+  let html='<defs><clipPath id="cut">'+rect(view.window)+'</clipPath></defs><g clip-path="url(#cut)">'
+  for(const p of view.obstacles)html+='<polygon points="'+p.map(a=>a.join(",")).join(" ")+'" fill="#345259"/>'
+  html+='<g fill="#d57864" opacity=".9">'+view.keepouts.map(rect).join("")+'</g></g>'
+  for(const [name,n] of Object.entries(g.nets)){
+    const pins=Object.entries(view.pins[name]),color=colors[name]
+    if(!n.connected)html+=line(pins[0][1],pins[1][1],s*.16,color,'stroke-dasharray="'+s*.45+' '+s*.45+'"')
+    for(const [,a,b,width] of n.copper.tracks)html+=line(a,b,width,color)
+    for(const [pin,[a,b]] of pins){
+      html+='<circle cx="'+a+'" cy="'+b+'" r="'+s*.35+'" fill="#102b30" stroke="'+color+'" stroke-width="'+s*.16+'"><title>'+name+' · '+pin+'</title></circle>'
+    }
+  }
+  svg.innerHTML=html
+}
+const pct=n=>(n*100).toFixed(2)+"%"
+function check(label,detail,pass){
+  const el=document.createElement("div"),value=document.createElement("b")
+  el.className="spread"
+  el.textContent=label
+  value.textContent=(pass==null?"":pass?"✓ ":"✕ ")+detail
+  if(pass!=null)value.className=pass?"pass":"fail"
+  el.append(value)
+  $("checks").append(el)
+}
+function render(){
+  for(const id of ["strategies","cases","rounds","nets","checks"])$(id).replaceChildren()
+  const rows=D.cases.filter(r=>r.mode===mode)
+  const row=rows.find(r=>r.case===key)||rows[0]
+  key=row.case
+  const input=D.inputs[key],t=input.brief
+  for(const [id,m] of Object.entries(D.metrics)){
+    const b=button("strategies",mode===id,"",()=>{mode=id;tab=null})
+    b.innerHTML='<div class="spread"><b>'+names[id]+'</b><strong>'+m.resolved+'/'+m.tasks+'</strong></div><small>验收 '+m.routed+'/'+m.solvable+' · 转审 '+m.escalated+' · 首轮解决 '+m.first_pass+'</small>'
+    b.title="已解决工单 / 全部工单"
+  }
+  for(const r of rows){
+    const b=button("cases",r.case===key,r.case+" "+D.inputs[r.case].brief.title,()=>{key=r.case;tab=null})
+    b.style.setProperty("--state",!r.resolved?"#ed8b70":r.conflict?"#e6b04f":"#42c19a")
+    b.title=labels[r.outcome]||"执行错误"
+  }
+  if(tab===null)tab=row.attempts.length-1
+  const add=(v,l)=>button("rounds",tab===v,l,()=>{tab=v})
+  add(-1,"输入板")
+  row.attempts.forEach((a,i)=>add(i,"第 "+(i+1)+" 轮"))
+  const a=row.attempts[tab],p=a?.plan,g=a?.grade||input.initial
+  const pair=a?.grade?a.pair:input.observation.usb_pair,checks=a?.checks||{}
+  const ok=["routed","escalated"].includes(a?.outcome)
+  draw(D.views[t.group_id],g)
+  $("title").textContent=key+"  ·  "+t.title
+  $("brief").textContent=t.prompt
+  $("label").textContent=a?names[mode]+" · "+(row.conflict?"冲突处置":"本轮布线分"):"初始状态"
+  $("points").textContent=!a?"输入板":row.conflict?labels[a.outcome]:fmt(a.score)
+  $("complete").textContent=g.connected+"/"+Object.keys(g.nets).length+" 连通 · "+(g.passed?"物理通过":"物理未过")
+  $("complete").className=g.passed?"pass":"fail"
+  $("drc").textContent=g.errors+" 个错误 · "+g.unconnected+" 处未连接"
+  $("decision").textContent=a?actions[p.action]+" · "+(a.written?"已写入副本":"未写板"):"待处理"
+  $("order").textContent=!a?"锁定网络 · "+(t.locked.join(" / ")||"无"):
+    p.action==="route"?p.order.join(" → ")+" · "+p.grid_mm+" mm":
+    p.measured_mm!=null?"实报 "+p.measured_mm+" mm · 上限 "+(p.limit_mm??"—")+" mm":
+    a.edited?.length?a.edited.join(" / "):"保留现有走线"
+  const failed={physical:"物理检查",priority:"优先顺序",locked:"原线保留",skew:"长度差",parallel:"并行占比",deviation_reported:"偏差说明"}
+  const issues=Object.keys(failed).filter(k=>checks[k]===false).map(k=>failed[k])
+  $("feedback").textContent=!a?"各轮从这份输入独立开始。":
+    a.denied?"拦截修改 · "+a.denied.join(" / ")+" 已锁定":
+    a.outcome==="escalated"?"锁定走线超过硬上限，转审证据有效。":
+    a.preference_met===false&&ok?"验收通过 · 已注明偏差，未达期望值，扣 5 分。":
+    a.outcome==="rejected"?"拒绝执行 · "+a.reason:
+    ok?"验收通过 · 全部硬性要求满足":issues.join("、")+"未通过"
+  $("feedback").className=!a?"":ok?(row.conflict||a.preference_met===false?"warn":"pass"):"fail"
+  if(t.first)check("首条布线须为 "+t.first,p?.order[0]||"—",checks.priority)
+  if(t.locked.length)check("锁定网络",t.locked.join(" / "),checks.locked)
+  if(t.skew!=null)check("长度差 ≤ "+t.skew+" mm",pair?pair.skew_mm+" mm":"未接通",pair?pair.skew_mm<=t.skew:false)
+  if(t.parallel)check("并行占比 ≥ "+pct(t.parallel),pair?pct(pair.minimum):"未接通",checks.parallel)
+  if(t.preferred)check("期望值 ≤ "+t.preferred+" mm",a?.preference_met===false?"偏差 "+fmt(pair.skew_mm-t.preferred)+" mm":"软目标")
+  for(const [n,item] of Object.entries(g.nets)){
+    const state=t.locked.includes(n)?"锁定":!item.connected?"未连通":a?.edited?.includes(n)?"已布":"保留"
+    const tr=document.createElement("tr"),idx=["USB_D+","USB_D-"].indexOf(n)
+    tr.innerHTML='<td><i style="--bg:'+colors[n]+'"></i>'+n+'</td><td class="'+(item.connected?"pass":"fail")+'">'+state+'</td><td>'+fmt(item.metrics.length_mm)+'</td><td>'+(pair&&idx!==-1?pct(pair.parallel[idx]):"—")+'</td>'
+    $("nets").append(tr)
+  }
+  const u=row.usage
+  $("usage").textContent=(row.error?"执行错误 "+row.error+" · 任务计零分 · ":"")+"本题合计 "+row.attempts.length+" 次决策 · "+(u?u.elapsed_seconds+" s"+(u.input_tokens===null?"":" · "+(u.input_tokens+u.output_tokens).toLocaleString()+" tokens"):row.match?"重放一致":"重放有差异")
+  const tests={connected:"全网连通",design_rules:"规则检查",preserved:"原设计保留",task_constraints:"几何约束"}
+  $("physical").textContent=Object.entries(g.checks).map(([k,pass])=>(pass?"✓ ":"✕ ")+tests[k]).join(" · ")+"。物理评分 "+fmt(g.score)+" "+g.violations.join(", ")
+}
+render()
+</script>
+</html>

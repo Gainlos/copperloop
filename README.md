@@ -12,6 +12,27 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.2 · Routing work orders
+
+Two connected USB traces differ by **0.184314 mm**. With D+ locked, the agent tunes
+D−. With both locked, a hard 0.05 mm limit requires review. A 0.25 mm acceptance
+limit lets the agent keep the board and document the deviation.
+
+[Eight work orders](docs/intent/README.md) test priority, protected copper, pair
+geometry and conflicting requirements. In [one paired run](docs/intent/summary.json)
+DeepSeek Flash and a policy given structured requirements each passed seven feasible
+orders and escalated the conflict. A geometry-only baseline resolved two orders.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop intent replay docs/intent/summary.json
+```
+
+The offline replay uses KiCad 10. Open the generated report and switch between I6,
+I7 and I8 to compare the three decisions on identical input copper.
+
+![I4 paired USB routing with measured parallel coverage](docs/intent/review.png)
+
 ## v0.5.1 · Competing nets
 
 On a four-net task, routing USB_D+ first blocks USB_D−. Can the planner free the

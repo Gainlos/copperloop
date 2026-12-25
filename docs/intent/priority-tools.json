@@ -1,0 +1,180 @@
+[
+  {
+    "tool": "inspect_design",
+    "args": {}
+  },
+  {
+    "tool": "inspect_design",
+    "outcome": "success",
+    "result": {
+      "targets": {
+        "SWCLK": {
+          "pins": {
+            "J2.4": [
+              63.52,
+              42.95
+            ],
+            "U2.49": [
+              53.75,
+              57.075
+            ]
+          },
+          "width_mm": 0.3,
+          "length_mm": 0
+        },
+        "SWDIO": {
+          "pins": {
+            "J2.2": [
+              64.79,
+              42.95
+            ],
+            "U2.46": [
+              55.675,
+              60.0
+            ]
+          },
+          "width_mm": 0.3,
+          "length_mm": 0
+        },
+        "SWO": {
+          "pins": {
+            "J2.6": [
+              62.25,
+              42.95
+            ],
+            "U2.55": [
+              50.75,
+              57.075
+            ]
+          },
+          "width_mm": 0.3,
+          "length_mm": 0
+        }
+      },
+      "missing": [
+        "SWCLK",
+        "SWDIO",
+        "SWO"
+      ],
+      "usb_pair": null,
+      "window": [
+        49,
+        41,
+        66,
+        61
+      ],
+      "keepouts": [
+        [
+          49,
+          49,
+          56.95,
+          49.2
+        ],
+        [
+          61.85,
+          49,
+          66,
+          49.2
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "args": {
+      "action": "route",
+      "order": [
+        "SWCLK",
+        "SWDIO",
+        "SWO"
+      ],
+      "grid_mm": 0.2
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "action": "route",
+        "order": [
+          "SWCLK",
+          "SWDIO",
+          "SWO"
+        ],
+        "grid_mm": 0.2,
+        "measured_mm": null,
+        "limit_mm": null
+      },
+      "written": true,
+      "outcome": "failed",
+      "score": 0,
+      "checks": {
+        "physical": false,
+        "locked": true,
+        "priority": true
+      },
+      "pair": null,
+      "preference_met": null,
+      "edited": [
+        "SWCLK",
+        "SWDIO",
+        "SWO"
+      ],
+      "missing": [
+        "SWO"
+      ],
+      "errors": 0,
+      "unconnected": 1,
+      "remaining": 2
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "args": {
+      "action": "route",
+      "order": [
+        "SWCLK",
+        "SWDIO",
+        "SWO"
+      ],
+      "grid_mm": 0.15
+    }
+  },
+  {
+    "tool": "submit_plan",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "action": "route",
+        "order": [
+          "SWCLK",
+          "SWDIO",
+          "SWO"
+        ],
+        "grid_mm": 0.15,
+        "measured_mm": null,
+        "limit_mm": null
+      },
+      "written": true,
+      "outcome": "routed",
+      "score": 98.667,
+      "checks": {
+        "physical": true,
+        "locked": true,
+        "priority": true
+      },
+      "pair": null,
+      "preference_met": null,
+      "edited": [
+        "SWCLK",
+        "SWDIO",
+        "SWO"
+      ],
+      "missing": [],
+      "errors": 0,
+      "unconnected": 0,
+      "remaining": 0
+    }
+  }
+]

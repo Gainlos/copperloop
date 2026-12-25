@@ -8,6 +8,24 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.5.2 · 带业务约束的布线评测
+
+同一块板上，USB 两条线都已接通，长度差为 **0.184314 mm**。I6 只锁定 D+，模型给 D− 调长，长度差归零。I7 锁定两条线且硬性要求不超过 0.05 mm，模型提交实测值和上限，申请人工审核。I8 把 0.05 mm 改为期望值，硬上限为 0.25 mm，模型记录偏差并保留原板，扣 5 分。
+
+这轮对照中，DeepSeek Flash 和直接读取结构化要求的规则策略各通过 7 份可验收工单，另有 1 份正确转审。只看几何的策略解决了 2 份。转审单独统计，布线分为零。样本来自单板单次实验。间距、并行占比和长度差都是评测设定，尚未验证阻抗或时序。
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop intent list
+uv run copperloop intent verify
+uv run copperloop intent run
+uv run copperloop intent replay docs/intent/summary.json
+```
+
+`verify` 为每份工单检查一组正反例。`run` 默认比较两种离线策略，加 `--live --dsh` 才追加付费模型。重放会重新求解并核对 24 组结果，不调用模型。打开输出的 `index.html`，切换策略、输入板与各轮结果。I4 可以看到独立布线虽通过物理检查，却因长度差过大、并行占比过低而未通过验收。
+
+[任务和评分方法](intent/README.md) · [重新规划记录](intent/priority-tools.json) · [转审记录](intent/review-tools.json) · [实测数据](intent/summary.json)
+
 ## v0.5.1 · 多网络竞争布线
 
 在 STM32F4 原板上，每次删除 2 到 4 条网络的走线，额外设置仅对目标网络生效的禁布区。每条已布走线会影响后续网络的可用空间。五道题共 36 种单轮顺序都经过 KiCad 实测，原板在附加约束下仍然通过。
