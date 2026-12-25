@@ -9,6 +9,10 @@ from shapely import LineString, box, intersects_xy, prepare, union_all
 from .board import GAP, VIA, Route, Scene
 
 
+class NoPath(ValueError):
+    """The chosen grid has no remaining connection."""
+
+
 class Policy(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     order: list[str] = Field(min_length=2, max_length=3)
@@ -121,7 +125,7 @@ class Grid:
                 h = hypot(max(left - x, x - right, 0), max(top - y, y - bottom, 0))
                 seq += 1
                 heappush(queue, (score + h, score, seq, key))
-        raise ValueError("No path at this grid spacing. Try a finer step or another pin order.")
+        raise NoPath("No path at this grid spacing. Try a finer step or another pin order.")
 
 
 def solve(scene: Scene, policy: Policy) -> Route:

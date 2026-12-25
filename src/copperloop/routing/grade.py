@@ -14,10 +14,14 @@ from .board import DRILL, GAP, VIA, Scene, editable
 
 
 def fixed(root, case):
+    return protected(root, (case,))
+
+
+def protected(root, cases):
     return Counter(
         signature(o, ("filled_polygon",) if str(o[0]) == "zone" else ())
         for o in root[1:]
-        if not editable(o, case)
+        if not any(editable(o, case) for case in cases)
     )
 
 

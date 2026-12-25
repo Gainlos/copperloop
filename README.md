@@ -12,6 +12,27 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.1 · Competing nets
+
+On a four-net task, routing USB_D+ first blocks USB_D−. Can the planner free the
+channel while leaving the debug connections alone? [Five shared-channel tasks](docs/competition/README.md)
+test ordering and selective rip-up on the same fixed-layout STM32 board. KiCad checks
+the entire saved board after each round.
+
+In [one paired experiment](docs/competition/summary.json), both DeepSeek and the
+selective heuristic solved 5/5 tasks. The heuristic tore up four routes across the
+suite and DeepSeek tore up seven. All 36 one-pass orderings were independently checked.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop compete replay docs/competition/summary.json
+```
+
+Replay needs KiCad 10 and no model access. Click the M5 rounds in the local
+viewer to compare retained copper, new paths and blocked signals.
+
+![Two debug signals stay locked during a USB repair](docs/competition/review.png)
+
 ## v0.5.0 · Automatic routing
 
 Can a model reconnect a signal without seeing the missing copper?

@@ -116,9 +116,11 @@ def arguments(argv):
             item.add_argument(
                 "--dsh", action="store_true", help="Read the dsh DeepSeek key for live runs"
             )
+    from .competition.runner import arguments as competition_arguments
     from .routing.runner import arguments as route_arguments
 
     route_arguments(cmd)
+    competition_arguments(cmd)
     return parser.parse_args(argv)
 
 
@@ -199,6 +201,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "compete":
+            from .competition.runner import main as compete
+
+            return compete(args)
         if args.command == "route":
             from .routing.runner import run
 

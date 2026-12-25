@@ -1,0 +1,192 @@
+[
+  {
+    "tool": "inspect_networks",
+    "args": {}
+  },
+  {
+    "tool": "inspect_networks",
+    "outcome": "success",
+    "result": {
+      "targets": {
+        "SWCLK": {
+          "pins": {
+            "J2.4": [
+              63.52,
+              42.95
+            ],
+            "U2.49": [
+              53.75,
+              57.075
+            ]
+          },
+          "width": 0.3,
+          "span_mm": 17.1746
+        },
+        "SWDIO": {
+          "pins": {
+            "J2.2": [
+              64.79,
+              42.95
+            ],
+            "U2.46": [
+              55.675,
+              60.0
+            ]
+          },
+          "width": 0.3,
+          "span_mm": 19.3335
+        },
+        "USB_D+": {
+          "pins": {
+            "U2.45": [
+              55.675,
+              60.5
+            ],
+            "U3.4": [
+              74.875,
+              51.625
+            ]
+          },
+          "width": 0.261112,
+          "span_mm": 21.152
+        },
+        "USB_D-": {
+          "pins": {
+            "U2.44": [
+              55.675,
+              61.0
+            ],
+            "U3.6": [
+              74.875,
+              53.525
+            ]
+          },
+          "width": 0.261112,
+          "span_mm": 20.6038
+        }
+      },
+      "window": [
+        52,
+        41,
+        76,
+        63
+      ],
+      "keepouts": [
+        [
+          52,
+          49,
+          58.7,
+          49.2
+        ],
+        [
+          61.85,
+          49,
+          76,
+          49.2
+        ],
+        [
+          71,
+          41,
+          71.2,
+          51.85
+        ],
+        [
+          71,
+          53.5,
+          71.2,
+          63
+        ]
+      ],
+      "clearance_mm": 0.2,
+      "grid_mm": 0.2,
+      "layer": "F.Cu",
+      "rounds": 3
+    }
+  },
+  {
+    "tool": "route_networks",
+    "args": {
+      "order": [
+        "SWCLK",
+        "SWDIO",
+        "USB_D+",
+        "USB_D-"
+      ]
+    }
+  },
+  {
+    "tool": "route_networks",
+    "outcome": "success",
+    "result": {
+      "order": [
+        "SWCLK",
+        "SWDIO",
+        "USB_D+",
+        "USB_D-"
+      ],
+      "kept": [],
+      "ripped": [],
+      "missing": [
+        "USB_D-"
+      ],
+      "conflicts": {
+        "USB_D-": [
+          "USB_D+"
+        ]
+      },
+      "checks": {
+        "connected": false,
+        "design_rules": true,
+        "task_constraints": false,
+        "preserved": true
+      },
+      "passed": false,
+      "errors": 0,
+      "unconnected": 1,
+      "score": 0,
+      "remaining": 2
+    }
+  },
+  {
+    "tool": "route_networks",
+    "args": {
+      "order": [
+        "USB_D-",
+        "USB_D+",
+        "SWCLK",
+        "SWDIO"
+      ]
+    }
+  },
+  {
+    "tool": "route_networks",
+    "outcome": "success",
+    "result": {
+      "order": [
+        "USB_D-",
+        "USB_D+",
+        "SWCLK",
+        "SWDIO"
+      ],
+      "kept": [],
+      "ripped": [
+        "USB_D+",
+        "SWCLK",
+        "SWDIO"
+      ],
+      "missing": [],
+      "conflicts": {},
+      "checks": {
+        "connected": true,
+        "design_rules": true,
+        "task_constraints": true,
+        "preserved": true
+      },
+      "passed": true,
+      "errors": 0,
+      "unconnected": 0,
+      "score": 99.235,
+      "remaining": 0
+    }
+  }
+]

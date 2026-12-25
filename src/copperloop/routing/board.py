@@ -87,9 +87,9 @@ def disconnect(original: Path, dest: Path, case: Case):
 
 
 class Scene:
-    """Derived entirely from the damaged board. All four nets have front SMD pads."""
+    """Read a front-SMD target on the damaged board."""
 
-    def __init__(self, root, case):
+    def __init__(self, root, case, *, layout=None):
         self.case = case
         self.pins = {}
         self.pads = {}
@@ -104,7 +104,7 @@ class Scene:
                     self.pads[label] = geom
         if len(self.pins) != (3 if case.level == "L4" else 2):
             raise ValueError("Unexpected pin count")
-        layout = Layout(root)
+        layout = layout or Layout(root)
         self.outline = layout.outline
         window = box(*case.window)
         self.obstacles = [
@@ -171,6 +171,12 @@ class Route(BaseModel):
 
     def write(self, before: Path, after: Path, c: Case):
         root = read_board(before)
+        self.append_to(root, c)
+        with after.open("x", encoding="utf-8") as f:
+            f.write(dumps(root) + "\n")
+
+    def append_to(self, root, c: Case):
+        """Append to an in-memory board. The host commits the complete board once."""
         x, y, u, v = c.window
         for idx, (a, b) in enumerate(self.edges()):
             if any(not (x <= i <= u and y <= j <= v and k < len(c.sides)) for i, j, k in (a, b)):
@@ -186,5 +192,3 @@ class Route(BaseModel):
                 )
             uid = uuid5(NAMESPACE_URL, f"copperloop/{c.level}/{idx}/{item}")
             root.append(loads(f'({item}(net {dumps(c.signal)})(uuid "{uid}"))'))
-        with after.open("x", encoding="utf-8") as f:
-            f.write(dumps(root) + "\n")

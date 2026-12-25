@@ -8,6 +8,23 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.5.1 · 多网络竞争布线
+
+在 STM32F4 原板上，每次删除 2 到 4 条网络的走线，额外设置仅对目标网络生效的禁布区。每条已布走线会影响后续网络的可用空间。五道题共 36 种单轮顺序都经过 KiCad 实测，原板在附加约束下仍然通过。
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop compete verify
+uv run copperloop compete run
+uv run copperloop compete replay docs/competition/summary.json
+```
+
+`verify` 枚举单轮顺序并检查实际板文件。`run` 默认比较四种离线策略。使用 `compete run --live --dsh` 追加 DeepSeek 对照，可用 `--case M5` 单独检查四网络题。重放只读取决策并重新求解，无需模型凭据。
+
+在 [M5 的 DeepSeek 记录](competition/agent-tools.json)中，首轮先布的 USB_D+ 挡住了 USB_D−。第二轮模型拆了三条网络，换序后通过。[选择性拆线策略](competition/selective-tools.json)只拆 USB_D+，保留了 SWCLK 和 SWDIO。全部五题两者均通过，拆线总次数分别为 7 和 4。样本来自单板、单次模型运行，仅适合比较这组场景。
+
+[任务与评分方法](competition/README.md) · [完整实测与重放数据](competition/summary.json)
+
 ## v0.5.0 · L1–L4 自动布线评测
 
 在同一块 STM32 板上固定元件位置，每次删除一个网络的走线和过孔。模型可以直接给出路径坐标，也可以决定连接顺序、网格步长和代价，让 A* 求解。评分器独立检查 KiCad 保存的结果。短路、未连通、原设计被改动或违反任务约束都会使正式分归零。
