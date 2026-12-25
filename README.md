@@ -12,6 +12,28 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.3 · Component placement
+
+Can a legal placement still make routing fail its length budget?
+[Four local placement tasks](docs/placement/README.md) move capacitors, an LED and
+its resistor, and a USB protection IC on an unrouted STM32 board. Each legal
+placement gets a fresh A* routing trial and a KiCad check.
+
+In [one comparison](docs/placement/summary.json), pin-distance search passed 4/4.
+Center-first packing passed 0/4 despite four legal placements. DeepSeek Flash
+directly proposed coordinates and passed 0/4. Inspect the P4 counterexample to
+see two short pad spans lead to a 0.65 mm mismatch against a 0.45 mm budget.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop place replay docs/placement/summary.json
+```
+
+Open the local report to switch between pad spans and actual trial traces. Replay
+uses KiCad 10 without model access. These tasks assess selected signals on one PCB.
+
+![Two crystal load capacitors with three-terminal routing probes](docs/placement/review.png)
+
 ## v0.5.2 · Routing work orders
 
 Two connected USB traces differ by **0.184314 mm**. With D+ locked, the agent tunes

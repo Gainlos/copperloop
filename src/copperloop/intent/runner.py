@@ -3,14 +3,14 @@
 import asyncio
 import json
 from dataclasses import asdict
-from pathlib import Path
 from statistics import mean
 
 from ..benchmark.runner import workspace
 from ..board import read_board
-from ..models import DEFAULT_MODEL, live_model
+from ..models import DEFAULT_MODEL
+from ..policies import add_policy_commands, checkpoint, select_policies
 from ..real.edit import prepare
-from ..real.sources import DEFAULT_CACHE, SOURCES
+from ..real.sources import SOURCES
 from ..routing.board import stabilize_import
 from ..trial import kicad_version
 from .controller import MODES, execute
@@ -22,24 +22,7 @@ DONE = ("routed", "escalated")
 
 
 def arguments(cmd):
-    parser = cmd.add_parser("intent", help="Evaluate natural-language PCB work orders")
-    sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("list", "run", "verify", "replay"):
-        item = sub.add_parser(action)
-        if action == "replay":
-            item.add_argument("summary", type=Path)
-        else:
-            item.add_argument("--case", choices=TASKS, action="append", default=[])
-        if action != "list":
-            item.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
-            item.add_argument("--out", type=Path, default=Path("runs"))
-        if action == "run":
-            item.add_argument("--mode", choices=(*MODES, "all"), default="all")
-            item.add_argument("--live", action="store_true", help="Include the language model")
-            item.add_argument("--model", help=f"Default {DEFAULT_MODEL}")
-            item.add_argument(
-                "--dsh", action="store_true", help="Local DeepSeek key, requires --live"
-            )
+    add_policy_commands(cmd, "intent", "Evaluate natural-language PCB work orders", TASKS, MODES)
 
 
 def result(p, mode, attempts, error=None, usage=None):
@@ -157,14 +140,6 @@ def replay(p, folder, prior):
     return row
 
 
-def persist(root, data):
-    data["metrics"] = aggregate(data["cases"])
-    dest = root / "summary.json"
-    temp = dest.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    temp.replace(dest)
-
-
 async def run(args):
     prior, expected = load_replay(args.summary) if args.action == "replay" else ({}, {})
     tasks = [TASKS[k] for k in (prior or dict.fromkeys(args.case) or TASKS)]
@@ -172,18 +147,7 @@ async def run(args):
         for t in tasks:
             print(f"{t.id} · {t.title} · {t.prompt}")
         return 0
-    modes = MODES[:-1]
-    model = None
-    if args.action == "run":
-        if not args.live and (args.dsh or args.model or args.mode == "agent"):
-            raise ValueError("Add --live to authorize model access")
-        if args.live:
-            if args.mode not in ("all", "agent"):
-                raise ValueError("Use --live with agent or all")
-            model = live_model(args.model or DEFAULT_MODEL, dsh=args.dsh)
-            modes = MODES
-        if args.mode != "all":
-            modes = (args.mode,)
+    modes, model = select_policies(args, MODES)
     data = dict(
         dataset=DATASET,
         action=args.action,
@@ -203,7 +167,7 @@ async def run(args):
         data["inputs"][key] = dict(brief=asdict(p.task), observation=p.observe(), initial=p.initial)
         if args.action == "verify":
             data["controls"][key] = controls(p, root / key)
-            persist(root, data)
+            checkpoint(root, data, aggregate)
             print(f"{key} · positive and negative verified", flush=True)
             continue
         same_input = not prior or json.loads(json.dumps(data["inputs"][key])) == expected[key]
@@ -217,7 +181,7 @@ async def run(args):
                 outcome = await execute(folder, p, mode, model if mode == "agent" else None)
                 row = result(p, mode, *outcome)
             data["cases"].append(row)
-            persist(root, data)
+            checkpoint(root, data, aggregate)
             print(
                 f"{key} · {mode} · {len(row['attempts'])} decisions · {row['outcome']} · {row['score']}"
                 + (f" · {row['error']}" if row["error"] else ""),

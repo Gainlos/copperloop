@@ -1,0 +1,416 @@
+[
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "inspect_placement",
+    "outcome": "success",
+    "result": {
+      "window": [
+        51,
+        68,
+        61,
+        76
+      ],
+      "moving": {
+        "C13": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "C13.1": [
+              -0.7875,
+              0
+            ],
+            "C13.2": [
+              0.7875,
+              0
+            ]
+          }
+        }
+      },
+      "obstacles": [
+        {
+          "ref": "C8",
+          "outline": [
+            [
+              56.665,
+              68.53
+            ],
+            [
+              54.805,
+              68.53
+            ],
+            [
+              54.805,
+              69.47
+            ],
+            [
+              56.665,
+              69.47
+            ],
+            [
+              56.665,
+              68.53
+            ]
+          ]
+        },
+        {
+          "ref": "L1",
+          "outline": [
+            [
+              66.35,
+              69.0
+            ],
+            [
+              60.65,
+              69.0
+            ],
+            [
+              60.65,
+              75.5
+            ],
+            [
+              66.35,
+              75.5
+            ],
+            [
+              66.35,
+              69.0
+            ]
+          ]
+        },
+        {
+          "ref": "U2",
+          "outline": [
+            [
+              43.3,
+              58.6
+            ],
+            [
+              43.3,
+              62.75
+            ],
+            [
+              43.3,
+              66.9
+            ],
+            [
+              44.75,
+              66.9
+            ],
+            [
+              44.75,
+              68.0
+            ],
+            [
+              45.85,
+              68.0
+            ],
+            [
+              45.85,
+              69.45
+            ],
+            [
+              50.0,
+              69.45
+            ],
+            [
+              54.15,
+              69.45
+            ],
+            [
+              54.15,
+              68.0
+            ],
+            [
+              55.25,
+              68.0
+            ],
+            [
+              55.25,
+              66.9
+            ],
+            [
+              56.7,
+              66.9
+            ],
+            [
+              56.7,
+              62.75
+            ],
+            [
+              56.7,
+              58.6
+            ],
+            [
+              55.25,
+              58.6
+            ],
+            [
+              55.25,
+              57.5
+            ],
+            [
+              54.15,
+              57.5
+            ],
+            [
+              54.15,
+              56.05
+            ],
+            [
+              50.0,
+              56.05
+            ],
+            [
+              45.85,
+              56.05
+            ],
+            [
+              45.85,
+              57.5
+            ],
+            [
+              44.75,
+              57.5
+            ],
+            [
+              44.75,
+              58.6
+            ],
+            [
+              43.3,
+              58.6
+            ]
+          ]
+        }
+      ],
+      "fixed_pins": {
+        "U2.31": [
+          53.25,
+          68.425
+        ]
+      },
+      "links": [
+        {
+          "pin": "C13.1",
+          "target": "U2.31",
+          "max_span": 2.8,
+          "max_route": 3.2,
+          "net": "Net-(C13-Pad1)"
+        }
+      ],
+      "max_span_delta": null,
+      "max_route_delta": null
+    }
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "ref": "C13",
+          "x": 56.5,
+          "y": 75.35,
+          "angle": 0
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "C13",
+            "x": 56.5,
+            "y": 75.35,
+            "angle": 0
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": false,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": false,
+        "routable": false,
+        "route_budget": false
+      },
+      "legal": false,
+      "passed": false,
+      "spans": [
+        {
+          "net": "Net-(C13-Pad1)",
+          "a": [
+            55.7125,
+            75.35
+          ],
+          "b": [
+            53.25,
+            68.425
+          ],
+          "span": 7.349798
+        }
+      ],
+      "span_total": 7.349798,
+      "span_delta": 0.0,
+      "issues": {
+        "overlaps": [],
+        "outside": [
+          "C13"
+        ],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "remaining": 2
+    }
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "ref": "C13",
+          "angle": 270,
+          "x": 55.7,
+          "y": 71.1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "C13",
+            "x": 55.7,
+            "y": 71.1,
+            "angle": 270
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": false,
+        "routable": true,
+        "route_budget": false
+      },
+      "legal": true,
+      "passed": false,
+      "spans": [
+        {
+          "net": "Net-(C13-Pad1)",
+          "a": [
+            55.7,
+            70.3125
+          ],
+          "b": [
+            53.25,
+            68.425
+          ],
+          "span": 3.092759
+        }
+      ],
+      "span_total": 3.092759,
+      "span_delta": 0.0,
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "route_mm": {
+        "Net-(C13-Pad1)": 4.3375
+      },
+      "route_delta": 0.0,
+      "remaining": 1
+    }
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "angle": 270,
+          "ref": "C13",
+          "x": 55.3,
+          "y": 70.5
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "C13",
+            "x": 55.3,
+            "y": 70.5,
+            "angle": 270
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": false,
+        "design_rules": false,
+        "proximity": true,
+        "routable": false,
+        "route_budget": false
+      },
+      "legal": false,
+      "passed": false,
+      "spans": [
+        {
+          "net": "Net-(C13-Pad1)",
+          "a": [
+            55.3,
+            69.7125
+          ],
+          "b": [
+            53.25,
+            68.425
+          ],
+          "span": 2.420776
+        }
+      ],
+      "span_total": 2.420776,
+      "span_delta": 0.0,
+      "issues": {
+        "overlaps": [
+          [
+            "C13",
+            "C8"
+          ]
+        ],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 3,
+      "opens": 113,
+      "remaining": 0
+    }
+  }
+]

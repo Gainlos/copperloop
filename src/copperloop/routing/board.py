@@ -89,7 +89,7 @@ def disconnect(original: Path, dest: Path, case: Case):
 class Scene:
     """Read a front-SMD target on the damaged board."""
 
-    def __init__(self, root, case, *, layout=None):
+    def __init__(self, root, case, *, layout=None, pin_count=None):
         self.case = case
         self.pins = {}
         self.pads = {}
@@ -102,7 +102,9 @@ class Scene:
                         raise ValueError("Expected unique front SMD pins")
                     self.pins[label] = xy
                     self.pads[label] = geom
-        if len(self.pins) != (3 if case.level == "L4" else 2):
+        if pin_count is None:
+            pin_count = 3 if case.level == "L4" else 2
+        if len(self.pins) != pin_count:
             raise ValueError("Unexpected pin count")
         layout = layout or Layout(root)
         self.outline = layout.outline

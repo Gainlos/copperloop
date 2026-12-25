@@ -1,0 +1,5057 @@
+{
+  "dataset": "placement-0.5.3",
+  "source": "e0d1d8de53d43a6b82d834afdee54867cc44e89b",
+  "action": "run",
+  "kicad": "10.0.8",
+  "model": "deepseek:deepseek-flash",
+  "inputs": {
+    "P1": {
+      "title": "单颗电容",
+      "prompt": "把 C13 的 1 脚靠近 U2 的 31 脚，缩短关键连接。",
+      "observation": {
+        "window": [
+          51,
+          68,
+          61,
+          76
+        ],
+        "moving": {
+          "C13": {
+            "size": [
+              2.96,
+              1.46
+            ],
+            "offsets": {
+              "C13.1": [
+                -0.7875,
+                0
+              ],
+              "C13.2": [
+                0.7875,
+                0
+              ]
+            }
+          }
+        },
+        "obstacles": [
+          {
+            "ref": "C8",
+            "outline": [
+              [
+                56.665,
+                68.53
+              ],
+              [
+                54.805,
+                68.53
+              ],
+              [
+                54.805,
+                69.47
+              ],
+              [
+                56.665,
+                69.47
+              ],
+              [
+                56.665,
+                68.53
+              ]
+            ]
+          },
+          {
+            "ref": "L1",
+            "outline": [
+              [
+                66.35,
+                69.0
+              ],
+              [
+                60.65,
+                69.0
+              ],
+              [
+                60.65,
+                75.5
+              ],
+              [
+                66.35,
+                75.5
+              ],
+              [
+                66.35,
+                69.0
+              ]
+            ]
+          },
+          {
+            "ref": "U2",
+            "outline": [
+              [
+                43.3,
+                58.6
+              ],
+              [
+                43.3,
+                62.75
+              ],
+              [
+                43.3,
+                66.9
+              ],
+              [
+                44.75,
+                66.9
+              ],
+              [
+                44.75,
+                68.0
+              ],
+              [
+                45.85,
+                68.0
+              ],
+              [
+                45.85,
+                69.45
+              ],
+              [
+                50.0,
+                69.45
+              ],
+              [
+                54.15,
+                69.45
+              ],
+              [
+                54.15,
+                68.0
+              ],
+              [
+                55.25,
+                68.0
+              ],
+              [
+                55.25,
+                66.9
+              ],
+              [
+                56.7,
+                66.9
+              ],
+              [
+                56.7,
+                62.75
+              ],
+              [
+                56.7,
+                58.6
+              ],
+              [
+                55.25,
+                58.6
+              ],
+              [
+                55.25,
+                57.5
+              ],
+              [
+                54.15,
+                57.5
+              ],
+              [
+                54.15,
+                56.05
+              ],
+              [
+                50.0,
+                56.05
+              ],
+              [
+                45.85,
+                56.05
+              ],
+              [
+                45.85,
+                57.5
+              ],
+              [
+                44.75,
+                57.5
+              ],
+              [
+                44.75,
+                58.6
+              ],
+              [
+                43.3,
+                58.6
+              ]
+            ]
+          }
+        ],
+        "fixed_pins": {
+          "U2.31": [
+            53.25,
+            68.425
+          ]
+        },
+        "links": [
+          {
+            "pin": "C13.1",
+            "target": "U2.31",
+            "max_span": 2.8,
+            "max_route": 3.2,
+            "net": "Net-(C13-Pad1)"
+          }
+        ],
+        "max_span_delta": null,
+        "max_route_delta": null
+      },
+      "reference": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C13",
+              "x": 54.5375,
+              "y": 70.75,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "legal": true,
+        "passed": true,
+        "spans": [
+          {
+            "net": "Net-(C13-Pad1)",
+            "a": [
+              53.75,
+              70.75
+            ],
+            "b": [
+              53.25,
+              68.425
+            ],
+            "span": 2.378156
+          }
+        ],
+        "span_total": 2.378156,
+        "span_delta": 0.0,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "Net-(C13-Pad1)": {
+              "length_mm": 2.825,
+              "via_count": 0,
+              "bends": 1,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    53.25,
+                    70.75
+                  ],
+                  [
+                    53.75,
+                    70.75
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    53.25,
+                    68.425
+                  ],
+                  [
+                    53.25,
+                    70.75
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 112,
+          "connected": true,
+          "total": 2.825,
+          "delta": 0.0,
+          "budget": true
+        },
+        "score": 100
+      },
+      "initial": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C13",
+              "x": 58.0,
+              "y": 74.0,
+              "angle": 180
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": false,
+          "routable": true,
+          "route_budget": false
+        },
+        "legal": true,
+        "passed": false,
+        "spans": [
+          {
+            "net": "Net-(C13-Pad1)",
+            "a": [
+              58.7875,
+              74.0
+            ],
+            "b": [
+              53.25,
+              68.425
+            ],
+            "span": 7.857769
+          }
+        ],
+        "span_total": 7.857769,
+        "span_delta": 0.0,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "Net-(C13-Pad1)": {
+              "length_mm": 8.53504,
+              "via_count": 0,
+              "bends": 3,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    58.6,
+                    74
+                  ],
+                  [
+                    58.7875,
+                    74
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    54.2,
+                    69.6
+                  ],
+                  [
+                    58.6,
+                    74
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    53.25,
+                    69.6
+                  ],
+                  [
+                    54.2,
+                    69.6
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    53.25,
+                    68.425
+                  ],
+                  [
+                    53.25,
+                    69.6
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 112,
+          "connected": true,
+          "total": 8.53504,
+          "delta": 0.0,
+          "budget": false
+        },
+        "score": 0
+      }
+    },
+    "P2": {
+      "title": "指示灯与电阻",
+      "prompt": "联合放置 D4 和 R9，缩短状态输出到指示灯、指示灯到限流电阻的两段连接。",
+      "observation": {
+        "window": [
+          38,
+          66,
+          46,
+          75
+        ],
+        "moving": {
+          "D4": {
+            "size": [
+              2.96,
+              1.46
+            ],
+            "offsets": {
+              "D4.1": [
+                -0.7875,
+                0
+              ],
+              "D4.2": [
+                0.7875,
+                0
+              ]
+            }
+          },
+          "R9": {
+            "size": [
+              2.96,
+              1.46
+            ],
+            "offsets": {
+              "R9.1": [
+                -0.7875,
+                0
+              ],
+              "R9.2": [
+                0.7875,
+                0
+              ]
+            }
+          }
+        },
+        "obstacles": [
+          {
+            "ref": "L2",
+            "outline": [
+              [
+                40.43,
+                66.03
+              ],
+              [
+                38.57,
+                66.03
+              ],
+              [
+                38.57,
+                66.97
+              ],
+              [
+                40.43,
+                66.97
+              ],
+              [
+                40.43,
+                66.03
+              ]
+            ]
+          },
+          {
+            "ref": "U2",
+            "outline": [
+              [
+                43.3,
+                58.6
+              ],
+              [
+                43.3,
+                62.75
+              ],
+              [
+                43.3,
+                66.9
+              ],
+              [
+                44.75,
+                66.9
+              ],
+              [
+                44.75,
+                68.0
+              ],
+              [
+                45.85,
+                68.0
+              ],
+              [
+                45.85,
+                69.45
+              ],
+              [
+                50.0,
+                69.45
+              ],
+              [
+                54.15,
+                69.45
+              ],
+              [
+                54.15,
+                68.0
+              ],
+              [
+                55.25,
+                68.0
+              ],
+              [
+                55.25,
+                66.9
+              ],
+              [
+                56.7,
+                66.9
+              ],
+              [
+                56.7,
+                62.75
+              ],
+              [
+                56.7,
+                58.6
+              ],
+              [
+                55.25,
+                58.6
+              ],
+              [
+                55.25,
+                57.5
+              ],
+              [
+                54.15,
+                57.5
+              ],
+              [
+                54.15,
+                56.05
+              ],
+              [
+                50.0,
+                56.05
+              ],
+              [
+                45.85,
+                56.05
+              ],
+              [
+                45.85,
+                57.5
+              ],
+              [
+                44.75,
+                57.5
+              ],
+              [
+                44.75,
+                58.6
+              ],
+              [
+                43.3,
+                58.6
+              ]
+            ]
+          }
+        ],
+        "fixed_pins": {
+          "U2.16": [
+            44.325,
+            66.5
+          ]
+        },
+        "links": [
+          {
+            "pin": "D4.2",
+            "target": "U2.16",
+            "max_span": 3.0,
+            "max_route": 3.8,
+            "net": "LED_STATUS"
+          },
+          {
+            "pin": "R9.2",
+            "target": "D4.1",
+            "max_span": 2.5,
+            "max_route": 3.0,
+            "net": "Net-(D4-Pad1)"
+          }
+        ],
+        "max_span_delta": null,
+        "max_route_delta": null
+      },
+      "reference": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D4",
+              "x": 43.5,
+              "y": 69.25,
+              "angle": 90
+            },
+            {
+              "ref": "R9",
+              "x": 41.5,
+              "y": 69.25,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "legal": true,
+        "passed": true,
+        "spans": [
+          {
+            "net": "LED_STATUS",
+            "a": [
+              43.5,
+              68.4625
+            ],
+            "b": [
+              44.325,
+              66.5
+            ],
+            "span": 2.128857
+          },
+          {
+            "net": "Net-(D4-Pad1)",
+            "a": [
+              41.5,
+              70.0375
+            ],
+            "b": [
+              43.5,
+              70.0375
+            ],
+            "span": 2.0
+          }
+        ],
+        "span_total": 4.128857,
+        "span_delta": 0.128857,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "LED_STATUS": {
+              "length_mm": 2.7875,
+              "via_count": 0,
+              "bends": 1,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    44.325,
+                    66.5
+                  ],
+                  [
+                    43.5,
+                    66.5
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    43.5,
+                    66.5
+                  ],
+                  [
+                    43.5,
+                    68.4625
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "Net-(D4-Pad1)": {
+              "length_mm": 2.0,
+              "via_count": 0,
+              "bends": 0,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    43.5,
+                    70.0375
+                  ],
+                  [
+                    41.5,
+                    70.0375
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 111,
+          "connected": true,
+          "total": 4.7875,
+          "delta": 0.7875,
+          "budget": true
+        },
+        "score": 100
+      },
+      "initial": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D4",
+              "x": 40.0,
+              "y": 73.0,
+              "angle": 0
+            },
+            {
+              "ref": "R9",
+              "x": 44.0,
+              "y": 73.0,
+              "angle": 180
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": false,
+          "routable": true,
+          "route_budget": false
+        },
+        "legal": true,
+        "passed": false,
+        "spans": [
+          {
+            "net": "LED_STATUS",
+            "a": [
+              40.7875,
+              73.0
+            ],
+            "b": [
+              44.325,
+              66.5
+            ],
+            "span": 7.400264
+          },
+          {
+            "net": "Net-(D4-Pad1)",
+            "a": [
+              43.2125,
+              73.0
+            ],
+            "b": [
+              39.2125,
+              73.0
+            ],
+            "span": 4.0
+          }
+        ],
+        "span_total": 11.400264,
+        "span_delta": 3.400264,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "LED_STATUS": {
+              "length_mm": 8.045826,
+              "via_count": 0,
+              "bends": 3,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    44.2,
+                    69.6
+                  ],
+                  [
+                    40.8,
+                    73
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    44.325,
+                    66.5
+                  ],
+                  [
+                    44.2,
+                    66.5
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    40.8,
+                    73
+                  ],
+                  [
+                    40.7875,
+                    73
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    44.2,
+                    66.5
+                  ],
+                  [
+                    44.2,
+                    69.6
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "Net-(D4-Pad1)": {
+              "length_mm": 4.662742,
+              "via_count": 0,
+              "bends": 4,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    39.4,
+                    73
+                  ],
+                  [
+                    40.2,
+                    73.8
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    41.4,
+                    73.8
+                  ],
+                  [
+                    42.2,
+                    73
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    40.2,
+                    73.8
+                  ],
+                  [
+                    41.4,
+                    73.8
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.2125,
+                    73
+                  ],
+                  [
+                    39.4,
+                    73
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    42.2,
+                    73
+                  ],
+                  [
+                    43.2125,
+                    73
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 111,
+          "connected": true,
+          "total": 12.708568,
+          "delta": 3.383084,
+          "budget": false
+        },
+        "score": 0
+      }
+    },
+    "P3": {
+      "title": "晶振负载电容",
+      "prompt": "将 C15 与 C16 分别靠近 Y1 的 1 脚与 3 脚，平衡两侧的焊盘距离。两条网络均须接通第三个焊盘。",
+      "observation": {
+        "window": [
+          34,
+          56,
+          43,
+          66
+        ],
+        "moving": {
+          "C15": {
+            "size": [
+              1.86,
+              0.94
+            ],
+            "offsets": {
+              "C15.1": [
+                -0.485,
+                0
+              ],
+              "C15.2": [
+                0.485,
+                0
+              ]
+            }
+          },
+          "C16": {
+            "size": [
+              1.86,
+              0.94
+            ],
+            "offsets": {
+              "C16.1": [
+                -0.485,
+                0
+              ],
+              "C16.2": [
+                0.485,
+                0
+              ]
+            }
+          }
+        },
+        "obstacles": [
+          {
+            "ref": "C6",
+            "outline": [
+              [
+                42.72,
+                57.585
+              ],
+              [
+                41.78,
+                57.585
+              ],
+              [
+                41.78,
+                59.445
+              ],
+              [
+                42.72,
+                59.445
+              ],
+              [
+                42.72,
+                57.585
+              ]
+            ]
+          },
+          {
+            "ref": "C11",
+            "outline": [
+              [
+                41.47,
+                63.835
+              ],
+              [
+                40.53,
+                63.835
+              ],
+              [
+                40.53,
+                65.695
+              ],
+              [
+                41.47,
+                65.695
+              ],
+              [
+                41.47,
+                63.835
+              ]
+            ]
+          },
+          {
+            "ref": "C12",
+            "outline": [
+              [
+                42.72,
+                63.82
+              ],
+              [
+                41.78,
+                63.82
+              ],
+              [
+                41.78,
+                65.68
+              ],
+              [
+                42.72,
+                65.68
+              ],
+              [
+                42.72,
+                63.82
+              ]
+            ]
+          },
+          {
+            "ref": "R8",
+            "outline": [
+              [
+                42.695,
+                61.28
+              ],
+              [
+                40.835,
+                61.28
+              ],
+              [
+                40.835,
+                62.22
+              ],
+              [
+                42.695,
+                62.22
+              ],
+              [
+                42.695,
+                61.28
+              ]
+            ]
+          },
+          {
+            "ref": "SW1",
+            "outline": [
+              [
+                31.15,
+                50.35
+              ],
+              [
+                29.85,
+                50.35
+              ],
+              [
+                29.85,
+                53.65
+              ],
+              [
+                31.15,
+                53.65
+              ],
+              [
+                31.15,
+                56.4
+              ],
+              [
+                35.7,
+                56.4
+              ],
+              [
+                35.7,
+                47.6
+              ],
+              [
+                31.15,
+                47.6
+              ],
+              [
+                31.15,
+                50.35
+              ]
+            ]
+          },
+          {
+            "ref": "Y1",
+            "outline": [
+              [
+                36.8,
+                58.9
+              ],
+              [
+                36.8,
+                63.1
+              ],
+              [
+                40.2,
+                63.1
+              ],
+              [
+                40.2,
+                58.9
+              ],
+              [
+                36.8,
+                58.9
+              ]
+            ]
+          }
+        ],
+        "fixed_pins": {
+          "R8.2": [
+            41.28,
+            61.75
+          ],
+          "U2.5": [
+            44.325,
+            61.0
+          ],
+          "Y1.1": [
+            37.65,
+            59.9
+          ],
+          "Y1.3": [
+            39.35,
+            62.1
+          ]
+        },
+        "links": [
+          {
+            "pin": "C15.1",
+            "target": "Y1.1",
+            "max_span": 2.3,
+            "max_route": 10.5,
+            "net": "HSE_IN"
+          },
+          {
+            "pin": "C16.1",
+            "target": "Y1.3",
+            "max_span": 2.3,
+            "max_route": 5.8,
+            "net": "Net-(C16-Pad1)"
+          }
+        ],
+        "max_span_delta": 0.25,
+        "max_route_delta": null
+      },
+      "reference": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C15",
+              "x": 38.5,
+              "y": 58.0,
+              "angle": 0
+            },
+            {
+              "ref": "C16",
+              "x": 38.5,
+              "y": 64.0,
+              "angle": 180
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "balance": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "legal": true,
+        "passed": true,
+        "spans": [
+          {
+            "net": "HSE_IN",
+            "a": [
+              38.015,
+              58.0
+            ],
+            "b": [
+              37.65,
+              59.9
+            ],
+            "span": 1.934742
+          },
+          {
+            "net": "Net-(C16-Pad1)",
+            "a": [
+              38.985,
+              64.0
+            ],
+            "b": [
+              39.35,
+              62.1
+            ],
+            "span": 1.934742
+          }
+        ],
+        "span_total": 3.869484,
+        "span_delta": 0.0,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "HSE_IN": {
+              "length_mm": 10.04,
+              "via_count": 0,
+              "bends": 3,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    59.9
+                  ],
+                  [
+                    37.65,
+                    61
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    38.015,
+                    59.9
+                  ],
+                  [
+                    38.015,
+                    58
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    61
+                  ],
+                  [
+                    44.325,
+                    61
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    59.9
+                  ],
+                  [
+                    38.015,
+                    59.9
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "Net-(C16-Pad1)": {
+              "length_mm": 4.545,
+              "via_count": 0,
+              "bends": 3,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    61.75
+                  ],
+                  [
+                    41.28,
+                    61.75
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    62.1
+                  ],
+                  [
+                    39.35,
+                    61.75
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    62.1
+                  ],
+                  [
+                    38.985,
+                    62.1
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    38.985,
+                    62.1
+                  ],
+                  [
+                    38.985,
+                    64
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 109,
+          "connected": true,
+          "total": 14.585,
+          "delta": 5.495,
+          "budget": true
+        },
+        "score": 100
+      },
+      "initial": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C15",
+              "x": 35.5,
+              "y": 64.5,
+              "angle": 0
+            },
+            {
+              "ref": "C16",
+              "x": 35.5,
+              "y": 57.5,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": false,
+          "balance": false,
+          "routable": true,
+          "route_budget": false
+        },
+        "legal": true,
+        "passed": false,
+        "spans": [
+          {
+            "net": "HSE_IN",
+            "a": [
+              35.015,
+              64.5
+            ],
+            "b": [
+              37.65,
+              59.9
+            ],
+            "span": 5.301247
+          },
+          {
+            "net": "Net-(C16-Pad1)",
+            "a": [
+              35.015,
+              57.5
+            ],
+            "b": [
+              39.35,
+              62.1
+            ],
+            "span": 6.320777
+          }
+        ],
+        "span_total": 11.622024,
+        "span_delta": 1.01953,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "HSE_IN": {
+              "length_mm": 12.855584,
+              "via_count": 0,
+              "bends": 3,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    59.9
+                  ],
+                  [
+                    37.65,
+                    61
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    61
+                  ],
+                  [
+                    37,
+                    61
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    35.015,
+                    62.8
+                  ],
+                  [
+                    35.015,
+                    64.5
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    35.2,
+                    62.8
+                  ],
+                  [
+                    35.015,
+                    62.8
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37,
+                    61
+                  ],
+                  [
+                    35.2,
+                    62.8
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    37.65,
+                    61
+                  ],
+                  [
+                    44.325,
+                    61
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "Net-(C16-Pad1)": {
+              "length_mm": 17.004798,
+              "via_count": 0,
+              "bends": 7,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    62.1
+                  ],
+                  [
+                    39.2,
+                    62.1
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    61.75
+                  ],
+                  [
+                    41.28,
+                    61.75
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    34.4,
+                    65.2
+                  ],
+                  [
+                    34.4,
+                    57.5
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.35,
+                    62.1
+                  ],
+                  [
+                    39.35,
+                    61.75
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    36.4,
+                    65.2
+                  ],
+                  [
+                    34.4,
+                    65.2
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.2,
+                    62.4
+                  ],
+                  [
+                    36.4,
+                    65.2
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    34.4,
+                    57.5
+                  ],
+                  [
+                    35.015,
+                    57.5
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    39.2,
+                    62.1
+                  ],
+                  [
+                    39.2,
+                    62.4
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 109,
+          "connected": true,
+          "total": 29.860382,
+          "delta": 4.149214,
+          "budget": false
+        },
+        "score": 0
+      }
+    },
+    "P4": {
+      "title": "USB 接口保护",
+      "prompt": "把 U3 放在 J5 附近，调整朝向，让两条连接器侧 USB 线都短，且实际试布长度接近。",
+      "observation": {
+        "window": [
+          71,
+          47,
+          80.5,
+          58
+        ],
+        "moving": {
+          "U3": {
+            "size": [
+              3.8,
+              3.6
+            ],
+            "offsets": {
+              "U3.1": [
+                -1.1,
+                -0.95
+              ],
+              "U3.2": [
+                -1.1,
+                0
+              ],
+              "U3.3": [
+                -1.1,
+                0.95
+              ],
+              "U3.4": [
+                1.1,
+                0.95
+              ],
+              "U3.5": [
+                1.1,
+                0
+              ],
+              "U3.6": [
+                1.1,
+                -0.95
+              ]
+            }
+          }
+        },
+        "obstacles": [],
+        "fixed_pins": {
+          "J5.2": [
+            81.9,
+            52.9
+          ],
+          "J5.3": [
+            81.9,
+            52.25
+          ]
+        },
+        "links": [
+          {
+            "pin": "U3.3",
+            "target": "J5.3",
+            "max_span": 5.5,
+            "max_route": 6.5,
+            "net": "USB_CONN_D+"
+          },
+          {
+            "pin": "U3.1",
+            "target": "J5.2",
+            "max_span": 5.5,
+            "max_route": 6.5,
+            "net": "USB_CONN_D-"
+          }
+        ],
+        "max_span_delta": null,
+        "max_route_delta": 0.45
+      },
+      "reference": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "U3",
+              "x": 75.975,
+              "y": 52.575,
+              "angle": 180
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "legal": true,
+        "passed": true,
+        "spans": [
+          {
+            "net": "USB_CONN_D+",
+            "a": [
+              77.075,
+              51.625
+            ],
+            "b": [
+              81.9,
+              52.25
+            ],
+            "span": 4.865311
+          },
+          {
+            "net": "USB_CONN_D-",
+            "a": [
+              77.075,
+              53.525
+            ],
+            "b": [
+              81.9,
+              52.9
+            ],
+            "span": 4.865311
+          }
+        ],
+        "span_total": 9.730622,
+        "span_delta": 0.0,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "USB_CONN_D+": {
+              "length_mm": 5.45,
+              "via_count": 0,
+              "bends": 2,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    51.625
+                  ],
+                  [
+                    77.075,
+                    51.625
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    52.25
+                  ],
+                  [
+                    80.8,
+                    51.625
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.25
+                  ],
+                  [
+                    80.8,
+                    52.25
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "USB_CONN_D-": {
+              "length_mm": 5.45,
+              "via_count": 0,
+              "bends": 2,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    53.525
+                  ],
+                  [
+                    77.075,
+                    53.525
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.9
+                  ],
+                  [
+                    80.8,
+                    52.9
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    52.9
+                  ],
+                  [
+                    80.8,
+                    53.525
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 111,
+          "connected": true,
+          "total": 10.9,
+          "delta": 0.0,
+          "budget": true
+        },
+        "score": 100
+      },
+      "initial": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "U3",
+              "x": 73.0,
+              "y": 55.0,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": false,
+          "routable": true,
+          "route_budget": false
+        },
+        "legal": true,
+        "passed": false,
+        "spans": [
+          {
+            "net": "USB_CONN_D+",
+            "a": [
+              71.9,
+              55.95
+            ],
+            "b": [
+              81.9,
+              52.25
+            ],
+            "span": 10.662551
+          },
+          {
+            "net": "USB_CONN_D-",
+            "a": [
+              71.9,
+              54.05
+            ],
+            "b": [
+              81.9,
+              52.9
+            ],
+            "span": 10.065908
+          }
+        ],
+        "span_total": 20.728459,
+        "span_delta": 0.596643,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "USB_CONN_D+": {
+              "length_mm": 12.762742,
+              "via_count": 0,
+              "bends": 4,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.4
+                  ],
+                  [
+                    74.4,
+                    52.4
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    72.8,
+                    55.95
+                  ],
+                  [
+                    71.9,
+                    55.95
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.25
+                  ],
+                  [
+                    81.9,
+                    52.4
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    72.8,
+                    54
+                  ],
+                  [
+                    72.8,
+                    55.95
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    74.4,
+                    52.4
+                  ],
+                  [
+                    72.8,
+                    54
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "USB_CONN_D-": {
+              "length_mm": 16.685534,
+              "via_count": 0,
+              "bends": 4,
+              "connected": true,
+              "valid": true,
+              "within_limit": false,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.9
+                  ],
+                  [
+                    82.9,
+                    52.9
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    74.4,
+                    50.4
+                  ],
+                  [
+                    71.9,
+                    52.9
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    82.9,
+                    52.9
+                  ],
+                  [
+                    82.9,
+                    50.4
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    71.9,
+                    52.9
+                  ],
+                  [
+                    71.9,
+                    54.05
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    82.9,
+                    50.4
+                  ],
+                  [
+                    74.4,
+                    50.4
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 111,
+          "connected": true,
+          "total": 29.448276,
+          "delta": 3.922792,
+          "budget": false
+        },
+        "score": 0
+      },
+      "skew": {
+        "plan": {
+          "placements": [
+            {
+              "ref": "U3",
+              "x": 77.5,
+              "y": 52.25,
+              "angle": 180
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": false
+        },
+        "legal": true,
+        "passed": false,
+        "spans": [
+          {
+            "net": "USB_CONN_D+",
+            "a": [
+              78.6,
+              51.3
+            ],
+            "b": [
+              81.9,
+              52.25
+            ],
+            "span": 3.434021
+          },
+          {
+            "net": "USB_CONN_D-",
+            "a": [
+              78.6,
+              53.2
+            ],
+            "b": [
+              81.9,
+              52.9
+            ],
+            "span": 3.313608
+          }
+        ],
+        "span_total": 6.747629,
+        "span_delta": 0.120413,
+        "issues": {
+          "overlaps": [],
+          "outside": [],
+          "edge": []
+        },
+        "errors": 0,
+        "opens": 113,
+        "probe": {
+          "nets": {
+            "USB_CONN_D+": {
+              "length_mm": 4.25,
+              "via_count": 0,
+              "bends": 2,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    51.3
+                  ],
+                  [
+                    78.6,
+                    51.3
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    80.8,
+                    52.25
+                  ],
+                  [
+                    80.8,
+                    51.3
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.25
+                  ],
+                  [
+                    80.8,
+                    52.25
+                  ],
+                  0.2
+                ]
+              ]
+            },
+            "USB_CONN_D-": {
+              "length_mm": 3.6,
+              "via_count": 0,
+              "bends": 1,
+              "connected": true,
+              "valid": true,
+              "within_limit": true,
+              "tracks": [
+                [
+                  "F.Cu",
+                  [
+                    81.9,
+                    52.9
+                  ],
+                  [
+                    78.6,
+                    52.9
+                  ],
+                  0.2
+                ],
+                [
+                  "F.Cu",
+                  [
+                    78.6,
+                    52.9
+                  ],
+                  [
+                    78.6,
+                    53.2
+                  ],
+                  0.2
+                ]
+              ]
+            }
+          },
+          "errors": 0,
+          "opens": 111,
+          "connected": true,
+          "total": 7.85,
+          "delta": 0.65,
+          "budget": false
+        },
+        "score": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "P1",
+      "mode": "pack",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.43
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C13",
+                "x": 56.0,
+                "y": 72.0,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "Net-(C13-Pad1)",
+              "a": [
+                55.2125,
+                72.0
+              ],
+              "b": [
+                53.25,
+                68.425
+              ],
+              "span": 4.078239
+            }
+          ],
+          "span_total": 4.078239,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "Net-(C13-Pad1)": {
+                "length_mm": 4.483084,
+                "via_count": 0,
+                "bends": 3,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      53.25,
+                      70.2
+                    ],
+                    [
+                      53.4,
+                      70.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      55.2,
+                      72
+                    ],
+                    [
+                      55.2125,
+                      72
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      53.25,
+                      68.425
+                    ],
+                    [
+                      53.25,
+                      70.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      53.4,
+                      70.2
+                    ],
+                    [
+                      55.2,
+                      72
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 112,
+            "connected": true,
+            "total": 4.483084,
+            "delta": 0.0,
+            "budget": false
+          },
+          "score": 0
+        }
+      ],
+      "legal": true,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P1",
+      "mode": "search",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.43
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C13",
+                "x": 53.25,
+                "y": 71.0,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "legal": true,
+          "passed": true,
+          "spans": [
+            {
+              "net": "Net-(C13-Pad1)",
+              "a": [
+                53.25,
+                70.2125
+              ],
+              "b": [
+                53.25,
+                68.425
+              ],
+              "span": 1.7875
+            }
+          ],
+          "span_total": 1.7875,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "Net-(C13-Pad1)": {
+                "length_mm": 1.7875,
+                "via_count": 0,
+                "bends": 0,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      53.25,
+                      68.425
+                    ],
+                    [
+                      53.25,
+                      70.2125
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 112,
+            "connected": true,
+            "total": 1.7875,
+            "delta": 0.0,
+            "budget": true
+          },
+          "score": 100
+        }
+      ],
+      "legal": true,
+      "passed": true,
+      "score": 100
+    },
+    {
+      "case": "P1",
+      "mode": "agent",
+      "error": null,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 4,
+        "input_tokens": 6360,
+        "output_tokens": 914,
+        "elapsed_seconds": 8.48
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C13",
+                "x": 56.5,
+                "y": 75.35,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": false,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "Net-(C13-Pad1)",
+              "a": [
+                55.7125,
+                75.35
+              ],
+              "b": [
+                53.25,
+                68.425
+              ],
+              "span": 7.349798
+            }
+          ],
+          "span_total": 7.349798,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [],
+            "outside": [
+              "C13"
+            ],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C13",
+                "x": 55.7,
+                "y": 71.1,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "Net-(C13-Pad1)",
+              "a": [
+                55.7,
+                70.3125
+              ],
+              "b": [
+                53.25,
+                68.425
+              ],
+              "span": 3.092759
+            }
+          ],
+          "span_total": 3.092759,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "Net-(C13-Pad1)": {
+                "length_mm": 4.3375,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      53.25,
+                      68.425
+                    ],
+                    [
+                      53.25,
+                      70.3125
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      53.25,
+                      70.3125
+                    ],
+                    [
+                      55.7,
+                      70.3125
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 112,
+            "connected": true,
+            "total": 4.3375,
+            "delta": 0.0,
+            "budget": false
+          },
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C13",
+                "x": 55.3,
+                "y": 70.5,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": false,
+            "design_rules": false,
+            "proximity": true,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "Net-(C13-Pad1)",
+              "a": [
+                55.3,
+                69.7125
+              ],
+              "b": [
+                53.25,
+                68.425
+              ],
+              "span": 2.420776
+            }
+          ],
+          "span_total": 2.420776,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [
+              [
+                "C13",
+                "C8"
+              ]
+            ],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 3,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        }
+      ],
+      "legal": false,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P2",
+      "mode": "pack",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.46
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "D4",
+                "x": 42.0,
+                "y": 70.5,
+                "angle": 0
+              },
+              {
+                "ref": "R9",
+                "x": 42.0,
+                "y": 69.0,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "LED_STATUS",
+              "a": [
+                42.7875,
+                70.5
+              ],
+              "b": [
+                44.325,
+                66.5
+              ],
+              "span": 4.285313
+            },
+            {
+              "net": "Net-(D4-Pad1)",
+              "a": [
+                42.7875,
+                69.0
+              ],
+              "b": [
+                41.2125,
+                70.5
+              ],
+              "span": 2.175
+            }
+          ],
+          "span_total": 6.460313,
+          "span_delta": 2.110313,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "LED_STATUS": {
+                "length_mm": 4.717399,
+                "via_count": 0,
+                "bends": 4,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      44.2,
+                      66.5
+                    ],
+                    [
+                      44.2,
+                      69
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      44.2,
+                      69
+                    ],
+                    [
+                      42.8,
+                      70.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      42.8,
+                      70.4
+                    ],
+                    [
+                      42.7875,
+                      70.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      44.325,
+                      66.5
+                    ],
+                    [
+                      44.2,
+                      66.5
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      42.7875,
+                      70.4
+                    ],
+                    [
+                      42.7875,
+                      70.5
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "Net-(D4-Pad1)": {
+                "length_mm": 2.372056,
+                "via_count": 0,
+                "bends": 3,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      41.2125,
+                      70.5
+                    ],
+                    [
+                      41.4,
+                      70.5
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      41.4,
+                      70.2
+                    ],
+                    [
+                      42.6,
+                      69
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      41.4,
+                      70.5
+                    ],
+                    [
+                      41.4,
+                      70.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      42.6,
+                      69
+                    ],
+                    [
+                      42.7875,
+                      69
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 7.089455,
+            "delta": 2.345343,
+            "budget": false
+          },
+          "score": 0
+        }
+      ],
+      "legal": true,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P2",
+      "mode": "search",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.54
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "D4",
+                "x": 44.0,
+                "y": 68.5,
+                "angle": 90
+              },
+              {
+                "ref": "R9",
+                "x": 44.0,
+                "y": 71.5,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "legal": true,
+          "passed": true,
+          "spans": [
+            {
+              "net": "LED_STATUS",
+              "a": [
+                44.0,
+                67.7125
+              ],
+              "b": [
+                44.325,
+                66.5
+              ],
+              "span": 1.255301
+            },
+            {
+              "net": "Net-(D4-Pad1)",
+              "a": [
+                44.0,
+                70.7125
+              ],
+              "b": [
+                44.0,
+                69.2875
+              ],
+              "span": 1.425
+            }
+          ],
+          "span_total": 2.680301,
+          "span_delta": 0.169699,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "LED_STATUS": {
+                "length_mm": 1.5375,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      44.325,
+                      66.5
+                    ],
+                    [
+                      44,
+                      66.5
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      44,
+                      66.5
+                    ],
+                    [
+                      44,
+                      67.7125
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "Net-(D4-Pad1)": {
+                "length_mm": 1.425,
+                "via_count": 0,
+                "bends": 0,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      44,
+                      69.2875
+                    ],
+                    [
+                      44,
+                      70.7125
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 2.9625,
+            "delta": 0.1125,
+            "budget": true
+          },
+          "score": 100
+        }
+      ],
+      "legal": true,
+      "passed": true,
+      "score": 100
+    },
+    {
+      "case": "P2",
+      "mode": "agent",
+      "error": null,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 4,
+        "input_tokens": 6957,
+        "output_tokens": 448,
+        "elapsed_seconds": 5.72
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "D4",
+                "x": 42.475,
+                "y": 70.495,
+                "angle": 0
+              },
+              {
+                "ref": "R9",
+                "x": 45.6,
+                "y": 73.66,
+                "angle": 180
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": false,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "LED_STATUS",
+              "a": [
+                43.2625,
+                70.495
+              ],
+              "b": [
+                44.325,
+                66.5
+              ],
+              "span": 4.133876
+            },
+            {
+              "net": "Net-(D4-Pad1)",
+              "a": [
+                44.8125,
+                73.66
+              ],
+              "b": [
+                41.6875,
+                70.495
+              ],
+              "span": 4.447792
+            }
+          ],
+          "span_total": 8.581668,
+          "span_delta": 0.313916,
+          "issues": {
+            "overlaps": [],
+            "outside": [
+              "R9"
+            ],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "D4",
+                "x": 42.475,
+                "y": 69.75,
+                "angle": 0
+              },
+              {
+                "ref": "R9",
+                "x": 42.475,
+                "y": 72.8,
+                "angle": 180
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "LED_STATUS",
+              "a": [
+                43.2625,
+                69.75
+              ],
+              "b": [
+                44.325,
+                66.5
+              ],
+              "span": 3.41927
+            },
+            {
+              "net": "Net-(D4-Pad1)",
+              "a": [
+                41.6875,
+                72.8
+              ],
+              "b": [
+                41.6875,
+                69.75
+              ],
+              "span": 3.05
+            }
+          ],
+          "span_total": 6.46927,
+          "span_delta": 0.36927,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "LED_STATUS": {
+                "length_mm": 4.3125,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      44.325,
+                      66.5
+                    ],
+                    [
+                      43.2625,
+                      66.5
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      43.2625,
+                      66.5
+                    ],
+                    [
+                      43.2625,
+                      69.75
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "Net-(D4-Pad1)": {
+                "length_mm": 3.05,
+                "via_count": 0,
+                "bends": 0,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      41.6875,
+                      69.75
+                    ],
+                    [
+                      41.6875,
+                      72.8
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 7.3625,
+            "delta": 1.2625,
+            "budget": false
+          },
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "D4",
+                "x": 42.475,
+                "y": 69.75,
+                "angle": 0
+              },
+              {
+                "ref": "R9",
+                "x": 42.1,
+                "y": 71.5,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": false,
+            "design_rules": false,
+            "proximity": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "LED_STATUS",
+              "a": [
+                43.2625,
+                69.75
+              ],
+              "b": [
+                44.325,
+                66.5
+              ],
+              "span": 3.41927
+            },
+            {
+              "net": "Net-(D4-Pad1)",
+              "a": [
+                42.1,
+                72.2875
+              ],
+              "b": [
+                41.6875,
+                69.75
+              ],
+              "span": 2.57081
+            }
+          ],
+          "span_total": 5.99008,
+          "span_delta": 0.84846,
+          "issues": {
+            "overlaps": [
+              [
+                "D4",
+                "R9"
+              ]
+            ],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 3,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        }
+      ],
+      "legal": false,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P3",
+      "mode": "pack",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.48
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C15",
+                "x": 36.25,
+                "y": 61.0,
+                "angle": 90
+              },
+              {
+                "ref": "C16",
+                "x": 40.75,
+                "y": 60.25,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "balance": true,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "HSE_IN",
+              "a": [
+                36.25,
+                61.485
+              ],
+              "b": [
+                37.65,
+                59.9
+              ],
+              "span": 2.114764
+            },
+            {
+              "net": "Net-(C16-Pad1)",
+              "a": [
+                40.75,
+                60.735
+              ],
+              "b": [
+                39.35,
+                62.1
+              ],
+              "span": 1.955307
+            }
+          ],
+          "span_total": 4.070071,
+          "span_delta": 0.159457,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "HSE_IN": {
+                "length_mm": 11.202641,
+                "via_count": 0,
+                "bends": 10,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      37.6,
+                      60.4
+                    ],
+                    [
+                      36.6,
+                      61.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      43,
+                      61
+                    ],
+                    [
+                      44.325,
+                      61
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      36.6,
+                      61.4
+                    ],
+                    [
+                      36.6,
+                      61.485
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      59.9
+                    ],
+                    [
+                      37.65,
+                      58.8
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      58.8
+                    ],
+                    [
+                      41,
+                      58.8
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      59.9
+                    ],
+                    [
+                      37.6,
+                      59.9
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      36.6,
+                      61.485
+                    ],
+                    [
+                      36.25,
+                      61.485
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      42,
+                      59.8
+                    ],
+                    [
+                      42,
+                      60
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      41,
+                      58.8
+                    ],
+                    [
+                      42,
+                      59.8
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.6,
+                      59.9
+                    ],
+                    [
+                      37.6,
+                      60.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      42,
+                      60
+                    ],
+                    [
+                      43,
+                      61
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "Net-(C16-Pad1)": {
+                "length_mm": 3.295,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      39.35,
+                      61.75
+                    ],
+                    [
+                      41.28,
+                      61.75
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      40.75,
+                      61.75
+                    ],
+                    [
+                      40.75,
+                      60.735
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      39.35,
+                      62.1
+                    ],
+                    [
+                      39.35,
+                      61.75
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 109,
+            "connected": true,
+            "total": 14.497641,
+            "delta": 7.907641,
+            "budget": false
+          },
+          "score": 0
+        }
+      ],
+      "legal": true,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P3",
+      "mode": "search",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.56
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C15",
+                "x": 36.25,
+                "y": 59.5,
+                "angle": 90
+              },
+              {
+                "ref": "C16",
+                "x": 41.25,
+                "y": 62.75,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "balance": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "legal": true,
+          "passed": true,
+          "spans": [
+            {
+              "net": "HSE_IN",
+              "a": [
+                36.25,
+                59.985
+              ],
+              "b": [
+                37.65,
+                59.9
+              ],
+              "span": 1.402578
+            },
+            {
+              "net": "Net-(C16-Pad1)",
+              "a": [
+                40.765,
+                62.75
+              ],
+              "b": [
+                39.35,
+                62.1
+              ],
+              "span": 1.557153
+            }
+          ],
+          "span_total": 2.959731,
+          "span_delta": 0.154575,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "HSE_IN": {
+                "length_mm": 9.175,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      59.9
+                    ],
+                    [
+                      37.65,
+                      61
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      59.985
+                    ],
+                    [
+                      36.25,
+                      59.985
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      37.65,
+                      61
+                    ],
+                    [
+                      44.325,
+                      61
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "Net-(C16-Pad1)": {
+                "length_mm": 3.28,
+                "via_count": 0,
+                "bends": 1,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      39.35,
+                      61.75
+                    ],
+                    [
+                      41.28,
+                      61.75
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      40.765,
+                      61.75
+                    ],
+                    [
+                      40.765,
+                      62.75
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      39.35,
+                      62.1
+                    ],
+                    [
+                      39.35,
+                      61.75
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 109,
+            "connected": true,
+            "total": 12.455,
+            "delta": 5.895,
+            "budget": true
+          },
+          "score": 100
+        }
+      ],
+      "legal": true,
+      "passed": true,
+      "score": 100
+    },
+    {
+      "case": "P3",
+      "mode": "agent",
+      "error": null,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 4,
+        "input_tokens": 9398,
+        "output_tokens": 1183,
+        "elapsed_seconds": 8.11
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C15",
+                "x": 36.92,
+                "y": 61.6,
+                "angle": 0
+              },
+              {
+                "ref": "C16",
+                "x": 40.24,
+                "y": 60.4,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": false,
+            "design_rules": false,
+            "proximity": true,
+            "balance": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "HSE_IN",
+              "a": [
+                36.435,
+                61.6
+              ],
+              "b": [
+                37.65,
+                59.9
+              ],
+              "span": 2.089551
+            },
+            {
+              "net": "Net-(C16-Pad1)",
+              "a": [
+                39.755,
+                60.4
+              ],
+              "b": [
+                39.35,
+                62.1
+              ],
+              "span": 1.747577
+            }
+          ],
+          "span_total": 3.837128,
+          "span_delta": 0.341974,
+          "issues": {
+            "overlaps": [
+              [
+                "C15",
+                "Y1"
+              ],
+              [
+                "C16",
+                "Y1"
+              ]
+            ],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 4,
+          "opens": 112,
+          "probe": null,
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C15",
+                "x": 35.8,
+                "y": 59.9,
+                "angle": 0
+              },
+              {
+                "ref": "C16",
+                "x": 40.4,
+                "y": 62.1,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": false,
+            "design_rules": false,
+            "proximity": false,
+            "balance": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "HSE_IN",
+              "a": [
+                35.315,
+                59.9
+              ],
+              "b": [
+                37.65,
+                59.9
+              ],
+              "span": 2.335
+            },
+            {
+              "net": "Net-(C16-Pad1)",
+              "a": [
+                39.915,
+                62.1
+              ],
+              "b": [
+                39.35,
+                62.1
+              ],
+              "span": 0.565
+            }
+          ],
+          "span_total": 2.9,
+          "span_delta": 1.77,
+          "issues": {
+            "overlaps": [
+              [
+                "C16",
+                "R8"
+              ],
+              [
+                "C16",
+                "Y1"
+              ]
+            ],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 4,
+          "opens": 112,
+          "probe": null,
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C15",
+                "x": 35.9,
+                "y": 60.5,
+                "angle": 0
+              },
+              {
+                "ref": "C16",
+                "x": 40.4,
+                "y": 60.2,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": false,
+            "design_rules": false,
+            "proximity": false,
+            "balance": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "HSE_IN",
+              "a": [
+                35.415,
+                60.5
+              ],
+              "b": [
+                37.65,
+                59.9
+              ],
+              "span": 2.314136
+            },
+            {
+              "net": "Net-(C16-Pad1)",
+              "a": [
+                39.915,
+                60.2
+              ],
+              "b": [
+                39.35,
+                62.1
+              ],
+              "span": 1.982227
+            }
+          ],
+          "span_total": 4.296363,
+          "span_delta": 0.331909,
+          "issues": {
+            "overlaps": [
+              [
+                "C15",
+                "Y1"
+              ],
+              [
+                "C16",
+                "Y1"
+              ]
+            ],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 4,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        }
+      ],
+      "legal": false,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P4",
+      "mode": "pack",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.47
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "U3",
+                "x": 75.75,
+                "y": 52.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "USB_CONN_D+",
+              "a": [
+                74.65,
+                53.45
+              ],
+              "b": [
+                81.9,
+                52.25
+              ],
+              "span": 7.348639
+            },
+            {
+              "net": "USB_CONN_D-",
+              "a": [
+                74.65,
+                51.55
+              ],
+              "b": [
+                81.9,
+                52.9
+              ],
+              "span": 7.374619
+            }
+          ],
+          "span_total": 14.723258,
+          "span_delta": 0.02598,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "USB_CONN_D+": {
+                "length_mm": 8.573402,
+                "via_count": 0,
+                "bends": 6,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      80,
+                      53.4
+                    ],
+                    [
+                      80,
+                      53.6
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81,
+                      52.4
+                    ],
+                    [
+                      80,
+                      53.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.4
+                    ],
+                    [
+                      81,
+                      52.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      79.4,
+                      54.2
+                    ],
+                    [
+                      75.4,
+                      54.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      80,
+                      53.6
+                    ],
+                    [
+                      79.4,
+                      54.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      75.4,
+                      54.2
+                    ],
+                    [
+                      74.65,
+                      53.45
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.25
+                    ],
+                    [
+                      81.9,
+                      52.4
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "USB_CONN_D-": {
+                "length_mm": 12.226346,
+                "via_count": 0,
+                "bends": 3,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.9
+                    ],
+                    [
+                      82.9,
+                      52.9
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      75.8,
+                      50.4
+                    ],
+                    [
+                      74.65,
+                      51.55
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      82.9,
+                      52.9
+                    ],
+                    [
+                      82.9,
+                      50.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      82.9,
+                      50.4
+                    ],
+                    [
+                      75.8,
+                      50.4
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 20.799748,
+            "delta": 3.652944,
+            "budget": false
+          },
+          "score": 0
+        }
+      ],
+      "legal": true,
+      "passed": false,
+      "score": 0
+    },
+    {
+      "case": "P4",
+      "mode": "search",
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": null,
+        "output_tokens": null,
+        "elapsed_seconds": 1.45
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "U3",
+                "x": 78.5,
+                "y": 52.5,
+                "angle": 180
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "legal": true,
+          "passed": true,
+          "spans": [
+            {
+              "net": "USB_CONN_D+",
+              "a": [
+                79.6,
+                51.55
+              ],
+              "b": [
+                81.9,
+                52.25
+              ],
+              "span": 2.404163
+            },
+            {
+              "net": "USB_CONN_D-",
+              "a": [
+                79.6,
+                53.45
+              ],
+              "b": [
+                81.9,
+                52.9
+              ],
+              "span": 2.364847
+            }
+          ],
+          "span_total": 4.76901,
+          "span_delta": 0.039316,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "USB_CONN_D+": {
+                "length_mm": 3.0,
+                "via_count": 0,
+                "bends": 2,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      80.8,
+                      52.25
+                    ],
+                    [
+                      80.8,
+                      51.55
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      80.8,
+                      51.55
+                    ],
+                    [
+                      79.6,
+                      51.55
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.25
+                    ],
+                    [
+                      80.8,
+                      52.25
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "USB_CONN_D-": {
+                "length_mm": 2.85,
+                "via_count": 0,
+                "bends": 2,
+                "connected": true,
+                "valid": true,
+                "within_limit": true,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      80.8,
+                      52.9
+                    ],
+                    [
+                      80.8,
+                      53.45
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.9
+                    ],
+                    [
+                      80.8,
+                      52.9
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      80.8,
+                      53.45
+                    ],
+                    [
+                      79.6,
+                      53.45
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 5.85,
+            "delta": 0.15,
+            "budget": true
+          },
+          "score": 100
+        }
+      ],
+      "legal": true,
+      "passed": true,
+      "score": 100
+    },
+    {
+      "case": "P4",
+      "mode": "agent",
+      "error": null,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 4,
+        "input_tokens": 7248,
+        "output_tokens": 705,
+        "elapsed_seconds": 8.68
+      },
+      "attempts": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "U3",
+                "x": 76.0,
+                "y": 52.575,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "USB_CONN_D+",
+              "a": [
+                74.9,
+                53.525
+              ],
+              "b": [
+                81.9,
+                52.25
+              ],
+              "span": 7.115169
+            },
+            {
+              "net": "USB_CONN_D-",
+              "a": [
+                74.9,
+                51.625
+              ],
+              "b": [
+                81.9,
+                52.9
+              ],
+              "span": 7.115169
+            }
+          ],
+          "span_total": 14.230338,
+          "span_delta": 0.0,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "USB_CONN_D+": {
+                "length_mm": 8.687742,
+                "via_count": 0,
+                "bends": 6,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      80,
+                      53.4
+                    ],
+                    [
+                      80,
+                      53.6
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      74.9,
+                      54.2
+                    ],
+                    [
+                      74.9,
+                      53.525
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81,
+                      52.4
+                    ],
+                    [
+                      80,
+                      53.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.4
+                    ],
+                    [
+                      81,
+                      52.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      80,
+                      53.6
+                    ],
+                    [
+                      79.4,
+                      54.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      79.4,
+                      54.2
+                    ],
+                    [
+                      74.9,
+                      54.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.25
+                    ],
+                    [
+                      81.9,
+                      52.4
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "USB_CONN_D-": {
+                "length_mm": 12.022056,
+                "via_count": 0,
+                "bends": 5,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      75.8,
+                      51.625
+                    ],
+                    [
+                      74.9,
+                      51.625
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.9
+                    ],
+                    [
+                      82.9,
+                      52.9
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      82.9,
+                      50.4
+                    ],
+                    [
+                      77,
+                      50.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      82.9,
+                      52.9
+                    ],
+                    [
+                      82.9,
+                      50.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      75.8,
+                      51.6
+                    ],
+                    [
+                      75.8,
+                      51.625
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      77,
+                      50.4
+                    ],
+                    [
+                      75.8,
+                      51.6
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 20.709798,
+            "delta": 3.334314,
+            "budget": false
+          },
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "U3",
+                "x": 77.8,
+                "y": 47.9,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": false,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": false,
+            "route_budget": false
+          },
+          "legal": false,
+          "passed": false,
+          "spans": [
+            {
+              "net": "USB_CONN_D+",
+              "a": [
+                76.7,
+                48.85
+              ],
+              "b": [
+                81.9,
+                52.25
+              ],
+              "span": 6.21289
+            },
+            {
+              "net": "USB_CONN_D-",
+              "a": [
+                76.7,
+                46.95
+              ],
+              "b": [
+                81.9,
+                52.9
+              ],
+              "span": 7.902057
+            }
+          ],
+          "span_total": 14.114947,
+          "span_delta": 1.689167,
+          "issues": {
+            "overlaps": [],
+            "outside": [
+              "U3"
+            ],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": null,
+          "score": 0
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "U3",
+                "x": 77.3,
+                "y": 49.0,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": false,
+            "routable": true,
+            "route_budget": false
+          },
+          "legal": true,
+          "passed": false,
+          "spans": [
+            {
+              "net": "USB_CONN_D+",
+              "a": [
+                76.2,
+                49.95
+              ],
+              "b": [
+                81.9,
+                52.25
+              ],
+              "span": 6.146544
+            },
+            {
+              "net": "USB_CONN_D-",
+              "a": [
+                76.2,
+                48.05
+              ],
+              "b": [
+                81.9,
+                52.9
+              ],
+              "span": 7.48415
+            }
+          ],
+          "span_total": 13.630694,
+          "span_delta": 1.337606,
+          "issues": {
+            "overlaps": [],
+            "outside": [],
+            "edge": []
+          },
+          "errors": 0,
+          "opens": 113,
+          "probe": {
+            "nets": {
+              "USB_CONN_D+": {
+                "length_mm": 6.71127,
+                "via_count": 0,
+                "bends": 3,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      78.4,
+                      52.2
+                    ],
+                    [
+                      76.2,
+                      50
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.25
+                    ],
+                    [
+                      81.9,
+                      52.2
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      76.2,
+                      50
+                    ],
+                    [
+                      76.2,
+                      49.95
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.2
+                    ],
+                    [
+                      78.4,
+                      52.2
+                    ],
+                    0.2
+                  ]
+                ]
+              },
+              "USB_CONN_D-": {
+                "length_mm": 11.085534,
+                "via_count": 0,
+                "bends": 4,
+                "connected": true,
+                "valid": true,
+                "within_limit": false,
+                "tracks": [
+                  [
+                    "F.Cu",
+                    [
+                      77.6,
+                      52.8
+                    ],
+                    [
+                      75.2,
+                      50.4
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.9,
+                      52.9
+                    ],
+                    [
+                      81.8,
+                      52.8
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      75.2,
+                      50.4
+                    ],
+                    [
+                      75.2,
+                      48.05
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      81.8,
+                      52.8
+                    ],
+                    [
+                      77.6,
+                      52.8
+                    ],
+                    0.2
+                  ],
+                  [
+                    "F.Cu",
+                    [
+                      75.2,
+                      48.05
+                    ],
+                    [
+                      76.2,
+                      48.05
+                    ],
+                    0.2
+                  ]
+                ]
+              }
+            },
+            "errors": 0,
+            "opens": 111,
+            "connected": true,
+            "total": 17.796804,
+            "delta": 4.374264,
+            "budget": false
+          },
+          "score": 0
+        }
+      ],
+      "legal": true,
+      "passed": false,
+      "score": 0
+    }
+  ],
+  "metrics": {
+    "pack": {
+      "tasks": 4,
+      "passed": 0,
+      "legal": 4,
+      "first_pass": 0,
+      "errors": 0,
+      "attempts": 4,
+      "mean_score": 0
+    },
+    "search": {
+      "tasks": 4,
+      "passed": 4,
+      "legal": 4,
+      "first_pass": 4,
+      "errors": 0,
+      "attempts": 4,
+      "mean_score": 100
+    },
+    "agent": {
+      "tasks": 4,
+      "passed": 0,
+      "legal": 1,
+      "first_pass": 0,
+      "errors": 0,
+      "attempts": 12,
+      "mean_score": 0
+    }
+  }
+}

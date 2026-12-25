@@ -1,0 +1,328 @@
+[
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "inspect_placement",
+    "outcome": "success",
+    "result": {
+      "window": [
+        71,
+        47,
+        80.5,
+        58
+      ],
+      "moving": {
+        "U3": {
+          "size": [
+            3.8,
+            3.6
+          ],
+          "offsets": {
+            "U3.1": [
+              -1.1,
+              -0.95
+            ],
+            "U3.2": [
+              -1.1,
+              0
+            ],
+            "U3.3": [
+              -1.1,
+              0.95
+            ],
+            "U3.4": [
+              1.1,
+              0.95
+            ],
+            "U3.5": [
+              1.1,
+              0
+            ],
+            "U3.6": [
+              1.1,
+              -0.95
+            ]
+          }
+        }
+      },
+      "obstacles": [],
+      "fixed_pins": {
+        "J5.2": [
+          81.9,
+          52.9
+        ],
+        "J5.3": [
+          81.9,
+          52.25
+        ]
+      },
+      "links": [
+        {
+          "pin": "U3.3",
+          "target": "J5.3",
+          "max_span": 5.5,
+          "max_route": 6.5,
+          "net": "USB_CONN_D+"
+        },
+        {
+          "pin": "U3.1",
+          "target": "J5.2",
+          "max_span": 5.5,
+          "max_route": 6.5,
+          "net": "USB_CONN_D-"
+        }
+      ],
+      "max_span_delta": null,
+      "max_route_delta": 0.45
+    }
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "ref": "U3",
+          "x": 76,
+          "y": 52.575,
+          "angle": 0
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "U3",
+            "x": 76.0,
+            "y": 52.575,
+            "angle": 0
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": false,
+        "routable": true,
+        "route_budget": false
+      },
+      "legal": true,
+      "passed": false,
+      "spans": [
+        {
+          "net": "USB_CONN_D+",
+          "a": [
+            74.9,
+            53.525
+          ],
+          "b": [
+            81.9,
+            52.25
+          ],
+          "span": 7.115169
+        },
+        {
+          "net": "USB_CONN_D-",
+          "a": [
+            74.9,
+            51.625
+          ],
+          "b": [
+            81.9,
+            52.9
+          ],
+          "span": 7.115169
+        }
+      ],
+      "span_total": 14.230338,
+      "span_delta": 0.0,
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "route_mm": {
+        "USB_CONN_D+": 8.687742,
+        "USB_CONN_D-": 12.022056
+      },
+      "route_delta": 3.334314,
+      "remaining": 2
+    }
+  },
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "angle": 0,
+          "ref": "U3",
+          "x": 77.8,
+          "y": 47.9
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "U3",
+            "x": 77.8,
+            "y": 47.9,
+            "angle": 0
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": false,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": false,
+        "routable": false,
+        "route_budget": false
+      },
+      "legal": false,
+      "passed": false,
+      "spans": [
+        {
+          "net": "USB_CONN_D+",
+          "a": [
+            76.7,
+            48.85
+          ],
+          "b": [
+            81.9,
+            52.25
+          ],
+          "span": 6.21289
+        },
+        {
+          "net": "USB_CONN_D-",
+          "a": [
+            76.7,
+            46.95
+          ],
+          "b": [
+            81.9,
+            52.9
+          ],
+          "span": 7.902057
+        }
+      ],
+      "span_total": 14.114947,
+      "span_delta": 1.689167,
+      "issues": {
+        "overlaps": [],
+        "outside": [
+          "U3"
+        ],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "remaining": 1
+    }
+  },
+  {
+    "tool": "place_components",
+    "args": {
+      "placements": [
+        {
+          "angle": 0,
+          "ref": "U3",
+          "x": 77.3,
+          "y": 49.0
+        }
+      ]
+    }
+  },
+  {
+    "tool": "place_components",
+    "outcome": "success",
+    "result": {
+      "plan": {
+        "placements": [
+          {
+            "ref": "U3",
+            "x": 77.3,
+            "y": 49.0,
+            "angle": 0
+          }
+        ]
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": false,
+        "routable": true,
+        "route_budget": false
+      },
+      "legal": true,
+      "passed": false,
+      "spans": [
+        {
+          "net": "USB_CONN_D+",
+          "a": [
+            76.2,
+            49.95
+          ],
+          "b": [
+            81.9,
+            52.25
+          ],
+          "span": 6.146544
+        },
+        {
+          "net": "USB_CONN_D-",
+          "a": [
+            76.2,
+            48.05
+          ],
+          "b": [
+            81.9,
+            52.9
+          ],
+          "span": 7.48415
+        }
+      ],
+      "span_total": 13.630694,
+      "span_delta": 1.337606,
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "errors": 0,
+      "opens": 113,
+      "route_mm": {
+        "USB_CONN_D+": 6.71127,
+        "USB_CONN_D-": 11.085534
+      },
+      "route_delta": 4.374264,
+      "remaining": 0
+    }
+  }
+]

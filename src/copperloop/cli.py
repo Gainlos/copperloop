@@ -118,11 +118,13 @@ def arguments(argv):
             )
     from .competition.runner import arguments as competition_arguments
     from .intent.runner import arguments as intent_arguments
+    from .placement.runner import arguments as placement_arguments
     from .routing.runner import arguments as route_arguments
 
     route_arguments(cmd)
     competition_arguments(cmd)
     intent_arguments(cmd)
+    placement_arguments(cmd)
     return parser.parse_args(argv)
 
 
@@ -203,6 +205,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "place":
+            from .placement.runner import main as place
+
+            return place(args)
         if args.command == "intent":
             from .intent.runner import main as intent
 

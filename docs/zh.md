@@ -8,6 +8,24 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.5.3 · 元器件自动布局评测
+
+在 STM32F4 工程副本上移除走线、过孔和铜区，每题允许移动一到两个元件并按 90° 旋转。四道题分别测试单颗电容、指示灯与限流电阻、晶振负载电容和 USB 保护芯片。评分器检查完整封装边界、元件重叠、板边距离、焊盘间距和原设计保留情况，再用同一个 A* 路由器试布关键网络，由 KiCad 检查保存后的板文件。
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop place list
+uv run copperloop place verify
+uv run copperloop place run
+uv run copperloop place replay docs/placement/summary.json
+```
+
+`run` 默认比较两种离线策略。加 `--live --dsh` 追加付费模型试验。重放无需调用模型。打开生成的 `index.html`，选择 P4 的“长度差反例”。两段焊盘直距均小于 3.5 mm，实际试布后相差 0.65 mm，超过工单的 0.45 mm 上限。
+
+这次实验中，焊盘距离搜索四题全部通过。中心放置四题都符合基本布局要求，但均未通过完整验收。DeepSeek Flash 直接给坐标时，前三题末轮出现元件重叠，第四题长度超限。每种策略每题运行一次。所有长度预算均为评测设定，试布只覆盖指定网络，整板仍有未连接项。
+
+[任务与计分方法](placement/README.md) · [完整实测数据](placement/summary.json) · [USB 三次提交](placement/usb-tools.json)
+
 ## v0.5.2 · 带业务约束的布线评测
 
 同一块板上，USB 两条线都已接通，长度差为 **0.184314 mm**。I6 只锁定 D+，模型给 D− 调长，长度差归零。I7 锁定两条线且硬性要求不超过 0.05 mm，模型提交实测值和上限，申请人工审核。I8 把 0.05 mm 改为期望值，硬上限为 0.25 mm，模型记录偏差并保留原板，扣 5 分。
