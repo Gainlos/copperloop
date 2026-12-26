@@ -12,6 +12,19 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.1 · Automatic tasks and difficulty calibration
+
+[Generate and verify local placement tasks](docs/calibration/README.md) from
+the pinned netlists. Fourteen of sixteen new tasks had a legal failing
+start and a reproducible passing witness. DeepSeek Flash passed 7/7 easy,
+4/4 medium and 0/3 hard tasks in one run per task.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop place calibrate
+uv run copperloop place solve docs/calibration/tasks/ORBIT-04S.json
+```
+
 ## v0.6.0 · Cross-board placement evaluation
 
 [64 DeepSeek Flash trials on two held-out boards](docs/generalization/README.md)

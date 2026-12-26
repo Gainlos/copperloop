@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CopperLoop · 自动出题与难度校准</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px;max-width:1130px;color:#13352f;background:#f5f7f4;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cadad4;padding-bottom:16px;font-weight:700;font-size:20px}
+header b{background:#126b57;color:white;padding:5px 9px;border-radius:7px;margin-right:10px}
+small,p{color:#4c685e;font-size:14px;font-weight:400}
+h1{font-size:clamp(24px,4vw,32px);margin:22px 0 6px}
+p{margin:6px 0 15px}
+#numbers,.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+article,section{background:white;border:1px solid #d6e2dc;border-radius:11px;padding:16px}
+strong{display:block;font-size:29px;line-height:1.3}
+nav{margin:22px 0 12px;justify-content:flex-start}
+button,select{font:inherit;background:white;border:1px solid #c3d6ce;color:inherit;padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#126b57;color:white}
+#table{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #e6ece9}
+th{color:#51655e;font-weight:500}td:first-child,th:first-child{text-align:left}
+td button{border:0;padding:0;color:#106451;background:none;font-weight:650}
+tr.active,tr:hover{background:#edf5f1}
+i{font-style:normal;font-size:13px;padding:3px 9px;border-radius:6px}
+.easy,.ok{color:#0f6654;background:#def1e7}.medium{color:#805318;background:#fff0cb}.hard,.no{color:#a33b1a;background:#ffe7dd}.off{color:#52625d;background:#ebefed}
+#details{background:#153c34;color:white;border-radius:9px;padding:17px;margin-top:16px}
+#details p,#details small{color:#d5e5de}
+#details .cols{grid-template-columns:repeat(3,1fr)}
+#details .cols div{background:#244d44;border-radius:8px;padding:12px}
+#details i{display:inline-block;margin:5px 3px 3px 0}
+#details h2{margin:0;font-size:19px}
+footer{margin-top:14px}
+@media(max-width:760px){body{padding:12px}#numbers{grid-template-columns:1fr 1fr;gap:7px}article,section{padding:10px}#details .cols{grid-template-columns:1fr}td,th{padding:8px 5px}nav{gap:6px}button,select{font-size:14px;padding:6px 8px}header{font-size:16px}strong{font-size:24px}}
+</style>
+<header><div><b>CL</b>CopperLoop</div><small>PLACEMENT　/　0.6.1</small></header>
+<h1>哪些布局题值得用来评测？</h1>
+<p>先验证达标解，再用四次本板搜索定级。未验证的题保留记录，不进入难度统计。</p>
+<div id="numbers"></div>
+<nav>
+<button id="new" aria-pressed="true">自动生成</button><button id="old" aria-pressed="false">旧题审计</button>
+<select id="board" aria-label="电路板"><option value="">全部 PCB</option></select>
+<select id="level" aria-label="难度"><option value="">全部难度</option><option value="easy">简单</option><option value="medium">中等</option><option value="hard">困难</option><option value="off">未入库</option></select>
+</nav>
+<section>
+<div class="line"><b id="count"></b><small>选择题号查看各次得分。表中本板与迁移均取四次最高分。</small></div>
+<div id="table"><table><thead><tr><th>工单</th><th>目标</th><th>元件</th><th>难度</th><th>参考解</th><th>本板通过</th><th>本板最高</th><th>迁移最高</th><th id="agent">模型实测</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="details" aria-live="polite"></div>
+</section>
+<footer><p id="note"></p><p>简单为本板基线通过 3 至 4 次，中等为 2 次，困难为 0 至 1 次。分级只描述固定求解器的表现。每组都在本板上重新求解并通过 KiCad 检查，仅试布指定网络。</p></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent),live=Object.keys(d.models).length>0
+const labels={easy:"简单",medium:"中等",hard:"困难",off:"未入库"}, reasons={no_start:"未找到扰动起点",invalid_start:"起点不合法或已经达标",unverified:"参考搜索未找到达标布局"}
+const fmt=n=>n==null?"—":Number(n).toFixed(2)
+const best=a=>a.length?fmt(Math.max(...a.map(r=>r.score))):"—"
+const wins=a=>a.filter(r=>r.passed).length
+let legacy=false
+for(const k of d.protocol.boards)$("board").add(new Option(k.toUpperCase(),k))
+function card(label,value){return '<article><small>'+label+'</small><strong>'+value+'</strong></article>'}
+function scores(a){return a.map(r=>'<i class="'+(r.passed?'ok':'no')+'">'+fmt(r.score)+'</i>').join("")||'—'}
+function detail(c){
+ for(const row of $("rows").children)row.classList.toggle("active",row.dataset.id===c.id)
+ const refs=c.task.groups?.map(g=>g.join(" · ")).join("　/　")||c.task.start.map(p=>p[0]).join(" · ")
+ const state=c.witness?"通过全部硬约束，复测 "+fmt(c.witness.score)+" 分":reasons[c.status]
+ const boxes=[["原布局与六次参考搜索",c.controls||[]],["本板搜索",c.local],["跨板参数",c.transfer]]
+ $("details").innerHTML='<div class="line"><h2>'+c.id+'　'+state+'</h2><small>'+refs+'</small></div><p>扰动起点 '+fmt(c.initial?.score)+' 分　·　通过线 75 分</p><div class="cols">'+boxes.map(([k,a])=>'<div><small>'+k+'</small><br>'+scores(a)+'</div>').join("")+'</div>'
+ if(d.models[c.id]){
+  const p=document.createElement("p")
+  p.textContent="DeepSeek Flash 独立实测　"+d.models[c.id].attempts.map(a=>fmt(a.score)).join(" → ")+"　·　保留 "+fmt(d.models[c.id].score)+" 分"
+  $("details").append(p)
+ }
+}
+function render(){
+ const cases=d.cases.filter(c=>c.id.startsWith("X")===legacy&&(!$("board").value||c.board===$("board").value))
+ const ok=cases.filter(c=>c.witness)
+ $("numbers").innerHTML=card("验证入库",ok.length+" / "+cases.length)+["easy","medium","hard"].map(k=>card(labels[k],ok.filter(c=>c.difficulty===k).length)).join("")
+ const show=cases.filter(c=>!$("level").value||(c.difficulty||"off")===$("level").value)
+ $("count").textContent=show.length+" 道工单"
+ $("agent").hidden=legacy||!live
+ $("rows").replaceChildren()
+ for(const c of show){
+  const row=document.createElement("tr"),level=c.difficulty||"off"
+  row.dataset.id=c.id
+  row.innerHTML='<td><button>'+c.id+'</button></td><td>'+(c.task.profile==="compact"?"紧凑":"隔离")+'</td><td>'+c.task.start.length+'</td><td><i class="'+level+'">'+labels[level]+'</i></td><td>'+fmt(c.witness?.score)+'</td><td>'+(c.witness?wins(c.local)+" / 4":"—")+'</td><td>'+best(c.local)+'</td><td>'+best(c.transfer)+'</td>'+(!legacy&&live?'<td>'+fmt(d.models[c.id]?.score)+'</td>':'')
+  row.onclick=()=>detail(c)
+  $("rows").append(row)
+ }
+ $("details").hidden=!show.length
+ if(show.length)detail(show.find(c=>c.difficulty==="hard")||show[0])
+ $("note").textContent=legacy?"旧题审计只用本轮参考搜索。X2 在 v0.6.0 曾有达标记录，本轮未找到解并不意味着无解。":live?"每道入库新题另跑一次 DeepSeek Flash，最多提交三次。模型不读取参考解，也不参与定级。":"本板与迁移使用相同的四次全局搜索预算。"
+}
+for(const k of ["new","old"])$(k).onclick=()=>{legacy=k==="old";$("new").setAttribute("aria-pressed",!legacy);$("old").setAttribute("aria-pressed",legacy);$("level").value="";render()}
+$("board").onchange=$("level").onchange=render
+render()
+</script>
+</html>

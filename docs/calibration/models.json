@@ -1,0 +1,1319 @@
+{
+  "ORBIT-01C": {
+    "case": "ORBIT-01C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4703,
+      "output_tokens": 485,
+      "elapsed_seconds": 5.01
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 162.5,
+              "y": 87.0,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 164.0,
+              "y": 87.0,
+              "angle": 270
+            },
+            {
+              "ref": "R7",
+              "x": 163.25,
+              "y": 93.25,
+              "angle": 0
+            },
+            {
+              "ref": "R8",
+              "x": 164.25,
+              "y": 91.0,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 92.08,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "D1",
+            "R1",
+            "R7",
+            "R8"
+          ],
+          "compact": 3.0,
+          "separate": 0.5,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 92.08,
+    "selected": 1
+  },
+  "ORBIT-01S": {
+    "case": "ORBIT-01S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4695,
+      "output_tokens": 435,
+      "elapsed_seconds": 5.04
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 165.75,
+              "y": 85.75,
+              "angle": 0
+            },
+            {
+              "ref": "R1",
+              "x": 165.75,
+              "y": 84.25,
+              "angle": 0
+            },
+            {
+              "ref": "R7",
+              "x": 165.75,
+              "y": 94.25,
+              "angle": 180
+            },
+            {
+              "ref": "R8",
+              "x": 165.75,
+              "y": 92.75,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 100,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R7",
+            "R8",
+            "D1",
+            "R1"
+          ],
+          "compact": 2.0,
+          "separate": 5.0,
+          "spread": 1.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 100,
+    "selected": 1
+  },
+  "ORBIT-02C": {
+    "case": "ORBIT-02C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4187,
+      "output_tokens": 415,
+      "elapsed_seconds": 5.03
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C20",
+              "x": 147.25,
+              "y": 85.75,
+              "angle": 0
+            },
+            {
+              "ref": "C21",
+              "x": 147.25,
+              "y": 84.25,
+              "angle": 0
+            },
+            {
+              "ref": "R3",
+              "x": 153.25,
+              "y": 84.75,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 94.985,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "C20",
+            "C21",
+            "R3"
+          ],
+          "compact": 5.0,
+          "separate": 0.0,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 94.985,
+    "selected": 1
+  },
+  "ORBIT-02S": {
+    "case": "ORBIT-02S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4187,
+      "output_tokens": 357,
+      "elapsed_seconds": 4.8
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C20",
+              "x": 146.5,
+              "y": 85.0,
+              "angle": 90
+            },
+            {
+              "ref": "C21",
+              "x": 146.5,
+              "y": 88.0,
+              "angle": 270
+            },
+            {
+              "ref": "R3",
+              "x": 157.75,
+              "y": 84.75,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 91.805,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "C20",
+            "C21",
+            "R3"
+          ],
+          "compact": 0.0,
+          "separate": 5.0,
+          "spread": 1.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 91.805,
+    "selected": 1
+  },
+  "ORBIT-03C": {
+    "case": "ORBIT-03C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4134,
+      "output_tokens": 511,
+      "elapsed_seconds": 5.28
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "R6",
+              "x": 163.0,
+              "y": 92.5,
+              "angle": 270
+            },
+            {
+              "ref": "R7",
+              "x": 165.0,
+              "y": 92.5,
+              "angle": 270
+            },
+            {
+              "ref": "R8",
+              "x": 166.5,
+              "y": 92.5,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 86.614,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R6",
+            "R7",
+            "R8"
+          ],
+          "compact": 4.0,
+          "separate": 1.0,
+          "spread": 2.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 86.614,
+    "selected": 1
+  },
+  "ORBIT-03S": {
+    "case": "ORBIT-03S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 4,
+      "tool_calls": 3,
+      "input_tokens": 6745,
+      "output_tokens": 604,
+      "elapsed_seconds": 7.82
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "R6",
+              "x": 165.75,
+              "y": 95.0,
+              "angle": 180
+            },
+            {
+              "ref": "R7",
+              "x": 157.75,
+              "y": 95.5,
+              "angle": 90
+            },
+            {
+              "ref": "R8",
+              "x": 158.25,
+              "y": 93.25,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": false,
+        "score": 74.384,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R6",
+            "R7",
+            "R8"
+          ],
+          "compact": 0.0,
+          "separate": 5.0,
+          "spread": 0.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "R6",
+              "x": 165.7,
+              "y": 94.925,
+              "angle": 180
+            },
+            {
+              "ref": "R7",
+              "x": 157.85,
+              "y": 95.45,
+              "angle": 90
+            },
+            {
+              "ref": "R8",
+              "x": 158.225,
+              "y": 93.225,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 75.673,
+        "goal": {
+          "objective": "shortest",
+          "scope": "refine",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R6",
+            "R7",
+            "R8"
+          ],
+          "compact": 0.5,
+          "separate": 5.0,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 75.673,
+    "selected": 2
+  },
+  "ORBIT-04C": {
+    "case": "ORBIT-04C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4806,
+      "output_tokens": 544,
+      "elapsed_seconds": 5.41
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "L1",
+              "x": 160.0,
+              "y": 95.75,
+              "angle": 90
+            },
+            {
+              "ref": "R7",
+              "x": 165.0,
+              "y": 95.75,
+              "angle": 90
+            },
+            {
+              "ref": "R8",
+              "x": 166.5,
+              "y": 95.75,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 89.557,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "L1",
+            "R7",
+            "R8"
+          ],
+          "compact": 5.0,
+          "separate": 1.0,
+          "spread": 2.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 89.557,
+    "selected": 1
+  },
+  "ORBIT-04S": {
+    "case": "ORBIT-04S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 11922,
+      "output_tokens": 1084,
+      "elapsed_seconds": 11.44
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "L1",
+              "x": 158.25,
+              "y": 95.75,
+              "angle": 90
+            },
+            {
+              "ref": "R7",
+              "x": 165.75,
+              "y": 95.0,
+              "angle": 180
+            },
+            {
+              "ref": "R8",
+              "x": 165.75,
+              "y": 96.5,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": false,
+        "score": 73.482,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R7",
+            "R8",
+            "L1"
+          ],
+          "compact": 0.5,
+          "separate": 5.0,
+          "spread": 1.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "L1",
+              "x": 158.25,
+              "y": 95.75,
+              "angle": 90
+            },
+            {
+              "ref": "R7",
+              "x": 165.0,
+              "y": 96.0,
+              "angle": 90
+            },
+            {
+              "ref": "R8",
+              "x": 165.0,
+              "y": 93.0,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": false,
+        "score": 72.127,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R7",
+            "R8",
+            "L1"
+          ],
+          "compact": 0.0,
+          "separate": 5.0,
+          "spread": 2.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "L1",
+              "x": 158.1,
+              "y": 95.75,
+              "angle": 90
+            },
+            {
+              "ref": "R7",
+              "x": 164.975,
+              "y": 96.075,
+              "angle": 90
+            },
+            {
+              "ref": "R8",
+              "x": 164.975,
+              "y": 93.1,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": false,
+        "score": 73.431,
+        "goal": {
+          "objective": "balanced",
+          "scope": "refine",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R7",
+            "R8",
+            "L1"
+          ],
+          "compact": 1.5,
+          "separate": 5.0,
+          "spread": 1.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": false,
+    "score": 73.482,
+    "selected": 1
+  },
+  "ORBIT-05S": {
+    "case": "ORBIT-05S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 4190,
+      "output_tokens": 447,
+      "elapsed_seconds": 4.89
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 165.0,
+              "y": 85.5,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 165.0,
+              "y": 88.5,
+              "angle": 90
+            },
+            {
+              "ref": "R3",
+              "x": 157.75,
+              "y": 84.75,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 95.892,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R3",
+            "R1",
+            "D1"
+          ],
+          "compact": 0.0,
+          "separate": 5.0,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 95.892,
+    "selected": 1
+  },
+  "RP2040-01S": {
+    "case": "RP2040-01S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 5667,
+      "output_tokens": 448,
+      "elapsed_seconds": 4.37
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "C17",
+              "x": 128.25,
+              "y": 109.25,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 126.25,
+              "y": 108.75,
+              "angle": 0
+            },
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 101.75,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.75,
+              "y": 102.25,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 90,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "C17",
+            "R5",
+            "D1",
+            "R6"
+          ],
+          "compact": 0.0,
+          "separate": 5.0,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 90,
+    "selected": 1
+  },
+  "RP2040-02C": {
+    "case": "RP2040-02C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 12149,
+      "output_tokens": 1569,
+      "elapsed_seconds": 12.69
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.5,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.25,
+              "y": 102.75,
+              "angle": 0
+            },
+            {
+              "ref": "R2",
+              "x": 117.25,
+              "y": 102.75,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": false,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [],
+          "compact": 2.0,
+          "separate": 0.0,
+          "spread": 0.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.5,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.25,
+              "y": 102.75,
+              "angle": 0
+            },
+            {
+              "ref": "R2",
+              "x": 117.25,
+              "y": 102.5,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": false,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R2",
+            "R6",
+            "D1"
+          ],
+          "compact": 1.0,
+          "separate": 0.0,
+          "spread": 0.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.5,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.25,
+              "y": 102.25,
+              "angle": 0
+            },
+            {
+              "ref": "R2",
+              "x": 117.25,
+              "y": 102.75,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": false,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "minimax",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R2"
+          ],
+          "compact": 3.0,
+          "separate": 0.0,
+          "spread": 1.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": false,
+    "score": 0,
+    "selected": 1
+  },
+  "RP2040-02S": {
+    "case": "RP2040-02S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 5038,
+      "output_tokens": 429,
+      "elapsed_seconds": 4.24
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.5,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.25,
+              "y": 102.5,
+              "angle": 0
+            },
+            {
+              "ref": "R2",
+              "x": 114.75,
+              "y": 106.5,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 86.452,
+        "goal": {
+          "objective": "minimax",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "D1",
+            "R6",
+            "R2"
+          ],
+          "compact": 0.0,
+          "separate": 0.0,
+          "spread": 0.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 86.452,
+    "selected": 1
+  },
+  "RP2040-03C": {
+    "case": "RP2040-03C",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 6,
+      "tool_calls": 4,
+      "input_tokens": 16190,
+      "output_tokens": 1141,
+      "elapsed_seconds": 10.54
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.25,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.75,
+              "y": 102.25,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 119.25,
+              "y": 102.25,
+              "angle": 270
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "shortest",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "D1",
+            "R6",
+            "R1"
+          ],
+          "compact": 5.0,
+          "separate": 0.0,
+          "spread": 1.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 114.0,
+              "y": 103.25,
+              "angle": 90
+            },
+            {
+              "ref": "R6",
+              "x": 117.25,
+              "y": 102.75,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 116.25,
+              "y": 109.0,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": false,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R1",
+            "R6",
+            "D1"
+          ],
+          "compact": 4.0,
+          "separate": 1.0,
+          "spread": 4.0
+        }
+      },
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 114.0,
+              "y": 102.75,
+              "angle": 90
+            },
+            {
+              "ref": "R6",
+              "x": 117.25,
+              "y": 102.5,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 116.25,
+              "y": 110.0,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": false,
+          "route_budget": false
+        },
+        "passed": false,
+        "score": 0,
+        "goal": {
+          "objective": "minimax",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R1",
+            "R6",
+            "D1"
+          ],
+          "compact": 2.0,
+          "separate": 2.0,
+          "spread": 3.0
+        }
+      }
+    ],
+    "legal": true,
+    "passed": false,
+    "score": 0,
+    "selected": 1
+  },
+  "RP2040-03S": {
+    "case": "RP2040-03S",
+    "mode": "hybrid",
+    "error": null,
+    "usage": {
+      "requests": 3,
+      "tool_calls": 2,
+      "input_tokens": 5355,
+      "output_tokens": 674,
+      "elapsed_seconds": 4.92
+    },
+    "attempts": [
+      {
+        "plan": {
+          "placements": [
+            {
+              "ref": "D1",
+              "x": 124.0,
+              "y": 102.0,
+              "angle": 180
+            },
+            {
+              "ref": "R6",
+              "x": 120.75,
+              "y": 102.25,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 115.25,
+              "y": 106.5,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "passed": true,
+        "score": 89.926,
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "span_cap_mm": null,
+          "balance_mm": null,
+          "first": [
+            "R6",
+            "D1",
+            "R1"
+          ],
+          "compact": 1.2,
+          "separate": 5.0,
+          "spread": 1.5
+        }
+      }
+    ],
+    "legal": true,
+    "passed": true,
+    "score": 89.926,
+    "selected": 1
+  }
+}
