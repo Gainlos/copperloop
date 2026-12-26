@@ -27,11 +27,13 @@ def add_policy_commands(cmd, name, description, tasks, modes):
                 "--dsh", action="store_true", help="Local DeepSeek key, requires --live"
             )
 
+    return sub
+
 
 def select_policies(args, available, live_modes=("agent",)):
     modes = tuple(m for m in available if m not in live_modes)
     model = None
-    if args.action == "run":
+    if args.action in ("run", "transfer"):
         if not args.live and (args.dsh or args.model or args.mode in live_modes):
             raise ValueError("Add --live to authorize model access")
         if args.live:

@@ -7,6 +7,7 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 from .dataset import Goal, JointGoal, Plan, Pose, TradeGoal
+from .memory import Decision
 
 
 def build(path):
@@ -38,6 +39,18 @@ def build(path):
         """Search with independent compactness, group separation and pad spacing penalties."""
         goal.check(json.loads(path.read_bytes())["moving"])
         return goal.model_dump(mode="json")
+
+    @server.tool()
+    def rank_candidates() -> dict:
+        """Read the host's feasible candidates, ranked for the current objective."""
+        return {}
+
+    @server.tool()
+    def choose_placement(decision: Decision) -> dict:
+        """Reuse by ID, refine by ID and goal, or run a fresh global search with a goal."""
+        if decision.goal:
+            decision.goal.check(json.loads(path.read_bytes())["moving"])
+        return decision.model_dump(mode="json")
 
     return server
 

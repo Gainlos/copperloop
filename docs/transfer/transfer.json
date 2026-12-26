@@ -1,0 +1,154 @@
+{
+  "P10": {
+    "source": "P11",
+    "prior_attempts": 11,
+    "duplicates": 0,
+    "eligible": 4,
+    "screened": 1,
+    "best_prior": "H05",
+    "best_rescored": 71.163,
+    "pairs": {
+      "rule": {
+        "cold_score": 76.526,
+        "memory_score": 78.708,
+        "score_change": 2.182,
+        "pass_change": 0,
+        "attempts_saved": 0,
+        "selected_method": "refine",
+        "base": "H05"
+      },
+      "agent": {
+        "cold_score": 79.164,
+        "memory_score": 76.297,
+        "score_change": -2.867,
+        "pass_change": 0,
+        "attempts_saved": -1,
+        "selected_method": "refine",
+        "base": "H05"
+      },
+      "screened": {
+        "cold_score": 79.164,
+        "memory_score": 78.708,
+        "score_change": -0.456,
+        "pass_change": 0,
+        "attempts_saved": -1,
+        "selected_method": "refine",
+        "base": "H05"
+      }
+    }
+  },
+  "P11": {
+    "source": "P10",
+    "prior_attempts": 10,
+    "duplicates": 0,
+    "eligible": 5,
+    "screened": 0,
+    "best_prior": "H03",
+    "best_rescored": 59.13,
+    "pairs": {
+      "rule": {
+        "cold_score": 79.846,
+        "memory_score": 79.846,
+        "score_change": 0.0,
+        "pass_change": 0,
+        "attempts_saved": 0,
+        "selected_method": "global",
+        "base": null
+      },
+      "agent": {
+        "cold_score": 76.051,
+        "memory_score": 71.204,
+        "score_change": -4.847,
+        "pass_change": -1,
+        "attempts_saved": -2,
+        "selected_method": "global",
+        "base": null
+      },
+      "screened": {
+        "cold_score": 76.051,
+        "memory_score": 88.834,
+        "score_change": 12.783,
+        "pass_change": 0,
+        "attempts_saved": 0,
+        "selected_method": "global",
+        "base": null
+      }
+    }
+  },
+  "P12": {
+    "source": "P13",
+    "prior_attempts": 12,
+    "duplicates": 0,
+    "eligible": 5,
+    "screened": 0,
+    "best_prior": "H05",
+    "best_rescored": 60.099,
+    "pairs": {
+      "rule": {
+        "cold_score": 76.915,
+        "memory_score": 76.915,
+        "score_change": 0.0,
+        "pass_change": 0,
+        "attempts_saved": 0,
+        "selected_method": "global",
+        "base": null
+      },
+      "agent": {
+        "cold_score": 76.915,
+        "memory_score": 63.251,
+        "score_change": -13.664,
+        "pass_change": -1,
+        "attempts_saved": -2,
+        "selected_method": "refine",
+        "base": "H05"
+      },
+      "screened": {
+        "cold_score": 76.915,
+        "memory_score": 79.365,
+        "score_change": 2.45,
+        "pass_change": 0,
+        "attempts_saved": 0,
+        "selected_method": "global",
+        "base": null
+      }
+    }
+  },
+  "P13": {
+    "source": "P12",
+    "prior_attempts": 11,
+    "duplicates": 0,
+    "eligible": 6,
+    "screened": 1,
+    "best_prior": "H11",
+    "best_rescored": 77.17,
+    "pairs": {
+      "rule": {
+        "cold_score": 80.751,
+        "memory_score": 77.17,
+        "score_change": -3.581,
+        "pass_change": 0,
+        "attempts_saved": 1,
+        "selected_method": "reuse",
+        "base": "H11"
+      },
+      "agent": {
+        "cold_score": 65.863,
+        "memory_score": 77.17,
+        "score_change": 11.307,
+        "pass_change": 1,
+        "attempts_saved": 2,
+        "selected_method": "reuse",
+        "base": "H11"
+      },
+      "screened": {
+        "cold_score": 65.863,
+        "memory_score": 77.17,
+        "score_change": 11.307,
+        "pass_change": 1,
+        "attempts_saved": 2,
+        "selected_method": "reuse",
+        "base": "H11"
+      }
+    }
+  }
+}

@@ -12,6 +12,25 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.7 · Reusing placement candidates across objectives
+
+[Can a layout from a different brief save a retry?](docs/transfer/README.md)
+On P13, a fresh DeepSeek run scored **65.863** after three proposals. With history,
+it selected a previous compact layout, which scored **77.170** under the separation
+rubric after a fresh routing trial. On P12, starting from a weak prior hurt the result.
+
+Across four tasks the agent passed 3/4 from an empty pool and 2/4 with all feasible
+history. An exploratory run filtering history at 70 points passed 4/4. The tasks share
+one board and each combination ran once. Two filtered runs saw no prior candidates.
+
+```sh
+uv run copperloop bench fetch
+uv run copperloop place transfer --history docs/tradeoffs/summary.json --case P13
+uv run copperloop place replay docs/transfer/summary.json
+```
+
+[Paired results](docs/transfer/transfer.json) · [P13 tool trace](docs/transfer/P13-agent_memory.json)
+
 ## v0.5.6 · Multi-objective placement
 
 [Four paired tasks](docs/tradeoffs/README.md) ask the same solver to prioritize

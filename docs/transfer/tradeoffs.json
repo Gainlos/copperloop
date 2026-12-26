@@ -1,0 +1,466 @@
+{
+  "P10": {
+    "cases": [
+      "P10",
+      "P11"
+    ],
+    "policies": {
+      "rule_cold": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 76.526,
+            "separate": 32.529
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 71.163,
+            "separate": 79.846
+          }
+        },
+        "reversal": true
+      },
+      "rule_memory": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 78.708,
+            "separate": 76.983
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 71.163,
+            "separate": 79.846
+          }
+        },
+        "reversal": true
+      },
+      "agent_cold": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 79.164,
+            "separate": 67.075
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 65.849,
+            "separate": 76.051
+          }
+        },
+        "reversal": true
+      },
+      "agent_memory": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 76.297,
+            "separate": 76.389
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 74.66,
+            "separate": 71.204
+          }
+        },
+        "reversal": false
+      },
+      "agent_screened": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 78.708,
+            "separate": 76.983
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 67.008,
+            "separate": 88.834
+          }
+        },
+        "reversal": true
+      }
+    },
+    "feasible": 14,
+    "distinct": 10,
+    "frontier": [
+      {
+        "case": "P11",
+        "mode": "agent_memory",
+        "attempt": 2,
+        "raw": {
+          "area": 149.6724,
+          "gap": 4.936882,
+          "wire": 29.131003,
+          "crowded": 6.80651
+        },
+        "scores": {
+          "compact": 79.562,
+          "separate": 70.929
+        }
+      },
+      {
+        "case": "P11",
+        "mode": "agent_memory",
+        "attempt": 3,
+        "raw": {
+          "area": 150.71265,
+          "gap": 4.915,
+          "wire": 28.637374,
+          "crowded": 7.018042
+        },
+        "scores": {
+          "compact": 79.578,
+          "separate": 70.878
+        }
+      },
+      {
+        "case": "P10",
+        "mode": "rule_cold",
+        "attempt": 1,
+        "raw": {
+          "area": 150.9984,
+          "gap": 0.79,
+          "wire": 26.793377,
+          "crowded": 4.599811
+        },
+        "scores": {
+          "compact": 76.526,
+          "separate": 32.529
+        }
+      },
+      {
+        "case": "P11",
+        "mode": "agent_memory",
+        "attempt": 1,
+        "raw": {
+          "area": 154.1784,
+          "gap": 5.04,
+          "wire": 30.414582,
+          "crowded": 5.751066
+        },
+        "scores": {
+          "compact": 74.66,
+          "separate": 71.204
+        }
+      },
+      {
+        "case": "P10",
+        "mode": "agent_cold",
+        "attempt": 1,
+        "raw": {
+          "area": 157.8784,
+          "gap": 3.663441,
+          "wire": 26.512006,
+          "crowded": 3.719363
+        },
+        "scores": {
+          "compact": 79.164,
+          "separate": 67.075
+        }
+      },
+      {
+        "case": "P10",
+        "mode": "rule_memory",
+        "attempt": 1,
+        "raw": {
+          "area": 167.890275,
+          "gap": 3.549831,
+          "wire": 24.283084,
+          "crowded": 0.96326
+        },
+        "scores": {
+          "compact": 78.708,
+          "separate": 76.983
+        }
+      },
+      {
+        "case": "P10",
+        "mode": "agent_memory",
+        "attempt": 2,
+        "raw": {
+          "area": 169.7559,
+          "gap": 3.64,
+          "wire": 25.491421,
+          "crowded": 1.205542
+        },
+        "scores": {
+          "compact": 76.297,
+          "separate": 76.389
+        }
+      },
+      {
+        "case": "P11",
+        "mode": "agent_cold",
+        "attempt": 1,
+        "raw": {
+          "area": 176.1984,
+          "gap": 4.778159,
+          "wire": 27.777692,
+          "crowded": 3.719363
+        },
+        "scores": {
+          "compact": 65.849,
+          "separate": 76.051
+        }
+      },
+      {
+        "case": "P10",
+        "mode": "agent_memory",
+        "attempt": 1,
+        "raw": {
+          "area": 177.6634,
+          "gap": 4.04,
+          "wire": 25.620217,
+          "crowded": 1.158014
+        },
+        "scores": {
+          "compact": 71.163,
+          "separate": 79.846
+        }
+      },
+      {
+        "case": "P11",
+        "mode": "agent_screened",
+        "attempt": 1,
+        "raw": {
+          "area": 183.0209,
+          "gap": 5.006176,
+          "wire": 26.907717,
+          "crowded": 1.158014
+        },
+        "scores": {
+          "compact": 67.008,
+          "separate": 88.834
+        }
+      }
+    ]
+  },
+  "P12": {
+    "cases": [
+      "P12",
+      "P13"
+    ],
+    "policies": {
+      "rule_cold": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 76.915,
+            "separate": 49.62
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 52.002,
+            "separate": 80.751
+          }
+        },
+        "reversal": true
+      },
+      "rule_memory": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 76.915,
+            "separate": 49.62
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 79.365,
+            "separate": 77.17
+          }
+        },
+        "reversal": false
+      },
+      "agent_cold": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 76.915,
+            "separate": 49.62
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 50.045,
+            "separate": 65.863
+          }
+        },
+        "reversal": true
+      },
+      "agent_memory": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 63.251,
+            "separate": 75.439
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 79.365,
+            "separate": 77.17
+          }
+        },
+        "reversal": false
+      },
+      "agent_screened": {
+        "compact": {
+          "feasible": true,
+          "scores": {
+            "compact": 79.365,
+            "separate": 77.17
+          }
+        },
+        "separate": {
+          "feasible": true,
+          "scores": {
+            "compact": 79.365,
+            "separate": 77.17
+          }
+        },
+        "reversal": false
+      }
+    },
+    "feasible": 16,
+    "distinct": 9,
+    "frontier": [
+      {
+        "case": "P12",
+        "mode": "agent_screened",
+        "attempt": 1,
+        "raw": {
+          "area": 152.7578,
+          "gap": 4.040198,
+          "wire": 31.093376,
+          "crowded": 1.722182
+        },
+        "scores": {
+          "compact": 79.365,
+          "separate": 77.17
+        }
+      },
+      {
+        "case": "P12",
+        "mode": "rule_cold",
+        "attempt": 2,
+        "raw": {
+          "area": 152.8053,
+          "gap": 1.12,
+          "wire": 29.955267,
+          "crowded": 0.805392
+        },
+        "scores": {
+          "compact": 76.915,
+          "separate": 49.62
+        }
+      },
+      {
+        "case": "P13",
+        "mode": "agent_cold",
+        "attempt": 2,
+        "raw": {
+          "area": 161.0478,
+          "gap": 1.565,
+          "wire": 30.487742,
+          "crowded": 5.818857
+        },
+        "scores": {
+          "compact": 62.517,
+          "separate": 32.172
+        }
+      },
+      {
+        "case": "P13",
+        "mode": "agent_cold",
+        "attempt": 1,
+        "raw": {
+          "area": 164.7063,
+          "gap": 1.54,
+          "wire": 31.078427,
+          "crowded": 5.152266
+        },
+        "scores": {
+          "compact": 59.911,
+          "separate": 33.792
+        }
+      },
+      {
+        "case": "P12",
+        "mode": "agent_memory",
+        "attempt": 1,
+        "raw": {
+          "area": 178.3134,
+          "gap": 4.024835,
+          "wire": 30.945711,
+          "crowded": 2.166708
+        },
+        "scores": {
+          "compact": 60.099,
+          "separate": 71.84
+        }
+      },
+      {
+        "case": "P12",
+        "mode": "agent_memory",
+        "attempt": 2,
+        "raw": {
+          "area": 178.6749,
+          "gap": 3.99,
+          "wire": 29.607107,
+          "crowded": 1.413565
+        },
+        "scores": {
+          "compact": 63.251,
+          "separate": 75.439
+        }
+      },
+      {
+        "case": "P13",
+        "mode": "agent_cold",
+        "attempt": 3,
+        "raw": {
+          "area": 179.8284,
+          "gap": 5.04,
+          "wire": 34.012121,
+          "crowded": 5.636317
+        },
+        "scores": {
+          "compact": 50.045,
+          "separate": 65.863
+        }
+      },
+      {
+        "case": "P13",
+        "mode": "rule_cold",
+        "attempt": 2,
+        "raw": {
+          "area": 192.0853,
+          "gap": 5.006176,
+          "wire": 30.914366,
+          "crowded": 2.166708
+        },
+        "scores": {
+          "compact": 52.002,
+          "separate": 80.751
+        }
+      }
+    ]
+  }
+}

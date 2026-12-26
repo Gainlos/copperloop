@@ -69,8 +69,22 @@ meter{width:100%;height:12px;display:block;accent-color:var(--green)}
 #swap{padding:8px 0;border-bottom:1px solid var(--rule);margin-bottom:8px}
 #swap b{color:var(--green)}
 #qualityNote{font-size:12px;color:var(--muted)}
+#portfolio{padding:12px 16px;border-top:1px solid var(--rule)}
+#portfolio p{font-size:12px;color:var(--muted)}
+#catalog button{padding:3px 8px;font:12px ui-monospace,monospace}
+#catalog td{padding:3px 0}
+#catalog tr.focused{background:#edf6f2}
+#catalog tr.focused td:last-child{font-weight:650;color:var(--green)}
+#origin{font-size:13px;background:#edf5fa;padding:10px;border-radius:8px;margin-top:10px}
+#origin b{color:#28546e}
+#compare{margin:10px 0}
+#compare .comparison{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+#compare button{padding:7px;text-align:left;font-size:12px}
+#compare strong{font-size:17px;margin-right:3px}
+#overlayInfo{min-height:20px}
 @media(max-width:960px){.layout{grid-template-columns:1fr}main{padding:14px}#board{height:365px}}
 @media(max-width:735px){
+#portfolio{padding:9px}#catalog{font-size:11px}#catalog button{padding:4px}#catalog th{font-size:11px}
 #bars{grid-template-columns:1fr 1fr;gap:8px}#rubric{padding:11px}
 main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 #modes button{font-size:12px;padding:7px}#modes .between{gap:3px}#modes small{font-size:11px}
@@ -81,7 +95,7 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 }
 </style>
 <main>
-<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.6</small></div><code id="version"></code></header>
+<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.7</small></div><code id="version"></code></header>
 <h1>元器件布局评测</h1>
 <small>STM32F4 REV2 &nbsp; · &nbsp; 局部布局与关键网络试布 &nbsp; · &nbsp; 点击策略比较元件位置、方向和实际线长</small>
 <nav id="modes" aria-label="策略"></nav>
@@ -92,6 +106,11 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 <div id="brief"></div>
 <div class="canvas"><svg id="board" role="img" aria-label="布局窗口、焊盘与测量走线"></svg></div>
 <div class="between legend"><small><i style="--swatch:#587880"></i>固定元件　<i style="--swatch:#41bea3"></i>可移动元件　<i style="--swatch:#c7a160"></i>布局窗口</small><nav class="compact" id="layers" aria-label="连线显示"></nav></div>
+<section id="portfolio" hidden>
+<div class="between"><b id="poolTitle">候选库</b><small id="poolStats"></small></div>
+<table id="catalog"><thead><tr><th>叠加对比</th><th>来源</th><th>原得分</th><th>当前得分</th><th>本轮</th></tr></thead><tbody id="candidates"></tbody></table>
+<p id="overlayInfo"></p>
+</section>
 <section id="rubric" hidden>
 <div class="between"><b id="target"></b><small id="clearance"></small></div>
 <div id="bars"></div>
@@ -104,7 +123,8 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 </article>
 <aside aria-live="polite">
 <div class="between"><div><small id="label"></small><div id="points"></div></div><div><b id="verdict"></b><br><small id="drc"></small></div></div>
-<div id="message"></div><div id="swap" hidden></div><div id="goal" class="block" hidden></div>
+<div id="message"></div>
+<div id="origin" hidden></div><div id="compare" hidden></div><div id="swap" hidden></div><div id="goal" class="block" hidden></div>
 <div class="block">
 <table><thead><tr><th>关键网络</th><th>直距合格</th><th>试布 / 上限</th></tr></thead><tbody id="nets"></tbody></table>
 <div id="extra"></div><small>单位 mm · 每条网络的试布长度含所有分支</small>
@@ -123,20 +143,99 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 const $=id=>document.getElementById(id), D=JSON.parse($("data").textContent)
 const fronts=JSON.parse($("fronts").textContent)
 const originalFormula=$("formula").textContent
-const names={pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置",adaptive:"规则 + 求解器",hybrid:"Agent + 求解器"}
+let overlay
+const names={agent_screened:"Agent · 筛选历史",rule_cold:"规则 · 无历史",rule_memory:"规则 · 有历史",agent_cold:"Agent · 无历史",agent_memory:"Agent · 全量历史",pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置",adaptive:"规则 + 求解器",hybrid:"Agent + 求解器"}
 const labels={preserved:"设计保留",window:"布局窗口",board_edge:"板边距离",courtyards:"元件间距",design_rules:"设计规则",proximity:"焊盘直距",balance:"两侧距离差",routable:"关键网连通",route_budget:"试布长度"}
 const colors=["#78cdff","#ffa8c0","#ffcd66","#a8e36d","#d3abff","#6ce9ea","#ff9562"],fmt=n=>String(+n.toFixed(3))
-let mode=D.inputs.P13&&D.metrics.adaptive?"adaptive":D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],selected=null,key=D.inputs.P13?"P13":D.inputs.P9?"P9":D.inputs.P5?"P5":"P3",tab=null,layer="route"
+const transfer=!!D.history_dataset
+if(transfer){
+  document.querySelector("h1").textContent="跨目标布局复用评测"
+  document.querySelector("h1 + small").textContent="STM32F4 REV2　·　相同三次提交预算　·　从配对任务导入历史布局，重新测量后按当前目标排序"
+}
+let mode=D.metrics.agent_memory?"agent_memory":D.metrics.rule_memory?"rule_memory":D.inputs.P13&&D.metrics.adaptive?"adaptive":D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],selected=null,key=D.inputs.P13?"P13":D.inputs.P9?"P9":D.inputs.P5?"P5":"P3",tab=null,layer="route"
 $("version").textContent=(D.model||(D.action==="replay"?"REPLAY":"OFFLINE"))+"  /  KiCad "+D.kicad
 function button(id,active,label,select){
   const b=document.createElement("button")
   b.textContent=label
   b.setAttribute("aria-pressed",active)
-  b.onclick=()=>{select();render()}
+  b.onclick=()=>{if(["modes","tasks","rounds"].includes(id))overlay=undefined;select();render()}
   $(id).append(b)
   return b
 }
-function draw(obs,a,path,nets){
+function portfolio(item,row,a){
+  const h=item.history,choice=a.decision
+  $("portfolio").hidden=!h
+  $("compare").hidden=!h
+  $("origin").hidden=!choice
+  if(!h)return null
+  const warm=!mode.endsWith("_cold"), i=row.attempts.indexOf(a)
+  const shown=row.candidates.filter(c=>c.id.startsWith("H")||c.attempt<=i+1)
+  const original=shown.filter(c=>c.id.startsWith("H")).length
+  const other=mode.split("_")[0]
+  $("compare").replaceChildren()
+  const label=document.createElement("small")
+  label.textContent=key+" · "+(other==="agent"?"同一模型的最终成绩":"同一规则的最终成绩")
+  const bar=document.createElement("div")
+  bar.className="comparison"
+  for(const suffix of ["cold","memory","screened"]){
+    const m=other+"_"+suffix
+    const match=D.cases.find(r=>r.mode===m&&r.case===key)
+    if(!match)continue
+    const b=document.createElement("button")
+    b.setAttribute("aria-pressed",m===mode)
+    b.innerHTML=({cold:"无历史",memory:"全量历史",screened:"筛选历史"}[suffix])+"<br><strong>"+fmt(match.score)+"</strong>"+match.attempts.length+" 轮"
+    b.onclick=()=>{mode=m;tab=null;overlay=undefined;render()}
+    bar.append(b)
+  }
+  bar.style.gridTemplateColumns="repeat("+bar.children.length+",minmax(0,1fr))"
+  $("compare").append(label,bar)
+  if(other==="agent"&&D.screened_preparation_seconds){
+    const note=document.createElement("small")
+    note.textContent="每组实测一次，筛选历史为追加对照。"
+    $("compare").append(note)
+  }
+  const byId=id=>shown.find(c=>c.id===id)
+  if(choice){
+    const c=byId(choice.candidate_id)
+    const title={global:"全局搜索",reuse:"直接复用",refine:"局部细化"}[choice.method]
+    const out=a.candidate_id&&a.candidate_id!==choice.candidate_id?" → "+a.candidate_id:""
+    $("origin").innerHTML="<b>"+title+(c?" · "+c.id:"")+out+"</b>"
+    const line=document.createElement("div")
+    line.textContent=c?(c.source+" 第 "+c.attempt+" 轮 · 原得分 "+fmt(c.source_score)+" → 重评 "+fmt(c.target_score)):(warm?"历史可行方案 "+original+" 份，本轮从头搜索":"从空库开始，仅可使用本题已测方案")
+    $("origin").append(line)
+  }
+  $("poolTitle").textContent="候选库 · "+shown.length+" 份可行布局"
+  $("poolStats").textContent=warm?h.source+" 的 "+h.audit.length+" 次提交 → "+original+" 份历史候选"+(mode==="agent_screened"?"（重评 ≥ 70）":""):"无历史 · 仅保留本题可行布局"
+  $("candidates").replaceChildren()
+  const focus=overlay===undefined?choice?.candidate_id:overlay
+  for(const c of shown){
+    const tr=document.createElement("tr")
+    tr.className=focus===c.id?"focused":""
+    const btn=document.createElement("button")
+    btn.textContent=c.id
+    btn.setAttribute("aria-pressed",c.id===focus)
+    btn.onclick=()=>{overlay=focus===c.id?null:c.id;render()}
+    const desc=c.mode==="current"?"本题":c.source+" "+names[c.mode]
+    const state=c.id===choice?.candidate_id?(choice.method==="reuse"?"复用":"起点"):a.candidate_id===c.id?"提交":"—"
+    tr.innerHTML='<td></td><td>'+desc+" #"+c.attempt+"</td><td>"+fmt(c.source_score)+'</td><td class="'+(c.target_score>=item.observation.trade.target?"pass":"")+'">'+fmt(c.target_score)+"</td><td>"+state+"</td>"
+    tr.cells[0].append(btn)
+    $("candidates").append(tr)
+  }
+  const c=byId(focus)
+  if(!c){
+    $("overlayInfo").textContent=shown.length?"点击编号，在板上叠加候选轮廓。只显示通过硬约束的方案。":"暂时没有通过硬约束的候选布局。"
+    return null
+  }
+  const hist=h.audit.find(m=>m.id===c.id)
+  const prev=hist?hist.seed.plan:row.attempts[c.attempt-1].plan
+  const moved=prev.placements.filter(p=>{
+    const now=a.plan.placements.find(n=>n.ref===p.ref)
+    return now.x!==p.x||now.y!==p.y||now.angle!==p.angle
+  }).map(p=>p.ref)
+  $("overlayInfo").textContent=focus+(moved.length?" · 紫色虚线显示原位置，移动或旋转了 "+moved.length+" 个元件（"+moved.join("、")+"）":" · 所有元件的位置与角度均和当前布局一致")
+  return {path:hist?"history/"+focus:mode+"/"+String(c.attempt).padStart(2,"0"),moved}
+}
+function draw(obs,a,path,nets,comparison){
   const visible=obs.links.filter(l=>!selected||l.net===selected)
   const involved=new Set(visible.flatMap(l=>[l.pin,l.target]))
   const active=new Set([...involved].map(p=>p.split(".")[0]))
@@ -194,6 +293,10 @@ function draw(obs,a,path,nets){
     const ends=[0,1].map(i=>near.map(dim=>dim[i]))
     html+=line(...ends,"#fff",.07,'stroke-dasharray=".12 .11"')+ends.map(p=>dot(p,"#fff")).join("")
   }
+  if(comparison)for(const old of s.poses[comparison.path]){
+    if(!comparison.moved.includes(old.name))continue
+    html+=poly(old.body,'stroke="#d9a4ff" stroke-width=".09" stroke-dasharray=".19 .1" fill="#c88af5" fill-opacity=".08"')
+  }
   svg.innerHTML=html+captions.join("")+'</g>'
 }
 function tradePanel(obs,a){
@@ -229,7 +332,7 @@ function tradePanel(obs,a){
     const score=m=>m.scores.compact*(1-ratio)+m.scores.separate*ratio
     const top=group.frontier.reduce((a,b)=>score(b)>score(a)?b:a)
     $("suggestion").textContent="分区 "+$("blend").value+"% · "+top.case+" "+names[top.mode]+" 第 "+top.attempt+" 轮 · "+fmt(score(top))+" 分"
-    $("jump").onclick=()=>{mode=top.mode;key=top.case;selected=null;tab=mode+"/"+String(top.attempt).padStart(2,"0");render();$("title").scrollIntoView({block:"start"})}
+    $("jump").onclick=()=>{mode=top.mode;key=top.case;overlay=undefined;selected=null;tab=mode+"/"+String(top.attempt).padStart(2,"0");render();$("title").scrollIntoView({block:"start"})}
   }
   $("blend").oninput=suggest
   suggest()
@@ -261,7 +364,7 @@ function render(){
     btn.disabled=id==="route"&&!a.probe
   }
   const nets=[...new Set(obs.links.map(l=>l.net))]
-  draw(obs,a,tab,nets)
+  draw(obs,a,tab,nets,portfolio(item,row,a))
   tradePanel(obs,a)
   $("title").textContent=key+"  ·  "+item.title+(obs.trade?"":"  ·  "+Object.keys(obs.moving).length+" 个元件")
   $("brief").textContent=obs.links.length+" 对焊盘 · "+nets.length+" 条网络 · "+item.prompt
@@ -329,7 +432,7 @@ function render(){
     if(g.span_cap_mm!=null)text.push("直距目标 ≤ "+g.span_cap_mm+" mm")
     if(g.balance_mm!=null)text.push("直距差目标 ≤ "+g.balance_mm+" mm")
     const heading=document.createElement("b")
-    heading.textContent=mode==="hybrid"?"Agent 设置的搜索目标":"规则设置的搜索目标"
+    heading.textContent=mode==="hybrid"||mode.startsWith("agent_")?"Agent 设置的搜索目标":"规则设置的搜索目标"
     const desc=document.createElement("p")
     desc.textContent=text.join(" · ")
     goal.append(heading,desc)
@@ -354,6 +457,10 @@ function render(){
   }
   const u=row.usage
   $("usage").textContent=row.error?"执行异常 · "+row.error:names[mode]+" · 全题 "+row.attempts.length+" 次提交 · "+(u?u.elapsed_seconds+" s"+(u.input_tokens==null?"":" · "+(u.input_tokens+u.output_tokens).toLocaleString()+" tokens"):row.match?"重放一致":"重放有差异")
+  const elapsed=(mode==="agent_screened"?D.screened_preparation_seconds:null)??D.preparation_seconds
+  if(item.history&&elapsed?.[key]!=null){
+    $("usage").textContent+=" · 历史库预处理另计 "+elapsed[key]+" s"
+  }
   $("checks").textContent=Object.entries(a.checks).map(([k,v])=>(v?"✓ ":"✕ ")+labels[k]).join(" · ")+"。整板放置后 "+a.opens+" 处未连接"+(a.probe?"，试布后 "+a.probe.opens+" 处未连接。":"。")
 }
 render()

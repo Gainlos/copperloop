@@ -8,6 +8,7 @@ from shapely import box
 from ..board import children, read_board
 from ..planning.geometry import pads
 from .board import courtyard, pins, ref
+from .memory import paired_outcomes
 from .trade import comparisons
 
 
@@ -56,6 +57,9 @@ def render(root, data):
             terminals={name: signals[name] for name in obs["fixed_pins"]},
             poses=poses,
         )
+    transfer = paired_outcomes(data)
+    if transfer:
+        (root / "transfer.json").write_text(json.dumps(transfer, indent=2) + "\n", encoding="utf-8")
     paired = comparisons(data["cases"])
     if paired:
         (root / "tradeoffs.json").write_text(json.dumps(paired, indent=2) + "\n", encoding="utf-8")

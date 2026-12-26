@@ -19,9 +19,12 @@ DATASET = "placement-0.5.6"
 
 
 def arguments(cmd):
-    add_policy_commands(
+    from .transfer import arguments as transfer_arguments
+
+    actions = add_policy_commands(
         cmd, "place", "Evaluate local component placement and probe routing", TASKS, MODES
     )
+    transfer_arguments(actions)
 
 
 def plain(value):
@@ -96,9 +99,9 @@ def result(key, mode, attempts, error=None, usage=None):
     )
 
 
-def aggregate(rows):
+def aggregate(rows, modes=MODES):
     stats = {}
-    for mode in MODES:
+    for mode in modes:
         items = [r for r in rows if r["mode"] == mode]
         if not items:
             continue
@@ -180,6 +183,14 @@ def replay(problem, folder, prior):
 
 
 async def run(args):
+    from . import transfer
+
+    if args.action == "transfer":
+        return await transfer.run(args)
+    if args.action == "replay":
+        archive = json.loads(args.summary.read_bytes())
+        if isinstance(archive, dict) and archive.get("dataset") == transfer.DATASET:
+            return await transfer.run(args, archive)
     prior, expected = load_replay(args.summary) if args.action == "replay" else ({}, {})
     tasks = [TASKS[k] for k in (prior or dict.fromkeys(args.case) or TASKS)]
     if args.action == "list":

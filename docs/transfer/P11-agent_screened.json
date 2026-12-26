@@ -1,0 +1,583 @@
+[
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "inspect_placement",
+    "outcome": "success",
+    "result": {
+      "window": [
+        59.5,
+        63,
+        79,
+        78.5
+      ],
+      "moving": {
+        "C4": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "C4.1": [
+              -0.7875,
+              0
+            ],
+            "C4.2": [
+              0.7875,
+              0
+            ]
+          }
+        },
+        "L1": {
+          "size": [
+            6.5,
+            5.7
+          ],
+          "offsets": {
+            "L1.1": [
+              -2.05,
+              0
+            ],
+            "L1.2": [
+              2.05,
+              0
+            ]
+          }
+        },
+        "D2": {
+          "size": [
+            4.7,
+            2.3
+          ],
+          "offsets": {
+            "D2.1": [
+              -1.65,
+              0
+            ],
+            "D2.2": [
+              1.65,
+              0
+            ]
+          }
+        },
+        "R1": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R1.1": [
+              -0.7875,
+              0
+            ],
+            "R1.2": [
+              0.7875,
+              0
+            ]
+          }
+        },
+        "R2": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R2.1": [
+              -0.7875,
+              0
+            ],
+            "R2.2": [
+              0.7875,
+              0
+            ]
+          }
+        },
+        "R3": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R3.1": [
+              -0.7875,
+              0
+            ],
+            "R3.2": [
+              0.7875,
+              0
+            ]
+          }
+        },
+        "R4": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R4.1": [
+              -0.7875,
+              0
+            ],
+            "R4.2": [
+              0.7875,
+              0
+            ]
+          }
+        },
+        "R5": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R5.1": [
+              -0.7875,
+              0
+            ],
+            "R5.2": [
+              0.7875,
+              0
+            ]
+          }
+        }
+      },
+      "obstacles": [
+        {
+          "ref": "C1",
+          "outline": [
+            [
+              74.18,
+              66.88
+            ],
+            [
+              69.62,
+              66.88
+            ],
+            [
+              69.62,
+              69.12
+            ],
+            [
+              74.18,
+              69.12
+            ],
+            [
+              74.18,
+              66.88
+            ]
+          ]
+        },
+        {
+          "ref": "C2",
+          "outline": [
+            [
+              67.18,
+              76.13
+            ],
+            [
+              62.62,
+              76.13
+            ],
+            [
+              62.62,
+              78.37
+            ],
+            [
+              67.18,
+              78.37
+            ],
+            [
+              67.18,
+              76.13
+            ]
+          ]
+        },
+        {
+          "ref": "FB1",
+          "outline": [
+            [
+              71.45,
+              63.1325
+            ],
+            [
+              69.55,
+              63.1325
+            ],
+            [
+              69.55,
+              66.4925
+            ],
+            [
+              71.45,
+              66.4925
+            ],
+            [
+              71.45,
+              63.1325
+            ]
+          ]
+        },
+        {
+          "ref": "J1",
+          "outline": [
+            [
+              77.65,
+              64.75
+            ],
+            [
+              77.65,
+              72.75
+            ],
+            [
+              86.25,
+              72.75
+            ],
+            [
+              86.25,
+              64.75
+            ],
+            [
+              77.65,
+              64.75
+            ]
+          ]
+        },
+        {
+          "ref": "Q1",
+          "outline": [
+            [
+              76.25,
+              63.05
+            ],
+            [
+              72.75,
+              63.05
+            ],
+            [
+              72.75,
+              66.45
+            ],
+            [
+              76.25,
+              66.45
+            ],
+            [
+              76.25,
+              63.05
+            ]
+          ]
+        },
+        {
+          "ref": "U1",
+          "outline": [
+            [
+              68.7,
+              70.35
+            ],
+            [
+              68.7,
+              74.15
+            ],
+            [
+              72.3,
+              74.15
+            ],
+            [
+              72.3,
+              70.35
+            ],
+            [
+              68.7,
+              70.35
+            ]
+          ]
+        },
+        {
+          "ref": "H2",
+          "outline": [
+            [
+              76.95,
+              76.7
+            ],
+            [
+              85.55,
+              76.7
+            ],
+            [
+              85.55,
+              85.3
+            ],
+            [
+              76.95,
+              85.3
+            ],
+            [
+              76.95,
+              76.7
+            ]
+          ]
+        }
+      ],
+      "fixed_pins": {
+        "C1.1": [
+          70.5,
+          68.0
+        ],
+        "FB1.1": [
+          70.5,
+          65.75
+        ],
+        "U1.1": [
+          69.55,
+          73.35
+        ],
+        "U1.3": [
+          71.45,
+          73.35
+        ],
+        "U1.4": [
+          71.45,
+          71.15
+        ],
+        "U1.5": [
+          70.5,
+          71.15
+        ],
+        "U1.6": [
+          69.55,
+          71.15
+        ]
+      },
+      "links": [
+        {
+          "pin": "C4.2",
+          "target": "U1.1",
+          "max_span": 2.6,
+          "max_route": 3.0,
+          "net": "BUCK_BST"
+        },
+        {
+          "pin": "C4.1",
+          "target": "U1.6",
+          "max_span": 2.6,
+          "max_route": 13.5,
+          "net": "BUCK_SW"
+        },
+        {
+          "pin": "L1.1",
+          "target": "U1.6",
+          "max_span": 7.0,
+          "max_route": 13.5,
+          "net": "BUCK_SW"
+        },
+        {
+          "pin": "D2.1",
+          "target": "L1.1",
+          "max_span": 4.0,
+          "max_route": 13.5,
+          "net": "BUCK_SW"
+        },
+        {
+          "pin": "R1.2",
+          "target": "U1.4",
+          "max_span": 2.9,
+          "max_route": 6.25,
+          "net": "BUCK_EN"
+        },
+        {
+          "pin": "R2.1",
+          "target": "R1.2",
+          "max_span": 2.4,
+          "max_route": 6.25,
+          "net": "BUCK_EN"
+        },
+        {
+          "pin": "R3.2",
+          "target": "U1.3",
+          "max_span": 2.9,
+          "max_route": 5.5,
+          "net": "BUCK_FB"
+        },
+        {
+          "pin": "R4.1",
+          "target": "R3.2",
+          "max_span": 2.4,
+          "max_route": 5.5,
+          "net": "BUCK_FB"
+        },
+        {
+          "pin": "R5.1",
+          "target": "R4.2",
+          "max_span": 2.5,
+          "max_route": 2.75,
+          "net": "Net-(R4-Pad2)"
+        },
+        {
+          "pin": "R1.1",
+          "target": "U1.5",
+          "max_span": 4.1,
+          "max_route": 11.0,
+          "net": "BUCK_IN"
+        }
+      ],
+      "max_span_delta": null,
+      "max_route_delta": null,
+      "trade": {
+        "profile": "separate",
+        "weights": {
+          "area": 10,
+          "gap": 55,
+          "wire": 10,
+          "crowded": 25
+        },
+        "zero_full": {
+          "area": [
+            220,
+            145
+          ],
+          "gap": [
+            0,
+            5
+          ],
+          "wire": [
+            40,
+            25
+          ],
+          "crowded": [
+            6,
+            0
+          ]
+        },
+        "target": 75,
+        "groups": {
+          "switch": [
+            "L1",
+            "D2",
+            "C4"
+          ],
+          "feedback": [
+            "R3",
+            "R4",
+            "R5"
+          ]
+        },
+        "crowding_radius_mm": 1.0
+      }
+    }
+  },
+  {
+    "tool": "rank_candidates",
+    "args": {}
+  },
+  {
+    "tool": "rank_candidates",
+    "outcome": "success",
+    "result": {
+      "candidates": [],
+      "remaining": 3
+    }
+  },
+  {
+    "tool": "choose_placement",
+    "args": {
+      "decision": {
+        "method": "global",
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "separate": 3,
+          "crowded": 2
+        }
+      }
+    }
+  },
+  {
+    "tool": "choose_placement",
+    "args": {
+      "decision": {
+        "goal": {
+          "objective": "balanced",
+          "scope": "global",
+          "separate": 3,
+          "spread": 2
+        },
+        "method": "global"
+      }
+    }
+  },
+  {
+    "tool": "choose_placement",
+    "outcome": "success",
+    "result": {
+      "passed": true,
+      "goal": {
+        "objective": "balanced",
+        "scope": "global",
+        "span_cap_mm": null,
+        "balance_mm": null,
+        "first": [],
+        "compact": 0.0,
+        "separate": 3.0,
+        "spread": 2.0
+      },
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": true
+      },
+      "failed_pairs": [],
+      "failed_nets": {},
+      "quality": {
+        "raw": {
+          "area": 183.0209,
+          "gap": 5.006176,
+          "wire": 26.907717,
+          "crowded": 1.158014
+        },
+        "closest": [
+          "L1",
+          "R3"
+        ],
+        "points": {
+          "area": 4.931,
+          "gap": 55,
+          "wire": 8.728,
+          "crowded": 20.175
+        },
+        "feasible": true,
+        "score": 88.834
+      },
+      "remaining": 0,
+      "candidates": [
+        {
+          "id": "T01",
+          "source": "P11",
+          "mode": "current",
+          "attempt": 1,
+          "raw": {
+            "area": 183.0209,
+            "gap": 5.006176,
+            "wire": 26.907717,
+            "crowded": 1.158014
+          },
+          "source_score": 88.834,
+          "target_score": 88.834,
+          "frontier": true,
+          "submitted": true
+        }
+      ]
+    }
+  }
+]
