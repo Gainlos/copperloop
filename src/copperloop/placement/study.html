@@ -56,6 +56,14 @@ footer{font-size:13px;margin-bottom:8px}
 #counters b{font-size:21px;display:block}
 #route{color:#c4dad2;font-size:14px;margin-top:10px}
 .grid article:last-child.adaptive{border-color:#16816d}
+#boardList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px}
+#boardList article{margin:0}
+#boardList .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.numbers b{display:block;font-size:21px}
+#boardList button{padding:5px 9px}
+#boards p{font-size:13px;margin:10px 0 0}
+.plot{display:block;width:100%;height:162px;margin:9px auto;background:#112d28}
+#inspect .detail{display:block;font-size:12px}
 @media(min-width:741px) and (max-width:1100px){
   .four .grid{grid-template-columns:1fr 1fr}
 }
@@ -81,6 +89,10 @@ footer{font-size:13px;margin-bottom:8px}
 <header><b><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="white" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="11" r="2.8"/><circle cx="25" cy="23" r="2.8"/><path d="M12 11h6l7 8v1M9 14v1l7 8h6"/></svg>CopperLoop <span> /　PLACEMENT　0.5.8</span></b><small id="meta"></small></header>
 <h1>历史经验能让布局更稳定吗？</h1>
 <p id="intro"></p>
+<div id="boards" hidden>
+ <div id="boardList"></div>
+ <p id="cost"></p>
+</div>
 <nav id="groups" aria-label="任务分组"></nav>
 <div class="grid" id="cards"></div>
 <section id="retrieval" hidden>
@@ -102,7 +114,7 @@ footer{font-size:13px;margin-bottom:8px}
 <script type="application/json" id="data">__DATA__</script>
 <script>
 const $=id=>document.getElementById(id)
-const {statistics:S,trials:T,protocol:P,history:H}=JSON.parse($("data").textContent)
+const {statistics:S,trials:T,protocol:P,history:H,views:V}=JSON.parse($("data").textContent)
 const names=["无历史","全量历史","筛选历史","自适应"],fmt=n=>n.toFixed(2),num=n=>n.toLocaleString("en-US")
 const signed=n=>(n>0?"+":"")+fmt(n)
 const label={all:"全部任务",eligible:"筛选后有候选",empty:"筛选后为空"}
@@ -124,6 +136,36 @@ let group="all"
 $("meta").textContent=P.model+"　/　"+T.length+" 次实测"
 $("intro").textContent=P.tasks.length+" 道题，每题 "+P.repeats+" 轮，每轮比较三种策略。历史方案按新目标重评达到 "+P.minimum+" 分才进入筛选组。"
 if(adaptive)$("intro").textContent=P.tasks.length+" 道题，每题 "+P.repeats+" 轮。比较无历史、全量历史、固定 70 分筛选和按需检索，每次最多提交三份布局。"
+if(P.split){
+ document.title="CopperLoop · 跨 PCB 泛化评测"
+ document.querySelector("header span").textContent=" /　PLACEMENT　0.6.0"
+ document.querySelector("h1").textContent="换板后，布局经验还有效吗？"
+ $("intro").textContent="从 STM32F4 提取搜索偏好，在新板上重新求解和试布。每题 "+P.repeats+" 轮，每轮四种策略，各有三次提交机会。"
+ document.querySelector("footer").textContent="每次使用独立对话与候选库。所有硬约束通过且达到 75 分才算成功。方差取各题样本方差的均值。区间只反映这些工单上的重复波动。仅试布指定网络，结果不能外推到其他 PCB 或整板布通。"
+ Object.assign(label,{rp2040:"RP2040",orbit:"ORBIT"})
+ $("boards").hidden=false
+ for(const board of Object.keys(P.split.boards)){
+   const g=S.groups[board],box=document.createElement("article")
+   const tasks=g.tasks.map(k=>k+" "+(P.split.briefs[k].profile==="compact"?"紧凑":"隔离"))
+   const prior=g.tasks.map(k=>Object.values(H[k]).filter(n=>n>=P.target).length)
+   const info=board==="rp2040"?"USB 与指示灯 · 4 件 / 4 网":"充电与稳压 · 6 件 / 5 网"
+   box.innerHTML='<div class="line"><h2>'+label[board]+'</h2><small>'+info+'</small></div>'+
+     '<div class="numbers">'+modes.map((m,i)=>'<div><small>'+names[i]+'</small><b>'+g.modes[m].passed+' / '+g.modes[m].n+'</b></div>').join("")+'</div>'+
+     '<div class="line"><small>'+tasks.map((t,i)=>t+' · 达标候选 '+prior[i]).join("　")+'</small><button>按板查看 ↓</button></div>'
+   box.querySelector("button").onclick=()=>{group=board;render();$("groups").scrollIntoView()}
+   $("boardList").append(box)
+ }
+ const total=k=>Object.values(S.projection).reduce((s,t)=>s+t[k],0)
+ $("cost").textContent="历史准备共 "+total("searches")+" 次搜索，去重后实测 "+total("measured")+" 份，"+total("feasible")+" 份通过硬约束。三个历史组共享这笔额外计算，无历史组无需准备。候选达标数按当前权重计算。"
+ const unverified=P.tasks.filter(k=>!T.some(t=>t.case===k&&t.passed)&&!Object.values(H[k]).some(n=>n>=P.target))
+ if(unverified.length){
+   const notice=document.createElement("p")
+   notice.className="miss"
+   notice.textContent=unverified.join("、")+" · 达标可行性待验证。当前实测和历史候选均未达到 75 分，全部失败保留在统计中。"
+   $("boards").append(notice)
+ }
+ $("groups").style.marginTop="14px"
+}
 for(const key of Object.keys(S.groups)){
  const b=document.createElement("button")
  b.textContent=label[key]||key
@@ -146,6 +188,21 @@ function compare(){
  }).join("")
 }
 $("metric").onchange=compare
+function drawing(key,t){
+ if(!V||!t.selected)return ""
+ const view=V[key],a=t.attempts[t.selected-1], [x,y,u,v]=view.window
+ const groups=Object.values(view.trade.groups)
+ const fixed=view.obstacles.map(o=>'<polygon points="'+o.outline.map(p=>p.map(Number).join(",")).join(" ")+'" fill="#41625c"/>').join("")
+ const moved=a.plan.placements.map(p=>{
+   const [w,h]=view.moving[p.ref].size.map(Number)
+   const color=groups[0].includes(p.ref)?"#72daba":"#ffc376"
+   return '<g transform="translate('+Number(p.x)+' '+Number(p.y)+')"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx=".08" fill="'+color+'" transform="rotate('+(-Number(p.angle))+')"/><text text-anchor="middle" y=".14" font-size=".44" font-weight="700" fill="#112d28">'+p.ref+'</text></g>'
+ }).join("")
+ const failures={preserved:"工程保护",window:"窗口",board_edge:"板边",courtyards:"封装重叠",design_rules:"DRC",proximity:"焊盘距离",routable:"试布未接通",route_budget:"线长预算"}
+ const failed=Object.keys(failures).filter(k=>!a.checks[k]&&(k!=="route_budget"||a.checks.routable))
+ const note=failed.length?failed.map(k=>failures[k]).join(" · "):"面积 "+fmt(Number(a.raw.area))+" mm² · 间隙 "+fmt(Number(a.raw.gap))+" mm"
+ return '<svg class="plot" role="img" aria-label="保留布局的封装边界" viewBox="'+[x,y,u-x,v-y].join(" ")+'">'+fixed+moved+'</svg><small class="detail">'+note+'</small>'
+}
 function inspect(key,repeat){
  const block=T.filter(t=>t.case===key&&t.repeat===repeat)
  for(const button of document.querySelectorAll(".tiles button")){
@@ -160,9 +217,14 @@ function inspect(key,repeat){
    return '<div class="step"><span>'+(t.memory?.events[i].restarted?"重启全局搜索":method[kind])+" "+(id||"")+prev+'</span><b class="'+(selected?"star":"")+'">'+(selected?"★ ":"")+fmt(a.score)+'</b></div>'
   }).join("")
   return '<article><div class="line"><b>'+names[modes.indexOf(m)]+'</b><small>第 '+t.position+' 个执行</small></div>'+
-   '<small>'+num(t.usage.input_tokens+t.usage.output_tokens)+' tokens · '+t.usage.elapsed_seconds+' s</small>'+steps+(t.error?(t.error==="UsageLimitExceeded"?"超出调用预算 · 计零分":"执行异常 · 计零分"):"")+'</article>'
+   '<small>'+num(t.usage.input_tokens+t.usage.output_tokens)+' tokens · '+t.usage.elapsed_seconds+' s</small>'+drawing(key,t)+steps+(t.error?(t.error==="UsageLimitExceeded"?"超出调用预算 · 计零分":"执行异常 · 计零分"):"")+'</article>'
  }
  $("inspect").innerHTML='<div class="line"><b>'+key+'　/　第 '+repeat+' 轮</b><small>H 为历史候选，括号内为重评分。T 为本次候选。★ 为保留方案。</small></div><div class="grid">'+modes.map(column).join("")+'</div>'
+ if(P.split){
+   const caption=document.createElement("small")
+   caption.textContent="图中为本轮选中布局的局部窗口，灰色为固定封装，绿和橙为两组移动件。未绘制走线。"
+   $("inspect").append(caption)
+ }
  if(adaptive){
    const details=document.createElement("div")
    details.id="route"
@@ -184,8 +246,8 @@ function matrix(tasks){
  for(const k of tasks){
   const box=document.createElement("div")
   box.className="block"
-  const goal=["P10","P12"].includes(k)?"紧凑":"分区"
-  box.innerHTML='<div class="line"><b>'+k+' · '+goal+'</b><small>'+Object.keys(H[k]).length+' 份历史 → 筛选后 '+S.screened[k]+' 份</small></div>'
+  const goal=["P10","P12","X1","X3"].includes(k)?"紧凑":"分区"
+  box.innerHTML='<div class="line"><b>'+(P.split?label[P.split.briefs[k].board]+' · ':'')+k+' · '+goal+'</b><small>'+Object.keys(H[k]).length+' 份历史 → 筛选后 '+S.screened[k]+' 份</small></div>'
   for(let start=1;start<=P.repeats;start+=cols){
    const tiles=document.createElement("div")
    tiles.className="tiles"

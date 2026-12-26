@@ -12,6 +12,23 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.0 · Cross-board placement evaluation
+
+[64 DeepSeek Flash trials on two held-out boards](docs/generalization/README.md)
+tested search preferences from STM32F4. On ORBIT all four policies passed
+8/8. On RP2040, adaptive retrieval and fixed screening passed 4/8 each,
+empty history 3/8 and full history 1/8. The extra adaptive pass came from
+a task with **no available prior**. The compact RP2040 task still lacks a
+verified passing layout and remains in the denominator.
+
+```sh
+uv run copperloop place study --cross-board
+uv run copperloop place analyze docs/generalization/summary.json
+```
+
+The first command previews the schedule. The second rebuilds the interactive
+report offline. [Protocol](docs/generalization/PROTOCOL.md) · [Per-board results](docs/generalization/statistics.json) · [Retrieval trace](docs/generalization/X4-R03-adaptive.json)
+
 ## v0.5.9 · Adaptive retrieval and recovery
 
 [When should a placement agent request a previous layout?](docs/adaptive/README.md)

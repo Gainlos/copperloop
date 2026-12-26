@@ -19,6 +19,8 @@ def render(root, data):
             for k, item in data["inputs"].items()
         },
     )
+    if "split" in data["protocol"]:
+        content["views"] = {k: v["observation"] for k, v in data["inputs"].items()}
     payload = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = Path(__file__).with_name("study.html").read_text(encoding="utf-8")
     (root / "index.html").write_text(html.replace("__DATA__", payload), encoding="utf-8")

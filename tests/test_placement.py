@@ -114,7 +114,7 @@ def test_whole_courtyard_window_edge_and_overlap(board):
 
 @pytest.mark.parametrize("change", ["fixed", "pad", "uuid", "extra"])
 def test_saved_tampering_aborts_routing(board, tmp_path, monkeypatch, change):
-    def save(root, path):
+    def save(root, path, project=None):
         actual = deepcopy(root)
         if change == "fixed":
             child(footprint(actual, "U2"), "at")[1] += 1

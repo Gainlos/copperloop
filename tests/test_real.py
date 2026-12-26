@@ -77,7 +77,7 @@ def board_pair(bare, t):
 
 
 def test_fetch_is_explicit_cached_pinned_and_fail_closed(monkeypatch, tmp_path):
-    for project in sources.SOURCES.values():
+    for project in (sources.SOURCES | sources.PLACEMENT_SOURCES).values():
         assert re.fullmatch("[0-9a-f]{40}", project["commit"])
         assert "LICENSE" in project["files"] and project["license"] == "MIT"
         assert all(re.fullmatch("[0-9a-f]{64}", s) for s in project["files"].values())
@@ -88,6 +88,7 @@ def test_fetch_is_explicit_cached_pinned_and_fail_closed(monkeypatch, tmp_path):
         "files": {"dir/a.kicad_pcb": hashlib.sha256(data).hexdigest()},
     }
     monkeypatch.setattr(sources, "SOURCES", {"test": entry})
+    monkeypatch.setattr(sources, "PLACEMENT_SOURCES", {})
     calls = []
     monkeypatch.setattr(sources, "get_bytes", lambda url: calls.append(url) or data)
     with pytest.raises(ValueError, match="bench fetch"):

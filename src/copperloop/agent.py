@@ -22,6 +22,7 @@ from pydantic_ai import (
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.messages import (
     ModelResponse,
+    RetryPromptPart,
     TextPart,
     ToolCallPart,
     ToolReturnPart,
@@ -85,6 +86,9 @@ def save_trace(run, messages):
         for part in msg.parts:
             if isinstance(part, ToolCallPart):
                 trace.append({"tool": part.tool_name, "args": part.args_as_dict()})
+            if isinstance(part, RetryPromptPart) and part.tool_name:
+                # A model retry may include provider text. Keep only the tool and outcome.
+                trace.append({"tool": part.tool_name, "outcome": "retry", "result": None})
             if isinstance(part, ToolReturnPart):
                 trace.append(
                     {"tool": part.tool_name, "outcome": part.outcome, "result": part.content}
