@@ -19,12 +19,14 @@ DATASET = "placement-0.5.6"
 
 
 def arguments(cmd):
+    from .study import arguments as study_arguments
     from .transfer import arguments as transfer_arguments
 
     actions = add_policy_commands(
         cmd, "place", "Evaluate local component placement and probe routing", TASKS, MODES
     )
     transfer_arguments(actions)
+    study_arguments(actions)
 
 
 def plain(value):
@@ -117,9 +119,10 @@ def aggregate(rows, modes=MODES):
     return stats
 
 
-def load_replay(path):
+def load_replay(path, *, data=None):
     try:
-        data = json.loads(path.read_bytes())
+        if data is None:
+            data = json.loads(path.read_bytes())
         if (
             data["dataset"]
             not in (DATASET, "placement-0.5.5", "placement-0.5.4", "placement-0.5.3")
@@ -182,16 +185,19 @@ def replay(problem, folder, prior):
     return row
 
 
-async def run(args):
+async def run(args, archive=None):
     from . import transfer
 
     if args.action == "transfer":
         return await transfer.run(args)
     if args.action == "replay":
-        archive = json.loads(args.summary.read_bytes())
+        if archive is None:
+            archive = json.loads(args.summary.read_bytes())
         if isinstance(archive, dict) and archive.get("dataset") == transfer.DATASET:
             return await transfer.run(args, archive)
-    prior, expected = load_replay(args.summary) if args.action == "replay" else ({}, {})
+    prior, expected = (
+        load_replay(args.summary, data=archive) if args.action == "replay" else ({}, {})
+    )
     tasks = [TASKS[k] for k in (prior or dict.fromkeys(args.case) or TASKS)]
     if args.action == "list":
         for t in tasks:
@@ -249,4 +255,13 @@ async def run(args):
 
 
 def main(args):
-    return asyncio.run(run(args))
+    from . import study
+
+    if args.action == "study":
+        return study.run(args)
+    archive = None
+    if args.action in ("analyze", "replay"):
+        archive = json.loads(args.summary.read_bytes())
+        if args.action == "analyze" or (isinstance(archive, dict) and "protocol" in archive):
+            return study.review(args, archive)
+    return asyncio.run(run(args, archive))

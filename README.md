@@ -12,6 +12,26 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.8 · Does placement memory help across repeated trials?
+
+[72 new DeepSeek trials](docs/study/README.md) tested the same four briefs in
+all six execution orders. The agent passed **22/24** with empty history,
+**13/24** with full history and **21/24** after screening. All 11 losses
+against the empty baseline with full history occurred on the two briefs
+where no historical placement scored 70 or more.
+
+Screening saved 30.9% of the tokens used with full history. Against empty
+history its pass rate changed by −4.17 percentage points with a paired
+95% bootstrap interval of [−20.83, +12.50]. The study covers one PCB.
+
+```sh
+uv run copperloop place analyze docs/study/summary.json
+```
+
+The offline report needs no model or KiCad installation. [Physical replay
+instructions](docs/study/README.md#reproduce) · [Frozen protocol](docs/study/PROTOCOL.md)
+· [Measured statistics](docs/study/statistics.json)
+
 ## v0.5.7 · Reusing placement candidates across objectives
 
 [Can a layout from a different brief save a retry?](docs/transfer/README.md)

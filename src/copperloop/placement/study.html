@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CopperLoop · 跨目标经验复用</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15332e;--green:#106555;--edge:#d5e1dc;--dim:#506862}
+body{margin:auto;padding:24px;max-width:1176px;color:var(--ink);background:#f3f6f3;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.line,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{border-bottom:1px solid #ccd9d4;padding-bottom:16px}
+header b{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.5px}
+svg{background:var(--green);border-radius:9px}
+header span,small{font-size:13px;color:var(--dim)}
+h1{margin:22px 0 4px;font-size:clamp(23px,4vw,31px)}h2{font-size:18px;margin:0}
+p,footer{color:var(--dim)}p{margin:5px 0 16px}
+button,select{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(--edge);border-radius:7px;background:white;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+nav button[aria-pressed=true]{background:var(--green);color:white}
+section,article{padding:18px;border:1px solid var(--edge);border-radius:12px;background:#fff;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid article{margin-bottom:0}
+strong{font-size:28px;line-height:1.2}
+.bar{height:6px;background:#ecf1ee;margin:12px 0;border-radius:4px;overflow:hidden}
+.bar i{display:block;background:#16816d;height:100%}
+.rate{color:var(--dim);font-size:13px}
+.row{display:grid;grid-template-columns:170px minmax(220px,1fr) 198px 160px;gap:22px;align-items:center;border-bottom:1px solid #e4edea;padding:10px 0}
+.row:last-child{border-bottom:0}
+.axis{height:22px;position:relative;background:linear-gradient(90deg,transparent 49.8%,#9baea9 49.8% 50.2%,transparent 50.2%)}
+.axis:before{content:"";height:1px;background:#d0ddd7;width:100%;top:50%;position:absolute}
+.axis i{position:absolute;height:5px;top:9px;border-radius:4px}
+.axis b{position:absolute;top:4px;width:15px;height:15px;border:2px solid white;border-radius:50%;transform:translateX(-50%)}
+.counts{font-size:13px;white-space:nowrap}.deltaval{text-align:right}
+#compare{margin:10px 0}
+.hit{color:#07634d}.miss{color:#9c3418}
+.up{background:#15826e}.down{background:#c2522a}.neutral{background:#597775}
+.key span{padding:2px 8px;border-radius:4px;font-size:12px}
+.g{background:#d6eee4;color:#114e40}.r{background:#ffe4d9;color:#952a0e}
+#matrix{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:12px 0}
+.block{background:#f6f8f6;border:1px solid #e4ebe7;border-radius:9px;padding:12px}
+.tiles{display:grid;gap:4px;grid-template-columns:65px repeat(6,minmax(0,1fr));align-items:center;margin-top:6px;font-size:13px}
+.tiles small{text-align:center;font-size:12px}
+.tiles button{padding:7px 0;font:600 13px system-ui;font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:5px}
+.tiles button:hover,.tiles button[aria-pressed=true]{outline:2px solid #16443b;outline-offset:-1px}
+#inspect{background:#123831;padding:16px 18px;color:white;border-radius:10px}
+#inspect small{color:#c4dad2}
+#inspect .grid{margin-top:10px}
+#inspect article{padding:10px 12px;background:#1f443f;border:1px solid #41645b;margin:0;border-radius:8px}
+.step{padding:5px 0;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.star{color:#ffe0a4}
+footer{font-size:13px;margin-bottom:8px}
+@media(max-width:960px){
+  #matrix{grid-template-columns:1fr}
+  .row{grid-template-columns:138px auto 186px 145px;gap:10px}
+  .grid article{padding:13px}
+}
+@media(max-width:740px){
+  body{padding:12px}section{padding:12px}.grid{grid-template-columns:1fr;gap:0}
+  #inspect .grid{gap:10px}
+  #groups:before{content:"";order:1;width:100%}#groups button:nth-child(n+4){order:2;flex:1}
+  .row{grid-template-columns:1fr auto;gap:3px}
+  .axis{grid-column:1/-1;grid-row:2}
+  .counts{grid-column:1/-1}
+  .deltaval{font-size:14px}
+  .block{padding:9px}.tiles{gap:3px;grid-template-columns:53px repeat(6,minmax(0,1fr));font-size:12px}
+  .tiles button{font-size:clamp(9px,2.6vw,13px);padding:9px 0}
+  header small,small{font-size:12px}nav{gap:5px}nav button{padding:6px 8px;font-size:13px}
+  strong{font-size:22px}.bar{margin:6px 0}
+}
+</style>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="white" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="11" r="2.8"/><circle cx="25" cy="23" r="2.8"/><path d="M12 11h6l7 8v1M9 14v1l7 8h6"/></svg>CopperLoop <span> /　PLACEMENT　0.5.8</span></b><small id="meta"></small></header>
+<h1>历史经验能让布局更稳定吗？</h1>
+<p id="intro"></p>
+<nav id="groups" aria-label="任务分组"></nav>
+<div class="grid" id="cards"></div>
+<section>
+ <div class="line"><h2>配对比较</h2><select id="metric" aria-label="配对指标"><option value="pass_pp">通过率差（百分点）</option><option value="score">平均分差</option><option value="tokens">每次 Token 差</option><option value="attempts">平均提交次数差</option></select></div>
+ <div id="compare"></div>
+ <small>左侧为减少，右侧为增加，圆点为平均变化。横线及括号为按题分层、按轮重采样 10,000 次的 95% 区间。小样本的区间可能退化为一个值。</small>
+</section>
+<section>
+ <div class="line"><h2>同一轮的三种决策</h2><div class="key"><small>点击得分对照该轮提交</small><span class="g">通过</span><span class="r">未通过</span></div></div>
+ <div id="matrix"></div>
+ <div id="inspect" aria-live="polite"></div>
+</section>
+<footer>每次使用独立对话和候选库。得分达到 75 且满足全部硬约束才通过。方差取各题样本方差的均值。仅评测 STM32F4 REV2 的指定网络，无法由此推断其他 PCB 的表现。</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id)
+const {statistics:S,trials:T,protocol:P,history:H}=JSON.parse($("data").textContent)
+const names=["无历史","全量历史","筛选历史"],fmt=n=>n.toFixed(2),num=n=>n.toLocaleString("en-US")
+const signed=n=>(n>0?"+":"")+fmt(n)
+const label={all:"全部任务",eligible:"筛选后有候选",empty:"筛选后为空"}
+const modes=P.modes, order=["full_vs_empty","screened_vs_empty","screened_vs_full"]
+const method={reuse:"复用",refine:"细化",global:"全局搜索"}
+let group="all"
+$("meta").textContent=P.model+"　/　"+T.length+" 次实测"
+$("intro").textContent=P.tasks.length+" 道题，每题 "+P.repeats+" 轮，每轮比较三种策略。历史方案按新目标重评达到 "+P.minimum+" 分才进入筛选组。"
+for(const key of Object.keys(S.groups)){
+ const b=document.createElement("button")
+ b.textContent=label[key]||key
+ b.onclick=()=>{group=key;render()}
+ $("groups").append(b)
+}
+function compare(){
+ const metric=$("metric").value,pairs=S.groups[group].pairs
+ const bounds=order.flatMap(k=>pairs[k].delta[metric].ci95)
+ const extent=Math.max(1,...bounds.map(Math.abs))*1.08
+ const x=v=>50+v/extent*50
+ $("compare").innerHTML=order.map((key,i)=>{
+  const p=pairs[key],d=p.delta[metric],[lo,hi]=d.ci95
+  const positive=metric==="score"||metric==="pass_pp"
+  const color=lo<=0&&hi>=0?"neutral":(lo>0)===positive?"up":"down"
+  const bar='<div class="axis"><i class="'+color+'" style="left:'+x(lo)+'%;width:'+(x(hi)-x(lo))+'%"></i><b class="'+color+'" style="left:'+x(d.mean)+'%"></b></div>'
+  return '<div class="row"><b>'+["无历史 → 全量","无历史 → 筛选","全量 → 筛选"][i]+'</b>'+bar+
+    '<div class="deltaval"><b>'+signed(d.mean)+'</b> <small>('+fmt(lo)+', '+fmt(hi)+')</small></div>'+
+    '<div class="counts"><span class="hit">转为通过 '+p.gains+'</span>　<span class="miss">转为失败 '+p.losses+'</span></div></div>'
+ }).join("")
+}
+$("metric").onchange=compare
+function inspect(key,repeat){
+ const block=T.filter(t=>t.case===key&&t.repeat===repeat)
+ for(const button of document.querySelectorAll(".tiles button")){
+   button.setAttribute("aria-pressed",button.dataset.block===key+"-"+repeat)
+ }
+ const column=m=>{
+  const t=block.find(r=>r.mode===m)
+  const steps=t.attempts.map((a,i)=>{
+   const {method:kind,candidate_id:id}=a.decision
+   const prev=id?.startsWith("H")?" ("+fmt(H[key][id])+")":""
+   const selected=t.selected===i+1&&!t.error
+   return '<div class="step"><span>'+method[kind]+" "+(id||"")+prev+'</span><b class="'+(selected?"star":"")+'">'+(selected?"★ ":"")+fmt(a.score)+'</b></div>'
+  }).join("")
+  return '<article><div class="line"><b>'+names[modes.indexOf(m)]+'</b><small>第 '+t.position+' 个执行</small></div>'+
+   '<small>'+num(t.usage.input_tokens+t.usage.output_tokens)+' tokens · '+t.usage.elapsed_seconds+' s</small>'+steps+(t.error?"执行异常 · 计零分":"")+'</article>'
+ }
+ $("inspect").innerHTML='<div class="line"><b>'+key+'　/　第 '+repeat+' 轮</b><small>H 为历史候选，括号内为重评分。T 为本次候选。★ 为保留方案。</small></div><div class="grid">'+modes.map(column).join("")+'</div>'
+}
+function matrix(tasks){
+ $("matrix").replaceChildren()
+ for(const k of tasks){
+  const box=document.createElement("div")
+  box.className="block"
+  const goal=["P10","P12"].includes(k)?"紧凑":"分区"
+  box.innerHTML='<div class="line"><b>'+k+' · '+goal+'</b><small>'+Object.keys(H[k]).length+' 份历史 → 筛选后 '+S.screened[k]+' 份</small></div>'
+  for(let start=1;start<=P.repeats;start+=6){
+   const tiles=document.createElement("div")
+   tiles.className="tiles"
+   tiles.innerHTML='<span></span>'+Array.from({length:6},(_,i)=>'<small>R'+(i+start)+'</small>').join("")
+   modes.forEach((m,i)=>{
+    const title=document.createElement("span")
+    title.textContent=names[i]
+    tiles.append(title)
+    for(const t of T.filter(t=>t.case===k&&t.mode===m&&t.repeat>=start&&t.repeat<start+6)){
+     const b=document.createElement("button")
+     b.textContent=fmt(t.score)
+     b.className=t.passed?"g":"r"
+     b.dataset.block=k+"-"+t.repeat
+     b.setAttribute("aria-label",[k,names[i],"第"+t.repeat+"轮",t.passed?"通过":"未通过",t.score].join(" "))
+     b.onclick=()=>{
+      inspect(k,t.repeat)
+      if($("inspect").getBoundingClientRect().bottom>innerHeight)$("inspect").scrollIntoView({block:"nearest"})
+     }
+     tiles.append(b)
+    }
+   })
+   box.append(tiles)
+  }
+  $("matrix").append(box)
+ }
+ inspect(tasks[0],1)
+}
+function render(){
+ const g=S.groups[group]
+ Array.from($("groups").children).forEach((b,i)=>b.setAttribute("aria-pressed",Object.keys(S.groups)[i]===group))
+ $("cards").innerHTML=modes.map((m,i)=>{
+  const a=g.modes[m]
+  return '<article><div class="line"><b>'+names[i]+'</b><span class="rate">通过率 '+fmt(a.pass_pct)+'%</span></div>'+
+   '<strong>'+a.passed+' / '+a.n+'</strong><div class="bar"><i style="width:'+a.pass_pct+'%"></i></div>'+
+   '<div class="line"><span>均分 '+fmt(a.mean_score)+'</span><span>方差 '+fmt(a.within_variance)+'</span></div>'+
+   '<small>'+num(a.tokens)+' tokens · '+a.attempts+' 次提交 · '+a.errors+' 异常</small></article>'
+ }).join("")
+ compare()
+ matrix(g.tasks)
+}
+render()
+</script>
+</html>

@@ -183,14 +183,17 @@ class Portfolio:
             record["goal"] = choice.goal.model_dump(mode="json")
             record["order"] = placement_order(problem.view, "search", choice.goal)
         if record["trade"]["feasible"]:
-            cid = next((k for k, p in self.plans.items() if identity(p) == signature), None)
-            if not cid:
-                cid = f"T{len(history) + 1:02}"
-                self._add(
-                    cid, plan, record["trade"]["raw"], self.task.id, "current", len(history) + 1
-                )
-            record["candidate_id"] = cid
+            record["candidate_id"] = self.record(plan, record["trade"]["raw"], len(history) + 1)
         return record
+
+    def record(self, plan, raw, attempt):
+        """Keep the original ID if a search independently finds a prior pose."""
+        signature = identity(plan)
+        cid = next((k for k, p in self.plans.items() if identity(p) == signature), None)
+        if not cid:
+            cid = f"T{attempt:02}"
+            self._add(cid, plan, raw, self.task.id, "current", attempt)
+        return cid
 
 
 def paired_outcomes(data):
