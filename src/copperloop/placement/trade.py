@@ -4,6 +4,7 @@ from shapely import LineString, union_all
 
 from .board import courtyard, footprint
 from .fixtures import CIRCUITS, RANGES
+from .generate import LocalTask
 
 GROUPS = {"switch": ["L1", "D2", "C4"], "feedback": ["R3", "R4", "R5"]}
 
@@ -47,6 +48,8 @@ TARGET = 75
 
 
 def scales(task):
+    if isinstance(task, LocalTask):
+        return task.ranges
     return RANGES.get(task.board, SCALES)
 
 
@@ -56,7 +59,11 @@ def brief(task):
         weights=WEIGHTS[task.profile],
         zero_full=scales(task),
         target=TARGET,
-        groups=CIRCUITS.get(task.board, GROUPS),
+        groups=(
+            {"A": list(task.groups[0]), "B": list(task.groups[1])}
+            if isinstance(task, LocalTask)
+            else CIRCUITS.get(task.board, GROUPS)
+        ),
         crowding_radius_mm=1.0,
     )
 

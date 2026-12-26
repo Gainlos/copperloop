@@ -196,7 +196,7 @@ async def execute(folder, problem, mode, model):
     cooperative = mode in COOPERATIVE
     group = len(problem.view["moving"]) > 2
     trade = "trade" in problem.view
-    goal_type = goal_model(problem.task.id)
+    goal_type = TradeGoal if trade else goal_model(problem.task.id)
     tool = "place_components"
     instructions = INSTRUCTIONS
     if cooperative:
@@ -208,6 +208,10 @@ async def execute(folder, problem, mode, model):
             tool, instructions = "solve_placement", SOLVER_INSTRUCTIONS
     elif trade:
         instructions += " Follow trade.weights as well as hard limits. trade.zero_full lists zero and full credit values. Minimize area, trial wire and crowded wire within 1 mm of another net. Maximize switch-to-feedback courtyard gap. Reach trade.target points."
+    if trade and problem.task.board != "stm32":
+        instructions = instructions.replace("switch-to-feedback", "between-group").replace(
+            "The existing order places any filter early.", ""
+        )
     inspected = False
     records = []
 

@@ -26,6 +26,9 @@ def arguments(cmd):
     actions = add_policy_commands(
         cmd, "place", "Evaluate local component placement and probe routing", TASKS, MODES
     )
+    from .calibration import arguments as calibration_arguments
+
+    calibration_arguments(actions)
     transfer_arguments(actions)
     study_arguments(actions)
 
@@ -74,7 +77,7 @@ class Problem:
 
 def result(key, mode, attempts, error=None, usage=None):
     extra = {}
-    if key in BRIEFS and attempts:
+    if attempts and (key in BRIEFS or "trade" in attempts[0]):
         # Keep the best measured feasible proposal. Prefer the earliest on a tie.
         winner = max(
             range(len(attempts)),
@@ -259,6 +262,10 @@ async def run(args, archive=None):
 def main(args):
     from . import study
 
+    if args.action in ("calibrate", "solve"):
+        from . import calibration
+
+        return calibration.main(args)
     if args.action == "study":
         return study.run(args)
     archive = None
