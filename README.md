@@ -12,6 +12,25 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.9 · Adaptive retrieval and recovery
+
+[When should a placement agent request a previous layout?](docs/adaptive/README.md)
+The model sees a quality summary before requesting a candidate. The host
+prevents below-target copies and requires a fresh global search after a
+failed transfer.
+
+In 64 new DeepSeek Flash trials on the same four briefs, adaptive retrieval
+passed **14/16**, full history **6/16**, and both empty history and fixed
+screening **13/16**. Fixed screening had the highest mean score. All six
+measured transfers in the adaptive group passed. [Four separate continuations](docs/adaptive/README.md#recovery-exercise)
+test recovery from one fixed miss.
+
+```sh
+uv run copperloop place analyze docs/adaptive/summary.json
+```
+
+[Study design](docs/adaptive/PROTOCOL.md) · [Results](docs/adaptive/statistics.json) · [Agent trace](docs/adaptive/P10-R02-adaptive.json)
+
 ## v0.5.8 · Does placement memory help across repeated trials?
 
 [72 new DeepSeek trials](docs/study/README.md) tested the same four briefs in

@@ -20,7 +20,7 @@ button,select{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(
 button:hover,select:hover{border-color:var(--green)}
 nav button[aria-pressed=true]{background:var(--green);color:white}
 section,article{padding:18px;border:1px solid var(--edge);border-radius:12px;background:#fff;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid{display:grid;grid-template-columns:repeat(var(--modes,3),minmax(0,1fr));gap:12px}
 .grid article{margin-bottom:0}
 strong{font-size:28px;line-height:1.2}
 .bar{height:6px;background:#ecf1ee;margin:12px 0;border-radius:4px;overflow:hidden}
@@ -40,7 +40,7 @@ strong{font-size:28px;line-height:1.2}
 .g{background:#d6eee4;color:#114e40}.r{background:#ffe4d9;color:#952a0e}
 #matrix{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:12px 0}
 .block{background:#f6f8f6;border:1px solid #e4ebe7;border-radius:9px;padding:12px}
-.tiles{display:grid;gap:4px;grid-template-columns:65px repeat(6,minmax(0,1fr));align-items:center;margin-top:6px;font-size:13px}
+.tiles{display:grid;gap:4px;grid-template-columns:65px repeat(var(--cols,6),minmax(0,1fr));align-items:center;margin-top:6px;font-size:13px}
 .tiles small{text-align:center;font-size:12px}
 .tiles button{padding:7px 0;font:600 13px system-ui;font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:5px}
 .tiles button:hover,.tiles button[aria-pressed=true]{outline:2px solid #16443b;outline-offset:-1px}
@@ -51,6 +51,14 @@ strong{font-size:28px;line-height:1.2}
 .step{padding:5px 0;display:flex;justify-content:space-between;gap:8px;font-size:14px}
 .star{color:#ffe0a4}
 footer{font-size:13px;margin-bottom:8px}
+#retrieval{background:#e0efe9;border-color:#c9e2d9}
+#counters{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;margin:12px 0}
+#counters b{font-size:21px;display:block}
+#route{color:#c4dad2;font-size:14px;margin-top:10px}
+.grid article:last-child.adaptive{border-color:#16816d}
+@media(min-width:741px) and (max-width:1100px){
+  .four .grid{grid-template-columns:1fr 1fr}
+}
 @media(max-width:960px){
   #matrix{grid-template-columns:1fr}
   .row{grid-template-columns:138px auto 186px 145px;gap:10px}
@@ -64,7 +72,7 @@ footer{font-size:13px;margin-bottom:8px}
   .axis{grid-column:1/-1;grid-row:2}
   .counts{grid-column:1/-1}
   .deltaval{font-size:14px}
-  .block{padding:9px}.tiles{gap:3px;grid-template-columns:53px repeat(6,minmax(0,1fr));font-size:12px}
+  .block{padding:9px}.tiles{gap:3px;grid-template-columns:53px repeat(var(--cols,6),minmax(0,1fr));font-size:12px}
   .tiles button{font-size:clamp(9px,2.6vw,13px);padding:9px 0}
   header small,small{font-size:12px}nav{gap:5px}nav button{padding:6px 8px;font-size:13px}
   strong{font-size:22px}.bar{margin:6px 0}
@@ -75,6 +83,11 @@ footer{font-size:13px;margin-bottom:8px}
 <p id="intro"></p>
 <nav id="groups" aria-label="任务分组"></nav>
 <div class="grid" id="cards"></div>
+<section id="retrieval" hidden>
+ <h2>自适应检索与重新规划</h2>
+ <div id="counters"></div>
+ <small>只在当前得分和剩余次数允许时提供一份候选。历史方案尝试失败后，该分支停用，下一次提交必须全局搜索。</small>
+</section>
 <section>
  <div class="line"><h2>配对比较</h2><select id="metric" aria-label="配对指标"><option value="pass_pp">通过率差（百分点）</option><option value="score">平均分差</option><option value="tokens">每次 Token 差</option><option value="attempts">平均提交次数差</option></select></div>
  <div id="compare"></div>
@@ -90,14 +103,27 @@ footer{font-size:13px;margin-bottom:8px}
 <script>
 const $=id=>document.getElementById(id)
 const {statistics:S,trials:T,protocol:P,history:H}=JSON.parse($("data").textContent)
-const names=["无历史","全量历史","筛选历史"],fmt=n=>n.toFixed(2),num=n=>n.toLocaleString("en-US")
+const names=["无历史","全量历史","筛选历史","自适应"],fmt=n=>n.toFixed(2),num=n=>n.toLocaleString("en-US")
 const signed=n=>(n>0?"+":"")+fmt(n)
 const label={all:"全部任务",eligible:"筛选后有候选",empty:"筛选后为空"}
-const modes=P.modes, order=["full_vs_empty","screened_vs_empty","screened_vs_full"]
+const modes=P.modes,adaptive=modes.includes("agent_adaptive"),cols=adaptive?4:6
+const order=adaptive?["adaptive_vs_full","adaptive_vs_empty","adaptive_vs_screened","full_vs_empty"]:["full_vs_empty","screened_vs_empty","screened_vs_full"]
+const changes=adaptive?["全量 → 自适应","无历史 → 自适应","筛选 → 自适应","无历史 → 全量"]:["无历史 → 全量","无历史 → 筛选","全量 → 筛选"]
+if(adaptive){
+ document.title="CopperLoop · 自适应检索与重新规划"
+ document.body.classList.add("four")
+ document.body.style.setProperty("--modes",4)
+ document.body.style.setProperty("--cols",4)
+ document.querySelector("header span").textContent=" /　PLACEMENT　0.5.9"
+ document.querySelector("h1").textContent="什么时候值得复用历史布局？"
+ document.querySelector("#matrix").previousElementSibling.querySelector("h2").textContent="同一轮的四种决策"
+ $("retrieval").hidden=false
+}
 const method={reuse:"复用",refine:"细化",global:"全局搜索"}
 let group="all"
 $("meta").textContent=P.model+"　/　"+T.length+" 次实测"
 $("intro").textContent=P.tasks.length+" 道题，每题 "+P.repeats+" 轮，每轮比较三种策略。历史方案按新目标重评达到 "+P.minimum+" 分才进入筛选组。"
+if(adaptive)$("intro").textContent=P.tasks.length+" 道题，每题 "+P.repeats+" 轮。比较无历史、全量历史、固定 70 分筛选和按需检索，每次最多提交三份布局。"
 for(const key of Object.keys(S.groups)){
  const b=document.createElement("button")
  b.textContent=label[key]||key
@@ -114,7 +140,7 @@ function compare(){
   const positive=metric==="score"||metric==="pass_pp"
   const color=lo<=0&&hi>=0?"neutral":(lo>0)===positive?"up":"down"
   const bar='<div class="axis"><i class="'+color+'" style="left:'+x(lo)+'%;width:'+(x(hi)-x(lo))+'%"></i><b class="'+color+'" style="left:'+x(d.mean)+'%"></b></div>'
-  return '<div class="row"><b>'+["无历史 → 全量","无历史 → 筛选","全量 → 筛选"][i]+'</b>'+bar+
+  return '<div class="row"><b>'+changes[i]+'</b>'+bar+
     '<div class="deltaval"><b>'+signed(d.mean)+'</b> <small>('+fmt(lo)+', '+fmt(hi)+')</small></div>'+
     '<div class="counts"><span class="hit">转为通过 '+p.gains+'</span>　<span class="miss">转为失败 '+p.losses+'</span></div></div>'
  }).join("")
@@ -131,12 +157,27 @@ function inspect(key,repeat){
    const {method:kind,candidate_id:id}=a.decision
    const prev=id?.startsWith("H")?" ("+fmt(H[key][id])+")":""
    const selected=t.selected===i+1&&!t.error
-   return '<div class="step"><span>'+method[kind]+" "+(id||"")+prev+'</span><b class="'+(selected?"star":"")+'">'+(selected?"★ ":"")+fmt(a.score)+'</b></div>'
+   return '<div class="step"><span>'+(t.memory?.events[i].restarted?"重启全局搜索":method[kind])+" "+(id||"")+prev+'</span><b class="'+(selected?"star":"")+'">'+(selected?"★ ":"")+fmt(a.score)+'</b></div>'
   }).join("")
   return '<article><div class="line"><b>'+names[modes.indexOf(m)]+'</b><small>第 '+t.position+' 个执行</small></div>'+
-   '<small>'+num(t.usage.input_tokens+t.usage.output_tokens)+' tokens · '+t.usage.elapsed_seconds+' s</small>'+steps+(t.error?"执行异常 · 计零分":"")+'</article>'
+   '<small>'+num(t.usage.input_tokens+t.usage.output_tokens)+' tokens · '+t.usage.elapsed_seconds+' s</small>'+steps+(t.error?(t.error==="UsageLimitExceeded"?"超出调用预算 · 计零分":"执行异常 · 计零分"):"")+'</article>'
  }
  $("inspect").innerHTML='<div class="line"><b>'+key+'　/　第 '+repeat+' 轮</b><small>H 为历史候选，括号内为重评分。T 为本次候选。★ 为保留方案。</small></div><div class="grid">'+modes.map(column).join("")+'</div>'
+ if(adaptive){
+   const details=document.createElement("div")
+   details.id="route"
+   details.textContent=explain(block.find(t=>t.mode==="agent_adaptive").memory)
+   $("inspect").append(details)
+ }
+}
+function explain(m){
+ const a=m.initial, query=m.retrieved
+ const info={near:"可取回细化",ready:"可直接复用",empty:"无可行历史",too_far:"超出调整预算",outperformed:"已有更好布局"}
+ const note= a.score===undefined?"":" · 最优重评 "+fmt(a.score)+(a.gap?" · 差距 "+fmt(a.gap)+" + 目标变化惩罚 "+fmt(a.risk-a.gap)+"，预算 "+a.allowance:"")
+ const access=query?("在第 "+(query.after+1)+" 次提交前取回 "+query.id):"未取回历史方案"
+ const used=m.retrieved&&!m.events.some(e=>e.transfer)?"，取回后未采用":""
+ const retired=m.blocked.length?" · 停用 "+m.blocked.join("、"):""
+ return "自适应 · "+info[a.status]+note+" · "+access+used+retired
 }
 function matrix(tasks){
  $("matrix").replaceChildren()
@@ -145,15 +186,15 @@ function matrix(tasks){
   box.className="block"
   const goal=["P10","P12"].includes(k)?"紧凑":"分区"
   box.innerHTML='<div class="line"><b>'+k+' · '+goal+'</b><small>'+Object.keys(H[k]).length+' 份历史 → 筛选后 '+S.screened[k]+' 份</small></div>'
-  for(let start=1;start<=P.repeats;start+=6){
+  for(let start=1;start<=P.repeats;start+=cols){
    const tiles=document.createElement("div")
    tiles.className="tiles"
-   tiles.innerHTML='<span></span>'+Array.from({length:6},(_,i)=>'<small>R'+(i+start)+'</small>').join("")
+   tiles.innerHTML='<span></span>'+Array.from({length:cols},(_,i)=>'<small>R'+(i+start)+'</small>').join("")
    modes.forEach((m,i)=>{
     const title=document.createElement("span")
     title.textContent=names[i]
     tiles.append(title)
-    for(const t of T.filter(t=>t.case===k&&t.mode===m&&t.repeat>=start&&t.repeat<start+6)){
+    for(const t of T.filter(t=>t.case===k&&t.mode===m&&t.repeat>=start&&t.repeat<start+cols)){
      const b=document.createElement("button")
      b.textContent=fmt(t.score)
      b.className=t.passed?"g":"r"
@@ -177,11 +218,16 @@ function render(){
  Array.from($("groups").children).forEach((b,i)=>b.setAttribute("aria-pressed",Object.keys(S.groups)[i]===group))
  $("cards").innerHTML=modes.map((m,i)=>{
   const a=g.modes[m]
-  return '<article><div class="line"><b>'+names[i]+'</b><span class="rate">通过率 '+fmt(a.pass_pct)+'%</span></div>'+
+  return '<article class="'+(m==="agent_adaptive"?"adaptive":"")+'"><div class="line"><b>'+names[i]+'</b><span class="rate">通过率 '+fmt(a.pass_pct)+'%</span></div>'+
    '<strong>'+a.passed+' / '+a.n+'</strong><div class="bar"><i style="width:'+a.pass_pct+'%"></i></div>'+
    '<div class="line"><span>均分 '+fmt(a.mean_score)+'</span><span>方差 '+fmt(a.within_variance)+'</span></div>'+
    '<small>'+num(a.tokens)+' tokens · '+a.attempts+' 次提交 · '+a.errors+' 异常</small></article>'
  }).join("")
+ if(adaptive){
+  const r=g.retrieval
+  const values=[["起初可检索",r.available],["实际取回",r.retrieved],["使用历史",r.transfers],["使用后未通过",r.misses],["重新规划",r.restarts],["重规划后通过",r.restarts?r.passed_after_restart:"—"]]
+  $("counters").innerHTML=values.map(([label,v])=>'<div><small>'+label+'</small><b>'+v+'</b></div>').join("")
+ }
  compare()
  matrix(g.tasks)
 }

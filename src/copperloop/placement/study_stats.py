@@ -4,6 +4,7 @@ from statistics import mean, variance
 
 import numpy as np
 
+from .adaptive import MODE
 from .memory import LIVE, MIN_SEED_SCORE
 
 DRAWS = 10000
@@ -83,17 +84,38 @@ def contrast(blocks, left, right, indices):
     )
 
 
-def group(index, keys, repeats):
-    blocks = [[[index[k, i, m] for m in LIVE] for i in range(1, repeats + 1)] for k in keys]
+def retrieval(rows):
+    decisions = [r["memory"] for r in rows]
+    triggered = [m for m in decisions if any(e["miss"] for e in m["events"])]
+    recovered = [r for r in rows if any(e["restarted"] for e in r["memory"]["events"])]
+    return dict(
+        available=sum(m["initial"]["status"] in ("ready", "near") for m in decisions),
+        retrieved=sum(m["retrieved"] is not None for m in decisions),
+        deferred=sum(bool(m["retrieved"] and m["retrieved"]["after"] > 0) for m in decisions),
+        transfers=sum(any(e["transfer"] for e in m["events"]) for m in decisions),
+        misses=len(triggered),
+        restarts=len(recovered),
+        passed_after_restart=sum(r["passed"] for r in recovered),
+    )
+
+
+def group(index, keys, repeats, modes=LIVE):
+    blocks = [[[index[k, i, m] for m in modes] for i in range(1, repeats + 1)] for k in keys]
     rng = np.random.default_rng(SEED)
     indices = np.concatenate(
         [j * repeats + rng.integers(0, repeats, size=(DRAWS, repeats)) for j in range(len(keys))],
         axis=1,
     )
+    pairs = PAIRS.copy()
+    extra = {}
+    if MODE in modes:
+        pairs.update(adaptive_vs_empty=(0, 3), adaptive_vs_full=(1, 3), adaptive_vs_screened=(2, 3))
+        extra["retrieval"] = retrieval([b[3] for g in blocks for b in g])
     return dict(
+        **extra,
         tasks=keys,
-        modes={m: summary([b[i] for g in blocks for b in g]) for i, m in enumerate(LIVE)},
-        pairs={name: contrast(blocks, a, b, indices) for name, (a, b) in PAIRS.items()},
+        modes={m: summary([b[i] for g in blocks for b in g]) for i, m in enumerate(modes)},
+        pairs={name: contrast(blocks, a, b, indices) for name, (a, b) in pairs.items()},
     )
 
 
@@ -118,7 +140,7 @@ def analyze(data):
         seed=SEED,
         screened=kept,
         groups={
-            name: group(index, subset, data["protocol"]["repeats"])
+            name: group(index, subset, data["protocol"]["repeats"], data["protocol"]["modes"])
             for name, subset in subsets.items()
             if subset
         },

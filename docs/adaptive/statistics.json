@@ -1,0 +1,2243 @@
+{
+  "draws": 10000,
+  "seed": 58,
+  "screened": {
+    "P10": 1,
+    "P11": 0,
+    "P12": 0,
+    "P13": 1
+  },
+  "groups": {
+    "all": {
+      "retrieval": {
+        "available": 8,
+        "retrieved": 8,
+        "deferred": 0,
+        "transfers": 6,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 16,
+          "passed": 13,
+          "pass_pct": 81.25,
+          "errors": 1,
+          "mean_score": 74.0972,
+          "within_variance": 391.4521,
+          "tokens": 179806,
+          "attempts": 27,
+          "seconds": 110.0,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 16,
+          "passed": 6,
+          "pass_pct": 37.5,
+          "errors": 0,
+          "mean_score": 69.8344,
+          "within_variance": 3.0117,
+          "tokens": 255102,
+          "attempts": 37,
+          "seconds": 135.76,
+          "history_used": 16
+        },
+        "agent_screened": {
+          "n": 16,
+          "passed": 13,
+          "pass_pct": 81.25,
+          "errors": 0,
+          "mean_score": 79.0414,
+          "within_variance": 2.6178,
+          "tokens": 170691,
+          "attempts": 27,
+          "seconds": 104.83,
+          "history_used": 8
+        },
+        "agent_adaptive": {
+          "n": 16,
+          "passed": 14,
+          "pass_pct": 87.5,
+          "errors": 0,
+          "mean_score": 76.7248,
+          "within_variance": 44.5028,
+          "tokens": 165108,
+          "attempts": 23,
+          "seconds": 93.84,
+          "history_used": 6
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 16,
+          "both_pass": 3,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 10,
+          "loss_pct": 62.5,
+          "gain_pct": 18.75,
+          "loss_given_pass_pct": 76.923,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 13,
+          "delta": {
+            "pass_pp": {
+              "mean": -43.75,
+              "ci95": [
+                -62.5,
+                -31.25
+              ]
+            },
+            "score": {
+              "mean": -4.2628,
+              "ci95": [
+                -10.3701,
+                5.3663
+              ]
+            },
+            "tokens": {
+              "mean": 4706.0,
+              "ci95": [
+                2907.5672,
+                6545.6359
+              ]
+            },
+            "attempts": {
+              "mean": 0.625,
+              "ci95": [
+                0.3125,
+                0.875
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 16,
+          "both_pass": 10,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 3,
+          "loss_pct": 18.75,
+          "gain_pct": 18.75,
+          "loss_given_pass_pct": 23.077,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 6,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                -12.5,
+                12.5
+              ]
+            },
+            "score": {
+              "mean": 4.9443,
+              "ci95": [
+                -1.3209,
+                14.7508
+              ]
+            },
+            "tokens": {
+              "mean": -569.6875,
+              "ci95": [
+                -1715.7609,
+                666.9531
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                -0.25,
+                0.25
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 16,
+          "both_pass": 4,
+          "both_fail": 1,
+          "gains": 9,
+          "losses": 2,
+          "loss_pct": 12.5,
+          "gain_pct": 56.25,
+          "loss_given_pass_pct": 33.333,
+          "gain_given_fail_pct": 90.0,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": 43.75,
+              "ci95": [
+                25.0,
+                62.5
+              ]
+            },
+            "score": {
+              "mean": 9.2071,
+              "ci95": [
+                8.0475,
+                10.4035
+              ]
+            },
+            "tokens": {
+              "mean": -5275.6875,
+              "ci95": [
+                -6699.4359,
+                -3845.6672
+              ]
+            },
+            "attempts": {
+              "mean": -0.625,
+              "ci95": [
+                -0.875,
+                -0.375
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 16,
+          "both_pass": 11,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 2,
+          "loss_pct": 12.5,
+          "gain_pct": 18.75,
+          "loss_given_pass_pct": 15.385,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 9,
+          "delta": {
+            "pass_pp": {
+              "mean": 6.25,
+              "ci95": [
+                -12.5,
+                25.0
+              ]
+            },
+            "score": {
+              "mean": 2.6276,
+              "ci95": [
+                -4.7021,
+                12.7288
+              ]
+            },
+            "tokens": {
+              "mean": -918.625,
+              "ci95": [
+                -2495.6469,
+                808.0703
+              ]
+            },
+            "attempts": {
+              "mean": -0.25,
+              "ci95": [
+                -0.5625,
+                0.125
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 16,
+          "both_pass": 6,
+          "both_fail": 2,
+          "gains": 8,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 50.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 80.0,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": 50.0,
+              "ci95": [
+                37.5,
+                62.5
+              ]
+            },
+            "score": {
+              "mean": 6.8904,
+              "ci95": [
+                4.1159,
+                9.259
+              ]
+            },
+            "tokens": {
+              "mean": -5624.625,
+              "ci95": [
+                -7491.9641,
+                -3675.7656
+              ]
+            },
+            "attempts": {
+              "mean": -0.875,
+              "ci95": [
+                -1.25,
+                -0.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 16,
+          "both_pass": 11,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 2,
+          "loss_pct": 12.5,
+          "gain_pct": 18.75,
+          "loss_given_pass_pct": 15.385,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 7,
+          "delta": {
+            "pass_pp": {
+              "mean": 6.25,
+              "ci95": [
+                -18.75,
+                25.0
+              ]
+            },
+            "score": {
+              "mean": -2.3167,
+              "ci95": [
+                -5.7791,
+                0.6308
+              ]
+            },
+            "tokens": {
+              "mean": -348.9375,
+              "ci95": [
+                -2138.3953,
+                1662.7406
+              ]
+            },
+            "attempts": {
+              "mean": -0.25,
+              "ci95": [
+                -0.625,
+                0.25
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eligible": {
+      "retrieval": {
+        "available": 8,
+        "retrieved": 8,
+        "deferred": 0,
+        "transfers": 6,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P10",
+        "P13"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 8,
+          "passed": 5,
+          "pass_pct": 62.5,
+          "errors": 1,
+          "mean_score": 68.5833,
+          "within_variance": 774.0007,
+          "tokens": 99804,
+          "attempts": 15,
+          "seconds": 59.94,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 8,
+          "passed": 6,
+          "pass_pct": 75.0,
+          "errors": 0,
+          "mean_score": 76.902,
+          "within_variance": 1.8553,
+          "tokens": 94019,
+          "attempts": 13,
+          "seconds": 49.31,
+          "history_used": 8
+        },
+        "agent_screened": {
+          "n": 8,
+          "passed": 5,
+          "pass_pct": 62.5,
+          "errors": 0,
+          "mean_score": 76.6384,
+          "within_variance": 3.7624,
+          "tokens": 90663,
+          "attempts": 15,
+          "seconds": 54.38,
+          "history_used": 8
+        },
+        "agent_adaptive": {
+          "n": 8,
+          "passed": 7,
+          "pass_pct": 87.5,
+          "errors": 0,
+          "mean_score": 75.5696,
+          "within_variance": 32.8114,
+          "tokens": 93109,
+          "attempts": 10,
+          "seconds": 45.16,
+          "history_used": 6
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 8,
+          "both_pass": 3,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 2,
+          "loss_pct": 25.0,
+          "gain_pct": 37.5,
+          "loss_given_pass_pct": 40.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 5,
+          "delta": {
+            "pass_pp": {
+              "mean": 12.5,
+              "ci95": [
+                -25.0,
+                37.5
+              ]
+            },
+            "score": {
+              "mean": 8.3187,
+              "ci95": [
+                -3.4453,
+                27.629
+              ]
+            },
+            "tokens": {
+              "mean": -723.125,
+              "ci95": [
+                -3146.0,
+                1815.5
+              ]
+            },
+            "attempts": {
+              "mean": -0.25,
+              "ci95": [
+                -0.75,
+                0.125
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 8,
+          "both_pass": 2,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 3,
+          "loss_pct": 37.5,
+          "gain_pct": 37.5,
+          "loss_given_pass_pct": 60.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 5,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                -25.0,
+                25.0
+              ]
+            },
+            "score": {
+              "mean": 8.0551,
+              "ci95": [
+                -4.3187,
+                27.4627
+              ]
+            },
+            "tokens": {
+              "mean": -1142.625,
+              "ci95": [
+                -2615.625,
+                669.7531
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                -0.25,
+                0.25
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 8,
+          "both_pass": 4,
+          "both_fail": 1,
+          "gains": 1,
+          "losses": 2,
+          "loss_pct": 25.0,
+          "gain_pct": 12.5,
+          "loss_given_pass_pct": 33.333,
+          "gain_given_fail_pct": 50.0,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": -12.5,
+              "ci95": [
+                -50.0,
+                25.0
+              ]
+            },
+            "score": {
+              "mean": -0.2636,
+              "ci95": [
+                -1.7535,
+                1.4329
+              ]
+            },
+            "tokens": {
+              "mean": -419.5,
+              "ci95": [
+                -2850.2656,
+                2019.375
+              ]
+            },
+            "attempts": {
+              "mean": 0.25,
+              "ci95": [
+                -0.25,
+                0.75
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 8,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 1,
+          "loss_pct": 12.5,
+          "gain_pct": 37.5,
+          "loss_given_pass_pct": 20.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 4,
+          "delta": {
+            "pass_pp": {
+              "mean": 25.0,
+              "ci95": [
+                -12.5,
+                50.0
+              ]
+            },
+            "score": {
+              "mean": 6.9864,
+              "ci95": [
+                -6.1298,
+                27.013
+              ]
+            },
+            "tokens": {
+              "mean": -836.875,
+              "ci95": [
+                -3136.75,
+                1813.5
+              ]
+            },
+            "attempts": {
+              "mean": -0.625,
+              "ci95": [
+                -1.0,
+                -0.125
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 8,
+          "both_pass": 6,
+          "both_fail": 1,
+          "gains": 1,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 12.5,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 50.0,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": 12.5,
+              "ci95": [
+                0.0,
+                37.5
+              ]
+            },
+            "score": {
+              "mean": -1.3324,
+              "ci95": [
+                -4.7897,
+                0.8785
+              ]
+            },
+            "tokens": {
+              "mean": -113.75,
+              "ci95": [
+                -2122.3875,
+                1894.6
+              ]
+            },
+            "attempts": {
+              "mean": -0.375,
+              "ci95": [
+                -0.75,
+                0.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 8,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 1,
+          "loss_pct": 12.5,
+          "gain_pct": 37.5,
+          "loss_given_pass_pct": 20.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 2,
+          "delta": {
+            "pass_pp": {
+              "mean": 25.0,
+              "ci95": [
+                -25.0,
+                50.0
+              ]
+            },
+            "score": {
+              "mean": -1.0688,
+              "ci95": [
+                -6.1877,
+                2.3634
+              ]
+            },
+            "tokens": {
+              "mean": 305.75,
+              "ci95": [
+                -1953.375,
+                3577.875
+              ]
+            },
+            "attempts": {
+              "mean": -0.625,
+              "ci95": [
+                -1.0,
+                0.125
+              ]
+            }
+          }
+        }
+      }
+    },
+    "empty": {
+      "retrieval": {
+        "available": 0,
+        "retrieved": 0,
+        "deferred": 0,
+        "transfers": 0,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P11",
+        "P12"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 8,
+          "passed": 8,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 79.6111,
+          "within_variance": 8.9035,
+          "tokens": 80002,
+          "attempts": 12,
+          "seconds": 50.06,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 8,
+          "passed": 0,
+          "pass_pct": 0.0,
+          "errors": 0,
+          "mean_score": 62.7668,
+          "within_variance": 4.1681,
+          "tokens": 161083,
+          "attempts": 24,
+          "seconds": 86.45,
+          "history_used": 8
+        },
+        "agent_screened": {
+          "n": 8,
+          "passed": 8,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 81.4445,
+          "within_variance": 1.4731,
+          "tokens": 80028,
+          "attempts": 12,
+          "seconds": 50.45,
+          "history_used": 0
+        },
+        "agent_adaptive": {
+          "n": 8,
+          "passed": 7,
+          "pass_pct": 87.5,
+          "errors": 0,
+          "mean_score": 77.8799,
+          "within_variance": 56.1942,
+          "tokens": 71999,
+          "attempts": 13,
+          "seconds": 48.68,
+          "history_used": 0
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 8,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 8,
+          "loss_pct": 100.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 100.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 8,
+          "delta": {
+            "pass_pp": {
+              "mean": -100.0,
+              "ci95": [
+                -100.0,
+                -100.0
+              ]
+            },
+            "score": {
+              "mean": -16.8444,
+              "ci95": [
+                -18.9362,
+                -14.1799
+              ]
+            },
+            "tokens": {
+              "mean": 10135.125,
+              "ci95": [
+                7528.7156,
+                12889.6469
+              ]
+            },
+            "attempts": {
+              "mean": 1.5,
+              "ci95": [
+                1.125,
+                1.875
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 8,
+          "both_pass": 8,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": 1.8334,
+              "ci95": [
+                0.3909,
+                3.4116
+              ]
+            },
+            "tokens": {
+              "mean": 3.25,
+              "ci95": [
+                -1776.375,
+                1782.9094
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                -0.375,
+                0.375
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 8,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 8,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 100.0,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 100.0,
+              "ci95": [
+                100.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 18.6777,
+              "ci95": [
+                17.0186,
+                20.4894
+              ]
+            },
+            "tokens": {
+              "mean": -10131.875,
+              "ci95": [
+                -11521.125,
+                -8989.75
+              ]
+            },
+            "attempts": {
+              "mean": -1.5,
+              "ci95": [
+                -1.5,
+                -1.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 8,
+          "both_pass": 7,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 1,
+          "loss_pct": 12.5,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 12.5,
+          "gain_given_fail_pct": null,
+          "score_drops": 5,
+          "delta": {
+            "pass_pp": {
+              "mean": -12.5,
+              "ci95": [
+                -37.5,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -1.7312,
+              "ci95": [
+                -6.5811,
+                3.2163
+              ]
+            },
+            "tokens": {
+              "mean": -1000.375,
+              "ci95": [
+                -2952.375,
+                1389.375
+              ]
+            },
+            "attempts": {
+              "mean": 0.125,
+              "ci95": [
+                -0.25,
+                0.625
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 8,
+          "both_pass": 0,
+          "both_fail": 1,
+          "gains": 7,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 87.5,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 87.5,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 87.5,
+              "ci95": [
+                62.5,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 15.1131,
+              "ci95": [
+                10.6356,
+                18.9459
+              ]
+            },
+            "tokens": {
+              "mean": -11135.5,
+              "ci95": [
+                -14312.6437,
+                -7849.625
+              ]
+            },
+            "attempts": {
+              "mean": -1.375,
+              "ci95": [
+                -1.875,
+                -0.75
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 8,
+          "both_pass": 7,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 1,
+          "loss_pct": 12.5,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 12.5,
+          "gain_given_fail_pct": null,
+          "score_drops": 5,
+          "delta": {
+            "pass_pp": {
+              "mean": -12.5,
+              "ci95": [
+                -37.5,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -3.5646,
+              "ci95": [
+                -8.5295,
+                0.7101
+              ]
+            },
+            "tokens": {
+              "mean": -1003.625,
+              "ci95": [
+                -3444.9875,
+                1573.9469
+              ]
+            },
+            "attempts": {
+              "mean": 0.125,
+              "ci95": [
+                -0.375,
+                0.75
+              ]
+            }
+          }
+        }
+      }
+    },
+    "P10": {
+      "retrieval": {
+        "available": 4,
+        "retrieved": 4,
+        "deferred": 0,
+        "transfers": 2,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P10"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 78.978,
+          "within_variance": 0.015,
+          "tokens": 31418,
+          "attempts": 4,
+          "seconds": 21.65,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 4,
+          "passed": 2,
+          "pass_pct": 50.0,
+          "errors": 0,
+          "mean_score": 75.4005,
+          "within_variance": 1.6814,
+          "tokens": 56927,
+          "attempts": 9,
+          "seconds": 30.14,
+          "history_used": 4
+        },
+        "agent_screened": {
+          "n": 4,
+          "passed": 1,
+          "pass_pct": 25.0,
+          "errors": 0,
+          "mean_score": 75.406,
+          "within_variance": 5.5607,
+          "tokens": 58739,
+          "attempts": 11,
+          "seconds": 35.67,
+          "history_used": 4
+        },
+        "agent_adaptive": {
+          "n": 4,
+          "passed": 3,
+          "pass_pct": 75.0,
+          "errors": 0,
+          "mean_score": 73.9693,
+          "within_variance": 65.6228,
+          "tokens": 53536,
+          "attempts": 6,
+          "seconds": 26.19,
+          "history_used": 2
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 4,
+          "both_pass": 2,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 2,
+          "loss_pct": 50.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 50.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 4,
+          "delta": {
+            "pass_pp": {
+              "mean": -50.0,
+              "ci95": [
+                -100.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -3.5775,
+              "ci95": [
+                -4.629,
+                -2.526
+              ]
+            },
+            "tokens": {
+              "mean": 6377.25,
+              "ci95": [
+                2762.0,
+                9992.5
+              ]
+            },
+            "attempts": {
+              "mean": 1.25,
+              "ci95": [
+                0.5,
+                2.0
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 4,
+          "both_pass": 1,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 3,
+          "loss_pct": 75.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 75.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 4,
+          "delta": {
+            "pass_pp": {
+              "mean": -75.0,
+              "ci95": [
+                -100.0,
+                -25.0
+              ]
+            },
+            "score": {
+              "mean": -3.572,
+              "ci95": [
+                -5.4668,
+                -1.1743
+              ]
+            },
+            "tokens": {
+              "mean": 6830.25,
+              "ci95": [
+                5066.75,
+                8054.5
+              ]
+            },
+            "attempts": {
+              "mean": 1.75,
+              "ci95": [
+                1.25,
+                2.0
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 1,
+          "gains": 1,
+          "losses": 2,
+          "loss_pct": 50.0,
+          "gain_pct": 25.0,
+          "loss_given_pass_pct": 100.0,
+          "gain_given_fail_pct": 50.0,
+          "score_drops": 2,
+          "delta": {
+            "pass_pp": {
+              "mean": -25.0,
+              "ci95": [
+                -100.0,
+                50.0
+              ]
+            },
+            "score": {
+              "mean": 0.0055,
+              "ci95": [
+                -2.6363,
+                3.3287
+              ]
+            },
+            "tokens": {
+              "mean": 453.0,
+              "ci95": [
+                -4372.5,
+                5278.5
+              ]
+            },
+            "attempts": {
+              "mean": 0.5,
+              "ci95": [
+                -0.5,
+                1.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 4,
+          "both_pass": 3,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 1,
+          "loss_pct": 25.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 25.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": -25.0,
+              "ci95": [
+                -75.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -5.0088,
+              "ci95": [
+                -12.784,
+                -0.1585
+              ]
+            },
+            "tokens": {
+              "mean": 5529.5,
+              "ci95": [
+                2104.25,
+                10228.25
+              ]
+            },
+            "attempts": {
+              "mean": 0.5,
+              "ci95": [
+                0.0,
+                1.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 4,
+          "both_pass": 2,
+          "both_fail": 1,
+          "gains": 1,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 25.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 50.0,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 25.0,
+              "ci95": [
+                0.0,
+                75.0
+              ]
+            },
+            "score": {
+              "mean": -1.4313,
+              "ci95": [
+                -8.346,
+                2.3675
+              ]
+            },
+            "tokens": {
+              "mean": -847.75,
+              "ci95": [
+                -4470.0,
+                2774.5
+              ]
+            },
+            "attempts": {
+              "mean": -0.75,
+              "ci95": [
+                -1.5,
+                0.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 1,
+          "loss_pct": 25.0,
+          "gain_pct": 75.0,
+          "loss_given_pass_pct": 100.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 50.0,
+              "ci95": [
+                -50.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": -1.4368,
+              "ci95": [
+                -11.6747,
+                4.8905
+              ]
+            },
+            "tokens": {
+              "mean": -1300.75,
+              "ci95": [
+                -5615.0,
+                5175.75
+              ]
+            },
+            "attempts": {
+              "mean": -1.25,
+              "ci95": [
+                -2.0,
+                0.25
+              ]
+            }
+          }
+        }
+      }
+    },
+    "P11": {
+      "retrieval": {
+        "available": 0,
+        "retrieved": 0,
+        "deferred": 0,
+        "transfers": 0,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P11"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 81.5468,
+          "within_variance": 13.4258,
+          "tokens": 48096,
+          "attempts": 8,
+          "seconds": 28.83,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 4,
+          "passed": 0,
+          "pass_pct": 0.0,
+          "errors": 0,
+          "mean_score": 64.618,
+          "within_variance": 4.8626,
+          "tokens": 81343,
+          "attempts": 12,
+          "seconds": 41.02,
+          "history_used": 4
+        },
+        "agent_screened": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 83.7602,
+          "within_variance": 2.723,
+          "tokens": 47864,
+          "attempts": 8,
+          "seconds": 28.27,
+          "history_used": 0
+        },
+        "agent_adaptive": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 81.4117,
+          "within_variance": 33.87,
+          "tokens": 38589,
+          "attempts": 7,
+          "seconds": 25.99,
+          "history_used": 0
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 4,
+          "loss_pct": 100.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 100.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 4,
+          "delta": {
+            "pass_pp": {
+              "mean": -100.0,
+              "ci95": [
+                -100.0,
+                -100.0
+              ]
+            },
+            "score": {
+              "mean": -16.9287,
+              "ci95": [
+                -20.6135,
+                -11.8877
+              ]
+            },
+            "tokens": {
+              "mean": 8311.75,
+              "ci95": [
+                3475.0,
+                13148.5
+              ]
+            },
+            "attempts": {
+              "mean": 1.0,
+              "ci95": [
+                0.25,
+                1.75
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": 2.2135,
+              "ci95": [
+                -0.059,
+                4.7148
+              ]
+            },
+            "tokens": {
+              "mean": -58.0,
+              "ci95": [
+                -3559.0,
+                3443.0
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 4,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 100.0,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 100.0,
+              "ci95": [
+                100.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 19.1422,
+              "ci95": [
+                16.4195,
+                22.3758
+              ]
+            },
+            "tokens": {
+              "mean": -8369.75,
+              "ci95": [
+                -10022.75,
+                -7034.0
+              ]
+            },
+            "attempts": {
+              "mean": -1.0,
+              "ci95": [
+                -1.0,
+                -1.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -0.135,
+              "ci95": [
+                -6.5455,
+                8.1303
+              ]
+            },
+            "tokens": {
+              "mean": -2376.75,
+              "ci95": [
+                -4704.5,
+                86.25
+              ]
+            },
+            "attempts": {
+              "mean": -0.25,
+              "ci95": [
+                -0.75,
+                0.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 4,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 100.0,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 100.0,
+              "ci95": [
+                100.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 16.7937,
+              "ci95": [
+                12.423,
+                20.834
+              ]
+            },
+            "tokens": {
+              "mean": -10688.5,
+              "ci95": [
+                -14937.5,
+                -6439.5
+              ]
+            },
+            "attempts": {
+              "mean": -1.25,
+              "ci95": [
+                -2.0,
+                -0.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 3,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -2.3485,
+              "ci95": [
+                -7.953,
+                3.256
+              ]
+            },
+            "tokens": {
+              "mean": -2318.75,
+              "ci95": [
+                -6287.0,
+                1180.75
+              ]
+            },
+            "attempts": {
+              "mean": -0.25,
+              "ci95": [
+                -1.0,
+                0.5
+              ]
+            }
+          }
+        }
+      }
+    },
+    "P12": {
+      "retrieval": {
+        "available": 0,
+        "retrieved": 0,
+        "deferred": 0,
+        "transfers": 0,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P12"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 77.6755,
+          "within_variance": 4.3812,
+          "tokens": 31906,
+          "attempts": 4,
+          "seconds": 21.23,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 4,
+          "passed": 0,
+          "pass_pct": 0.0,
+          "errors": 0,
+          "mean_score": 60.9155,
+          "within_variance": 3.4735,
+          "tokens": 79740,
+          "attempts": 12,
+          "seconds": 45.43,
+          "history_used": 4
+        },
+        "agent_screened": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 79.1287,
+          "within_variance": 0.2233,
+          "tokens": 32164,
+          "attempts": 4,
+          "seconds": 22.18,
+          "history_used": 0
+        },
+        "agent_adaptive": {
+          "n": 4,
+          "passed": 3,
+          "pass_pct": 75.0,
+          "errors": 0,
+          "mean_score": 74.348,
+          "within_variance": 78.5183,
+          "tokens": 33410,
+          "attempts": 6,
+          "seconds": 22.69,
+          "history_used": 0
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 4,
+          "loss_pct": 100.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 100.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 4,
+          "delta": {
+            "pass_pp": {
+              "mean": -100.0,
+              "ci95": [
+                -100.0,
+                -100.0
+              ]
+            },
+            "score": {
+              "mean": -16.76,
+              "ci95": [
+                -18.3655,
+                -15.479
+              ]
+            },
+            "tokens": {
+              "mean": 11958.5,
+              "ci95": [
+                10652.5,
+                14418.25
+              ]
+            },
+            "attempts": {
+              "mean": 2.0,
+              "ci95": [
+                2.0,
+                2.0
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": 1.4532,
+              "ci95": [
+                0.0,
+                2.9065
+              ]
+            },
+            "tokens": {
+              "mean": 64.5,
+              "ci95": [
+                -84.25,
+                210.5
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 0,
+          "gains": 4,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 100.0,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 100.0,
+              "ci95": [
+                100.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 18.2132,
+              "ci95": [
+                16.5645,
+                19.266
+              ]
+            },
+            "tokens": {
+              "mean": -11894.0,
+              "ci95": [
+                -14238.5,
+                -10677.0
+              ]
+            },
+            "attempts": {
+              "mean": -2.0,
+              "ci95": [
+                -2.0,
+                -2.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 4,
+          "both_pass": 3,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 1,
+          "loss_pct": 25.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 25.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 2,
+          "delta": {
+            "pass_pp": {
+              "mean": -25.0,
+              "ci95": [
+                -75.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -3.3275,
+              "ci95": [
+                -10.4535,
+                1.382
+              ]
+            },
+            "tokens": {
+              "mean": 376.0,
+              "ci95": [
+                -1892.0,
+                4494.25
+              ]
+            },
+            "attempts": {
+              "mean": 0.5,
+              "ci95": [
+                0.0,
+                1.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 4,
+          "both_pass": 0,
+          "both_fail": 1,
+          "gains": 3,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 75.0,
+          "loss_given_pass_pct": null,
+          "gain_given_fail_pct": 75.0,
+          "score_drops": 0,
+          "delta": {
+            "pass_pp": {
+              "mean": 75.0,
+              "ci95": [
+                25.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 13.4325,
+              "ci95": [
+                5.8335,
+                19.266
+              ]
+            },
+            "tokens": {
+              "mean": -11582.5,
+              "ci95": [
+                -16117.5,
+                -6231.0
+              ]
+            },
+            "attempts": {
+              "mean": -1.5,
+              "ci95": [
+                -2.0,
+                -0.5
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 4,
+          "both_pass": 3,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 1,
+          "loss_pct": 25.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 25.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 2,
+          "delta": {
+            "pass_pp": {
+              "mean": -25.0,
+              "ci95": [
+                -75.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -4.7807,
+              "ci95": [
+                -12.9758,
+                0.0
+              ]
+            },
+            "tokens": {
+              "mean": 311.5,
+              "ci95": [
+                -1927.0,
+                4470.5
+              ]
+            },
+            "attempts": {
+              "mean": 0.5,
+              "ci95": [
+                0.0,
+                1.5
+              ]
+            }
+          }
+        }
+      }
+    },
+    "P13": {
+      "retrieval": {
+        "available": 4,
+        "retrieved": 4,
+        "deferred": 0,
+        "transfers": 4,
+        "misses": 0,
+        "restarts": 0,
+        "passed_after_restart": 0
+      },
+      "tasks": [
+        "P13"
+      ],
+      "modes": {
+        "agent_cold": {
+          "n": 4,
+          "passed": 1,
+          "pass_pct": 25.0,
+          "errors": 1,
+          "mean_score": 58.1885,
+          "within_variance": 1547.9864,
+          "tokens": 68386,
+          "attempts": 11,
+          "seconds": 38.29,
+          "history_used": 0
+        },
+        "agent_memory": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 78.4035,
+          "within_variance": 2.0291,
+          "tokens": 37092,
+          "attempts": 4,
+          "seconds": 19.17,
+          "history_used": 4
+        },
+        "agent_screened": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 77.8708,
+          "within_variance": 1.9642,
+          "tokens": 31924,
+          "attempts": 4,
+          "seconds": 18.71,
+          "history_used": 4
+        },
+        "agent_adaptive": {
+          "n": 4,
+          "passed": 4,
+          "pass_pct": 100.0,
+          "errors": 0,
+          "mean_score": 77.17,
+          "within_variance": 0.0,
+          "tokens": 39573,
+          "attempts": 4,
+          "seconds": 18.97,
+          "history_used": 4
+        }
+      },
+      "pairs": {
+        "full_vs_empty": {
+          "n": 4,
+          "both_pass": 1,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 75.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 75.0,
+              "ci95": [
+                25.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 20.215,
+              "ci95": [
+                -3.1345,
+                58.4325
+              ]
+            },
+            "tokens": {
+              "mean": -7823.5,
+              "ci95": [
+                -9924.5,
+                -4143.5
+              ]
+            },
+            "attempts": {
+              "mean": -1.75,
+              "ci95": [
+                -2.0,
+                -1.25
+              ]
+            }
+          }
+        },
+        "screened_vs_empty": {
+          "n": 4,
+          "both_pass": 1,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 75.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 75.0,
+              "ci95": [
+                25.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 19.6822,
+              "ci95": [
+                -4.8882,
+                58.4325
+              ]
+            },
+            "tokens": {
+              "mean": -9115.5,
+              "ci95": [
+                -11180.0,
+                -5540.5
+              ]
+            },
+            "attempts": {
+              "mean": -1.75,
+              "ci95": [
+                -2.0,
+                -1.25
+              ]
+            }
+          }
+        },
+        "screened_vs_full": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -0.5328,
+              "ci95": [
+                -1.8315,
+                0.2332
+              ]
+            },
+            "tokens": {
+              "mean": -1292.0,
+              "ci95": [
+                -1391.75,
+                -1171.25
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_empty": {
+          "n": 4,
+          "both_pass": 1,
+          "both_fail": 0,
+          "gains": 3,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 75.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": 100.0,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 75.0,
+              "ci95": [
+                25.0,
+                100.0
+              ]
+            },
+            "score": {
+              "mean": 18.9815,
+              "ci95": [
+                -5.589,
+                58.4325
+              ]
+            },
+            "tokens": {
+              "mean": -7203.25,
+              "ci95": [
+                -9922.0,
+                -4484.5
+              ]
+            },
+            "attempts": {
+              "mean": -1.75,
+              "ci95": [
+                -2.0,
+                -1.25
+              ]
+            }
+          }
+        },
+        "adaptive_vs_full": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 2,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -1.2335,
+              "ci95": [
+                -2.467,
+                0.0
+              ]
+            },
+            "tokens": {
+              "mean": 620.25,
+              "ci95": [
+                -371.0,
+                2373.75
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "adaptive_vs_screened": {
+          "n": 4,
+          "both_pass": 4,
+          "both_fail": 0,
+          "gains": 0,
+          "losses": 0,
+          "loss_pct": 0.0,
+          "gain_pct": 0.0,
+          "loss_given_pass_pct": 0.0,
+          "gain_given_fail_pct": null,
+          "score_drops": 1,
+          "delta": {
+            "pass_pp": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "score": {
+              "mean": -0.7007,
+              "ci95": [
+                -2.1022,
+                0.0
+              ]
+            },
+            "tokens": {
+              "mean": 1912.25,
+              "ci95": [
+                1004.5,
+                3545.0
+              ]
+            },
+            "attempts": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

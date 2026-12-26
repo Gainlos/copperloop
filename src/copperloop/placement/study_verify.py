@@ -2,9 +2,10 @@
 
 from math import isfinite
 
+from .adaptive import AdaptivePool, maybe_retrieve, pool_for
 from .dataset import LIMIT, TRADE, Plan
-from .memory import LIVE, PAIRS, Decision, Portfolio, identity, validate_seeds
-from .study import REPEATS, protocol, schedule
+from .memory import PAIRS, Decision, Portfolio, identity, validate_seeds
+from .study import ADAPTIVE, ADAPTIVE_REPEATS, REPEATS, protocol, schedule
 from .trade import SCALES, TARGET, evaluate
 from .transfer import ALLOWED
 
@@ -64,10 +65,16 @@ def check_row(row, task, audit):
     attempts = row["attempts"]
     if not isinstance(attempts, list) or len(attempts) > LIMIT or (not error and not attempts):
         raise ValueError("Invalid trial size")
-    pool = Portfolio.for_policy(task, audit, row["mode"])
+    pool = pool_for(task, audit, row["mode"])
+    adaptive = isinstance(pool, AdaptivePool)
+    if not adaptive and "memory" in row:
+        raise ValueError("Unexpected retrieval events")
     grades = []
     for n, a in enumerate(attempts, 1):
+        maybe_retrieve(pool, row, n - 1)
         choice = Decision.model_validate(a["decision"])
+        if adaptive:
+            pool.check(choice)
         if choice.goal:
             choice.goal.check(task.refs)
         if choice.candidate_id and choice.candidate_id not in pool.plans:
@@ -92,6 +99,12 @@ def check_row(row, task, audit):
             cid = pool.record(plan, a["raw"], n)
         if a["candidate_id"] != cid:
             raise ValueError("Unexpected candidate ID")
+        if adaptive:
+            pool.observe(choice, score, cid)
+    if adaptive:
+        maybe_retrieve(pool, row, len(attempts))
+        if row["memory"] != pool.evidence():
+            raise ValueError("Inconsistent retrieval or recovery")
     winner = max(range(len(grades)), key=grades.__getitem__) if grades else None
     score = 0 if error else grades[winner][1]
     if (
@@ -106,6 +119,7 @@ def check_row(row, task, audit):
 def validate(data):
     try:
         plan = data["protocol"]
+        adaptive = plan["dataset"] == ADAPTIVE
         keys, repeats = plan["tasks"], plan["repeats"]
         version = plan["history_dataset"]
         if (
@@ -117,13 +131,13 @@ def validate(data):
             or not isinstance(plan["model"], str)
             or not plan["model"]
             or version not in ALLOWED
-            or repeats not in REPEATS
+            or repeats not in (ADAPTIVE_REPEATS if adaptive else REPEATS)
             or type(repeats) is not int
-            or plan != protocol(keys, repeats, version, plan["model"])
+            or plan != protocol(keys, repeats, version, plan["model"], adaptive)
         ):
             raise ValueError("Invalid study protocol")
         rows = data["trials"]
-        if not isinstance(rows, list) or len(rows) != len(keys) * len(LIVE) * repeats:
+        if not isinstance(rows, list) or len(rows) != len(keys) * len(plan["modes"]) * repeats:
             raise ValueError("Incomplete study")
         seeds, prior = {}, {}
         cursor = iter(rows)
@@ -132,7 +146,7 @@ def validate(data):
             audit = h["audit"]
             seeds[k] = check_history(TRADE[k], h, version)
             prior[k] = []
-            for repeat, pos, mode in schedule(k, repeats):
+            for repeat, pos, mode in schedule(k, repeats, adaptive):
                 row = next(cursor)
                 if (
                     type(row["repeat"]) is not int

@@ -1,0 +1,962 @@
+[
+  {
+    "memory": {
+      "initial": {
+        "status": "near",
+        "score": 71.163,
+        "gap": 3.837,
+        "drop": 8.683,
+        "risk": 5.5736,
+        "allowance": 6
+      },
+      "retrieved": {
+        "after": 0,
+        "id": "H05",
+        "offer": {
+          "status": "near",
+          "score": 71.163,
+          "gap": 3.837,
+          "drop": 8.683,
+          "risk": 5.5736,
+          "allowance": 6
+        }
+      },
+      "events": [
+        {
+          "restarted": false,
+          "transfer": true,
+          "miss": true,
+          "next": {
+            "status": "restart"
+          }
+        },
+        {
+          "restarted": true,
+          "transfer": false,
+          "miss": false,
+          "next": {
+            "status": "finished"
+          }
+        }
+      ],
+      "blocked": [
+        "H05",
+        "T01"
+      ]
+    },
+    "case": "P10",
+    "repeat": 1,
+    "position": 1,
+    "mode": "agent_adaptive",
+    "attempts": [
+      {
+        "decision": {
+          "method": "refine",
+          "candidate_id": "H05",
+          "goal": {
+            "objective": "shortest",
+            "scope": "refine",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 3.0,
+            "separate": 2.0,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T01",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.95,
+              "y": 72.1,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 66.7,
+              "y": 67.1,
+              "angle": 90
+            },
+            {
+              "ref": "D2",
+              "x": 66.0,
+              "y": 72.7,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 73.05,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 75.275,
+              "y": 71.525,
+              "angle": 0
+            },
+            {
+              "ref": "R3",
+              "x": 74.25,
+              "y": 73.6,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.175,
+              "y": 75.075,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 77.15,
+              "y": 75.075,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 176.6949,
+          "gap": 4.08723,
+          "wire": 24.581244,
+          "crowded": 0.669363
+        },
+        "score": 73.816
+      },
+      {
+        "decision": {
+          "method": "global",
+          "candidate_id": null,
+          "goal": {
+            "objective": "shortest",
+            "scope": "global",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 4.0,
+            "separate": 1.0,
+            "spread": 0.5
+          }
+        },
+        "candidate_id": "T02",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.75,
+              "y": 72.0,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 63.75,
+              "y": 70.75,
+              "angle": 180
+            },
+            {
+              "ref": "D2",
+              "x": 68.25,
+              "y": 68.0,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 73.25,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 74.75,
+              "y": 70.75,
+              "angle": 90
+            },
+            {
+              "ref": "R3",
+              "x": 74.0,
+              "y": 73.0,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.0,
+              "y": 74.5,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 76.25,
+              "y": 73.75,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 157.8784,
+          "gap": 3.663441,
+          "wire": 26.509924,
+          "crowded": 3.769363
+        },
+        "score": 79.084
+      }
+    ],
+    "selected": 2,
+    "error": null,
+    "score": 79.084,
+    "passed": true,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 5730,
+      "output_tokens": 340,
+      "elapsed_seconds": 5.83
+    },
+    "candidates": [
+      "T02",
+      "T01",
+      "H05"
+    ]
+  },
+  {
+    "memory": {
+      "initial": {
+        "status": "near",
+        "score": 71.163,
+        "gap": 3.837,
+        "drop": 8.683,
+        "risk": 5.5736,
+        "allowance": 6
+      },
+      "retrieved": {
+        "after": 0,
+        "id": "H05",
+        "offer": {
+          "status": "near",
+          "score": 71.163,
+          "gap": 3.837,
+          "drop": 8.683,
+          "risk": 5.5736,
+          "allowance": 6
+        }
+      },
+      "events": [
+        {
+          "restarted": false,
+          "transfer": true,
+          "miss": true,
+          "next": {
+            "status": "restart"
+          }
+        },
+        {
+          "restarted": true,
+          "transfer": false,
+          "miss": false,
+          "next": {
+            "status": "finished"
+          }
+        }
+      ],
+      "blocked": [
+        "H05",
+        "T01"
+      ]
+    },
+    "case": "P10",
+    "repeat": 2,
+    "position": 1,
+    "mode": "agent_adaptive",
+    "attempts": [
+      {
+        "decision": {
+          "method": "refine",
+          "candidate_id": "H05",
+          "goal": {
+            "objective": "shortest",
+            "scope": "refine",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 3.0,
+            "separate": 2.0,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T01",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.95,
+              "y": 72.1,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 66.7,
+              "y": 67.1,
+              "angle": 90
+            },
+            {
+              "ref": "D2",
+              "x": 66.0,
+              "y": 72.7,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 73.05,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 75.275,
+              "y": 71.525,
+              "angle": 0
+            },
+            {
+              "ref": "R3",
+              "x": 74.25,
+              "y": 73.6,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.175,
+              "y": 75.075,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 77.15,
+              "y": 75.075,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 176.6949,
+          "gap": 4.08723,
+          "wire": 24.581244,
+          "crowded": 0.669363
+        },
+        "score": 73.816
+      },
+      {
+        "decision": {
+          "method": "global",
+          "candidate_id": null,
+          "goal": {
+            "objective": "shortest",
+            "scope": "global",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 2.0,
+            "separate": 2.5,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T02",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.75,
+              "y": 72.0,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 63.75,
+              "y": 70.5,
+              "angle": 180
+            },
+            {
+              "ref": "D2",
+              "x": 68.25,
+              "y": 68.0,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 73.25,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 74.75,
+              "y": 70.75,
+              "angle": 90
+            },
+            {
+              "ref": "R3",
+              "x": 74.0,
+              "y": 73.0,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.0,
+              "y": 74.5,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 76.25,
+              "y": 73.75,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 157.8784,
+          "gap": 3.663441,
+          "wire": 26.512006,
+          "crowded": 3.719363
+        },
+        "score": 79.164
+      }
+    ],
+    "selected": 2,
+    "error": null,
+    "score": 79.164,
+    "passed": true,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 5734,
+      "output_tokens": 435,
+      "elapsed_seconds": 5.27
+    },
+    "candidates": [
+      "T02",
+      "T01",
+      "H05"
+    ]
+  },
+  {
+    "memory": {
+      "initial": {
+        "status": "near",
+        "score": 71.163,
+        "gap": 3.837,
+        "drop": 8.683,
+        "risk": 5.5736,
+        "allowance": 6
+      },
+      "retrieved": {
+        "after": 0,
+        "id": "H05",
+        "offer": {
+          "status": "near",
+          "score": 71.163,
+          "gap": 3.837,
+          "drop": 8.683,
+          "risk": 5.5736,
+          "allowance": 6
+        }
+      },
+      "events": [
+        {
+          "restarted": false,
+          "transfer": true,
+          "miss": true,
+          "next": {
+            "status": "restart"
+          }
+        },
+        {
+          "restarted": true,
+          "transfer": false,
+          "miss": false,
+          "next": {
+            "status": "finished"
+          }
+        }
+      ],
+      "blocked": [
+        "H05",
+        "T01"
+      ]
+    },
+    "case": "P10",
+    "repeat": 3,
+    "position": 1,
+    "mode": "agent_adaptive",
+    "attempts": [
+      {
+        "decision": {
+          "method": "refine",
+          "candidate_id": "H05",
+          "goal": {
+            "objective": "shortest",
+            "scope": "refine",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 3.0,
+            "separate": 2.0,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T01",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.95,
+              "y": 72.1,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 66.7,
+              "y": 67.1,
+              "angle": 90
+            },
+            {
+              "ref": "D2",
+              "x": 66.0,
+              "y": 72.7,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 73.05,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 75.275,
+              "y": 71.525,
+              "angle": 0
+            },
+            {
+              "ref": "R3",
+              "x": 74.25,
+              "y": 73.6,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.175,
+              "y": 75.075,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 77.15,
+              "y": 75.075,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 176.6949,
+          "gap": 4.08723,
+          "wire": 24.581244,
+          "crowded": 0.669363
+        },
+        "score": 73.816
+      },
+      {
+        "decision": {
+          "method": "global",
+          "candidate_id": null,
+          "goal": {
+            "objective": "shortest",
+            "scope": "global",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 3.0,
+            "separate": 2.0,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T02",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.75,
+              "y": 72.0,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 63.75,
+              "y": 70.5,
+              "angle": 180
+            },
+            {
+              "ref": "D2",
+              "x": 68.25,
+              "y": 68.0,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 73.25,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 74.75,
+              "y": 70.75,
+              "angle": 90
+            },
+            {
+              "ref": "R3",
+              "x": 74.0,
+              "y": 73.0,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.0,
+              "y": 74.5,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 76.25,
+              "y": 73.75,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 157.8784,
+          "gap": 3.663441,
+          "wire": 26.512006,
+          "crowded": 3.719363
+        },
+        "score": 79.164
+      }
+    ],
+    "selected": 2,
+    "error": null,
+    "score": 79.164,
+    "passed": true,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 5718,
+      "output_tokens": 442,
+      "elapsed_seconds": 5.58
+    },
+    "candidates": [
+      "T02",
+      "T01",
+      "H05"
+    ]
+  },
+  {
+    "memory": {
+      "initial": {
+        "status": "near",
+        "score": 71.163,
+        "gap": 3.837,
+        "drop": 8.683,
+        "risk": 5.5736,
+        "allowance": 6
+      },
+      "retrieved": {
+        "after": 0,
+        "id": "H05",
+        "offer": {
+          "status": "near",
+          "score": 71.163,
+          "gap": 3.837,
+          "drop": 8.683,
+          "risk": 5.5736,
+          "allowance": 6
+        }
+      },
+      "events": [
+        {
+          "restarted": false,
+          "transfer": true,
+          "miss": true,
+          "next": {
+            "status": "restart"
+          }
+        },
+        {
+          "restarted": true,
+          "transfer": false,
+          "miss": false,
+          "next": {
+            "status": "finished"
+          }
+        }
+      ],
+      "blocked": [
+        "H05",
+        "T01"
+      ]
+    },
+    "case": "P10",
+    "repeat": 4,
+    "position": 1,
+    "mode": "agent_adaptive",
+    "attempts": [
+      {
+        "decision": {
+          "method": "refine",
+          "candidate_id": "H05",
+          "goal": {
+            "objective": "shortest",
+            "scope": "refine",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 3.0,
+            "separate": 2.0,
+            "spread": 1.0
+          }
+        },
+        "candidate_id": "T01",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.95,
+              "y": 72.1,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 66.7,
+              "y": 67.1,
+              "angle": 90
+            },
+            {
+              "ref": "D2",
+              "x": 66.0,
+              "y": 72.7,
+              "angle": 270
+            },
+            {
+              "ref": "R1",
+              "x": 73.05,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 75.275,
+              "y": 71.525,
+              "angle": 0
+            },
+            {
+              "ref": "R3",
+              "x": 74.25,
+              "y": 73.6,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.175,
+              "y": 75.075,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 77.15,
+              "y": 75.075,
+              "angle": 0
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 176.6949,
+          "gap": 4.08723,
+          "wire": 24.581244,
+          "crowded": 0.669363
+        },
+        "score": 73.816
+      },
+      {
+        "decision": {
+          "method": "global",
+          "candidate_id": null,
+          "goal": {
+            "objective": "shortest",
+            "scope": "global",
+            "span_cap_mm": null,
+            "balance_mm": null,
+            "first": [],
+            "compact": 4.0,
+            "separate": 2.0,
+            "spread": 1.5
+          }
+        },
+        "candidate_id": "T02",
+        "plan": {
+          "placements": [
+            {
+              "ref": "C4",
+              "x": 67.75,
+              "y": 72.0,
+              "angle": 270
+            },
+            {
+              "ref": "L1",
+              "x": 63.75,
+              "y": 70.75,
+              "angle": 180
+            },
+            {
+              "ref": "D2",
+              "x": 68.25,
+              "y": 68.0,
+              "angle": 90
+            },
+            {
+              "ref": "R1",
+              "x": 73.25,
+              "y": 70.75,
+              "angle": 270
+            },
+            {
+              "ref": "R2",
+              "x": 74.75,
+              "y": 70.75,
+              "angle": 90
+            },
+            {
+              "ref": "R3",
+              "x": 74.0,
+              "y": 73.0,
+              "angle": 180
+            },
+            {
+              "ref": "R4",
+              "x": 74.0,
+              "y": 74.5,
+              "angle": 0
+            },
+            {
+              "ref": "R5",
+              "x": 76.25,
+              "y": 73.75,
+              "angle": 90
+            }
+          ]
+        },
+        "checks": {
+          "preserved": true,
+          "window": true,
+          "board_edge": true,
+          "courtyards": true,
+          "design_rules": true,
+          "proximity": true,
+          "routable": true,
+          "route_budget": true
+        },
+        "raw": {
+          "area": 157.8784,
+          "gap": 3.663441,
+          "wire": 26.509924,
+          "crowded": 3.769363
+        },
+        "score": 79.084
+      }
+    ],
+    "selected": 2,
+    "error": null,
+    "score": 79.084,
+    "passed": true,
+    "usage": {
+      "requests": 5,
+      "tool_calls": 4,
+      "input_tokens": 5734,
+      "output_tokens": 602,
+      "elapsed_seconds": 6.34
+    },
+    "candidates": [
+      "T02",
+      "T01",
+      "H05"
+    ]
+  }
+]

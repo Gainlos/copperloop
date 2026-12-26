@@ -46,6 +46,17 @@ def build(path):
         return {}
 
     @server.tool()
+    def retrieve_candidate() -> dict:
+        """Request the top prior, once, if the current memory status is ready or near."""
+        return {}
+
+    @server.tool()
+    def restart_search(goal: TradeGoal) -> dict:
+        """After a failed transfer, set scope global for a fresh search with no anchor."""
+        goal.check(json.loads(path.read_bytes())["moving"])
+        return Decision(method="global", goal=goal).model_dump(mode="json")
+
+    @server.tool()
     def choose_placement(decision: Decision) -> dict:
         """Reuse by ID, refine by ID and goal, or run a fresh global search with a goal."""
         if decision.goal:

@@ -12,6 +12,7 @@ from ..benchmark.runner import workspace
 from ..models import DEFAULT_MODEL, live_model
 from ..real.sources import DEFAULT_CACHE
 from ..trial import kicad_version
+from .adaptive import DROP_PENALTY, MODES, RECOVERY_POINTS, AdaptivePool, pool_for
 from .board import prepare_board
 from .dataset import LIMIT, TRADE
 from .memory import LIVE, MIN_SEED_SCORE, PAIRS, Portfolio, build_memory
@@ -21,32 +22,39 @@ from .transfer import PIN, import_plans, replay_policy
 from .transfer_agent import execute
 
 DATASET = "placement-study-0.5.8"
+ADAPTIVE = "placement-adaptive-0.5.9"
+ADAPTIVE_REPEATS = (4, 8, 12, 16, 20, 24, 28)
 ORDERS = tuple(permutations(LIVE))
+# Each policy occupies each position once and follows every other policy once.
+BALANCED = tuple(tuple(MODES[(j + offset) % 4] for j in (0, 1, 3, 2)) for offset in range(4))
 REPEATS = (6, 12, 18, 24, 30)
 
 
-def schedule(key, repeats):
+def schedule(key, repeats, adaptive=False):
     """Rotate through every order, offsetting the starting order by task."""
     offset = list(TRADE).index(key)
+    orders = BALANCED if adaptive else ORDERS
     for i in range(repeats):
-        order = ORDERS[(i + offset) % len(ORDERS)]
+        order = orders[(i + offset) % len(orders)]
         for position, mode in enumerate(order, 1):
             yield i + 1, position, mode
 
 
-def protocol(keys, repeats, version, model):
+def protocol(keys, repeats, version, model, adaptive=False):
+    extra = dict(recovery_points=RECOVERY_POINTS, drop_penalty=DROP_PENALTY) if adaptive else {}
     return dict(
-        dataset=DATASET,
+        **extra,
+        dataset=ADAPTIVE if adaptive else DATASET,
         source=PIN,
         history_dataset=version,
         model=model,
         tasks=list(keys),
         repeats=repeats,
-        modes=list(LIVE),
+        modes=list(MODES if adaptive else LIVE),
         minimum=MIN_SEED_SCORE,
         target=TARGET,
         limit=LIMIT,
-        order={k: [list(s) for s in schedule(k, repeats)] for k in keys},
+        order={k: [list(s) for s in schedule(k, repeats, adaptive)] for k in keys},
     )
 
 
@@ -70,6 +78,7 @@ def compact(row, repeat, position, pool):
             )
         )
     return dict(
+        **(dict(memory=pool.evidence()) if isinstance(pool, AdaptivePool) else {}),
         case=row["case"],
         repeat=repeat,
         position=position,
@@ -101,10 +110,10 @@ async def run_case(folder, cache, key, seeds, plan, dsh, original):
     seconds = round(monotonic() - start, 2)
     save(folder / "input.json", inputs)
     rows = []
-    for index, (repeat, position, mode) in enumerate(schedule(key, plan["repeats"])):
+    for index, (repeat, position, mode) in enumerate(plan["order"][key]):
         trial = folder / f"R{repeat:02}" / mode
         trial.mkdir(parents=True)
-        pool = Portfolio.for_policy(problem.task, audit, mode)
+        pool = pool_for(problem.task, audit, mode)
         if original is None:
             outcome = await execute(trial, problem, pool, model)
         else:
@@ -153,7 +162,16 @@ def arguments(actions):
     cmd = actions.add_parser("study", help="Preview or run a balanced placement memory study")
     cmd.add_argument("--history", type=Path, required=True)
     cmd.add_argument("--case", choices=TRADE, action="append", default=[])
-    cmd.add_argument("--repeats", type=int, choices=REPEATS, default=6)
+    cmd.add_argument(
+        "--adaptive",
+        action="store_true",
+        help="Add on-demand retrieval to a balanced four-policy design",
+    )
+    cmd.add_argument(
+        "--repeats",
+        type=int,
+        help="Blocks per task, multiples of 4 with --adaptive or 6 otherwise (up to 30)",
+    )
     cmd.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     cmd.add_argument("--out", type=Path, default=Path("runs"))
     cmd.add_argument(
@@ -173,8 +191,12 @@ def arguments(actions):
 def run(args):
     keys = list(dict.fromkeys(args.case)) or list(TRADE)
     version, seeds = import_plans(args.history, keys)
-    plan = protocol(keys, args.repeats, version, args.model or DEFAULT_MODEL)
-    count = len(keys) * args.repeats * len(LIVE)
+    allowed = ADAPTIVE_REPEATS if args.adaptive else REPEATS
+    repeats = allowed[0] if args.repeats is None else args.repeats
+    if repeats not in allowed:
+        raise ValueError(f"Choose one of {allowed} blocks per task")
+    plan = protocol(keys, repeats, version, args.model or DEFAULT_MODEL, args.adaptive)
+    count = len(keys) * repeats * len(plan["modes"])
     print(f"{count} model trials, up to {LIMIT * count} placements", flush=True)
     if not args.live:
         if args.dsh or args.model:

@@ -9,6 +9,7 @@ from ..models import DEFAULT_MODEL
 from ..policies import checkpoint, select_policies
 from ..real.sources import DEFAULT_CACHE, SOURCES
 from ..trial import kicad_version
+from .adaptive import maybe_retrieve
 from .board import prepare_board
 from .controller import MODES
 from .dataset import LIMIT, TRADE
@@ -130,8 +131,10 @@ def validate_archive(data):
 def replay_policy(problem, folder, pool, prior):
     records = []
     for i, a in enumerate(prior["attempts"], 1):
+        maybe_retrieve(pool, prior, i - 1)
         choice = Decision.model_validate(a["decision"])
         records.append(pool.submit(problem, folder / f"{i:02}", choice, records))
+    maybe_retrieve(pool, prior, len(records))
     return records, None, None
 
 
