@@ -8,6 +8,7 @@ from shapely import box
 from ..board import children, read_board
 from ..planning.geometry import pads
 from .board import courtyard, pins, ref
+from .trade import comparisons
 
 
 def outline(shape):
@@ -55,8 +56,14 @@ def render(root, data):
             terminals={name: signals[name] for name in obs["fixed_pins"]},
             poses=poses,
         )
+    paired = comparisons(data["cases"])
+    if paired:
+        (root / "tradeoffs.json").write_text(json.dumps(paired, indent=2) + "\n", encoding="utf-8")
     payload = json.dumps(dict(**data, scenes=scenes), ensure_ascii=False, separators=(",", ":"))
     template = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
     (root / "index.html").write_text(
-        template.replace("__PLACEMENT_DATA__", payload.replace("<", "\\u003c")), encoding="utf-8"
+        template.replace("__TRADEOFFS__", json.dumps(paired)).replace(
+            "__PLACEMENT_DATA__", payload.replace("<", "\\u003c")
+        ),
+        encoding="utf-8",
     )

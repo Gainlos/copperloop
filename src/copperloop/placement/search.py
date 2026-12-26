@@ -9,6 +9,7 @@ from shapely import Polygon, box, prepare, union_all
 from ..board import child, children
 from .board import courtyard, footprint, parts, pins
 from .dataset import LIMIT, Goal, Plan, Pose
+from .trade import brief
 
 GRID = 0.25
 BEAM = 48
@@ -48,6 +49,7 @@ def observation(root, task):
         links=[{**asdict(link), "net": points[link.pin][1]} for link in task.links],
         max_span_delta=task.balance,
         max_route_delta=task.routed_balance,
+        **({"trade": brief(task)} if task.profile else {}),
     )
 
 

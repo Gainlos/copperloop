@@ -50,6 +50,7 @@ class Task:
     links: tuple[Link, ...]
     balance: float | None = None
     routed_balance: float | None = None
+    profile: str | None = None
 
     @property
     def refs(self):
@@ -173,6 +174,33 @@ JOINT = {
 }
 TASKS.update(JOINT)
 
+# Matched pairs share geometry, starting poses, probe order and acceptance limits.
+TRADE = {}
+for base, number in (("P8", 10), ("P9", 12)):
+    task = JOINT[base]
+    # Start with the input filter on the larger work order, even for fixed search.
+    start = task.start if base == "P8" else task.start[-2:] + task.start[:-2]
+    for offset, (profile, title, brief) in enumerate(
+        (
+            ("compact", "紧凑", "优先压缩元件包围盒面积并缩短走线，同时兼顾分区和走线拥挤程度。"),
+            (
+                "separate",
+                "分区",
+                "优先拉开开关组与反馈组的间距并减少走线拥挤，同时兼顾面积和线长。",
+            ),
+        )
+    ):
+        key = f"P{number + offset}"
+        TRADE[key] = replace(
+            task,
+            id=key,
+            title=f"{len(start)} 元件 · {title}",
+            prompt=brief,
+            profile=profile,
+            start=start,
+        )
+TASKS.update(TRADE)
+
 
 class Goal(BaseModel):
     """Search preferences on top of immutable task limits, never editable acceptance criteria."""
@@ -192,3 +220,17 @@ class JointGoal(Goal):
     def check(self, movable):
         if len(set(self.first)) != len(self.first) or not set(self.first).issubset(movable):
             raise ValueError("Prioritize distinct movable references only")
+
+
+class TradeGoal(JointGoal):
+    """Search coefficients, independent of the host's scoring weights."""
+
+    compact: float = Field(default=0, ge=0, le=5)
+    separate: float = Field(default=0, ge=0, le=5)
+    spread: float = Field(default=0, ge=0, le=5)
+
+
+def goal_model(key):
+    if key in TRADE:
+        return TradeGoal
+    return JointGoal if key in JOINT else Goal

@@ -116,7 +116,17 @@ async def execute(folder, verifier, mode, model=None):
 
 
 async def run_planner(
-    folder, records, model, scripted, instructions, prompt, worker_args, allowed, process
+    folder,
+    records,
+    model,
+    scripted,
+    instructions,
+    prompt,
+    worker_args,
+    allowed,
+    process,
+    *,
+    token_limit=18000,
 ):
     """Shared bounded MCP transport, accounting and safe trace capture for PCB policies."""
     calls = RunUsage()
@@ -142,7 +152,7 @@ async def run_planner(
                         prompt,
                         usage=calls,
                         usage_limits=UsageLimits(
-                            request_limit=7, tool_calls_limit=6, total_tokens_limit=18000
+                            request_limit=7, tool_calls_limit=6, total_tokens_limit=token_limit
                         ),
                     )
             if not records:

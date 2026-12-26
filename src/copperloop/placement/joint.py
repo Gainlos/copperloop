@@ -5,7 +5,7 @@ from math import ceil, floor
 import numpy as np
 from shapely import Polygon, box, intersects, prepare, union_all
 
-from .dataset import LIMIT, JointGoal, Plan, Pose
+from .dataset import LIMIT, JointGoal, Plan, Pose, TradeGoal
 from .search import BEAM, GRID, rotate_offset
 
 
@@ -105,7 +105,49 @@ def placement_order(view, mode, goal):
     return result
 
 
-def batch_plans(view, mode, goal, previous):
+def trade_cost(view, footprints, points, goal):
+    """Approximate area, minimum group clearance and distinct-net pad crowding."""
+    result = 0
+    if goal.compact:
+        left, top, right, bottom = next(iter(footprints.values()))
+        for x, y, u, v in list(footprints.values())[1:]:
+            left, top = np.minimum(left, x), np.minimum(top, y)
+            right, bottom = np.maximum(right, u), np.maximum(bottom, v)
+        result = goal.compact * (right - left) * (bottom - top) / 10
+    groups = view["trade"]["groups"]
+    if goal.separate:
+        gap = 5.0
+        for a in groups["switch"]:
+            if a not in footprints:
+                continue
+            x, y, u, v = footprints[a]
+            for b in groups["feedback"]:
+                if b not in footprints:
+                    continue
+                lft, t, r, bt = footprints[b]
+                dx = np.maximum(0, np.maximum(x - r, lft - u))
+                dy = np.maximum(0, np.maximum(y - bt, t - v))
+                gap = np.minimum(gap, np.hypot(dx, dy))
+        result = result - goal.separate * gap
+    if goal.spread:
+        signals = {
+            p: link["net"]
+            for link in view["links"]
+            for p in (link["pin"], link["target"])
+            if p in points
+        }
+        seen = []
+        for pin, net in signals.items():
+            x, y = points[pin]
+            for other in seen:
+                if signals[other] != net:
+                    u, v = points[other]
+                    result = result + goal.spread * np.maximum(0, 2 - np.hypot(x - u, y - v))
+            seen.append(pin)
+    return result
+
+
+def batch_plans(view, mode, goal, previous, *, reserve=False):
     if goal and goal.scope == "refine" and not previous:
         raise ValueError("Local refinement needs a measured placement")
     anchors = {p.ref: p for p in previous[-1].placements} if goal and goal.scope == "refine" else {}
@@ -115,12 +157,24 @@ def batch_plans(view, mode, goal, previous):
     prepare(fixed)
     tables = {}
     states = [([], [], view["fixed_pins"])]
+    # In local trade-off searches, keep the previous position available to each
+    # pending part. Otherwise pruning can strand a large part late in the beam.
+    reserved = {}
+    if reserve:
+        for ref, p in anchors.items():
+            w, h = view["moving"][ref]["size"]
+            if p.angle % 180:
+                w, h = h, w
+            reserved[ref] = (p.x - w / 2, p.y - h / 2, p.x + w / 2, p.y + h / 2)
     for name in placement_order(view, mode, goal):
+        reserved.pop(name, None)
         part = view["moving"][name]
         key = (tuple(part["size"]), anchors.get(name))
         if key not in tables:
             tables[key] = lattice(window, key[0], fixed, key[1])
         table = tables[key]
+        if reserved:
+            table = table[:, filter_occupied(table, reserved.values())]
         offsets = {}
         for pin, xy in part["offsets"].items():
             lookup = np.array([rotate_offset(*xy, a) for a in (0, 90, 180, 270)])
@@ -140,6 +194,10 @@ def batch_plans(view, mode, goal, previous):
             else:
                 coords = points | {p: (a[indices], b[indices]) for p, (a, b) in offsets.items()}
                 costs = rank(view, coords, goal)
+                if isinstance(goal, TradeGoal):
+                    footprints = {p.ref: r for p, r in zip(poses, rects, strict=True)}
+                    footprints[name] = table[3:, indices]
+                    costs = costs[0], costs[1] + trade_cost(view, footprints, coords, goal)
             candidates.extend((cost, j, state) for cost, j in top(*costs, indices, width))
         states = []
         for _, i, (poses, rects, points) in sorted(candidates, key=lambda row: row[0])[:width]:
@@ -147,6 +205,8 @@ def batch_plans(view, mode, goal, previous):
             pins = {p: tuple(xy[:, i]) for p, xy in offsets.items()}
             states.append(([*poses, pose], [*rects, table[3:, i]], points | pins))
         if not states:
+            if anchors and isinstance(goal, TradeGoal) and not reserve:
+                return batch_plans(view, mode, goal, previous, reserve=True)
             raise ValueError(f"No free joint placement at {name}")
     index = {name: i for i, name in enumerate(view["moving"])}
     options = [Plan(placements=sorted(poses, key=lambda p: index[p.ref])) for poses, _, _ in states]

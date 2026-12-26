@@ -6,7 +6,7 @@ from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolRetu
 from pydantic_ai.models.function import FunctionModel
 
 from ..competition.controller import run_planner
-from .dataset import LIMIT, Goal, JointGoal, Plan
+from .dataset import LIMIT, Goal, JointGoal, Plan, TradeGoal, goal_model
 from .search import plans, solve_goal
 
 COOPERATIVE = ("adaptive", "hybrid")
@@ -47,6 +47,22 @@ their neighbors. For small errors refine explores within 0.25 mm at fixed rotati
 order never changes. Use one tool at a time, at most three proposals. Stop on pass or no attempts."""
 
 
+TRADE_INSTRUCTIONS = """Call inspect_placement, then solve_tradeoff with a goal.
+Read trade.weights and trade.zero_full [zero credit, full credit] for each metric. Minimize
+the bounding area of all moving courtyards, total routed wire and crowded length (mm of
+centerlines within 1 mm of another net). Maximize minimum switch-to-feedback courtyard gap.
+The host fixes weights. It awards zero if any original span, whole-net route budget,
+geometry or DRC check fails. Reach trade.target points. You control the solver, never poses.
+Use shortest for total pad span, balanced to include span mismatch or minimax for the worst span.
+Tune three independent coefficients 0 to 5 (default zero) added to that span cost:
+compact penalizes area / 10, separate rewards gap up to 5 mm, spread penalizes shortfalls
+below 2 mm between pads on different nets as a proxy for crowding. These are search aids.
+The first array can prioritize moving parts. The existing order places any filter early.
+Start global. React to measured losses and failed links by changing coefficients or order.
+Refine keeps angles within a local 0.25 mm neighborhood. At most three submissions, one at
+a time. The host retains the best feasible result. Stop on pass or no remaining attempts."""
+
+
 def joint_feedback(view, record, remaining):
     """Report failing pairs and whole trees separately, without reference placements."""
     failed = []
@@ -72,6 +88,14 @@ def joint_feedback(view, record, remaining):
         checks=record["checks"],
         failed_pairs=failed,
         failed_nets=blocked,
+        **(
+            {
+                "quality": {k: record["trade"][k] for k in ("raw", "closest", "points", "feasible")}
+                | {"score": record["score"]}
+            }
+            if "trade" in record
+            else {}
+        ),
         remaining=remaining,
     )
 
@@ -91,6 +115,22 @@ def rule_goal(view, prior):
     return JointGoal(objective="shortest", scope="refine" if repeated else "global", first=first)
 
 
+def trade_rule(view, prior):
+    """Follow the highest-weight metric, then strengthen it or repair a failed group."""
+    dominant = max(view["trade"]["weights"], key=view["trade"]["weights"].get)
+    goal = rule_goal(view, prior)
+    attempt = LIMIT - prior["remaining"] if prior else 0
+    repair = bool(prior and not prior["quality"]["feasible"])
+    scope = "refine" if attempt == 2 and not repair else "global"
+    knob = "compact" if dominant == "area" else "separate"
+    return TradeGoal(
+        objective="shortest",
+        scope=scope,
+        first=goal.first,
+        **{knob: 1 if not attempt or repair else 3},
+    )
+
+
 def baseline(mode):
     choices = []
 
@@ -101,6 +141,9 @@ def baseline(mode):
         elif mode == "adaptive":
             if len(replies) > 1 and not replies[-1]["remaining"]:
                 part = TextPart("Finished.")
+            elif "trade" in replies[0]:
+                goal = trade_rule(replies[0], replies[-1] if len(replies) > 1 else None)
+                part = ToolCallPart("solve_tradeoff", {"goal": goal.model_dump(mode="json")})
             elif len(replies[0]["moving"]) > 2:
                 goal = rule_goal(replies[0], replies[-1] if len(replies) > 1 else None)
                 part = ToolCallPart("solve_group", {"goal": goal.model_dump(mode="json")})
@@ -152,8 +195,19 @@ async def execute(folder, problem, mode, model):
     path.write_text(json.dumps(problem.view, indent=2) + "\n", encoding="utf-8")
     cooperative = mode in COOPERATIVE
     group = len(problem.view["moving"]) > 2
-    goal_type = JointGoal if group else Goal
-    tool = ("solve_group" if group else "solve_placement") if cooperative else "place_components"
+    trade = "trade" in problem.view
+    goal_type = goal_model(problem.task.id)
+    tool = "place_components"
+    instructions = INSTRUCTIONS
+    if cooperative:
+        if trade:
+            tool, instructions = "solve_tradeoff", TRADE_INSTRUCTIONS
+        elif group:
+            tool, instructions = "solve_group", JOINT_INSTRUCTIONS
+        else:
+            tool, instructions = "solve_placement", SOLVER_INSTRUCTIONS
+    elif trade:
+        instructions += " Follow trade.weights as well as hard limits. trade.zero_full lists zero and full credit values. Minimize area, trial wire and crowded wire within 1 mm of another net. Maximize switch-to-feedback courtyard gap. Reach trade.target points."
     inspected = False
     records = []
 
@@ -192,9 +246,10 @@ async def execute(folder, problem, mode, model):
         records,
         model,
         baseline(mode),
-        (JOINT_INSTRUCTIONS if group else SOLVER_INSTRUCTIONS) if cooperative else INSTRUCTIONS,
+        instructions,
         problem.task.prompt,
         ["copperloop.placement.server", str(path.resolve())],
         allowed,
         process,
+        token_limit=26000 if trade else 18000,
     )

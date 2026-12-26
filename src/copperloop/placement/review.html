@@ -59,8 +59,19 @@ footer{margin-top:13px}
 #order{font:12px/1.65 ui-monospace,monospace;color:var(--green)}
 #goal p{font-size:13px;margin:3px 0}
 summary{cursor:pointer;color:var(--green)}
+#rubric{padding:13px 16px;border-top:1px solid var(--rule);background:#fafcfb}
+#bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0}
+#bars b{display:block;font-size:17px}
+meter{width:100%;height:12px;display:block;accent-color:var(--green)}
+#blend{flex:1;min-width:65px;max-width:320px;accent-color:var(--green)}
+#mix{margin-top:9px}
+#mix button{font-size:12px}
+#swap{padding:8px 0;border-bottom:1px solid var(--rule);margin-bottom:8px}
+#swap b{color:var(--green)}
+#qualityNote{font-size:12px;color:var(--muted)}
 @media(max-width:960px){.layout{grid-template-columns:1fr}main{padding:14px}#board{height:365px}}
 @media(max-width:735px){
+#bars{grid-template-columns:1fr 1fr;gap:8px}#rubric{padding:11px}
 main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 #modes button{font-size:12px;padding:7px}#modes .between{gap:3px}#modes small{font-size:11px}
 #modes strong{font-size:17px}#modes button:last-child:nth-child(odd){grid-column:1/-1}
@@ -70,7 +81,7 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 }
 </style>
 <main>
-<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.5</small></div><code id="version"></code></header>
+<header><div class="row"><svg class="logo" width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 7h5l6 6v1M16 17h-5l-6-6v-1"/></svg><strong>CopperLoop</strong><small> / &nbsp; PLACEMENT &nbsp; 0.5.6</small></div><code id="version"></code></header>
 <h1>元器件布局评测</h1>
 <small>STM32F4 REV2 &nbsp; · &nbsp; 局部布局与关键网络试布 &nbsp; · &nbsp; 点击策略比较元件位置、方向和实际线长</small>
 <nav id="modes" aria-label="策略"></nav>
@@ -81,10 +92,19 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 <div id="brief"></div>
 <div class="canvas"><svg id="board" role="img" aria-label="布局窗口、焊盘与测量走线"></svg></div>
 <div class="between legend"><small><i style="--swatch:#587880"></i>固定元件　<i style="--swatch:#41bea3"></i>可移动元件　<i style="--swatch:#c7a160"></i>布局窗口</small><nav class="compact" id="layers" aria-label="连线显示"></nav></div>
+<section id="rubric" hidden>
+<div class="between"><b id="target"></b><small id="clearance"></small></div>
+<div id="bars"></div>
+<div id="qualityNote">每项显示实测值和得分。白框标出元件占地，虚线连接两组间最近的元件边界。</div>
+<div id="mix" class="block">
+<div class="between"><b>调整偏好，查看实测方案</b><small id="coverage"></small></div>
+<div class="row"><small>紧凑</small><input aria-label="分区偏好" id="blend" type="range" min="0" max="100" value="50"><small>分区</small></div>
+<div class="between"><span id="suggestion"></span><button id="jump">查看布局</button></div>
+</div></section>
 </article>
 <aside aria-live="polite">
 <div class="between"><div><small id="label"></small><div id="points"></div></div><div><b id="verdict"></b><br><small id="drc"></small></div></div>
-<div id="message"></div><div id="goal" class="block" hidden></div>
+<div id="message"></div><div id="swap" hidden></div><div id="goal" class="block" hidden></div>
 <div class="block">
 <table><thead><tr><th>关键网络</th><th>直距合格</th><th>试布 / 上限</th></tr></thead><tbody id="nets"></tbody></table>
 <div id="extra"></div><small>单位 mm · 每条网络的试布长度含所有分支</small>
@@ -92,18 +112,21 @@ main{padding:11px}h1{font-size:22px}#modes{grid-template-columns:repeat(2,minmax
 <table><tbody id="pairs"></tbody></table></div>
 <details class="block" id="coordinates"><summary>元件坐标与旋转角度</summary><table><thead><tr><th>元器件</th><th>X / mm</th><th>Y / mm</th><th>旋转</th></tr></thead><tbody id="parts"></tbody></table></details>
 <div id="usage" class="block"></div>
-<details class="block"><summary>计分与检查明细</summary><p id="checks"></p><p>任一硬条件失败计零分。通过后得 60 分基础分，焊盘直距总和、试布总长相对原板布局各占 20 分，上限 100 分。</p></details>
+<details class="block"><summary>计分与检查明细</summary><p id="checks"></p><p id="formula">任一硬条件失败计零分。通过后得 60 分基础分，焊盘直距总和、试布总长相对原板布局各占 20 分，上限 100 分。</p></details>
 </aside>
 </div>
 <footer>原板位置和各次提交都从无走线、无铜区的板上重新试布。只检查指定网络，整板仍有未连接项。距离和长度限制是评测设定，不代表电气性能或制造认证。</footer>
 </main>
+<script id="fronts" type="application/json">__TRADEOFFS__</script>
 <script id="data" type="application/json">__PLACEMENT_DATA__</script>
 <script>
 const $=id=>document.getElementById(id), D=JSON.parse($("data").textContent)
+const fronts=JSON.parse($("fronts").textContent)
+const originalFormula=$("formula").textContent
 const names={pack:"中心放置",search:"焊盘距离搜索",agent:"模型直接放置",adaptive:"规则 + 求解器",hybrid:"Agent + 求解器"}
 const labels={preserved:"设计保留",window:"布局窗口",board_edge:"板边距离",courtyards:"元件间距",design_rules:"设计规则",proximity:"焊盘直距",balance:"两侧距离差",routable:"关键网连通",route_budget:"试布长度"}
 const colors=["#78cdff","#ffa8c0","#ffcd66","#a8e36d","#d3abff","#6ce9ea","#ff9562"],fmt=n=>String(+n.toFixed(3))
-let mode=D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],selected=null,key=D.inputs.P9?"P9":D.inputs.P5?"P5":"P3",tab=null,layer="route"
+let mode=D.inputs.P13&&D.metrics.adaptive?"adaptive":D.metrics.hybrid?"hybrid":D.metrics.search?"search":Object.keys(D.metrics)[0],selected=null,key=D.inputs.P13?"P13":D.inputs.P9?"P9":D.inputs.P5?"P5":"P3",tab=null,layer="route"
 $("version").textContent=(D.model||(D.action==="replay"?"REPLAY":"OFFLINE"))+"  /  KiCad "+D.kicad
 function button(id,active,label,select){
   const b=document.createElement("button")
@@ -158,7 +181,58 @@ function draw(obs,a,path,nets){
     captions.push(text(px,xy[1]-.22,name,"#f0f7f5",.29))
   }
   html+=text(l+Math.min(4.2*m,(r-l)/2),t-.27,(r-l)+" × "+(b-t)+" mm","#dfc082",m*.75)
+  if(a.trade&&!selected){
+    const [left,top,right,bottom]=a.trade.bounds
+    html+=rect(left,top,right-left,bottom-top,'fill="none" stroke="#fafafa" stroke-width=".035"')
+    const [A,B]=a.trade.closest.map(n=>parts.find(p=>p.name===n).body)
+    const near=[0,1].map(i=>{
+      const start=Math.max(Math.min(...A.map(p=>p[i])),Math.min(...B.map(p=>p[i])))
+      const end=Math.min(Math.max(...A.map(p=>p[i])),Math.max(...B.map(p=>p[i])))
+      const middle=(start+end)/2
+      return [A,B].map(ps=>Math.min(Math.max(...ps.map(p=>p[i])),Math.max(Math.min(...ps.map(p=>p[i])),middle)))
+    })
+    const ends=[0,1].map(i=>near.map(dim=>dim[i]))
+    html+=line(...ends,"#fff",.07,'stroke-dasharray=".12 .11"')+ends.map(p=>dot(p,"#fff")).join("")
+  }
   svg.innerHTML=html+captions.join("")+'</g>'
+}
+function tradePanel(obs,a){
+  const t=a.trade,config=obs.trade
+  $("rubric").hidden=$("swap").hidden=!t
+  $("formula").textContent=t?"任一硬约束失败计零分。其余方案按四项线性折算，75 分通过，保留得分最高的可行布局。拥挤长度统计距离其他网络中心线 1 mm 以内的试布线段。偏好滑块在两种权重之间插值，只比较实测可行方案，不改变正式得分。":originalFormula
+  if(!t)return
+  const compact=t.profile==="compact"
+  $("target").textContent=(compact?"紧凑":"分区")+"优先 · "+config.target+" 分通过"
+  $("clearance").textContent="最近边界 "+t.closest.join(" ↔ ")+" · "+fmt(t.raw.gap)+" mm"
+  $("bars").replaceChildren()
+  for(const [metric,label] of Object.entries({area:"占地 ↓",gap:"组间距 ↑",wire:"线长 ↓",crowded:"拥挤长度 ↓"})){
+    const div=document.createElement("div"),v=t.raw[metric],w=config.weights[metric]
+    div.innerHTML='<small>'+label+'</small><b>'+(v===null?"—":fmt(v)+(metric==="area"?" mm²":" mm"))+'</b><meter min="0" max="'+w+'" value="'+t.points[metric]+'"></meter><small>'+fmt(t.points[metric])+" / "+w+" 分</small>"
+    div.title="零分 → 满分  "+config.zero_full[metric].join(" → ")
+    $("bars").append(div)
+  }
+  $("qualityNote").hidden=!!selected
+  const group=Object.values(fronts).find(g=>g.cases.includes(key))
+  const pair=group?.policies[mode]
+  const result=pair?.reversal
+  $("swap").innerHTML=t.feasible?'<small>同一布局换权重</small><div class="between"><b>紧凑 '+fmt(t.scores.compact)+' 分</b><b>分区 '+fmt(t.scores.separate)+' 分</b></div>':'<small>硬约束未通过，不参与可行方案比较</small>'
+  if(result!=null){
+    const info=document.createElement("small")
+    info.textContent=group.cases.join(" / ")+(result?" · 该策略分别选中了更符合各自要求的布局":" · 该策略未体现两种偏好的取舍")
+    $("swap").append(info)
+  }
+  $("mix").hidden=!group?.frontier.length
+  if($("mix").hidden)return
+  $("coverage").textContent=group.distinct+" 组不同实测值 · "+group.frontier.length+" 组非支配方案"
+  function suggest(){
+    const ratio=Number($("blend").value)/100
+    const score=m=>m.scores.compact*(1-ratio)+m.scores.separate*ratio
+    const top=group.frontier.reduce((a,b)=>score(b)>score(a)?b:a)
+    $("suggestion").textContent="分区 "+$("blend").value+"% · "+top.case+" "+names[top.mode]+" 第 "+top.attempt+" 轮 · "+fmt(score(top))+" 分"
+    $("jump").onclick=()=>{mode=top.mode;key=top.case;selected=null;tab=mode+"/"+String(top.attempt).padStart(2,"0");render();$("title").scrollIntoView({block:"start"})}
+  }
+  $("blend").oninput=suggest
+  suggest()
 }
 function render(){
   for(const k of ["modes","tasks","rounds","layers","parts","nets","pairs","reset"])$(k).replaceChildren()
@@ -178,8 +252,8 @@ function render(){
   }
   const rounds={input:["输入",item.initial],reference:["原板位置",item.reference]}
   if(item.skew)rounds.skew=["长度差反例",item.skew]
-  row.attempts.forEach((a,i)=>{rounds[mode+"/"+String(i+1).padStart(2,"0")]=["第 "+(i+1)+" 轮",a]})
-  if(tab===null)tab=row.attempts.length?Object.keys(rounds).at(-1):"input"
+  row.attempts.forEach((a,i)=>{rounds[mode+"/"+String(i+1).padStart(2,"0")]=["第 "+(i+1)+" 轮"+(row.selected===i+1&&a.trade.feasible?" · 保留":""),a]})
+  if(tab===null)tab=row.attempts.length?mode+"/"+String(row.selected||row.attempts.length).padStart(2,"0"):"input"
   for(const [id,[title]] of Object.entries(rounds))button("rounds",tab===id,title,()=>{tab=id})
   const [title,a]=rounds[tab]
   for(const [id,label] of [["route","实际试布"],["span","焊盘直距"]]){
@@ -188,7 +262,8 @@ function render(){
   }
   const nets=[...new Set(obs.links.map(l=>l.net))]
   draw(obs,a,tab,nets)
-  $("title").textContent=key+"  ·  "+item.title+"  ·  "+Object.keys(obs.moving).length+" 个元件"
+  tradePanel(obs,a)
+  $("title").textContent=key+"  ·  "+item.title+(obs.trade?"":"  ·  "+Object.keys(obs.moving).length+" 个元件")
   $("brief").textContent=obs.links.length+" 对焊盘 · "+nets.length+" 条网络 · "+item.prompt
   $("label").textContent=(tab.includes("/")?names[mode]+" · ":"")+title+"得分"
   $("points").textContent=fmt(a.score)+" / 100"
@@ -206,6 +281,7 @@ function render(){
   if(!a.legal)reason.push("跳过试布")
   else if(!a.checks.routable)reason.push("关键网络试布失败")
   else if(!a.checks.route_budget)reason.push("试布长度或长度差超限")
+  if(a.trade?.feasible&&!a.passed)reason.push("硬约束通过，距验收还差 "+fmt(obs.trade.target-a.score)+" 分")
   const diff=a.probe?item.reference.probe.total-a.probe.total:0
   $("message").textContent=a.passed?"关键网共 "+fmt(a.probe.total)+" mm，"+(diff===0?"与原板位置相同":"比原板位置"+(diff>0?"短 ":"长 ")+fmt(Math.abs(diff))+" mm"):reason.join("，")
   $("message").className=a.passed?"pass":"fail"
@@ -249,6 +325,7 @@ function render(){
   if(a.goal){
     const g=a.goal,objective={balanced:"平衡焊盘距离",shortest:"最小化总距离",minimax:"最小化最远距离"}[g.objective]
     const text=[objective,g.scope==="refine"?"局部细化 0.025 mm":"全局搜索 0.25 mm"]
+    if(a.trade)text.push("紧凑 "+g.compact+" / 分区 "+g.separate+" / 分散 "+g.spread)
     if(g.span_cap_mm!=null)text.push("直距目标 ≤ "+g.span_cap_mm+" mm")
     if(g.balance_mm!=null)text.push("直距差目标 ≤ "+g.balance_mm+" mm")
     const heading=document.createElement("b")
@@ -267,6 +344,7 @@ function render(){
     if(prev){
       const hint=document.createElement("small")
       hint.textContent="上一轮未通过 · "+Object.keys(prev.checks).filter(k=>!prev.checks[k]).map(k=>labels[k]).join("、")+(prev.probe&&obs.max_route_delta!=null?" · 长度差 "+fmt(prev.probe.delta)+" mm":"")
+      if(prev.trade?.feasible)hint.textContent="上一轮 "+fmt(prev.score)+" 分，未达到验收线"
       if(a.order&&prev.probe){
         const failed=Object.entries(prev.probe.nets).filter(([,n])=>!n.within_limit||!n.valid)
         hint.textContent+=failed.map(([k,n])=>" · "+k+" "+(n.connected?fmt(n.length_mm)+" mm":"未连通")).join("")

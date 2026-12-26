@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from .dataset import Goal, JointGoal, Plan, Pose
+from .dataset import Goal, JointGoal, Plan, Pose, TradeGoal
 
 
 def build(path):
@@ -30,6 +30,12 @@ def build(path):
     @server.tool()
     def solve_group(goal: JointGoal) -> dict:
         """Set a search objective and optionally prioritize movable references with first."""
+        goal.check(json.loads(path.read_bytes())["moving"])
+        return goal.model_dump(mode="json")
+
+    @server.tool()
+    def solve_tradeoff(goal: TradeGoal) -> dict:
+        """Search with independent compactness, group separation and pad spacing penalties."""
         goal.check(json.loads(path.read_bytes())["moving"])
         return goal.model_dump(mode="json")
 

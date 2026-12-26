@@ -9,6 +9,8 @@ from ..routing.board import Case, Scene
 from ..routing.grade import evaluate, geometry, metrics
 from ..routing.search import NoPath, Policy, solve
 from .board import move, pins, placement_checks, same_board, save
+from .trade import TARGET, measurements
+from .trade import evaluate as trade_grade
 
 WIDTH = 0.2
 STEP = 0.2
@@ -116,7 +118,7 @@ def measure(root, task, plan, folder, opens):
     routing = probe(actual, task, spans, folder, opens) if legal else None
     checks["routable"] = bool(routing and routing["connected"])
     checks["route_budget"] = bool(routing and routing["budget"])
-    return dict(
+    record = dict(
         plan=plan.model_dump(mode="json"),
         checks=checks,
         legal=legal,
@@ -129,9 +131,18 @@ def measure(root, task, plan, folder, opens):
         opens=remaining,
         probe=routing,
     )
+    if task.profile:
+        record["trade"] = trade_grade(
+            measurements(actual, task, routing), task.profile, record["passed"]
+        )
+    return record
 
 
 def grade(record, reference):
+    if "trade" in record:
+        trade = record["trade"]
+        score = trade["scores"][trade["profile"]]
+        return {**record, "score": score, "passed": trade["feasible"] and score >= TARGET}
     score = 0
     if record["passed"]:
         score = (

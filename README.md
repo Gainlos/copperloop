@@ -12,6 +12,22 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.5.6 · Multi-objective placement
+
+[Four paired tasks](docs/tradeoffs/README.md) ask the same solver to prioritize
+compactness or separation on identical hardware. In the ten-part experiment
+the rule policy increased the minimum switch-to-feedback gap from **1.12 to
+5.006 mm** at the cost of **39.28 mm²** more bounding area. Swapping the
+rubric reversed the ranking in both the eight- and ten-part comparisons.
+
+Rules passed 4/4, DeepSeek with the solver passed both compact tasks (2/4),
+and fixed-order search passed 0/4. These are single trials on one board.
+After `uv run copperloop bench fetch`, run
+`uv run copperloop place replay docs/tradeoffs/summary.json`. In the local
+report, move the preference slider to explore measured Pareto alternatives.
+
+[Results and retries](docs/tradeoffs/README.md#results) · [Cross-scores](docs/tradeoffs/tradeoffs.json)
+
 ## v0.5.5 · Joint placement of up to ten components
 
 [Four new tasks](docs/joint/README.md) place 3, 5, 8 and 10 parts around a fixed

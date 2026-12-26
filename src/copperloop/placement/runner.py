@@ -11,11 +11,11 @@ from ..real.sources import SOURCES
 from ..trial import kicad_version
 from .board import current, move, prepare_board
 from .controller import COOPERATIVE, LIVE, MODES, execute, submit_goal
-from .dataset import JOINT, LIMIT, TASKS, Goal, JointGoal, Plan, Pose
+from .dataset import JOINT, LIMIT, TASKS, TRADE, Plan, Pose, goal_model
 from .grade import grade, measure
 from .search import observation
 
-DATASET = "placement-0.5.5"
+DATASET = "placement-0.5.6"
 
 
 def arguments(cmd):
@@ -66,7 +66,21 @@ class Problem:
 
 
 def result(key, mode, attempts, error=None, usage=None):
-    last = attempts[-1] if attempts else {}
+    extra = {}
+    if key in TRADE and attempts:
+        # Keep the best measured feasible proposal. Prefer the earliest on a tie.
+        winner = max(
+            range(len(attempts)),
+            key=lambda i: (
+                attempts[i]["trade"]["feasible"],
+                attempts[i]["score"],
+                attempts[i]["legal"],
+            ),
+        )
+        last = attempts[winner]
+        extra["selected"] = winner + 1
+    else:
+        last = attempts[-1] if attempts else {}
     return plain(
         dict(
             case=key,
@@ -77,6 +91,7 @@ def result(key, mode, attempts, error=None, usage=None):
             legal=not error and last.get("legal", False),
             passed=not error and last.get("passed", False),
             score=0 if error else last.get("score", 0),
+            **extra,
         )
     )
 
@@ -103,7 +118,8 @@ def load_replay(path):
     try:
         data = json.loads(path.read_bytes())
         if (
-            data["dataset"] not in (DATASET, "placement-0.5.4", "placement-0.5.3")
+            data["dataset"]
+            not in (DATASET, "placement-0.5.5", "placement-0.5.4", "placement-0.5.3")
             or data["source"] != SOURCES["stm32"]["commit"]
         ):
             raise ValueError("Expected pinned placement evidence")
@@ -118,15 +134,17 @@ def load_replay(path):
             attempts = row["attempts"]
             if row["error"] or not isinstance(attempts, list) or not 1 <= len(attempts) <= LIMIT:
                 raise ValueError("Expected completed runs within budget")
-            if data["dataset"] != DATASET and key in JOINT:
+            if data["dataset"] != DATASET and key in TRADE:
+                raise ValueError("Unexpected multi-objective layout for legacy data")
+            if data["dataset"] in ("placement-0.5.3", "placement-0.5.4") and key in JOINT:
                 raise ValueError("Unexpected joint layout for legacy data")
             if data["dataset"] == "placement-0.5.3" and (mode in COOPERATIVE or key == "P5"):
                 raise ValueError("Unexpected legacy task")
             for i, a in enumerate(attempts):
                 if mode in COOPERATIVE:
-                    goal_type = JointGoal if key in JOINT else Goal
+                    goal_type = goal_model(key)
                     goal = goal_type.model_validate(a["goal"])
-                    if key in JOINT:
+                    if key in JOINT or key in TRADE:
                         goal.check(TASKS[key].refs)
                     if not i and goal.scope != "global":
                         raise ValueError("First search must be global")
@@ -150,7 +168,7 @@ def replay(problem, folder, prior):
             raise ValueError("Extra placement after passing")
         dest = folder / f"{i:02}"
         if prior["mode"] in COOPERATIVE:
-            goal_type = JointGoal if problem.task.id in JOINT else Goal
+            goal_type = goal_model(problem.task.id)
             attempts.append(
                 submit_goal(problem, dest, goal_type.model_validate(a["goal"]), attempts)
             )
@@ -188,7 +206,7 @@ async def run(args):
             data["inputs"][key]["skew"] = plain(problem.extra_control(root / key / "skew"))
         if args.action == "verify":
             checkpoint(root, data, aggregate)
-            print(f"{key} · reference passed, legal displaced input failed", flush=True)
+            print(f"{key} · reference meets hard limits, legal displaced input failed", flush=True)
             continue
         for mode in prior.get(key, modes):
             folder = root / key / mode
