@@ -143,12 +143,18 @@ async def execute(folder, problem, portfolio, model):
             return reply | portfolio.feedback()
         return dict(**reply, candidates=portfolio.ranked())
 
+    instructions = ADAPTIVE_INSTRUCTIONS if adaptive else INSTRUCTIONS
+    if problem.task.board != "stm32":
+        instructions = instructions.replace("switch-to-feedback", "between-group").replace(
+            "history from the opposite preference",
+            "a source-board search recipe from the opposite preference rerun on this board",
+        )
     return await run_planner(
         folder,
         records,
         model,
         FunctionModel(baseline, model_name="portfolio-rule"),
-        ADAPTIVE_INSTRUCTIONS if adaptive else INSTRUCTIONS,
+        instructions,
         problem.task.prompt,
         ["copperloop.placement.server", str(path.resolve())],
         allowed,

@@ -8,6 +8,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 SOURCES = json.loads(Path(__file__).with_name("sources.json").read_bytes())
+PLACEMENT_SOURCES = json.loads(Path(__file__).with_name("placement.json").read_bytes())
 DEFAULT_CACHE = Path("runs") / "upstream"
 MAX_BYTES = 2_000_000
 
@@ -19,7 +20,7 @@ def get_bytes(url: str) -> bytes:
 
 
 def read_source(project: str, cache: Path, *, fetch: bool = False) -> dict[str, bytes]:
-    entry = SOURCES[project]
+    entry = SOURCES[project] if project in SOURCES else PLACEMENT_SOURCES[project]
     folder = cache / project / entry["commit"]
     files = {}
     for path, digest in entry["files"].items():
@@ -52,7 +53,7 @@ def check(data: bytes, digest: str, name: str):
 
 
 def download(cache: Path) -> int:
-    for name, entry in SOURCES.items():
+    for name, entry in (SOURCES | PLACEMENT_SOURCES).items():
         read_source(name, cache, fetch=True)
         print(f"Verified {entry['repo']} @ {entry['commit'][:12]}", flush=True)
     return 0

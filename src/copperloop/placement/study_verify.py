@@ -2,11 +2,13 @@
 
 from math import isfinite
 
+from . import generalization as cross
 from .adaptive import AdaptivePool, maybe_retrieve, pool_for
 from .dataset import LIMIT, TRADE, Plan
+from .fixtures import HOLDOUT
 from .memory import PAIRS, Decision, Portfolio, identity, validate_seeds
 from .study import ADAPTIVE, ADAPTIVE_REPEATS, REPEATS, protocol, schedule
-from .trade import SCALES, TARGET, evaluate
+from .trade import SCALES, TARGET, evaluate, scales
 from .transfer import ALLOWED
 
 LEGAL = ("preserved", "window", "board_edge", "courtyards", "design_rules")
@@ -31,11 +33,18 @@ def measurements(checks, raw):
             raise ValueError("Invalid placement metric")
 
 
-def check_history(task, history, version):
+def check_history(task, history, version, projected=None):
+    source = "stm32" if projected is not None else PAIRS[task.id]
     audit = history["audit"]
-    if not isinstance(audit, list) or not audit or history["source"] != PAIRS[task.id]:
+    if not isinstance(audit, list) or not audit or history["source"] != source:
         raise ValueError("Invalid candidate audit")
-    seeds = validate_seeds(task, [e["seed"] for e in audit], ALLOWED[version])
+    proposals = [e["seed"] for e in audit]
+    if projected is None:
+        seeds = validate_seeds(task, proposals, ALLOWED[version])
+    else:
+        seeds = projected
+        if proposals != [s.model_dump(mode="json") for s in seeds]:
+            raise ValueError("Unexpected cross-board candidate or provenance")
     seen = {}
     for i, (seed, entry) in enumerate(zip(seeds, audit, strict=True), 1):
         cid = f"H{i:02}"
@@ -90,7 +99,9 @@ def check_row(row, task, audit):
         checks = a["checks"]
         measurements(checks, a["raw"])
         feasible = all(checks.values())
-        score = evaluate(dict(raw=a["raw"]), task.profile, feasible)["scores"][task.profile]
+        score = evaluate(dict(raw=a["raw"]), task.profile, feasible, scales(task))["scores"][
+            task.profile
+        ]
         if score != a["score"] or (score >= TARGET and n != len(attempts)):
             raise ValueError("Invalid attempt score or extra attempt after pass")
         grades.append((feasible, score, all(checks[k] for k in LEGAL)))
@@ -119,18 +130,20 @@ def check_row(row, task, audit):
 def validate(data):
     try:
         plan = data["protocol"]
-        adaptive = plan["dataset"] == ADAPTIVE
+        held_out = plan["dataset"] == cross.DATASET
+        adaptive = held_out or plan["dataset"] == ADAPTIVE
+        suite = HOLDOUT if held_out else TRADE
         keys, repeats = plan["tasks"], plan["repeats"]
         version = plan["history_dataset"]
         if (
             not keys
             or not isinstance(keys, list)
             or len(set(keys)) != len(keys)
-            or not set(keys) <= set(TRADE)
+            or not set(keys) <= set(suite)
             or set(keys) != set(data["inputs"])
             or not isinstance(plan["model"], str)
             or not plan["model"]
-            or version not in ALLOWED
+            or (version != cross.DEVELOPMENT if held_out else version not in ALLOWED)
             or repeats not in (ADAPTIVE_REPEATS if adaptive else REPEATS)
             or type(repeats) is not int
             or plan != protocol(keys, repeats, version, plan["model"], adaptive)
@@ -144,7 +157,8 @@ def validate(data):
         for k in keys:
             h = data["inputs"][k]["history"]
             audit = h["audit"]
-            seeds[k] = check_history(TRADE[k], h, version)
+            projected = cross.check_inputs(suite[k], data["inputs"][k]) if held_out else None
+            seeds[k] = check_history(suite[k], h, version, projected)
             prior[k] = []
             for repeat, pos, mode in schedule(k, repeats, adaptive):
                 row = next(cursor)
@@ -160,7 +174,7 @@ def validate(data):
                     )
                 ):
                     raise ValueError("Missing, duplicate or out-of-order trial")
-                check_row(row, TRADE[k], audit)
+                check_row(row, suite[k], audit)
                 prior[k].append(row)
         return seeds, prior
     except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError) as exc:

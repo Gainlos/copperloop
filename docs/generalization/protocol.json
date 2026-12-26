@@ -1,0 +1,1064 @@
+{
+  "recovery_points": 3,
+  "drop_penalty": 0.2,
+  "split": {
+    "development": {
+      "board": "stm32",
+      "sha256": "10a1f2b7865d8ce011a87dd107ab4c7a034b50b161064fb9ed3f743f53292900"
+    },
+    "boards": {
+      "rp2040": {
+        "repo": "david-alvarez-rosa/FakeKeyboardMouse",
+        "commit": "d3a2dacaa035f87893e38a03540c358adf7cc497",
+        "license": "MIT",
+        "files": {
+          "hardware/rp2040-usb-a/fake_keyboard_mouse.kicad_pcb": "f19dab3912b612dc6eeaa71e0cae94d7e4380e92df7ae2f989157aa50fee07f2",
+          "hardware/rp2040-usb-a/fake_keyboard_mouse.kicad_pro": "25af137663861ed1694bcb563db42de25bf7acec431c75a4de752b82b885b504",
+          "LICENSE": "104d2aa343edc18c249f98e9d10af09a6066f9a98a9a1bb9549cfd00404ca4d7"
+        }
+      },
+      "orbit": {
+        "repo": "mohamedboubaker/Battery-Powered-STM32-Board-With-USB",
+        "commit": "a33a81c9199174a9116dfb75a76a126d2341667e",
+        "license": "MIT",
+        "files": {
+          "Hardware/ORBIT.kicad_pcb": "964e8adcbc3988f1fcb8c7414a0a1073a978ca6928575f66743efc769057c061",
+          "Hardware/ORBIT.kicad_pro": "ebe70c5bc3bcdbc92a2d1422dc40f6c9b88e91b05a60ee7005b367dc11a9c96b",
+          "LICENSE": "e623293e075da12b7baa12c0af704f654e3e1e049f408388e7fa91896503f545"
+        }
+      }
+    },
+    "briefs": {
+      "X1": {
+        "id": "X1",
+        "title": "RP2040 · USB 与指示灯 · 紧凑",
+        "prompt": "联合放置 USB 串联电阻及指示灯支路。在满足硬约束的前提下优先考虑紧凑。",
+        "window": [
+          109,
+          100.3,
+          125.5,
+          110
+        ],
+        "start": [
+          [
+            "R1",
+            110.5,
+            107,
+            0
+          ],
+          [
+            "R2",
+            110.5,
+            108,
+            0
+          ],
+          [
+            "R6",
+            113,
+            108.75,
+            0
+          ],
+          [
+            "D1",
+            113.25,
+            103.75,
+            180
+          ]
+        ],
+        "links": [
+          {
+            "pin": "R1.2",
+            "target": "U2.47",
+            "max_span": 4.6,
+            "max_route": 6
+          },
+          {
+            "pin": "R2.2",
+            "target": "U2.46",
+            "max_span": 4.6,
+            "max_route": 6
+          },
+          {
+            "pin": "R6.1",
+            "target": "U2.37",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "D1.2",
+            "target": "R6.2",
+            "max_span": 3,
+            "max_route": 4
+          }
+        ],
+        "balance": null,
+        "routed_balance": null,
+        "profile": "compact",
+        "board": "rp2040",
+        "edge_mm": 0.3,
+        "trade": {
+          "profile": "compact",
+          "weights": {
+            "area": 55,
+            "gap": 10,
+            "wire": 25,
+            "crowded": 10
+          },
+          "zero_full": {
+            "area": [
+              70,
+              24
+            ],
+            "gap": [
+              0,
+              5
+            ],
+            "wire": [
+              21,
+              9
+            ],
+            "crowded": [
+              10,
+              0
+            ]
+          },
+          "target": 75,
+          "groups": {
+            "usb": [
+              "R1",
+              "R2"
+            ],
+            "indicator": [
+              "R6",
+              "D1"
+            ]
+          },
+          "crowding_radius_mm": 1.0
+        },
+        "recipes": [
+          {
+            "case": "P11",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 2
+            }
+          },
+          {
+            "case": "P11",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 3
+            }
+          },
+          {
+            "case": "P13",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 0,
+              "separate": 4.8,
+              "spread": 0
+            }
+          },
+          {
+            "case": "P13",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 2
+            }
+          }
+        ]
+      },
+      "X2": {
+        "id": "X2",
+        "title": "RP2040 · USB 与指示灯 · 隔离",
+        "prompt": "联合放置 USB 串联电阻及指示灯支路。在满足硬约束的前提下优先考虑隔离。",
+        "window": [
+          109,
+          100.3,
+          125.5,
+          110
+        ],
+        "start": [
+          [
+            "R1",
+            110.5,
+            107,
+            0
+          ],
+          [
+            "R2",
+            110.5,
+            108,
+            0
+          ],
+          [
+            "R6",
+            113,
+            108.75,
+            0
+          ],
+          [
+            "D1",
+            113.25,
+            103.75,
+            180
+          ]
+        ],
+        "links": [
+          {
+            "pin": "R1.2",
+            "target": "U2.47",
+            "max_span": 4.6,
+            "max_route": 6
+          },
+          {
+            "pin": "R2.2",
+            "target": "U2.46",
+            "max_span": 4.6,
+            "max_route": 6
+          },
+          {
+            "pin": "R6.1",
+            "target": "U2.37",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "D1.2",
+            "target": "R6.2",
+            "max_span": 3,
+            "max_route": 4
+          }
+        ],
+        "balance": null,
+        "routed_balance": null,
+        "profile": "separate",
+        "board": "rp2040",
+        "edge_mm": 0.3,
+        "trade": {
+          "profile": "separate",
+          "weights": {
+            "area": 10,
+            "gap": 55,
+            "wire": 10,
+            "crowded": 25
+          },
+          "zero_full": {
+            "area": [
+              70,
+              24
+            ],
+            "gap": [
+              0,
+              5
+            ],
+            "wire": [
+              21,
+              9
+            ],
+            "crowded": [
+              10,
+              0
+            ]
+          },
+          "target": 75,
+          "groups": {
+            "usb": [
+              "R1",
+              "R2"
+            ],
+            "indicator": [
+              "R6",
+              "D1"
+            ]
+          },
+          "crowding_radius_mm": 1.0
+        },
+        "recipes": [
+          {
+            "case": "P10",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 2.5,
+              "separate": 2,
+              "spread": 1
+            }
+          },
+          {
+            "case": "P10",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "shortest",
+              "compact": 4,
+              "separate": 2,
+              "spread": 2
+            }
+          },
+          {
+            "case": "P12",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 3,
+              "separate": 1,
+              "spread": 1
+            }
+          },
+          {
+            "case": "P12",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "shortest",
+              "compact": 5,
+              "separate": 0,
+              "spread": 0
+            }
+          }
+        ]
+      },
+      "X3": {
+        "id": "X3",
+        "title": "ORBIT · 充电与稳压 · 紧凑",
+        "prompt": "联合放置充电指示与配置元件及稳压器反馈和状态支路。在满足硬约束的前提下优先考虑紧凑。",
+        "window": [
+          155,
+          80,
+          169,
+          96
+        ],
+        "start": [
+          [
+            "R3",
+            157,
+            80.95,
+            0
+          ],
+          [
+            "R1",
+            161,
+            80.95,
+            180
+          ],
+          [
+            "D1",
+            165,
+            80.95,
+            0
+          ],
+          [
+            "R6",
+            166,
+            85,
+            0
+          ],
+          [
+            "R7",
+            166,
+            87,
+            180
+          ],
+          [
+            "R8",
+            166,
+            89,
+            0
+          ]
+        ],
+        "links": [
+          {
+            "pin": "R3.2",
+            "target": "U1.5",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "D1.1",
+            "target": "U1.1",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "R1.2",
+            "target": "D1.2",
+            "max_span": 4,
+            "max_route": 5
+          },
+          {
+            "pin": "R6.2",
+            "target": "U15.5",
+            "max_span": 4.5,
+            "max_route": 6
+          },
+          {
+            "pin": "R7.2",
+            "target": "U15.4",
+            "max_span": 6.5,
+            "max_route": 12
+          },
+          {
+            "pin": "R8.1",
+            "target": "R7.2",
+            "max_span": 3.5,
+            "max_route": 12
+          }
+        ],
+        "balance": null,
+        "routed_balance": null,
+        "profile": "compact",
+        "board": "orbit",
+        "edge_mm": 0.5,
+        "trade": {
+          "profile": "compact",
+          "weights": {
+            "area": 55,
+            "gap": 10,
+            "wire": 25,
+            "crowded": 10
+          },
+          "zero_full": {
+            "area": [
+              130,
+              60
+            ],
+            "gap": [
+              0,
+              5
+            ],
+            "wire": [
+              33,
+              16
+            ],
+            "crowded": [
+              10,
+              0
+            ]
+          },
+          "target": 75,
+          "groups": {
+            "charger": [
+              "R3",
+              "R1",
+              "D1"
+            ],
+            "regulator": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          "crowding_radius_mm": 1.0
+        },
+        "recipes": [
+          {
+            "case": "P11",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 2
+            }
+          },
+          {
+            "case": "P11",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 3
+            }
+          },
+          {
+            "case": "P13",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 0,
+              "separate": 4.8,
+              "spread": 0
+            }
+          },
+          {
+            "case": "P13",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 1,
+              "separate": 5,
+              "spread": 2
+            }
+          }
+        ]
+      },
+      "X4": {
+        "id": "X4",
+        "title": "ORBIT · 充电与稳压 · 隔离",
+        "prompt": "联合放置充电指示与配置元件及稳压器反馈和状态支路。在满足硬约束的前提下优先考虑隔离。",
+        "window": [
+          155,
+          80,
+          169,
+          96
+        ],
+        "start": [
+          [
+            "R3",
+            157,
+            80.95,
+            0
+          ],
+          [
+            "R1",
+            161,
+            80.95,
+            180
+          ],
+          [
+            "D1",
+            165,
+            80.95,
+            0
+          ],
+          [
+            "R6",
+            166,
+            85,
+            0
+          ],
+          [
+            "R7",
+            166,
+            87,
+            180
+          ],
+          [
+            "R8",
+            166,
+            89,
+            0
+          ]
+        ],
+        "links": [
+          {
+            "pin": "R3.2",
+            "target": "U1.5",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "D1.1",
+            "target": "U1.1",
+            "max_span": 3.5,
+            "max_route": 5
+          },
+          {
+            "pin": "R1.2",
+            "target": "D1.2",
+            "max_span": 4,
+            "max_route": 5
+          },
+          {
+            "pin": "R6.2",
+            "target": "U15.5",
+            "max_span": 4.5,
+            "max_route": 6
+          },
+          {
+            "pin": "R7.2",
+            "target": "U15.4",
+            "max_span": 6.5,
+            "max_route": 12
+          },
+          {
+            "pin": "R8.1",
+            "target": "R7.2",
+            "max_span": 3.5,
+            "max_route": 12
+          }
+        ],
+        "balance": null,
+        "routed_balance": null,
+        "profile": "separate",
+        "board": "orbit",
+        "edge_mm": 0.5,
+        "trade": {
+          "profile": "separate",
+          "weights": {
+            "area": 10,
+            "gap": 55,
+            "wire": 10,
+            "crowded": 25
+          },
+          "zero_full": {
+            "area": [
+              130,
+              60
+            ],
+            "gap": [
+              0,
+              5
+            ],
+            "wire": [
+              33,
+              16
+            ],
+            "crowded": [
+              10,
+              0
+            ]
+          },
+          "target": 75,
+          "groups": {
+            "charger": [
+              "R3",
+              "R1",
+              "D1"
+            ],
+            "regulator": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          "crowding_radius_mm": 1.0
+        },
+        "recipes": [
+          {
+            "case": "P10",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 2.5,
+              "separate": 2,
+              "spread": 1
+            }
+          },
+          {
+            "case": "P10",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "shortest",
+              "compact": 4,
+              "separate": 2,
+              "spread": 2
+            }
+          },
+          {
+            "case": "P12",
+            "repeat": 1,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "balanced",
+              "compact": 3,
+              "separate": 1,
+              "spread": 1
+            }
+          },
+          {
+            "case": "P12",
+            "repeat": 2,
+            "mode": "agent_cold",
+            "attempt": 1,
+            "goal": {
+              "objective": "shortest",
+              "compact": 5,
+              "separate": 0,
+              "spread": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dataset": "placement-generalization-0.6.0",
+  "source": "e0d1d8de53d43a6b82d834afdee54867cc44e89b",
+  "history_dataset": "placement-adaptive-0.5.9",
+  "model": "deepseek:deepseek-flash",
+  "tasks": [
+    "X1",
+    "X2",
+    "X3",
+    "X4"
+  ],
+  "repeats": 4,
+  "modes": [
+    "agent_cold",
+    "agent_memory",
+    "agent_screened",
+    "agent_adaptive"
+  ],
+  "minimum": 70,
+  "target": 75,
+  "limit": 3,
+  "order": {
+    "X1": [
+      [
+        1,
+        1,
+        "agent_cold"
+      ],
+      [
+        1,
+        2,
+        "agent_memory"
+      ],
+      [
+        1,
+        3,
+        "agent_adaptive"
+      ],
+      [
+        1,
+        4,
+        "agent_screened"
+      ],
+      [
+        2,
+        1,
+        "agent_memory"
+      ],
+      [
+        2,
+        2,
+        "agent_screened"
+      ],
+      [
+        2,
+        3,
+        "agent_cold"
+      ],
+      [
+        2,
+        4,
+        "agent_adaptive"
+      ],
+      [
+        3,
+        1,
+        "agent_screened"
+      ],
+      [
+        3,
+        2,
+        "agent_adaptive"
+      ],
+      [
+        3,
+        3,
+        "agent_memory"
+      ],
+      [
+        3,
+        4,
+        "agent_cold"
+      ],
+      [
+        4,
+        1,
+        "agent_adaptive"
+      ],
+      [
+        4,
+        2,
+        "agent_cold"
+      ],
+      [
+        4,
+        3,
+        "agent_screened"
+      ],
+      [
+        4,
+        4,
+        "agent_memory"
+      ]
+    ],
+    "X2": [
+      [
+        1,
+        1,
+        "agent_memory"
+      ],
+      [
+        1,
+        2,
+        "agent_screened"
+      ],
+      [
+        1,
+        3,
+        "agent_cold"
+      ],
+      [
+        1,
+        4,
+        "agent_adaptive"
+      ],
+      [
+        2,
+        1,
+        "agent_screened"
+      ],
+      [
+        2,
+        2,
+        "agent_adaptive"
+      ],
+      [
+        2,
+        3,
+        "agent_memory"
+      ],
+      [
+        2,
+        4,
+        "agent_cold"
+      ],
+      [
+        3,
+        1,
+        "agent_adaptive"
+      ],
+      [
+        3,
+        2,
+        "agent_cold"
+      ],
+      [
+        3,
+        3,
+        "agent_screened"
+      ],
+      [
+        3,
+        4,
+        "agent_memory"
+      ],
+      [
+        4,
+        1,
+        "agent_cold"
+      ],
+      [
+        4,
+        2,
+        "agent_memory"
+      ],
+      [
+        4,
+        3,
+        "agent_adaptive"
+      ],
+      [
+        4,
+        4,
+        "agent_screened"
+      ]
+    ],
+    "X3": [
+      [
+        1,
+        1,
+        "agent_screened"
+      ],
+      [
+        1,
+        2,
+        "agent_adaptive"
+      ],
+      [
+        1,
+        3,
+        "agent_memory"
+      ],
+      [
+        1,
+        4,
+        "agent_cold"
+      ],
+      [
+        2,
+        1,
+        "agent_adaptive"
+      ],
+      [
+        2,
+        2,
+        "agent_cold"
+      ],
+      [
+        2,
+        3,
+        "agent_screened"
+      ],
+      [
+        2,
+        4,
+        "agent_memory"
+      ],
+      [
+        3,
+        1,
+        "agent_cold"
+      ],
+      [
+        3,
+        2,
+        "agent_memory"
+      ],
+      [
+        3,
+        3,
+        "agent_adaptive"
+      ],
+      [
+        3,
+        4,
+        "agent_screened"
+      ],
+      [
+        4,
+        1,
+        "agent_memory"
+      ],
+      [
+        4,
+        2,
+        "agent_screened"
+      ],
+      [
+        4,
+        3,
+        "agent_cold"
+      ],
+      [
+        4,
+        4,
+        "agent_adaptive"
+      ]
+    ],
+    "X4": [
+      [
+        1,
+        1,
+        "agent_adaptive"
+      ],
+      [
+        1,
+        2,
+        "agent_cold"
+      ],
+      [
+        1,
+        3,
+        "agent_screened"
+      ],
+      [
+        1,
+        4,
+        "agent_memory"
+      ],
+      [
+        2,
+        1,
+        "agent_cold"
+      ],
+      [
+        2,
+        2,
+        "agent_memory"
+      ],
+      [
+        2,
+        3,
+        "agent_adaptive"
+      ],
+      [
+        2,
+        4,
+        "agent_screened"
+      ],
+      [
+        3,
+        1,
+        "agent_memory"
+      ],
+      [
+        3,
+        2,
+        "agent_screened"
+      ],
+      [
+        3,
+        3,
+        "agent_cold"
+      ],
+      [
+        3,
+        4,
+        "agent_adaptive"
+      ],
+      [
+        4,
+        1,
+        "agent_screened"
+      ],
+      [
+        4,
+        2,
+        "agent_adaptive"
+      ],
+      [
+        4,
+        3,
+        "agent_memory"
+      ],
+      [
+        4,
+        4,
+        "agent_cold"
+      ]
+    ]
+  }
+}

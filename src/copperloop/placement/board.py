@@ -1,4 +1,4 @@
-"""Move front footprints on the normalized STM32 board and read back the saved geometry."""
+"""Move front footprints on a normalized board and read back the saved geometry."""
 
 from collections import Counter
 from copy import deepcopy
@@ -11,6 +11,7 @@ from ..board import child, children, read_board, refill
 from ..planning.geometry import net, pads, perimeter
 from ..real.dataset import error_counts
 from ..real.edit import prepare
+from ..real.sources import copy_rules
 from ..routing.board import stabilize_import
 from .dataset import Plan, Pose
 
@@ -66,22 +67,41 @@ def same_board(expected, actual):
     return Counter(map(key, expected[1:])) == Counter(map(key, actual[1:]))
 
 
-def save(root, path):
+def save(root, path, project=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
         stream.write(dumps(root) + "\n")
+    if project is not None:
+        copy_rules(project, path)
     drc = refill(path)
     return read_board(path), drc
 
 
-def prepare_board(folder, cache):
-    prepare(folder, "stm32", cache)
+def prepare_board(folder, cache, project="stm32"):
+    drc = prepare(folder, project, cache)
     path = folder / "before.kicad_pcb"
-    if error_counts(stabilize_import(path)) != (0, 0):
+    if project == "stm32":
+        drc = stabilize_import(path)
+    if error_counts(drc) != (0, 0):
         raise ValueError("Expected clean, connected original board")
     root = read_board(path)
     blank = [root[0], *(o for o in root[1:] if str(o[0]) not in ("segment", "via", "zone", "arc"))]
-    saved, drc = save(blank, folder / "unrouted.kicad_pcb")
+    # KiCad drops orphaned groups when all their members were removed with the copper.
+    if children(root, "group"):
+        removed = {
+            child(o, "uuid")[1]
+            for o in root[1:]
+            if str(o[0]) in ("segment", "via", "zone", "arc") and children(o, "uuid")
+        }
+        blank = [
+            blank[0],
+            *(
+                o
+                for o in blank[1:]
+                if str(o[0]) != "group" or not set(child(o, "members")[1:]) <= removed
+            ),
+        ]
+    saved, drc = save(blank, folder / "unrouted.kicad_pcb", path)
     errors, opens = error_counts(drc)
     if errors or not opens or not same_board(blank, saved):
         raise ValueError("Unexpected pre-routing board")
@@ -95,6 +115,9 @@ def courtyard(fp):
         for line in children(fp, "fp_line")
         if child(line, "layer")[1] == "F.CrtYd"
     ]
+    for rect in children(fp, "fp_rect"):
+        if child(rect, "layer")[1] == "F.CrtYd":
+            lines.append(box(*child(rect, "start")[1:], *child(rect, "end")[1:]).exterior)
     if not lines:
         return union_all([g for _, _, g, sides in pads(fp) if "F.Cu" in sides]).envelope
     shape = union_all(polygonize(get_parts(union_all(lines))))
@@ -131,7 +154,7 @@ def placement_checks(root, task):
             continue
         if not area.covers(geom):
             outside.append(name)
-        if not outline.covers(geom) or outline.boundary.distance(geom) < 0.5:
+        if not outline.covers(geom) or outline.boundary.distance(geom) + 1e-9 < task.edge_mm:
             edge.append(name)
         for other, shape in bodies:
             if (

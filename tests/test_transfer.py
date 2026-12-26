@@ -123,12 +123,12 @@ def test_dedup_and_remeasurement(monkeypatch, tmp_path, archive):
     monkeypatch.setattr(memory, "move", lambda board, task, plan: board)
     calls = []
 
-    def check(board, source, plan, folder, opens):
+    def check(board, source, plan, folder, opens, project):
         calls.append(source.id)
         return dict(checks={"route_budget": False}, trade={"raw": sample["metrics"]})
 
     monkeypatch.setattr(memory, "measure", check)
-    problem = SimpleNamespace(task=task, base=object(), opens=113)
+    problem = SimpleNamespace(task=task, base=object(), opens=113, project=None)
     audit = memory.build_memory(problem, tmp_path, seeds)
     assert calls == ["P12"] and audit[1]["duplicate_of"] == "H01"
     assert not Portfolio(task, audit).ranked()

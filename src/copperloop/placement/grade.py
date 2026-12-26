@@ -9,7 +9,7 @@ from ..routing.board import Case, Scene
 from ..routing.grade import evaluate, geometry, metrics
 from ..routing.search import NoPath, Policy, solve
 from .board import move, pins, placement_checks, same_board, save
-from .trade import TARGET, measurements
+from .trade import TARGET, measurements, scales
 from .trade import evaluate as trade_grade
 
 WIDTH = 0.2
@@ -28,7 +28,7 @@ def links(root, task):
     return result
 
 
-def probe(root, task, spans, folder, opens):
+def probe(root, task, spans, folder, opens, project=None):
     """Run the same router in work-order order. Earlier nets block subsequent nets."""
     trial = root.copy()
     specs = {}
@@ -52,7 +52,7 @@ def probe(root, task, spans, folder, opens):
         except NoPath:
             continue
         route.append_to(trial, case)
-    actual, drc = save(trial, folder / "probe.kicad_pcb")
+    actual, drc = save(trial, folder / "probe.kicad_pcb", project)
     errors, remaining = error_counts(drc)
     bare = [actual[0], *(o for o in actual[1:] if str(o[0]) != "segment")]
     layout = Layout(actual)
@@ -94,9 +94,9 @@ def probe(root, task, spans, folder, opens):
     )
 
 
-def measure(root, task, plan, folder, opens):
+def measure(root, task, plan, folder, opens, project=None):
     expected = move(root, task, plan)
-    actual, drc = save(expected, folder / "placed.kicad_pcb")
+    actual, drc = save(expected, folder / "placed.kicad_pcb", project)
     errors, remaining = error_counts(drc)
     issues = placement_checks(actual, task)
     checks = dict(
@@ -115,7 +115,7 @@ def measure(root, task, plan, folder, opens):
     )
     if task.balance is not None:
         checks["balance"] = delta <= task.balance
-    routing = probe(actual, task, spans, folder, opens) if legal else None
+    routing = probe(actual, task, spans, folder, opens, project) if legal else None
     checks["routable"] = bool(routing and routing["connected"])
     checks["route_budget"] = bool(routing and routing["budget"])
     record = dict(
@@ -133,7 +133,7 @@ def measure(root, task, plan, folder, opens):
     )
     if task.profile:
         record["trade"] = trade_grade(
-            measurements(actual, task, routing), task.profile, record["passed"]
+            measurements(actual, task, routing), task.profile, record["passed"], scales(task)
         )
     return record
 

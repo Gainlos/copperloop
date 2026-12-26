@@ -12,6 +12,7 @@ from ..trial import kicad_version
 from .board import current, move, prepare_board
 from .controller import COOPERATIVE, LIVE, MODES, execute, submit_goal
 from .dataset import JOINT, LIMIT, TASKS, TRADE, Plan, Pose, goal_model
+from .fixtures import BRIEFS
 from .grade import grade, measure
 from .search import observation
 
@@ -36,18 +37,19 @@ def plain(value):
 class Problem:
     def __init__(self, folder, task, source, opens):
         self.task = task
+        self.project = folder / "before.kicad_pro" if task.board != "stm32" else None
         self.opens = opens
         reference = current(source, task)
         self.base = move(source, task, task.initial())
         self.view = observation(self.base, task)
-        ref = measure(self.base, task, reference, folder / "reference", opens)
+        ref = measure(self.base, task, reference, folder / "reference", opens, self.project)
         self.reference = grade(ref, ref)
         self.start = self.submit(folder / "input", task.initial())
         if not ref["passed"] or not self.start["legal"] or self.start["passed"]:
             raise ValueError(f"Unexpected placement controls for {task.id}")
 
     def submit(self, folder, plan):
-        measured = measure(self.base, self.task, plan, folder, self.opens)
+        measured = measure(self.base, self.task, plan, folder, self.opens, self.project)
         return grade(measured, self.reference)
 
     def evidence(self):
@@ -72,7 +74,7 @@ class Problem:
 
 def result(key, mode, attempts, error=None, usage=None):
     extra = {}
-    if key in TRADE and attempts:
+    if key in BRIEFS and attempts:
         # Keep the best measured feasible proposal. Prefer the earliest on a tie.
         winner = max(
             range(len(attempts)),

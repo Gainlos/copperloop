@@ -158,7 +158,7 @@ class Route(BaseModel):
             for x, y, z in path:
                 if (
                     z not in (0, 1)
-                    or max(abs(x), abs(y)) > 100
+                    or max(abs(x), abs(y)) > 1000
                     or any(round(n, 6) != n for n in (x, y))
                 ):
                     raise ValueError("Use mm coordinates with up to six decimals and layer 0 or 1")

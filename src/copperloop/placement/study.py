@@ -12,9 +12,11 @@ from ..benchmark.runner import workspace
 from ..models import DEFAULT_MODEL, live_model
 from ..real.sources import DEFAULT_CACHE
 from ..trial import kicad_version
+from . import generalization as cross
 from .adaptive import DROP_PENALTY, MODES, RECOVERY_POINTS, AdaptivePool, pool_for
 from .board import prepare_board
 from .dataset import LIMIT, TRADE
+from .fixtures import BRIEFS, HOLDOUT
 from .memory import LIVE, MIN_SEED_SCORE, PAIRS, Portfolio, build_memory
 from .runner import Problem, result
 from .trade import TARGET
@@ -32,7 +34,7 @@ REPEATS = (6, 12, 18, 24, 30)
 
 def schedule(key, repeats, adaptive=False):
     """Rotate through every order, offsetting the starting order by task."""
-    offset = list(TRADE).index(key)
+    offset = list(HOLDOUT if key in HOLDOUT else TRADE).index(key)
     orders = BALANCED if adaptive else ORDERS
     for i in range(repeats):
         order = orders[(i + offset) % len(orders)]
@@ -42,9 +44,15 @@ def schedule(key, repeats, adaptive=False):
 
 def protocol(keys, repeats, version, model, adaptive=False):
     extra = dict(recovery_points=RECOVERY_POINTS, drop_penalty=DROP_PENALTY) if adaptive else {}
+    dataset = ADAPTIVE if adaptive else DATASET
+    if version == cross.DEVELOPMENT:
+        from .runner import plain
+
+        dataset = cross.DATASET
+        extra["split"] = plain(cross.split(keys))
     return dict(
         **extra,
-        dataset=ADAPTIVE if adaptive else DATASET,
+        dataset=dataset,
         source=PIN,
         history_dataset=version,
         model=model,
@@ -100,12 +108,19 @@ def worker(*params):
 async def run_case(folder, cache, key, seeds, plan, dsh, original):
     folder.mkdir()
     model = live_model(plan["model"], dsh=dsh) if original is None else None
-    source, opens = prepare_board(folder, cache)
-    problem = Problem(folder, TRADE[key], source, opens)
+    task = BRIEFS[key]
+    source, opens = prepare_board(folder, cache, task.board)
+    problem = Problem(folder, task, source, opens)
     start = monotonic()
+    if key in HOLDOUT:
+        seeds = cross.project_seeds(task, problem.view)
     audit = build_memory(problem, folder / "history", seeds)
     inputs = problem.evidence() | dict(
-        history=dict(source=PAIRS[key], audit=audit, ranked=Portfolio(problem.task, audit).ranked())
+        history=dict(
+            source="stm32" if key in HOLDOUT else PAIRS[key],
+            audit=audit,
+            ranked=Portfolio(problem.task, audit).ranked(),
+        )
     )
     seconds = round(monotonic() - start, 2)
     save(folder / "input.json", inputs)
@@ -160,8 +175,14 @@ def collect(root, cache, plan, seeds, dsh=False, prior=None):
 
 def arguments(actions):
     cmd = actions.add_parser("study", help="Preview or run a balanced placement memory study")
-    cmd.add_argument("--history", type=Path, required=True)
-    cmd.add_argument("--case", choices=TRADE, action="append", default=[])
+    source = cmd.add_mutually_exclusive_group(required=True)
+    source.add_argument("--history", type=Path)
+    source.add_argument(
+        "--cross-board",
+        action="store_true",
+        help="Evaluate frozen STM32 preferences on held-out boards with all four policies",
+    )
+    cmd.add_argument("--case", choices=BRIEFS, action="append", default=[])
     cmd.add_argument(
         "--adaptive",
         action="store_true",
@@ -189,13 +210,20 @@ def arguments(actions):
 
 
 def run(args):
-    keys = list(dict.fromkeys(args.case)) or list(TRADE)
-    version, seeds = import_plans(args.history, keys)
-    allowed = ADAPTIVE_REPEATS if args.adaptive else REPEATS
+    suite = HOLDOUT if args.cross_board else TRADE
+    keys = list(dict.fromkeys(args.case)) or list(suite)
+    if not set(keys) <= set(suite):
+        raise ValueError("Select cases from one suite: " + ", ".join(suite))
+    if args.cross_board:
+        version, seeds = cross.DEVELOPMENT, {k: [] for k in keys}
+    else:
+        version, seeds = import_plans(args.history, keys)
+    adaptive = args.adaptive or args.cross_board
+    allowed = ADAPTIVE_REPEATS if adaptive else REPEATS
     repeats = allowed[0] if args.repeats is None else args.repeats
     if repeats not in allowed:
         raise ValueError(f"Choose one of {allowed} blocks per task")
-    plan = protocol(keys, repeats, version, args.model or DEFAULT_MODEL, args.adaptive)
+    plan = protocol(keys, repeats, version, args.model or DEFAULT_MODEL, adaptive)
     count = len(keys) * repeats * len(plan["modes"])
     print(f"{count} model trials, up to {LIMIT * count} placements", flush=True)
     if not args.live:

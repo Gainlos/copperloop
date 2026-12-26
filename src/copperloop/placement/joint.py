@@ -114,14 +114,14 @@ def trade_cost(view, footprints, points, goal):
             left, top = np.minimum(left, x), np.minimum(top, y)
             right, bottom = np.maximum(right, u), np.maximum(bottom, v)
         result = goal.compact * (right - left) * (bottom - top) / 10
-    groups = view["trade"]["groups"]
+    first, second = view["trade"]["groups"].values()
     if goal.separate:
         gap = 5.0
-        for a in groups["switch"]:
+        for a in first:
             if a not in footprints:
                 continue
             x, y, u, v = footprints[a]
-            for b in groups["feedback"]:
+            for b in second:
                 if b not in footprints:
                     continue
                 lft, t, r, bt = footprints[b]

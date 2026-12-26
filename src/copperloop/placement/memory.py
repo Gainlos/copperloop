@@ -7,12 +7,14 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .board import move
 from .dataset import LIMIT, TRADE, Plan, TradeGoal
+from .fixtures import BRIEFS, HOLDOUT, PEERS
 from .grade import measure
 from .joint import placement_order
 from .search import solve_goal
-from .trade import TARGET, dominates, evaluate
+from .trade import TARGET, dominates, evaluate, scales
 
 PAIRS = {"P10": "P11", "P11": "P10", "P12": "P13", "P13": "P12"}
+PARTNERS = PAIRS | PEERS
 COLD = ("rule_cold", "agent_cold")
 WARM = ("rule_memory", "agent_memory")
 SCREENED = "agent_screened"
@@ -56,7 +58,7 @@ def identity(plan):
 
 
 def source_task(target):
-    source = TRADE[PAIRS[target.id]]
+    source = BRIEFS[PARTNERS[target.id]]
     if (
         replace(
             source, id=target.id, title=target.title, prompt=target.prompt, profile=target.profile
@@ -100,7 +102,7 @@ def build_memory(problem, folder, seeds):
             entry["duplicate_of"] = seen[signature]
             continue
         seen[signature] = cid
-        record = measure(base, source, seed.plan, folder / cid, problem.opens)
+        record = measure(base, source, seed.plan, folder / cid, problem.opens, problem.project)
         entry.update(checks=record["checks"], metrics=record["trade"]["raw"])
     return audit
 
@@ -117,7 +119,10 @@ class Portfolio:
             if "duplicate_of" in entry or not all(entry["checks"].values()):
                 continue
             seed = Seed.model_validate(entry["seed"])
-            if seed.case != PAIRS[task.id]:
+            if task.id in HOLDOUT:
+                if seed.case not in TRADE or TRADE[seed.case].profile == task.profile:
+                    raise ValueError("Expected opposite-objective development history")
+            elif seed.case != PAIRS[task.id]:
                 raise ValueError("Unexpected history source")
             cid = entry["id"]
             self._add(cid, seed.plan, entry["metrics"], seed.case, seed.mode, seed.attempt)
@@ -136,7 +141,7 @@ class Portfolio:
         raise ValueError("Unknown transfer policy")
 
     def _add(self, cid, plan, raw, source, mode, attempt):
-        score = evaluate({"raw": raw}, self.task.profile, True)["scores"]
+        score = evaluate({"raw": raw}, self.task.profile, True, scales(self.task))["scores"]
         self.plans[cid] = plan
         self.entries[cid] = dict(
             id=cid,
@@ -144,7 +149,7 @@ class Portfolio:
             mode=mode,
             attempt=attempt,
             raw=raw,
-            source_score=score[TRADE[source].profile],
+            source_score=score[BRIEFS[source].profile],
             target_score=score[self.task.profile],
         )
 

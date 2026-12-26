@@ -12,8 +12,8 @@ LIMIT = 3
 class Pose(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, frozen=True)
     ref: str = Field(pattern=r"^[A-Z]{1,3}[0-9]{1,3}$")
-    x: float = Field(ge=0, le=100)
-    y: float = Field(ge=0, le=100)
+    x: float = Field(ge=-1000, le=1000)
+    y: float = Field(ge=-1000, le=1000)
     angle: Literal[0, 90, 180, 270]
 
     @model_validator(mode="after")
@@ -51,6 +51,8 @@ class Task:
     balance: float | None = None
     routed_balance: float | None = None
     profile: str | None = None
+    board: str = "stm32"
+    edge_mm: float = 0.5
 
     @property
     def refs(self):

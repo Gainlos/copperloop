@@ -186,7 +186,7 @@ def test_failure_is_retained_in_denominator(data):
 def test_model_isolation_and_failure_checkpoints(tmp_path, monkeypatch, data):
     pools = []
     item = data["inputs"]["P10"]
-    monkeypatch.setattr(study, "prepare_board", lambda folder, cache: (None, 0))
+    monkeypatch.setattr(study, "prepare_board", lambda folder, cache, board: (None, 0))
     monkeypatch.setattr(
         study, "Problem", lambda *args: SimpleNamespace(task=TRADE["P10"], evidence=lambda: {})
     )

@@ -134,8 +134,23 @@ def analyze(data):
         "eligible": [k for k in keys if kept[k]],
         "empty": [k for k in keys if not kept[k]],
     }
+    extra = {}
+    if "split" in data["protocol"]:
+        split = data["protocol"]["split"]
+        for board in split["boards"]:
+            subsets[board] = [k for k in keys if split["briefs"][k]["board"] == board]
+        extra["projection"] = {
+            k: dict(
+                searches=len(v["history"]["audit"]),
+                measured=sum("duplicate_of" not in a for a in v["history"]["audit"]),
+                feasible=len(v["history"]["ranked"]),
+                seconds=data["preparation_seconds"][k],
+            )
+            for k, v in data["inputs"].items()
+        }
     subsets.update({k: [k] for k in keys})
     return dict(
+        **extra,
         draws=DRAWS,
         seed=SEED,
         screened=kept,

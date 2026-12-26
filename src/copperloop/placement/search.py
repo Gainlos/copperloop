@@ -43,6 +43,7 @@ def observation(root, task):
     }
     return dict(
         window=task.window,
+        **({"edge_mm": task.edge_mm} if task.board != "stm32" else {}),
         moving=moving,
         obstacles=obstacles,
         fixed_pins=fixed,

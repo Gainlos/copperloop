@@ -3,15 +3,15 @@
 from shapely import LineString, union_all
 
 from .board import courtyard, footprint
+from .fixtures import CIRCUITS, RANGES
 
 GROUPS = {"switch": ["L1", "D2", "C4"], "feedback": ["R3", "R4", "R5"]}
 
 
-def geometry(root):
-    shapes = {ref: courtyard(footprint(root, ref)) for refs in GROUPS.values() for ref in refs}
-    return min(
-        (shapes[a].distance(shapes[b]), a, b) for a in GROUPS["switch"] for b in GROUPS["feedback"]
-    )
+def geometry(root, groups=GROUPS):
+    first, second = groups.values()
+    shapes = {ref: courtyard(footprint(root, ref)) for refs in groups.values() for ref in refs}
+    return min((shapes[a].distance(shapes[b]), a, b) for a in first for b in second)
 
 
 def crowded(nets):
@@ -26,7 +26,7 @@ def crowded(nets):
 def measurements(root, task, probe):
     bounds = union_all([courtyard(footprint(root, ref)) for ref in task.refs]).bounds
     x, y, u, v = bounds
-    gap, a, b = geometry(root)
+    gap, a, b = geometry(root, brief(task)["groups"])
     complete = probe and probe["connected"]
     raw = dict(
         area=round((u - x) * (v - y), 6),
@@ -46,21 +46,25 @@ WEIGHTS = {
 TARGET = 75
 
 
+def scales(task):
+    return RANGES.get(task.board, SCALES)
+
+
 def brief(task):
     return dict(
         profile=task.profile,
         weights=WEIGHTS[task.profile],
-        zero_full=SCALES,
+        zero_full=scales(task),
         target=TARGET,
-        groups=GROUPS,
+        groups=CIRCUITS.get(task.board, GROUPS),
         crowding_radius_mm=1.0,
     )
 
 
-def evaluate(metrics, profile, feasible):
+def evaluate(metrics, profile, feasible, ranges=SCALES):
     raw = metrics["raw"]
     normalized = {}
-    for key, (zero, full) in SCALES.items():
+    for key, (zero, full) in ranges.items():
         value = raw[key]
         normalized[key] = None if value is None else min(1, max(0, (value - zero) / (full - zero)))
 
