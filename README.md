@@ -12,6 +12,27 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.4 · Adaptive solver selection and search budgets
+
+[Leave one PCB out](docs/selection/README.md) and use the other three to select
+a repair strategy after each failed attempt. The new `--select` mode allocates
+48 search slots between guided repair and an independent restart. Each retry
+still submits one layout to KiCad.
+
+On 31 matched public starts the selector passed **26/31**, compared with
+**29/31** for full recovery and **27/31** for the best fixed policy learned on
+the other boards. A separate budget-only check passed 29/31. Selection remains
+experimental and opt-in.
+
+```sh
+uv run python docs/selection/study.py --report docs/selection/summary.json
+uv run copperloop bench fetch
+uv run copperloop place solve docs/calibration/tasks/RP2040-02C.json --select
+```
+
+The single-task example reproduces a failure. Inspect its search decisions in
+`result.json`. The report also shows a successful switch on FLIGHT-04C.
+
 ## v0.6.3 · Which placement repairs transfer to new boards?
 
 [Matched ablations on four PCBs](docs/ablation/README.md) start five solver

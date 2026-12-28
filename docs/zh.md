@@ -8,6 +8,34 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.6.4 · 自适应求解策略选择与预算分配
+
+新增 `place solve --select`。首次布局保持原流程。失败后，宿主根据当前布局得分、失败类型、元件数、连接数及任务偏好，从其余三块 PCB 的历史记录中选择策略。每次把总束宽 48 分给修复和独立重搜，最多重试两次。策略和分配结果均写入工具反馈与实测记录。
+
+| 公开扰动起点 | 通过数 | 四块板通过率的均值 | 工单均分 |
+|---|---:|---:|---:|
+| 自适应选择与分配 | 26/31 | 80.18% | 81.17 |
+| 训练板选出的固定策略 | 27/31 | 86.43% | 80.80 |
+| 完整恢复 | 29/31 | 91.96% | 87.87 |
+| 单分支修复 | 29/31 | 96.43% | 86.81 |
+| 原始求解器 | 27/31 | 81.96% | 80.97 |
+
+与完整恢复相比，自适应少通过 ORBIT-03S、RP2040-02C 和 RP2040-03C 三题。在事后交叉对照中，只改变策略选择通过 26 题，只改变束宽分配通过 29 题。两种束宽方案的通过名单在各自策略下相同。这四块板此前都参与过开发，结果仅用于回顾性验证。默认策略保持不变。
+
+另有 42 个局部搜索失败起点和 15 个模型首轮失败起点，自适应分别通过 35 个和 8 个。各来源可能重合。重试使用预先固定的指令，本次没有新的付费模型运行。
+
+```sh
+uv run python docs/selection/study.py --report docs/selection/summary.json
+uv run copperloop bench fetch
+uv run copperloop place solve docs/calibration/tasks/RP2040-02C.json --select
+uv run python docs/selection/study.py --replay docs/selection/summary.json
+uv run python docs/selection/controls.py --replay docs/selection/controls.json
+```
+
+第一条命令离线生成交互报告。选择 FLIGHT-04C 的 S00，查看单分支修复得到 67.068 分后如何重新分配为 28 / 20，最终达到 76.740 分。单题命令演示 RP2040-02C 的失败情形。
+
+[实验协议](selection/PROTOCOL.md) · [复现说明](selection/README.md) · [逐轮测量](selection/summary.json) · [统计结果](selection/statistics.json) · [事后对照](selection/controls.json)
+
 ## v0.6.3 · 求解策略消融与跨板验证
 
 每个失败起点共用一份 KiCad 测量和两条预先固定的重试指令。五种策略各自维护提交历史，总束宽均为 48。每轮只交付一个布局，硬约束全过且达到 75 分即停。新增飞控板 FLIGHT 和温控板 THERMO，共 12 题通过独立见证校验。

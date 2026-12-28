@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CopperLoop v0.6.4 · 重试决策报告</title>
+<style>
+:root{--teal-950:#052421;--teal-900:#08332f;--teal-800:#0b453f;--teal-700:#0f5b52;--teal-500:#2a8b7d;--teal-100:#d8ebe5;--paper:#f6f1e5;--paper-2:#eee7d8;--card:#fffdf7;--ink:#112c28;--muted:#5c716c;--line:#d8cfbd;--line-strong:#bfb39d;--copper:#b6663a;--copper-soft:#f3dfd0;--red:#a34638;--green:#1d6b50;--shadow:0 16px 40px rgba(0,16,15,.24);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 12% -8%,#155a50 0,transparent 60%),radial-gradient(850px 460px at 100% 0,#0c433c 0,transparent 55%),#072d2a;color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1240px,100% - 32px);margin:0 auto}header{padding:28px 0 20px;color:#f7f3e9;border-bottom:1px solid rgba(247,243,233,.16)}.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.eyebrow{margin:0 0 8px;color:#93c9be;font:600 11px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase}h1{margin:0;font-size:clamp(25px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em}
+h1 .ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 8px;border:1px solid rgba(247,243,233,.35);border-radius:999px;background:rgba(182,102,58,.18);color:#f3d5bd;font:600 12px/1 var(--mono)}
+.sub{margin:8px 0 0;color:#b7d2cb;font-size:13px}.stamp{padding:10px 14px;border:1px solid rgba(247,243,233,.22);border-radius:12px;background:rgba(3,28,25,.35);color:#f3d5bd;font:600 12px/1.45 var(--mono);text-align:right}.stamp span{display:block;color:#9bbab2;font-weight:500;letter-spacing:.06em}
+main{padding:20px 0 42px}.paper{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0)),var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:14px 16px;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:5px;min-width:160px}.field label,.kpi-label{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.select{position:relative}.select::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--teal-700);font-size:11px}
+select{appearance:none;width:100%;padding:9px 30px 9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);color:var(--ink);font:600 13px/1.2 var(--sans);cursor:pointer}select:focus-visible,.case-row:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px}
+.filter-info{margin-left:auto;padding-bottom:8px;color:var(--muted);font-size:12px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.kpi{position:relative;min-width:0;overflow:hidden;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow)}.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--copper)}
+.kpi.dark{border-color:rgba(255,255,255,.12);background:linear-gradient(140deg,var(--teal-800),#052c28);color:#f7f3e9}.kpi.dark .kpi-label,.kpi.dark .kpi-sub{color:#a9cdc5}.kpi-value{margin:6px 0 3px;font:700 clamp(21px,2.4vw,29px)/1.2 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kpi-sub{overflow:hidden;color:var(--muted);font-size:11px;white-space:nowrap;text-overflow:ellipsis}
+.panel{min-width:0;padding:16px 16px 14px}#policyPanel{margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}.kicker{margin:0 0 4px;color:var(--copper);font:600 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}h2{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.01em}
+.hint,.panel-note{margin:0;color:var(--muted);font-size:11px}.hint{text-align:right}.panel-note{margin-top:9px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}.tablewrap.tall{max-height:468px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+th{position:sticky;top:0;z-index:1;padding:9px 11px;border-bottom:1px solid var(--line-strong);background:var(--paper-2);color:var(--muted);font-size:10.5px;letter-spacing:.06em;text-align:left;text-transform:uppercase;white-space:nowrap}td{padding:9px 11px;border-bottom:1px solid #e8e1d4;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.policy-name{font-weight:700}.baseline-tag{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--teal-800);color:#fff;font:600 9.5px/1.5 var(--sans);vertical-align:1px}.policy-row.is-baseline td{background:rgba(216,235,229,.3)}.metric-good{color:var(--green);font-weight:700}.metric-bad{color:var(--red);font-weight:700}.dim{color:var(--muted)}
+.case-row{cursor:pointer}.case-row:hover td{background:#f5efe1}.case-row.selected td{background:#e1efe9}.case-row.selected td:first-child{box-shadow:inset 3px 0 0 var(--teal-700)}.case-name,.board-cell{display:block;max-width:220px;overflow:hidden;font-weight:600;white-space:nowrap;text-overflow:ellipsis}.board-cell{max-width:130px;font-weight:500}
+.tag{display:inline-block;padding:2px 7px;border:1px solid var(--line-strong);border-radius:999px;background:#fffaf0;color:var(--teal-800);font:600 10.5px/1.4 var(--mono);white-space:nowrap}.score-pass{color:var(--green);font-weight:700}
+.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;align-items:start}.trace-empty{padding:24px 12px;border:1px dashed var(--line-strong);border-radius:10px;color:var(--muted);text-align:center}
+.sel-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.sel-head h3{margin:0;font-size:15px;overflow-wrap:anywhere}.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.score-card{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.score-card .k{overflow:hidden;color:var(--muted);font:600 10px/1.2 var(--mono);letter-spacing:.05em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}.score-card .v{margin-top:2px;font:700 18px/1.3 var(--mono);font-variant-numeric:tabular-nums}.score-card.accent{border-color:#9dc9be;background:#f0f8f5}
+.attempts{display:grid;gap:10px;margin:0;padding:0;list-style:none}.attempt{position:relative;padding:11px 12px 11px 16px;border:1px solid var(--line);border-radius:11px;background:var(--card)}.attempt::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--copper)}
+.attempt-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px}.step{color:var(--copper);font:700 10px/1.2 var(--mono);letter-spacing:.04em}.attempt-policy{font-size:13px;overflow-wrap:anywhere}.attempt-score{margin-left:auto;padding:3px 7px;border-radius:999px;background:var(--teal-100);color:var(--teal-800);font:700 11.5px/1.3 var(--mono);white-space:nowrap}
+.meta-grid{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;font-size:11.5px}.meta-grid b{margin-right:4px;color:var(--muted);font:600 10.5px/1.2 var(--mono)}.delta{color:var(--muted);font:600 10.5px/1.2 var(--mono);white-space:nowrap}
+.wbar{display:flex;gap:1px;height:9px;margin-bottom:7px;overflow:hidden;border:1px solid #e1d8c8;border-radius:99px;background:var(--paper-2)}.wseg{flex-basis:0;min-width:0;background:var(--teal-700)}.wseg:nth-child(4n+2){background:var(--teal-500)}.wseg:nth-child(4n+3){background:var(--copper)}.wseg:nth-child(4n+4){background:#caa36a}
+.widths-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.field-key{color:var(--muted);font:600 10px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase}.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{padding:2px 5px;border:1px solid #e3dac8;border-radius:5px;background:#f1eadc;color:var(--teal-900);font:600 10.5px/1.3 var(--mono)}.wsum{margin-left:auto;color:var(--green);font:700 10.5px/1.2 var(--mono);white-space:nowrap}.wsum.bad{color:var(--red)}
+.notes{margin-top:14px;padding:14px 16px}.notes h2{margin-bottom:8px}.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notes p{margin:0;color:#384f4a;font-size:12px;line-height:1.65}.notes strong{color:var(--teal-900)}
+@media (max-width:920px){.workspace{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.notes-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.wrap{width:min(100% - 20px,1240px)}header{padding:22px 0 16px}.stamp{display:none}main{padding:14px 0 28px}.field{flex:1 1 140px;min-width:0}.filter-info{margin-left:0;padding-bottom:0}.kpis{gap:8px}.kpi{padding:11px 12px}.panel{padding:13px 12px}.panel-head{flex-direction:column;align-items:flex-start;gap:4px}.hint{text-align:left}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.diagnostics{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:9px}
+.diagnostics div{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.diagnostics b{font-size:19px;margin-right:10px}.diagnostics small{display:block;color:var(--muted);margin-bottom:4px}
+.hint,.panel-note,th,.kpi-label,.kpi-sub{font-size:12px}
+.case-row td:first-child,.policy-row td:first-child{min-width:138px}
+.wseg:nth-child(2){background:var(--copper)}.case-row.selected td{background:#ceebe0}
+.attempt p{margin:8px 0 0;font-size:12px}.score-card .k{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div>
+      <p class="eyebrow">CopperLoop · PCB placement</p>
+      <h1>失败后，怎样分配下一轮搜索预算？ <span class="ver">v0.6.4</span></h1>
+      <p class="sub">每次留出一块 PCB，用另外三块板的实测结果选策略。每轮总束宽 48，最多重试两次。</p>
+    </div>
+    <div class="stamp">OFFLINE REPORT<span>数据内嵌 · 无外部请求</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="paper filters" aria-label="筛选条件">
+    <div class="field"><label for="boardFilter">PCB</label><div class="select"><select id="boardFilter"><option value="all">全部 PCB</option></select></div></div>
+    <div class="field"><label for="sourceFilter">失败起点</label><div class="select"><select id="sourceFilter"><option value="start" selected>公开扰动布局</option><option value="local">局部搜索失败</option><option value="model">模型首轮失败</option></select></div></div>
+    <div class="filter-info" id="shownCount">显示 0 / 0 个案例</div>
+  </section>
+  <section class="kpis" aria-label="关键指标">
+    <article class="kpi dark"><div class="kpi-label">失败起点</div><div class="kpi-value" id="kpiCases">0</div><div class="kpi-sub" id="kpiCasesSub">筛选范围内</div></article>
+    <article class="kpi"><div class="kpi-label">自适应通过数</div><div class="kpi-value" id="kpiPass">—</div><div class="kpi-sub">通过数 / 案例数（得分 ≥ 75）</div></article>
+    <article class="kpi"><div class="kpi-label">自适应均分</div><div class="kpi-value" id="kpiAvg">—</div><div class="kpi-sub">筛选范围内算术平均</div></article>
+    <article class="kpi"><div class="kpi-label">相对固定策略</div><div class="kpi-value" id="kpiPair">—</div><div class="kpi-sub" id="kpiPairSub">多通过 / 少通过 · 分差 —</div></article>
+  </section>
+  <section class="paper panel" id="policyPanel" aria-labelledby="policyTitle">
+    <div class="panel-head">
+      <div><p class="kicker">Policy Summary</p><h2 id="policyTitle">策略对比</h2></div>
+      <p class="hint">全部硬约束通过且得分达到 75 即通过</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">策略</th><th scope="col" class="num">通过数 ≥75</th><th scope="col" class="num">平均分</th><th scope="col" class="num">多通过</th><th scope="col" class="num">少通过</th><th scope="col" class="num">通过状态相同</th><th scope="col" class="num">平均分差</th></tr></thead>
+        <tbody id="policyBody"></tbody>
+      </table>
+    </div>
+    <p class="panel-note">每行都将自适应与该策略逐个起点配对。多通过表示只有自适应通过，少通过表示只有对照策略通过。平均分差为自适应减去对照。</p>
+  </section>
+  <section class="paper panel" id="control" style="margin-bottom:14px">
+    <div class="panel-head"><h2>事后对照 · 拆开策略和束宽的影响</h2><p class="hint">仅限公开扰动布局，数字为通过数和均分</p></div>
+    <div class="diagnostics" id="factor"></div>
+  </section>
+  <div class="workspace">
+    <section class="paper panel" aria-labelledby="caseTitle">
+      <div class="panel-head">
+        <div><p class="kicker">Case Explorer</p><h2 id="caseTitle">案例列表</h2></div>
+        <p class="hint">S 编号与测量目录对应</p>
+      </div>
+      <div class="tablewrap tall">
+        <table>
+          <thead><tr><th scope="col">案例</th><th scope="col">PCB</th><th scope="col">来源</th><th scope="col" class="num">初始</th><th scope="col" class="num">自适应</th><th scope="col" class="num">固定</th><th scope="col" class="num">尝试</th></tr></thead>
+          <tbody id="caseBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="paper panel" aria-labelledby="traceTitle">
+      <div class="panel-head">
+        <div><p class="kicker">Retry Decisions</p><h2 id="traceTitle">重试决策时间线</h2></div>
+        <p class="hint" id="traceMeta">未选择案例</p>
+      </div>
+      <div id="timeline"></div>
+    </section>
+  </div>
+  <section class="paper notes" aria-label="口径与限制">
+    <h2>口径与限制</h2>
+    <div class="notes-grid">
+      <p><strong>策略选择</strong>　固定策略用其余三块 PCB 上平均效用最高的方案。自适应策略逐轮比较相似失败状态。效用同时考虑通过、得分和重试次数。单分支拿到全部 48 个搜索位置。</p>
+      <p><strong>解读限制</strong>　共 <span id="totalCount">0</span> 个失败起点，当前筛选 <span id="filterCount">0</span> 个。不同来源可能重合。模型只提供首轮失败布局，重试指令固定。四块板均已在开发中分析过。</p>
+    </div>
+  </section>
+</main>
+<script id="report-data" type="application/json">__DATA__</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = String(text); return n; };
+const num = v => typeof v === 'number' && Number.isFinite(v);
+const fmt = (v, d = 2) => num(v) ? v.toFixed(d) : '—';
+const raw = v => num(v) ? String(Math.round(v * 1000) / 1000) : '—';
+const signed = (v, d = 2) => num(v) ? `${v > 0 ? '+' : ''}${v.toFixed(d)}` : '—';
+const text = v => v == null ? '—' : String(v);
+let payload; try { payload = JSON.parse($('report-data').textContent); } catch (e) { payload = { rows: [] }; }
+const rows = payload && Array.isArray(payload.rows) ? payload.rows : [];
+const labels={adaptive:"自适应",static:"固定策略",full:"完整恢复",single:"单分支",original:"原始求解器",latest:"最近锚点",no_access:"关闭出线估计"};
+const POLICIES = ['adaptive','static','full','single','original'].map(k=>[k,labels[k]]);
+const caseLabel = row=>row.case+' · S'+String(row.index).padStart(2,'0');
+const SOURCES = { start: '公开', local: '搜索', model: '模型' };
+const state = { board: 'all', source: 'start', selected: -1 };
+const boardFilter = $('boardFilter'), sourceFilter = $('sourceFilter');
+const scoresOf = row => row && row.scores && typeof row.scores === 'object' ? row.scores : {};
+const isPass = v => num(v) && v >= 75;
+const srcName = v => Object.prototype.hasOwnProperty.call(SOURCES, v) ? SOURCES[v] : text(v);
+[...new Set(rows.map(r => text(r.board)).filter(v => v !== '—'))].sort((a, b) => a.localeCompare(b, 'zh-CN')).forEach(name => { const o = el('option', '', name); o.value = name; boardFilter.append(o); });
+boardFilter.value = 'all'; sourceFilter.value = 'start';
+function visibleRows(){
+  return rows.map((row, index) => ({ row, index })).filter(({ row }) => (state.board === 'all' || text(row.board) === state.board) && (state.source === 'all' || row.source === state.source));
+}
+function paired(visible, key){
+  let gain = 0, loss = 0, tie = 0, sum = 0, count = 0;
+  visible.forEach(({ row }) => { const s = scoresOf(row); if (!num(s.adaptive) || !num(s[key])) return; const d = s.adaptive - s[key]; count++; sum += d; if (isPass(s.adaptive) && !isPass(s[key])) gain++; else if (!isPass(s.adaptive) && isPass(s[key])) loss++; else tie++; });
+  return { gain, loss, tie, count, mean: count ? sum / count : null };
+}
+function renderKpis(visible){
+  const n = visible.length, vals = visible.map(({ row }) => scoresOf(row).adaptive).filter(num), pass = vals.filter(isPass).length, pair = paired(visible, 'static');
+  $('shownCount').textContent = `显示 ${n} / ${rows.length} 个案例`;
+  $('totalCount').textContent = String(rows.length); $('filterCount').textContent = String(n); $('kpiCases').textContent = String(n); $('kpiCasesSub').textContent = `全部 ${rows.length} 个案例`;
+  $('kpiPass').textContent = n ? `${pass} / ${n}` : '—'; $('kpiAvg').textContent = vals.length ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length) : '—';
+  $('kpiPair').textContent = pair.count ? `+${pair.gain} / -${pair.loss}` : '—'; $('kpiPairSub').textContent = pair.count ? `多通过 / 少通过 · 分差 ${signed(pair.mean)}` : '多通过 / 少通过 · 分差 —';
+}
+function renderPolicy(visible){
+  const body = $('policyBody'); body.replaceChildren(); const n = visible.length;
+  POLICIES.forEach(([key, label]) => {
+    const vals = visible.map(({ row }) => scoresOf(row)[key]).filter(num), pass = vals.filter(isPass).length, avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, pair = paired(visible, key);
+    const tr = el('tr', 'policy-row' + (key === 'adaptive' ? ' is-baseline' : '')); tr.dataset.policy = key;
+    const name = el('td'); name.append(el('span', 'policy-name', label)); if (key === 'adaptive') name.append(el('span', 'baseline-tag', '基准'));
+    tr.append(name, el('td', 'num', n ? `${pass} / ${n}` : '—'), el('td', 'num', avg === null ? '—' : fmt(avg)));
+    if (key === 'adaptive') tr.append(el('td', 'num dim', '—'), el('td', 'num dim', '—'), el('td', 'num dim', '—'), el('td', 'num dim', '—'));
+    else tr.append(el('td', 'num metric-good', pair.count ? `+${pair.gain}` : '—'), el('td', 'num metric-bad', pair.count ? `-${pair.loss}` : '—'), el('td', 'num dim', pair.count ? String(pair.tie) : '—'), el('td', 'num', signed(pair.mean)));
+    body.append(tr);
+  });
+}
+function renderCases(visible){
+  const body = $('caseBody'); body.replaceChildren();
+  if (!visible.length) { const tr = el('tr'), td = el('td', 'trace-empty', '当前筛选下没有案例。'); td.colSpan = 7; tr.append(td); body.append(tr); return; }
+  visible.forEach(({ row, index }) => {
+    const tr = el('tr', 'case-row' + (index === state.selected ? ' selected' : '')); tr.dataset.index = String(index); tr.tabIndex = 0; tr.setAttribute('aria-selected', index === state.selected ? 'true' : 'false');
+    const s = scoresOf(row), attempts = Array.isArray(row.attempts) ? row.attempts : [];
+    const c = el('td'); c.title = caseLabel(row); c.append(el('span', 'case-name', caseLabel(row)));
+    const b = el('td'); b.title = text(row.board); b.append(el('span', 'board-cell', text(row.board)));
+    const src = el('td'); src.append(el('span', 'tag', srcName(row.source)));
+    tr.append(c, b, src, el('td', 'num', raw(row.initial)), el('td', 'num' + (isPass(s.adaptive) ? ' score-pass' : ''), raw(s.adaptive)), el('td', 'num', raw(s.static)), el('td', 'num', String(attempts.length)));
+    body.append(tr);
+  });
+}
+function selectRow(index, focus){
+  state.selected = index;
+  document.querySelectorAll('#caseBody .case-row').forEach(tr => { const on = Number(tr.dataset.index) === index; tr.classList.toggle('selected', on); tr.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && focus) tr.focus(); });
+  renderTimeline();
+}
+function renderTimeline(){
+  const box = $('timeline'); box.replaceChildren(); const row = state.selected >= 0 ? rows[state.selected] : null;
+  if (!row) { $('traceMeta').textContent = '未选择案例'; box.append(el('div', 'trace-empty', '请选择一个案例查看重试决策。')); return; }
+  const attempts = Array.isArray(row.attempts) ? row.attempts : [], s = scoresOf(row);
+  $('traceMeta').textContent = `已选择 · ${attempts.length} 次尝试`;
+  const head = el('div', 'sel-head'); head.append(el('h3', '', caseLabel(row)), el('span', 'tag', text(row.board)), el('span', 'tag','固定 · '+labels[row.static])); box.append(head);
+  const scores = el('div', 'scores');
+  [['初始', row.initial, false], ['自适应', s.adaptive, true], ['固定', s.static, true], ['完整恢复', s.full, false], ['单分支', s.single, false], ['原始', s.original, false]].forEach(([label, val, accent]) => { const card = el('div', 'score-card' + (accent ? ' accent' : '')); card.append(el('div', 'k', label), el('div', 'v', raw(val))); scores.append(card); });
+  box.append(scores);
+  const list = el('ol', 'attempts'); if (!attempts.length) list.append(el('li', 'trace-empty', '该案例没有重试记录。'));
+  attempts.forEach((item, i) => {
+    const a = item && typeof item === 'object' ? item : {}, li = el('li', 'attempt'), top = el('div', 'attempt-top');
+    top.append(el('span', 'step', `#${String(i + 1).padStart(2, '0')}`), el('strong', 'attempt-policy', labels[a.policy]+(row.selected===i+1?' ★':'')), el('span', 'attempt-score', `得分 ${raw(a.score)}`)); li.append(top);
+    const meta = el('div', 'meta-grid');
+    const addMeta = (key, val, cls) => { const span = el('span', cls); span.append(el('b', '', key), el('span', '', val)); meta.append(span); };
+    addMeta('选中', {access:"全局修复",local:"局部微调",restart:"独立重搜"}[a.chosen]); addMeta('依据', a.anchor===1?"初始布局":"重试 1"); addMeta('较初始', num(a.score) && num(row.initial) ? signed(a.score - row.initial) : '—', 'delta'); li.append(meta);
+    const rawWidths = Array.isArray(a.widths) ? a.widths : [], widths = rawWidths.filter(num), total = widths.reduce((x, y) => x + y, 0);
+    const bar = el('div', 'wbar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `宽度：${widths.join('、')}；合计 ${total}`);
+    widths.forEach(w => { const seg = el('span', 'wseg'); seg.style.flexGrow = String(Math.max(0, w)); bar.append(seg); }); li.append(bar);
+    const wr = el('div', 'widths-row'), chips = el('div', 'chips'); wr.append(el('span', 'field-key', '束宽'));
+    if (widths.length) widths.forEach((w,n) => chips.append(el('span', 'chip', (n?'重搜 ':'修复 ')+raw(w)))); else chips.append(el('span', 'dim', '—'));
+    wr.append(chips); const ok = total === 48 && widths.length === rawWidths.length;
+    wr.append(el('span', 'wsum' + (ok ? '' : ' bad'), ok ? '合计 48' : `合计 ${raw(total)}（应为 48）`)); li.append(wr);
+    const kinds={span:"间距超限",length:"走线超长",blocked:"试布失败",geometry:"几何违规",verification:"校验失败"};
+    li.append(el('p','',a.faults.length?a.faults.map(f=>[f.net,kinds[f.kind]].filter(Boolean).join(' ')).join(" · "):a.passed?"全部检查通过":"硬约束通过，距离目标还差 "+fmt(75-a.score)+" 分"));
+    const info=el('details','panel-note'); info.append(el('summary','',"查看四种策略的估计效用"));
+    for(const [name,v] of Object.entries(a.utilities)) info.append(el("div","",labels[name]+"　"+fmt(v,4)));
+    li.append(info);list.append(li);
+  });
+  box.append(list);
+  box.append(el("p","panel-note",row.selected?"★ 为最终保留的布局。效用越高，选择优先级越高。":"最终保留初始布局。"));
+}
+function applyFilters(){
+  state.board = boardFilter.value; state.source = sourceFilter.value; const visible = visibleRows();
+  if (!visible.some(x => x.index === state.selected)) state.selected = visible.length ? visible[0].index : -1;
+  $('control').hidden=state.source!=="start";
+  const factor=$("factor");factor.replaceChildren();
+  if(!$("control").hidden)for(const [id,label] of [["full","完整恢复 · 原分配"],["policy_only","只改策略选择"],["budget_only","只改束宽分配"],["adaptive","两项同时改变"]]){
+    const vals=visible.map(({row})=>payload.diagnostics[id]?.[row.case]??row.scores[id]);
+    const cell=el("div");cell.append(el("small","",label),el("b","",vals.filter(isPass).length+" / "+vals.length),el("span","",fmt(vals.reduce((a,b)=>a+b,0)/vals.length)+" 分"));factor.append(cell)
+  }
+  renderKpis(visible); renderPolicy(visible); renderCases(visible); renderTimeline();
+}
+boardFilter.addEventListener('change', applyFilters); sourceFilter.addEventListener('change', applyFilters);
+$('caseBody').addEventListener('click', e => { const tr = e.target.closest('tr.case-row'); if (tr) selectRow(Number(tr.dataset.index), false); });
+$('caseBody').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const tr = e.target.closest('tr.case-row'); if (tr) { e.preventDefault(); selectRow(Number(tr.dataset.index), true); } });
+applyFilters();
+})();
+</script>
+</body>
+</html>

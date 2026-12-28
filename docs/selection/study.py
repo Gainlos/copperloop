@@ -1,6 +1,7 @@
 """Rebuild matched decisions and remeasure the selected solver against KiCad."""
 
 import argparse
+import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -19,7 +20,13 @@ ARCHIVE = HERE.parent / "ablation"
 
 
 def inputs():
-    data = json.loads((ARCHIVE / "summary.json").read_bytes())
+    source = (ARCHIVE / "summary.json").read_bytes()
+    if (
+        hashlib.sha256(source).hexdigest()
+        != "8a01dd8ef6d945712f631cf61192d647276fd4c0a1ea53198ec27d5365c83178"
+    ):
+        raise ValueError("Unexpected v0.6.3 measurements")
+    data = json.loads(source)
     files = {
         f.stem: f
         for d in ("calibration", "recovery", "ablation")
@@ -27,7 +34,12 @@ def inputs():
     }
     tasks = {k: json.loads(files[k].read_bytes()) for k in data["cases"]}
     for k, t in tasks.items():
-        if t["id"] != k or t["board"] != data["protocol"]["cases"][k]["board"]:
+        spec = data["protocol"]["cases"][k]
+        if (
+            t["id"] != k
+            or t["board"] != spec["board"]
+            or hashlib.sha256(files[k].read_bytes()).hexdigest() != spec["sha256"]
+        ):
             raise ValueError("Invalid board split")
     bank = selector.build_bank(data, {k: t["observation"] for k, t in tasks.items()})
     if bank != json.loads(Path(selector.__file__).with_suffix(".json").read_bytes()):
@@ -35,7 +47,7 @@ def inputs():
     return data, tasks, bank
 
 
-def run(folder, task, case, training):
+def run(folder, task, case, training, choose=selector.choose):
     folder.mkdir()
     problem = load_public(folder, DEFAULT_CACHE, task)
     view = problem.view
@@ -56,7 +68,7 @@ def run(folder, task, case, training):
         exhausted = False
         for goal in goals:
             try:
-                plan, trace = selector.choose(training, view, goal, history)
+                plan, trace = choose(training, view, goal, history)
             except ValueError as exc:
                 if not str(exc).startswith("No distinct placement"):
                     raise
@@ -97,6 +109,16 @@ def run(folder, task, case, training):
 
 
 def report(root, data):
+    from selection_audit import analyze
+
+    controls = json.loads((HERE / "controls.json").read_bytes())["controls"]
+    stats = analyze(data, controls, *inputs())
+    save(root / "statistics.json", stats)
+    # Keep the post-hoc factorial separate from the predeclared comparison.
+    diagnostics = {
+        k: {r["case"]: r["scores"]["adaptive"] for r in group} for k, group in controls.items()
+    }
+    data = dict(**data, statistics=stats, diagnostics=diagnostics)
     template = (HERE / "report.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     (root / "index.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")

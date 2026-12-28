@@ -65,29 +65,33 @@ def training_for(board, bank=None):
     return training
 
 
-def decide(training, view, history):
-    last = history[-1]
-    faults = failures(view, last)
-    x = features(view, last["score"], faults)
-    values = rank(training, x)
-    mode = max(values, key=values.get)
-    policy = POLICIES[mode]
+def allocate(policy, x, score, initial):
+    """Allocate a single shared beam. Initial is None on the first retry."""
     # Give more space to a competitive guided search near the pass threshold.
     if not policy.restart:
         width = BEAM
-    elif not faults and last["score"] >= 69:
+    elif x[1] and score >= 69:
         width = 36
-    elif len(history) > 1 and last["score"] <= history[0]["score"]:
+    elif initial is not None and score <= initial:
         width = 20
     elif x[2] or x[3]:
         width = 32
     else:
         width = 28
+    return [width, BEAM - width] if policy.restart else [BEAM]
+
+
+def decide(training, view, history):
+    last = history[-1]
+    x = features(view, last["score"], failures(view, last))
+    values = rank(training, x)
+    mode = max(values, key=values.get)
+    initial = history[0]["score"] if len(history) > 1 else None
     return dict(
         policy=mode,
         features=x,
         utilities=values,
-        widths=[width, BEAM - width] if policy.restart else [BEAM],
+        widths=allocate(POLICIES[mode], x, last["score"], initial),
     )
 
 
