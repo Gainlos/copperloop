@@ -1,0 +1,1946 @@
+{
+  "case": "THERMO-01S",
+  "exploratory": true,
+  "first": {
+    "plan": {
+      "placements": [
+        {
+          "ref": "C5",
+          "x": 122.0,
+          "y": 136.0,
+          "angle": 180
+        },
+        {
+          "ref": "R2",
+          "x": 120.0,
+          "y": 134.0,
+          "angle": 180
+        },
+        {
+          "ref": "R3",
+          "x": 124.5,
+          "y": 133.0,
+          "angle": 180
+        },
+        {
+          "ref": "R5",
+          "x": 125.0,
+          "y": 127.5,
+          "angle": 180
+        }
+      ]
+    },
+    "checks": {
+      "preserved": true,
+      "window": true,
+      "board_edge": true,
+      "courtyards": true,
+      "design_rules": true,
+      "proximity": false,
+      "routable": true,
+      "route_budget": true
+    },
+    "raw": {
+      "area": 82.6248,
+      "gap": 4.04,
+      "wire": 34.83518,
+      "crowded": 4.318587
+    },
+    "score": 0,
+    "passed": false,
+    "faults": [
+      {
+        "kind": "span",
+        "net": "/OPTO_C",
+        "actual": 8.68254,
+        "limit": 6.5
+      }
+    ]
+  },
+  "combinations": [
+    {
+      "policy": {
+        "backtrack": true,
+        "access": true,
+        "restart": true
+      },
+      "passed": false,
+      "score": 70.63,
+      "selected": 2,
+      "stop": "budget",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 122.5,
+                "y": 128.0,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 125.75,
+                "y": 129.0,
+                "angle": 90
+              },
+              {
+                "ref": "R3",
+                "x": 123.25,
+                "y": 130.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 133.0,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": false
+          },
+          "raw": {
+            "area": 56.5488,
+            "gap": 5.04,
+            "wire": 36.238709,
+            "crowded": 0.497369
+          },
+          "score": 0,
+          "passed": false,
+          "faults": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ]
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 122.75,
+                "y": 124.75,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 118.75,
+                "y": 126.25,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 123.25,
+                "y": 130.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 123.75,
+                "y": 135.5,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 104.0964,
+            "gap": 3.29,
+            "wire": 33.17272,
+            "crowded": 0.0
+          },
+          "score": 70.63,
+          "passed": false,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            28,
+            20
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 28,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 59.968,
+                  "access": 0.07,
+                  "merit": 59.758
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.967,
+                  "access": 0.07,
+                  "merit": 59.757
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.67,
+                  "access": 0.07,
+                  "merit": 59.46
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 20,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 79.759,
+                  "access": 6.515,
+                  "merit": 60.214
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.808,
+                  "access": 6.515,
+                  "merit": 60.263
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.854,
+                  "access": 6.515,
+                  "merit": 60.309
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R3",
+            "C5",
+            "R2",
+            "R5"
+          ]
+        },
+        {
+          "anchor": 1,
+          "backtrack": true,
+          "remaining": 1,
+          "kind": "reroute",
+          "route_risk": true,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            16,
+            32
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 16,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2",
+                  "R5",
+                  "C5"
+                ],
+                "compact": 0.0,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 54.447,
+                  "access": 0.09,
+                  "merit": 53.547
+                },
+                {
+                  "excess": 0,
+                  "proxy": 54.711,
+                  "access": 0.09,
+                  "merit": 53.811
+                },
+                {
+                  "excess": 0,
+                  "proxy": 54.974,
+                  "access": 0.09,
+                  "merit": 54.074
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 32,
+              "goal": {
+                "objective": "balanced",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R5",
+                  "R3",
+                  "R2",
+                  "C5"
+                ],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 0.5
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 71.941,
+                  "access": 2.592,
+                  "merit": 46.021
+                },
+                {
+                  "excess": 0,
+                  "proxy": 72.028,
+                  "access": 2.592,
+                  "merit": 46.108
+                },
+                {
+                  "excess": 0,
+                  "proxy": 72.115,
+                  "access": 2.592,
+                  "merit": 46.195
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 3,
+          "order": [
+            "R3",
+            "R2",
+            "R5",
+            "C5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": true,
+        "access": true,
+        "restart": false
+      },
+      "passed": true,
+      "score": 75.457,
+      "selected": 1,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 125.5,
+                "y": 134.0,
+                "angle": 270
+              },
+              {
+                "ref": "R2",
+                "x": 121.75,
+                "y": 130.75,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 124.75,
+                "y": 130.75,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 123.75,
+                "y": 125.25,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 79.9414,
+            "gap": 3.29,
+            "wire": 26.082438,
+            "crowded": 0.0
+          },
+          "score": 75.457,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            48
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 48,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 59.968,
+                  "access": 0.07,
+                  "merit": 59.758
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.967,
+                  "access": 0.07,
+                  "merit": 59.757
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.67,
+                  "access": 0.07,
+                  "merit": 59.46
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 1,
+          "order": [
+            "R3",
+            "R2",
+            "C5",
+            "R5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": true,
+        "access": false,
+        "restart": true
+      },
+      "passed": true,
+      "score": 86.669,
+      "selected": 2,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 122.5,
+                "y": 128.0,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 125.75,
+                "y": 129.0,
+                "angle": 90
+              },
+              {
+                "ref": "R3",
+                "x": 123.25,
+                "y": 130.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 133.0,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": false
+          },
+          "raw": {
+            "area": 56.5488,
+            "gap": 5.04,
+            "wire": 36.238709,
+            "crowded": 0.497369
+          },
+          "score": 0,
+          "passed": false,
+          "faults": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ]
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 124.0,
+                "y": 136.25,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 120.5,
+                "y": 132.0,
+                "angle": 270
+              },
+              {
+                "ref": "R3",
+                "x": 121.75,
+                "y": 134.25,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 126.5,
+                "y": 128.5,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 77.4348,
+            "gap": 4.356971,
+            "wire": 28.200992,
+            "crowded": 0.0
+          },
+          "score": 86.669,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            28,
+            20
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 28,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 74.975,
+                  "access": 0.0,
+                  "merit": 74.975
+                },
+                {
+                  "excess": 0,
+                  "proxy": 75.383,
+                  "access": 0.0,
+                  "merit": 75.383
+                },
+                {
+                  "excess": 0,
+                  "proxy": 74.963,
+                  "access": 0.0,
+                  "merit": 74.963
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 20,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 79.759,
+                  "access": 0.0,
+                  "merit": 79.759
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.808,
+                  "access": 0.0,
+                  "merit": 79.808
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.854,
+                  "access": 0.0,
+                  "merit": 79.854
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R3",
+            "C5",
+            "R2",
+            "R5"
+          ]
+        },
+        {
+          "anchor": 1,
+          "backtrack": true,
+          "remaining": 1,
+          "kind": "reroute",
+          "route_risk": true,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            16,
+            32
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 16,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2",
+                  "R5",
+                  "C5"
+                ],
+                "compact": 0.0,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 71.758,
+                  "access": 0.0,
+                  "merit": 71.758
+                },
+                {
+                  "excess": 0,
+                  "proxy": 71.816,
+                  "access": 0.0,
+                  "merit": 71.816
+                },
+                {
+                  "excess": 0,
+                  "proxy": 71.87,
+                  "access": 0.0,
+                  "merit": 71.87
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 32,
+              "goal": {
+                "objective": "balanced",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R5",
+                  "R3",
+                  "R2",
+                  "C5"
+                ],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 0.5
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 71.941,
+                  "access": 0.0,
+                  "merit": 71.941
+                },
+                {
+                  "excess": 0,
+                  "proxy": 72.028,
+                  "access": 0.0,
+                  "merit": 72.028
+                },
+                {
+                  "excess": 0,
+                  "proxy": 72.115,
+                  "access": 0.0,
+                  "merit": 72.115
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R5",
+            "R3",
+            "R2",
+            "C5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": true,
+        "access": false,
+        "restart": false
+      },
+      "passed": true,
+      "score": 90.782,
+      "selected": 1,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 124.25,
+                "y": 133.75,
+                "angle": 270
+              },
+              {
+                "ref": "R2",
+                "x": 120.5,
+                "y": 130.5,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 123.5,
+                "y": 130.5,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 131.25,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 127.2288,
+            "gap": 5.031471,
+            "wire": 23.357742,
+            "crowded": 0.0
+          },
+          "score": 90.782,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            48
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 48,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 74.975,
+                  "access": 0.0,
+                  "merit": 74.975
+                },
+                {
+                  "excess": 0,
+                  "proxy": 74.973,
+                  "access": 0.0,
+                  "merit": 74.973
+                },
+                {
+                  "excess": 0,
+                  "proxy": 75.383,
+                  "access": 0.0,
+                  "merit": 75.383
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 3,
+          "order": [
+            "R3",
+            "R2",
+            "C5",
+            "R5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": false,
+        "access": true,
+        "restart": true
+      },
+      "passed": true,
+      "score": 80.011,
+      "selected": 2,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 122.5,
+                "y": 128.0,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 125.75,
+                "y": 129.0,
+                "angle": 90
+              },
+              {
+                "ref": "R3",
+                "x": 123.25,
+                "y": 130.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 133.0,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": false
+          },
+          "raw": {
+            "area": 56.5488,
+            "gap": 5.04,
+            "wire": 36.238709,
+            "crowded": 0.497369
+          },
+          "score": 0,
+          "passed": false,
+          "faults": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ]
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 121.75,
+                "y": 124.5,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 117.75,
+                "y": 126.25,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 123.5,
+                "y": 129.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 123.75,
+                "y": 135.5,
+                "angle": 270
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 118.7173,
+            "gap": 4.29,
+            "wire": 33.839495,
+            "crowded": 0.0
+          },
+          "score": 80.011,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            28,
+            20
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 28,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 59.968,
+                  "access": 0.07,
+                  "merit": 59.758
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.967,
+                  "access": 0.07,
+                  "merit": 59.757
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.67,
+                  "access": 0.07,
+                  "merit": 59.46
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 20,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 79.759,
+                  "access": 6.515,
+                  "merit": 60.214
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.808,
+                  "access": 6.515,
+                  "merit": 60.263
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.854,
+                  "access": 6.515,
+                  "merit": 60.309
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R3",
+            "C5",
+            "R2",
+            "R5"
+          ]
+        },
+        {
+          "anchor": 2,
+          "backtrack": false,
+          "remaining": 1,
+          "kind": "reroute",
+          "route_risk": true,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            16,
+            32
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 16,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2",
+                  "R5",
+                  "C5"
+                ],
+                "compact": 0.0,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 79.955,
+                  "access": 0.09,
+                  "merit": 79.055
+                },
+                {
+                  "excess": 0,
+                  "proxy": 80.015,
+                  "access": 0.09,
+                  "merit": 79.115
+                },
+                {
+                  "excess": 0,
+                  "proxy": 80.288,
+                  "access": 0.09,
+                  "merit": 79.388
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 32,
+              "goal": {
+                "objective": "balanced",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R5",
+                  "R3",
+                  "R2",
+                  "C5"
+                ],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 0.5
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 87.863,
+                  "access": 2.592,
+                  "merit": 61.943
+                },
+                {
+                  "excess": 0,
+                  "proxy": 87.95,
+                  "access": 2.592,
+                  "merit": 62.03
+                },
+                {
+                  "excess": 0,
+                  "proxy": 88.037,
+                  "access": 2.592,
+                  "merit": 62.117
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 3,
+          "order": [
+            "R3",
+            "R2",
+            "R5",
+            "C5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": false,
+        "access": true,
+        "restart": false
+      },
+      "passed": true,
+      "score": 75.457,
+      "selected": 1,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 125.5,
+                "y": 134.0,
+                "angle": 270
+              },
+              {
+                "ref": "R2",
+                "x": 121.75,
+                "y": 130.75,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 124.75,
+                "y": 130.75,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 123.75,
+                "y": 125.25,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 79.9414,
+            "gap": 3.29,
+            "wire": 26.082438,
+            "crowded": 0.0
+          },
+          "score": 75.457,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            48
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 48,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 59.968,
+                  "access": 0.07,
+                  "merit": 59.758
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.967,
+                  "access": 0.07,
+                  "merit": 59.757
+                },
+                {
+                  "excess": 0,
+                  "proxy": 59.67,
+                  "access": 0.07,
+                  "merit": 59.46
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 1,
+          "order": [
+            "R3",
+            "R2",
+            "C5",
+            "R5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": false,
+        "access": false,
+        "restart": true
+      },
+      "passed": true,
+      "score": 86.669,
+      "selected": 2,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 122.5,
+                "y": 128.0,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 125.75,
+                "y": 129.0,
+                "angle": 90
+              },
+              {
+                "ref": "R3",
+                "x": 123.25,
+                "y": 130.0,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 133.0,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": false
+          },
+          "raw": {
+            "area": 56.5488,
+            "gap": 5.04,
+            "wire": 36.238709,
+            "crowded": 0.497369
+          },
+          "score": 0,
+          "passed": false,
+          "faults": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ]
+        },
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 124.0,
+                "y": 136.25,
+                "angle": 0
+              },
+              {
+                "ref": "R2",
+                "x": 120.5,
+                "y": 132.0,
+                "angle": 270
+              },
+              {
+                "ref": "R3",
+                "x": 121.75,
+                "y": 134.25,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 126.5,
+                "y": 128.5,
+                "angle": 90
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 77.4348,
+            "gap": 4.356971,
+            "wire": 28.200992,
+            "crowded": 0.0
+          },
+          "score": 86.669,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            28,
+            20
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 28,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 74.975,
+                  "access": 0.0,
+                  "merit": 74.975
+                },
+                {
+                  "excess": 0,
+                  "proxy": 75.383,
+                  "access": 0.0,
+                  "merit": 75.383
+                },
+                {
+                  "excess": 0,
+                  "proxy": 74.963,
+                  "access": 0.0,
+                  "merit": 74.963
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 20,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 79.759,
+                  "access": 0.0,
+                  "merit": 79.759
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.808,
+                  "access": 0.0,
+                  "merit": 79.808
+                },
+                {
+                  "excess": 0,
+                  "proxy": 79.854,
+                  "access": 0.0,
+                  "merit": 79.854
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R3",
+            "C5",
+            "R2",
+            "R5"
+          ]
+        },
+        {
+          "anchor": 2,
+          "backtrack": false,
+          "remaining": 1,
+          "kind": "reroute",
+          "route_risk": true,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "length",
+              "net": "/OPTO_C",
+              "actual": 15.62627,
+              "limit": 14.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            16,
+            32
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 16,
+              "goal": {
+                "objective": "minimax",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2",
+                  "R5",
+                  "C5"
+                ],
+                "compact": 0.0,
+                "separate": 5.0,
+                "spread": 2.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 87.033,
+                  "access": 0.0,
+                  "merit": 87.033
+                },
+                {
+                  "excess": 0,
+                  "proxy": 87.077,
+                  "access": 0.0,
+                  "merit": 87.077
+                },
+                {
+                  "excess": 0,
+                  "proxy": 85.635,
+                  "access": 0.0,
+                  "merit": 85.635
+                }
+              ]
+            },
+            {
+              "branch": "restart",
+              "beam": 32,
+              "goal": {
+                "objective": "balanced",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R5",
+                  "R3",
+                  "R2",
+                  "C5"
+                ],
+                "compact": 0.4,
+                "separate": 5.0,
+                "spread": 0.5
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 87.863,
+                  "access": 0.0,
+                  "merit": 87.863
+                },
+                {
+                  "excess": 0,
+                  "proxy": 87.95,
+                  "access": 0.0,
+                  "merit": 87.95
+                },
+                {
+                  "excess": 0,
+                  "proxy": 88.037,
+                  "access": 0.0,
+                  "merit": 88.037
+                }
+              ]
+            }
+          ],
+          "chosen": "restart",
+          "position": 3,
+          "order": [
+            "R5",
+            "R3",
+            "R2",
+            "C5"
+          ]
+        }
+      ]
+    },
+    {
+      "policy": {
+        "backtrack": false,
+        "access": false,
+        "restart": false
+      },
+      "passed": true,
+      "score": 90.782,
+      "selected": 1,
+      "stop": "pass",
+      "steps": [
+        {
+          "plan": {
+            "placements": [
+              {
+                "ref": "C5",
+                "x": 124.25,
+                "y": 133.75,
+                "angle": 270
+              },
+              {
+                "ref": "R2",
+                "x": 120.5,
+                "y": 130.5,
+                "angle": 0
+              },
+              {
+                "ref": "R3",
+                "x": 123.5,
+                "y": 130.5,
+                "angle": 0
+              },
+              {
+                "ref": "R5",
+                "x": 131.25,
+                "y": 127.5,
+                "angle": 0
+              }
+            ]
+          },
+          "checks": {
+            "preserved": true,
+            "window": true,
+            "board_edge": true,
+            "courtyards": true,
+            "design_rules": true,
+            "proximity": true,
+            "routable": true,
+            "route_budget": true
+          },
+          "raw": {
+            "area": 127.2288,
+            "gap": 5.031471,
+            "wire": 23.357742,
+            "crowded": 0.0
+          },
+          "score": 90.782,
+          "passed": true,
+          "faults": []
+        }
+      ],
+      "decisions": [
+        {
+          "anchor": 1,
+          "backtrack": false,
+          "remaining": 2,
+          "kind": "reroute",
+          "route_risk": false,
+          "focus": [
+            "R3",
+            "R2"
+          ],
+          "issues": [
+            {
+              "kind": "span",
+              "net": "/OPTO_C",
+              "actual": 8.68254,
+              "limit": 6.5
+            }
+          ],
+          "losses": {},
+          "widths": [
+            48
+          ],
+          "branches": [
+            {
+              "branch": "access",
+              "beam": 48,
+              "goal": {
+                "objective": "shortest",
+                "scope": "global",
+                "span_cap_mm": null,
+                "balance_mm": null,
+                "first": [
+                  "R3",
+                  "R2"
+                ],
+                "compact": 0.0,
+                "separate": 4.0,
+                "spread": 0.0
+              },
+              "options": [
+                {
+                  "excess": 0,
+                  "proxy": 74.975,
+                  "access": 0.0,
+                  "merit": 74.975
+                },
+                {
+                  "excess": 0,
+                  "proxy": 74.973,
+                  "access": 0.0,
+                  "merit": 74.973
+                },
+                {
+                  "excess": 0,
+                  "proxy": 75.383,
+                  "access": 0.0,
+                  "merit": 75.383
+                }
+              ]
+            }
+          ],
+          "chosen": "access",
+          "position": 3,
+          "order": [
+            "R3",
+            "R2",
+            "C5",
+            "R5"
+          ]
+        }
+      ]
+    }
+  ]
+}

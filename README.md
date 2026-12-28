@@ -12,6 +12,23 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.3 · Which placement repairs transfer to new boards?
+
+[Matched ablations on four PCBs](docs/ablation/README.md) start five solver
+policies from the same measured failure and give them identical retry requests.
+The original solver and full recovery passed **16/19 and 18/19** public starts
+on the development boards. On two new projects, both passed **11/12** and
+failed different tasks. Each single-feature removal passed 12/12 on this
+small sample. Recovery remains opt-in.
+
+```sh
+uv run python docs/ablation/ablate.py --report docs/ablation/summary.json
+```
+
+The standalone HTML report compares the layouts and scores for all 88 starting
+states. It also shows the separate DeepSeek Flash trials and an exploratory
+eight-configuration analysis of a thermostat placement failure.
+
 ## v0.6.2 · Recovering from failed placements
 
 [Compare 28 paired DeepSeek Flash runs](docs/recovery/README.md). After a failed

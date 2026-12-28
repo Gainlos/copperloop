@@ -1,0 +1,753 @@
+[
+  {
+    "tool": "inspect_placement",
+    "args": {}
+  },
+  {
+    "tool": "inspect_placement",
+    "outcome": "success",
+    "result": {
+      "window": [
+        116,
+        120,
+        135,
+        139
+      ],
+      "edge_mm": 0.3,
+      "moving": {
+        "C5": {
+          "size": [
+            4.6,
+            2.3
+          ],
+          "offsets": {
+            "C5.1": [
+              -1.475,
+              0
+            ],
+            "C5.2": [
+              1.475,
+              0
+            ]
+          }
+        },
+        "R2": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R2.1": [
+              -0.825,
+              0
+            ],
+            "R2.2": [
+              0.825,
+              0
+            ]
+          }
+        },
+        "R3": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R3.1": [
+              -0.825,
+              0
+            ],
+            "R3.2": [
+              0.825,
+              0
+            ]
+          }
+        },
+        "R5": {
+          "size": [
+            2.96,
+            1.46
+          ],
+          "offsets": {
+            "R5.1": [
+              -0.825,
+              0
+            ],
+            "R5.2": [
+              0.825,
+              0
+            ]
+          }
+        }
+      },
+      "obstacles": [
+        {
+          "ref": "J4",
+          "outline": [
+            [
+              130.07,
+              149.84
+            ],
+            [
+              130.07,
+              137.53
+            ],
+            [
+              116.37,
+              137.53
+            ],
+            [
+              116.37,
+              149.84
+            ],
+            [
+              130.07,
+              149.84
+            ]
+          ]
+        },
+        {
+          "ref": "R4",
+          "outline": [
+            [
+              131.98,
+              135.67
+            ],
+            [
+              129.02,
+              135.67
+            ],
+            [
+              129.02,
+              137.13
+            ],
+            [
+              131.98,
+              137.13
+            ],
+            [
+              131.98,
+              135.67
+            ]
+          ]
+        },
+        {
+          "ref": "U3",
+          "outline": [
+            [
+              128.8,
+              128.54
+            ],
+            [
+              127.3,
+              128.54
+            ],
+            [
+              127.3,
+              133.46
+            ],
+            [
+              128.8,
+              133.46
+            ],
+            [
+              128.8,
+              133.7
+            ],
+            [
+              133.2,
+              133.7
+            ],
+            [
+              133.2,
+              133.46
+            ],
+            [
+              134.7,
+              133.46
+            ],
+            [
+              134.7,
+              128.54
+            ],
+            [
+              133.2,
+              128.54
+            ],
+            [
+              133.2,
+              128.3
+            ],
+            [
+              128.8,
+              128.3
+            ],
+            [
+              128.8,
+              128.54
+            ]
+          ]
+        },
+        {
+          "ref": "U1",
+          "outline": [
+            [
+              119.02,
+              127.21
+            ],
+            [
+              106.98,
+              127.21
+            ],
+            [
+              106.98,
+              132.79
+            ],
+            [
+              119.02,
+              132.79
+            ],
+            [
+              119.02,
+              127.21
+            ]
+          ]
+        },
+        {
+          "ref": "A1",
+          "outline": [
+            [
+              124.4,
+              99.9
+            ],
+            [
+              105.6,
+              99.9
+            ],
+            [
+              105.6,
+              123.1
+            ],
+            [
+              124.4,
+              123.1
+            ],
+            [
+              124.4,
+              99.9
+            ]
+          ]
+        },
+        {
+          "ref": "J3",
+          "outline": [
+            [
+              116.22,
+              149.84
+            ],
+            [
+              116.22,
+              137.53
+            ],
+            [
+              105.06,
+              137.53
+            ],
+            [
+              105.06,
+              149.84
+            ],
+            [
+              116.22,
+              149.84
+            ]
+          ]
+        },
+        {
+          "ref": "U2",
+          "outline": [
+            [
+              145.71,
+              138.5
+            ],
+            [
+              134.61,
+              138.5
+            ],
+            [
+              134.61,
+              145.5
+            ],
+            [
+              145.71,
+              145.5
+            ],
+            [
+              145.71,
+              138.5
+            ]
+          ]
+        }
+      ],
+      "fixed_pins": {
+        "R4.1": [
+          129.675,
+          136.4
+        ],
+        "U3.2": [
+          128.525,
+          130.365
+        ],
+        "U3.3": [
+          128.525,
+          131.635
+        ],
+        "U1.4": [
+          117.765,
+          128.73
+        ]
+      },
+      "links": [
+        {
+          "pin": "R3.2",
+          "target": "U3.3",
+          "max_span": 6.5,
+          "max_route": 14.5,
+          "net": "/FILT"
+        },
+        {
+          "pin": "C5.1",
+          "target": "R3.2",
+          "max_span": 6.5,
+          "max_route": 14.5,
+          "net": "/FILT"
+        },
+        {
+          "pin": "R3.1",
+          "target": "U1.4",
+          "max_span": 6.5,
+          "max_route": 14.5,
+          "net": "/OPTO_C"
+        },
+        {
+          "pin": "R2.2",
+          "target": "R3.1",
+          "max_span": 6.5,
+          "max_route": 14.5,
+          "net": "/OPTO_C"
+        },
+        {
+          "pin": "R5.1",
+          "target": "U3.2",
+          "max_span": 6.5,
+          "max_route": 14.5,
+          "net": "/FB"
+        }
+      ],
+      "max_span_delta": null,
+      "max_route_delta": null,
+      "trade": {
+        "profile": "separate",
+        "weights": {
+          "area": 10,
+          "gap": 55,
+          "wire": 10,
+          "crowded": 25
+        },
+        "zero_full": {
+          "area": [
+            164.814,
+            58.862
+          ],
+          "gap": [
+            0,
+            5
+          ],
+          "wire": [
+            43.5,
+            15.66
+          ],
+          "crowded": [
+            6,
+            0
+          ]
+        },
+        "target": 75,
+        "groups": {
+          "A": [
+            "C5",
+            "R2",
+            "R3"
+          ],
+          "B": [
+            "R5"
+          ]
+        },
+        "crowding_radius_mm": 1.0
+      }
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "args": {
+      "goal": {
+        "objective": "minimax",
+        "scope": "global",
+        "compact": 1,
+        "separate": 5,
+        "spread": 3
+      }
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "outcome": "success",
+    "result": {
+      "passed": false,
+      "plan": {
+        "placements": [
+          {
+            "ref": "C5",
+            "x": 122.5,
+            "y": 128.0,
+            "angle": 0
+          },
+          {
+            "ref": "R2",
+            "x": 125.75,
+            "y": 128.5,
+            "angle": 90
+          },
+          {
+            "ref": "R3",
+            "x": 123.25,
+            "y": 130.0,
+            "angle": 0
+          },
+          {
+            "ref": "R5",
+            "x": 133.0,
+            "y": 127.5,
+            "angle": 0
+          }
+        ]
+      },
+      "goal": {
+        "objective": "minimax",
+        "scope": "global",
+        "span_cap_mm": null,
+        "balance_mm": null,
+        "first": [],
+        "compact": 1.0,
+        "separate": 5.0,
+        "spread": 3.0
+      },
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": false
+      },
+      "failed_pairs": [],
+      "failed_nets": {
+        "/OPTO_C": {
+          "length": 15.829214,
+          "limit": 14.5
+        }
+      },
+      "quality": {
+        "raw": {
+          "area": 56.5488,
+          "gap": 5.04,
+          "wire": 36.441653,
+          "crowded": 0.497369
+        },
+        "closest": [
+          "R2",
+          "R5"
+        ],
+        "points": {
+          "area": 0,
+          "gap": 0,
+          "wire": 0,
+          "crowded": 0
+        },
+        "feasible": false,
+        "score": 0
+      },
+      "remaining": 2,
+      "recovery": {
+        "anchor": 1,
+        "backtrack": false,
+        "remaining": 2,
+        "kind": "reroute",
+        "route_risk": true,
+        "focus": [
+          "R3",
+          "R2"
+        ],
+        "issues": [
+          {
+            "kind": "length",
+            "net": "/OPTO_C",
+            "actual": 15.829214,
+            "limit": 14.5
+          }
+        ],
+        "losses": {},
+        "widths": [
+          28,
+          20
+        ],
+        "anchor_score": 0,
+        "anchor_metrics": {
+          "area": 56.5488,
+          "gap": 5.04,
+          "wire": 36.441653,
+          "crowded": 0.497369
+        },
+        "policy": "The host splits one beam between your guided goal and a restart. Choose objective, coefficients and priority. Scope is local at the best anchor for refine, otherwise global. Avoid repeating failed net approaches. For an overlong link try minimax. Only one layout will be measured."
+      }
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "args": {
+      "goal": {
+        "objective": "minimax",
+        "scope": "refine",
+        "compact": 2,
+        "separate": 5,
+        "spread": 4,
+        "first": [
+          "R3",
+          "R2"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "outcome": "success",
+    "result": {
+      "passed": false,
+      "plan": {
+        "placements": [
+          {
+            "ref": "C5",
+            "x": 121.5,
+            "y": 127.0,
+            "angle": 0
+          },
+          {
+            "ref": "R2",
+            "x": 120.5,
+            "y": 129.0,
+            "angle": 0
+          },
+          {
+            "ref": "R3",
+            "x": 123.5,
+            "y": 129.0,
+            "angle": 0
+          },
+          {
+            "ref": "R5",
+            "x": 123.0,
+            "y": 134.75,
+            "angle": 180
+          }
+        ]
+      },
+      "goal": {
+        "objective": "minimax",
+        "scope": "refine",
+        "span_cap_mm": null,
+        "balance_mm": null,
+        "first": [
+          "R3",
+          "R2"
+        ],
+        "compact": 2.0,
+        "separate": 5.0,
+        "spread": 4.0
+      },
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": true
+      },
+      "failed_pairs": [],
+      "failed_nets": {},
+      "quality": {
+        "raw": {
+          "area": 57.3948,
+          "gap": 4.29,
+          "wire": 30.890382,
+          "crowded": 4.638645
+        },
+        "closest": [
+          "R2",
+          "R5"
+        ],
+        "points": {
+          "area": 10,
+          "gap": 47.19,
+          "wire": 4.529,
+          "crowded": 5.672
+        },
+        "feasible": true,
+        "score": 67.392
+      },
+      "remaining": 1,
+      "recovery": {
+        "anchor": 2,
+        "backtrack": false,
+        "remaining": 1,
+        "kind": "rebalance",
+        "route_risk": true,
+        "focus": [],
+        "issues": [],
+        "losses": {
+          "area": 0,
+          "gap": 7.81,
+          "wire": 5.471,
+          "crowded": 19.328
+        },
+        "widths": [
+          16,
+          32
+        ],
+        "anchor_score": 67.392,
+        "anchor_metrics": {
+          "area": 57.3948,
+          "gap": 4.29,
+          "wire": 30.890382,
+          "crowded": 4.638645
+        },
+        "policy": "The host splits one beam between your guided goal and a restart. Choose objective, coefficients and priority. Scope is local at the best anchor for refine, otherwise global. Avoid repeating failed net approaches. For an overlong link try minimax. Only one layout will be measured."
+      },
+      "chosen_branch": "access"
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "args": {
+      "goal": {
+        "objective": "minimax",
+        "scope": "refine",
+        "compact": 1,
+        "separate": 5,
+        "spread": 5,
+        "first": [
+          "R5"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "solve_tradeoff",
+    "outcome": "success",
+    "result": {
+      "passed": false,
+      "plan": {
+        "placements": [
+          {
+            "ref": "C5",
+            "x": 120.25,
+            "y": 134.0,
+            "angle": 0
+          },
+          {
+            "ref": "R2",
+            "x": 121.0,
+            "y": 129.75,
+            "angle": 180
+          },
+          {
+            "ref": "R3",
+            "x": 121.25,
+            "y": 131.25,
+            "angle": 0
+          },
+          {
+            "ref": "R5",
+            "x": 126.5,
+            "y": 131.75,
+            "angle": 270
+          }
+        ]
+      },
+      "goal": {
+        "objective": "minimax",
+        "scope": "refine",
+        "span_cap_mm": null,
+        "balance_mm": null,
+        "first": [
+          "R5"
+        ],
+        "compact": 1.0,
+        "separate": 5.0,
+        "spread": 5.0
+      },
+      "issues": {
+        "overlaps": [],
+        "outside": [],
+        "edge": []
+      },
+      "checks": {
+        "preserved": true,
+        "window": true,
+        "board_edge": true,
+        "courtyards": true,
+        "design_rules": true,
+        "proximity": true,
+        "routable": true,
+        "route_budget": true
+      },
+      "failed_pairs": [],
+      "failed_nets": {},
+      "quality": {
+        "raw": {
+          "area": 56.8864,
+          "gap": 3.04,
+          "wire": 26.57627,
+          "crowded": 4.987944
+        },
+        "closest": [
+          "R3",
+          "R5"
+        ],
+        "points": {
+          "area": 10,
+          "gap": 33.44,
+          "wire": 6.079,
+          "crowded": 4.217
+        },
+        "feasible": true,
+        "score": 53.736
+      },
+      "remaining": 0,
+      "chosen_branch": "access"
+    }
+  }
+]

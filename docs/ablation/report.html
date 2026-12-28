@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopperLoop · 求解策略消融实验</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f6f3;--ink:#173931;--sub:#516861;--teal:#096550;--line:#d4e0db;--mint:#e1f3e9;--warn:#984525;--amber:#f9e9de}
+body{margin:auto;max-width:1216px;padding:22px 28px;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.line,.tabs,.numbers{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.line,.numbers{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header b{display:flex;align-items:center;gap:9px;font-size:19px}
+header svg{background:var(--teal);border-radius:8px}
+h1{font-size:clamp(25px,4vw,33px);letter-spacing:-.02em;margin:24px 0 0}h2{font-size:18px;margin:0}p{margin:5px 0 16px}
+p,small,footer,th{color:var(--sub)}small,footer,th,.note{font-size:13px}
+section,details{margin:14px 0;padding:18px;background:white;border:1px solid var(--line);border-radius:12px}
+button,select{color:var(--ink);background:white;border:1px solid #c5d5cd;padding:7px 12px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+nav{gap:6px}
+label{font-size:13px;color:var(--sub)}
+#summary{color:var(--teal);margin:15px 0 4px;font-size:15px;font-weight:600}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line)}
+th{font-weight:500}td:first-child,th:first-child{text-align:left}
+tbody tr:first-child{background:#eff8f3}tbody tr:last-child td{border:0}
+.scroll{overflow-x:auto}td small{margin-left:7px}
+.meter{display:inline-block;width:110px;background:#e4ebe7;height:8px;border-radius:6px;overflow:hidden;margin-right:10px}
+.meter i{display:block;background:#80a79a;height:100%}
+tbody tr:first-child .meter i{background:var(--teal)}
+.pos{color:var(--teal)}.neg{color:var(--warn)}
+.note{margin:10px 0 0}
+#explore{margin:13px 0;align-items:baseline}
+#focus{padding:6px 0;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{background:#f7faf7;border:1px solid var(--line);padding:14px;border-radius:9px;min-width:0}
+article:nth-child(2){border-color:#70ad99}
+article b{font-size:16px}strong{font-size:21px}
+article svg{display:block;width:100%;height:190px;background:#163c33;border-radius:7px}
+.tabs{height:43px;gap:5px}.tabs button{font-size:12px;padding:4px 7px}.tabs small{font-size:12px}
+article p{font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}
+.numbers{gap:5px;margin-top:10px;font-size:13px}.numbers span{display:flex;flex-direction:column}
+mark{padding:2px 6px;border-radius:5px;font-size:12px;background:var(--mint);color:var(--teal)}
+mark.fail{background:var(--amber);color:var(--warn)}
+summary{font-weight:600;cursor:pointer}details p{margin-top:12px;font-size:14px}
+#live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#live div{background:#f6f9f7;border-radius:7px;padding:9px;font-size:13px}
+footer{margin:12px 0}
+@media(max-width:950px){.meter{display:none}.grid{grid-template-columns:1fr 1fr}.grid article:first-child{grid-column:1/-1}#live{grid-template-columns:1fr 1fr}}
+@media(max-width:735px){body{padding:12px}section,details{padding:12px}.grid,#live{grid-template-columns:1fr}
+header small{font-size:11px}th,td{padding:8px 6px;font-size:12px}
+button,select{font-size:13px;padding:6px 8px;max-width:100%}
+#explore label{width:100%;display:flex;gap:8px;align-items:center}
+#case{min-width:0;flex:1}#explore .tabs{height:auto}
+td:first-child,th:first-child{position:sticky;left:0;background:white}tbody tr:first-child td:first-child{background:#eff8f3}
+article svg{height:178px}}
+</style>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34" stroke="white" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="9" cy="11" r="3"/><circle cx="25" cy="23" r="3"/><path d="M12 11h6l7 8v1M9 14v1l7 8h6"/></svg>CopperLoop</b><small id="meta"></small></header>
+<h1>从同一个失败布局出发，哪一步有用？</h1>
+<p>五种策略共享初始测量和两条重试指令。每次提交一个布局，KiCad 验证全部硬约束，达到 75 分即停。</p>
+<section>
+<div class="line">
+<nav aria-label="起点来源" id="sources"><button data-id="start">公开扰动布局</button><button data-id="local">局部搜索失败</button><button data-id="model">模型首轮失败</button></nav>
+<label>评测范围　<select id="split"><option value="new">新板合计</option><option value="flight">FLIGHT · 飞控板</option><option value="thermo">THERMO · 温控板</option><option value="old">开发板合计</option><option value="rp2040">RP2040</option><option value="orbit">ORBIT</option></select></label></div>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>最终通过</th><th>一次修好</th><th>均分</th><th>重试提交</th><th>回溯</th><th>选中重搜</th><th>完整策略多过 / 少过</th><th>完整策略分差</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">最后两列都以完整策略为基准。多过表示完整策略通过、对应策略失败，少过则相反。分差为完整策略均分减去对应策略均分。三类起点可能重合，分别统计。</p>
+</section>
+<section>
+<div class="line"><h2>逐个起点复盘</h2><small>★ 表示最终保留的布局　·　M 编号在工单内唯一</small></div>
+<div class="line" id="explore">
+<label>对照策略　<select id="mode"></select></label>
+<label>共同起点（完整 / 对照）　<select id="case"></select></label>
+<div class="tabs"><button id="prev" aria-label="上一个起点">←</button><button id="next" aria-label="下一个起点">→</button></div></div>
+<div id="focus"></div>
+<div class="grid" id="cards"></div>
+<p class="note">灰色为固定封装，浅绿与橙色为两组可移动元件，白点为固定目标焊盘。仅展示局部布局。实测线长和拥挤长度来自指定网络的试布，单位为 mm。</p>
+</section>
+<details><summary id="liveTitle"></summary><p>新板每题单独运行一次 DeepSeek Flash 与完整恢复策略。下列分数按提交顺序排列。仅失败的首轮位置进入模型起点对照，后续动作由统一指令代替。</p><div id="live"></div></details>
+<details id="interaction"><summary>事后诊断　·　THERMO-01S 的八种开关组合</summary>
+<p>仅针对本版完整策略在新板上未通过的公开起点。回溯开关只在其余两项同时启用时改变了最终分数。此项诊断不计入主实验。</p>
+<div class="scroll"><table><thead><tr><th>估计出线方向</th><th>独立重搜</th><th>启用回溯</th><th>仅用最近布局</th></tr></thead><tbody id="diag"></tbody></table></div></details>
+<footer id="foot"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id)
+const {protocol:P,models,diagnostic,views:V,statistics:S,cases:C,kicad}=JSON.parse($("data").textContent)
+const labels={full:"完整恢复",latest:"仅用最近布局",no_access:"关闭出线估计",single:"取消独立重搜",original:"原始求解器"}
+const exp={latest:"固定使用最近一次布局作为修复起点",no_access:"同时移除出线方向对搜索和候选排序的影响",single:"全部 48 个搜索位置用于修复",original:"直接使用共同指令求解"}
+const f=n=>n==null?"—":Number(n).toFixed(2)
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const id=n=>"M"+String(n).padStart(3,"0")
+const live=Object.values(models.trials)
+const combos=diagnostic.combinations
+$("diag").innerHTML=combos.filter(t=>t.policy.backtrack).map(t=>{
+ const p=t.policy
+ const b=combos.find(r=>!r.policy.backtrack&&r.policy.access===p.access&&r.policy.restart===p.restart)
+ const cell=r=>'<td class="'+(r.passed?'pos':'neg')+'">'+Number(r.score).toFixed(3)+'</td>'
+ return '<tr><td>'+(p.access?"开启":"关闭")+'</td><td>'+(p.restart?"开启":"关闭")+'</td>'+cell(t)+cell(b)+'</tr>'
+}).join("")
+$("meta").textContent="v0.6.3　 /　KiCad "+kicad+"　 /　"+S.counts.states+" 个起点 · "+S.counts.states*P.arms.length+" 组试验"
+$("foot").textContent="本轮共 "+S.counts.retries+" 次逻辑重试提交。同一工单的相同位姿复用物理测量，含起点共验证 "+S.counts.measurements+" 个不同布局。每块板的多道题可能共享元件。结果仅覆盖本批工单和局部试布。"
+$("liveTitle").textContent="独立的端到端测试　·　DeepSeek Flash 在新板通过 "+live.filter(t=>t.passed).length+" / "+live.length
+$("live").innerHTML=live.map(t=>'<div>'+esc(t.case)+'　<mark class="'+(t.passed?'':'fail')+'">'+t.attempts.map(a=>f(a.score)).join(' → ')+'</mark>'+(t.error?'　运行异常':'')+'</div>').join("")
+for(const m of P.arms.slice(1))$("mode").add(new Option(labels[m],m))
+$("mode").value="latest"
+let source="start",cases=[]
+function show(){
+ const split=$("split").value,g=S.groups[split+"/"+source]
+ for(const b of $("sources").children)b.setAttribute("aria-pressed",b.dataset.id===source)
+ cases=[]
+ for(const [k,task] of Object.entries(C)){
+   const spec=P.cases[k]
+   if(![spec.split,spec.board].includes(split))continue
+   for(const s of task.states)if(s.source===source)cases.push([k,s])
+ }
+ $("summary").textContent=cases.length?new Set(cases.map(x=>x[0])).size+" 道题　/　"+cases.length+" 个起点　/　完整恢复通过 "+g.full.passed+"，原始求解器通过 "+g.original.passed:"该板没有这类失败起点"
+ $("rows").innerHTML=cases.length?P.arms.map(m=>{
+   const r=g[m],d=r.delta_score
+   return '<tr><td><b>'+labels[m]+'</b></td><td><span class="meter"><i style="width:'+100*r.passed/r.n+'%"></i></span>'+r.passed+' / '+r.n+'</td><td>'+r.first+'</td><td>'+f(r.mean)+'</td><td>'+r.retries+'</td><td>'+r.backtracks+'</td><td>'+r.restarts+'</td><td>'+(m==="full"?'—':'<b class="pos">+'+r.gains+'</b>　/　<b class="neg">−'+r.losses+'</b>')+'</td><td class="'+(d>0?"pos":d<0?"neg":"")+'">'+(m==="full"?'—':(d>0?'+':'')+f(d))+'</td></tr>'
+ }).join(""):""
+ $("explore").parentElement.hidden=!cases.length
+ if(cases.length)options()
+}
+function options(){
+ const m=$("mode").value,select=$("case")
+ select.replaceChildren()
+ let best=0,delta=-1
+ cases.forEach(([k,s],i)=>{
+  const a=s.arms.full,b=s.arms[m],diff=Number(a.passed!==b.passed)*101+Math.abs(a.score-b.score)
+  if(diff>delta){best=i;delta=diff}
+  select.add(new Option(k+" · "+id(s.start)+"　"+f(a.score)+" / "+f(b.score),i))
+ })
+ select.selectedIndex=best
+ detail()
+}
+function draw(k,a){
+ const v=V[k], [x,y,u,w]=v.window
+ const fixed=v.obstacles.map(o=>'<polygon fill="#46685f" points="'+o.outline.map(p=>p.join(",")).join(" ")+'"/>').join("")
+ const moving=a.plan.placements.map(p=>{
+  const part=v.moving[p.ref],[s,h]=part.size
+  const tint=Object.values(v.trade.groups)[0].includes(p.ref)?"#78dbbc":"#ffc276"
+  return '<g transform="translate('+Number(p.x)+' '+Number(p.y)+')"><rect x="'+(-s/2)+'" y="'+(-h/2)+'" width="'+s+'" height="'+h+'" rx=".07" fill="'+tint+'" transform="rotate('+(-Number(p.angle))+')"/><text text-anchor="middle" y=".15" font-weight="700" fill="#0e382c" font-size=".44">'+esc(p.ref)+'</text></g>'
+ }).join("")
+ const pins=Object.values(v.fixed_pins).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".12" fill="#fff"/>').join("")
+ return '<svg role="img" aria-label="局部布局" viewBox="'+[x,y,u-x,w-y].join(" ")+'">'+fixed+moving+pins+'</svg>'
+}
+function fault(a){
+ const info={span:"焊盘间距超限",length:"走线过长",blocked:"试布失败",geometry:"布局不合法",verification:"未通过验证"}
+ if(a.faults.length)return a.faults.map(t=>esc(t.net||"")+" "+info[t.kind]+(t.actual==null?"":" "+f(t.actual)+" / "+f(t.limit)+" mm")).join(" · ")
+ return a.score>=75?"通过全部检查":"硬约束通过，距离目标还差 "+f(75-a.score)+" 分"
+}
+
+function detail(){
+ const [k,s]=cases[$("case").selectedIndex],m=$("mode").value
+ $("focus").textContent=(V[k].trade.profile==="compact"?"紧凑":"隔离")+"目标　·　"+exp[m]+"　·　来源 "+(s.source==="start"?"公开扰动布局":s.origin.join("，"))
+ $("cards").replaceChildren(...[null,"full",m].map(a=>card(k,s,a)))
+}
+function card(k,s,m){
+ const box=document.createElement("article"), arm=s.arms[m]
+ const refs=arm?arm.attempts.map(a=>a.index):[s.start]
+ if(!refs.length)refs.push(s.start)
+ function view(j){
+   const i=refs[j],row=C[k].measurements[i],r=arm?.attempts[j]?.repair
+   box.innerHTML='<div class="line"><b>'+(labels[m]||"共同起点")+'</b><strong class="'+(row.passed?'pos':'neg')+'">'+f(row.score)+'</strong></div>'
+   const nav=document.createElement("div");nav.className="tabs"
+   if(!arm)nav.innerHTML='<small>'+id(i)+'　每种策略从这里开始</small>'
+   else if(!arm.attempts.length)nav.textContent="没有新候选"
+   else refs.forEach((num,n)=>{
+     const b=document.createElement("button");b.textContent=(num===arm.selected?"★ ":"")+"重试 "+(n+1)+" · "+id(num)
+     b.setAttribute("aria-pressed",j===n);b.onclick=()=>view(n);nav.append(b)
+   })
+   box.append(nav)
+   const values=[["面积 mm²","area"],["间距","gap"],["线长","wire"],["拥挤","crowded"]]
+   box.insertAdjacentHTML("beforeend",draw(k,row)+'<div class="numbers">'+values.map(([name,key])=>'<span><small>'+name+'</small>'+f(row.raw[key])+'</span>').join("")+'</div><p>'+fault(row)+'</p>')
+   if(r){
+     const chosen={access:"全局修复",restart:"独立重搜",local:"局部微调"}[r.chosen]
+     const text=document.createElement("p")
+     text.textContent=chosen+" · 束宽 "+r.widths.join(" / ")+" · "+(r.backtrack?"回溯至":"基于")+id([s.start,...refs][r.anchor-1])
+     box.append(text)
+   }
+   if(arm&&arm.selected===s.start)box.insertAdjacentHTML("beforeend","<p>★ 最终保留共同起点</p>")
+ }
+ view(Math.max(0,refs.indexOf(arm?.selected)))
+ return box
+}
+for(const b of $("sources").children)b.onclick=()=>{source=b.dataset.id;show()}
+$("split").onchange=show;$("case").onchange=detail;$("mode").onchange=options
+for(const [key,d] of [["prev",-1],["next",1]])$(key).onclick=()=>{$("case").selectedIndex=($("case").selectedIndex+d+cases.length)%cases.length;detail()}
+show()
+</script>
+</html>
