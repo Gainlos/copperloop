@@ -349,7 +349,7 @@ def main(args):
         except (KeyError, TypeError) as exc:
             raise ValueError("Invalid calibration archive") from exc
     else:
-        boards = args.board or list(NAMES)
+        boards = args.board or ["rp2040", "orbit"]  # Preserve the v0.6.1 default split.
         seed = SEED if args.seed is None else args.seed
         limit = LIMIT if args.limit is None else args.limit
     root = workspace(args.out)

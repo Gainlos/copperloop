@@ -32,7 +32,7 @@ def test_source_is_frozen_disjoint_and_contains_no_coordinates():
     assert hashlib.sha256(blob).hexdigest() == ARCHIVE
     old = json.loads(blob)
     assert old["protocol"]["source"] == SOURCES["stm32"]["commit"]
-    projects = [SOURCES["stm32"], *PLACEMENT_SOURCES.values()]
+    projects = [SOURCES["stm32"], PLACEMENT_SOURCES["rp2040"], PLACEMENT_SOURCES["orbit"]]
     assert len({p["repo"] for p in projects}) == 3
     assert (
         len({d for p in projects for f, d in p["files"].items() if f.endswith(".kicad_pcb")}) == 3
@@ -68,7 +68,7 @@ def test_cross_board_rates_and_costs_reproduce():
     assert data["protocol"] == read("protocol.json")
     stats = analyze(data)
     assert stats == read("statistics.json")
-    for board in PLACEMENT_SOURCES:
+    for board in ("rp2040", "orbit"):
         group = stats["groups"][board]
         assert group["tasks"] == [k for k, t in HOLDOUT.items() if t.board == board]
         assert all(policy["n"] == 8 for policy in group["modes"].values())
@@ -76,7 +76,7 @@ def test_cross_board_rates_and_costs_reproduce():
     assert sum(p["measured"] for p in stats["projection"].values()) == 12
     for mode, row in stats["groups"]["all"]["modes"].items():
         assert row["passed"] == sum(
-            stats["groups"][b]["modes"][mode]["passed"] for b in PLACEMENT_SOURCES
+            stats["groups"][b]["modes"][mode]["passed"] for b in ("rp2040", "orbit")
         )
 
 

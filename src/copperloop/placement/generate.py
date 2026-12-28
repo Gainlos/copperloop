@@ -16,7 +16,7 @@ from .dataset import Link, Task
 
 EDGE = 0.3
 SPAN = 6.5
-NAMES = {"rp2040": "RP2040", "orbit": "ORBIT"}
+NAMES = {"rp2040": "RP2040", "orbit": "ORBIT", "flight": "FLIGHT", "thermo": "THERMO"}
 
 
 @dataclass(frozen=True)

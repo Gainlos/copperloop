@@ -31,7 +31,10 @@ def test_archive_recomputes_and_public_files_do_not_contain_answers():
     cases = DATA["cases"]
     assert DATA["statistics"] == cal.compute(cases)
     assert DATA["statistics"]["generated"]["levels"] == dict(easy=7, medium=4, hard=3)
-    assert DATA["protocol"]["sources"] == PLACEMENT_SOURCES
+    assert DATA["protocol"]["boards"] == ["rp2040", "orbit"]
+    assert DATA["protocol"]["sources"] == {
+        b: PLACEMENT_SOURCES[b] for b in DATA["protocol"]["boards"]
+    }
     ids = {p.stem for p in (DOCS / "tasks").glob("*.json")}
     assert ids == {c["id"] for c in cases if c["status"] == "accepted"}
     for c in cases:

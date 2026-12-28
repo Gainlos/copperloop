@@ -36,6 +36,13 @@ def perimeter(root):
     for item in root[1:]:
         if not children(item, "layer") or child(item, "layer")[1] != "Edge.Cuts":
             continue
+        if str(item[0]) == "gr_rect":
+            a, b = (child(item, k)[1:] for k in ("start", "end"))
+            shape = box(*a, *b)
+            if not shape.is_valid or not shape.area:
+                raise ValueError("Degenerate outline rectangle")
+            edges.append(shape.exterior)
+            continue
         if str(item[0]) not in ("gr_line", "gr_arc"):
             raise ValueError("Unsupported Edge.Cuts geometry")
         # Adjacent endpoints in the keyboard file can differ by one nanometre.

@@ -18,5 +18,25 @@
       "Hardware/ORBIT.kicad_pro": "ebe70c5bc3bcdbc92a2d1422dc40f6c9b88e91b05a60ee7005b367dc11a9c96b",
       "LICENSE": "e623293e075da12b7baa12c0af704f654e3e1e049f408388e7fa91896503f545"
     }
+  },
+  "flight": {
+    "repo": "shazmeenShz/ESP32-Flight-Controller",
+    "commit": "d6dfbbb90a5bd5004c119a9a1ffc37b7ca904f28",
+    "license": "MIT",
+    "files": {
+      "Rev2/KiCad/flight_controller_rev2.kicad_pcb": "3037e55623d61e58d3b73a73d017a89485bbea39819eb76cae2fa8c66919d090",
+      "Rev2/KiCad/flight_controller_rev2.kicad_pro": "659ecdf5e57b090917ae2c67030129a4a212ae23e8d82bdb99d9786e3704e336",
+      "LICENSE": "1a2290ad2239ef089bed70464b20482d04990b0e257521f280fe80ae5694baea"
+    }
+  },
+  "thermo": {
+    "repo": "The-BlackJack/vaillant-789-thermostat",
+    "commit": "0a238078bbd2c32b7ad64ea541808fe56f7a8fc9",
+    "license": "MIT",
+    "files": {
+      "pcb/vaillant-789.kicad_pcb": "9c8732b4218e74bfb66373a02176b83ba20903c8accadcd0eb2e0288cd632a6f",
+      "pcb/vaillant-789.kicad_pro": "b507b76113539c7bc69533fa358669273231fefd00d3e0024c6a6770335c47de",
+      "LICENSE": "5b824e0ab730b439e044a704f775b06b0f8fbff6953d7105ecba4c1158080f26"
+    }
   }
 }

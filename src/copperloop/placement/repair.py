@@ -1,5 +1,6 @@
 """Feedback-conditioned placement search over public geometry and this trial's measurements."""
 
+from dataclasses import dataclass
 from math import dist, hypot
 
 import numpy as np
@@ -12,6 +13,18 @@ from .search import BEAM, rotate_offset
 from .trade import TARGET, evaluate
 
 NEAR = 6
+
+
+@dataclass(frozen=True)
+class Policy:
+    """Switches for controlled retries. Defaults preserve the v0.6.2 policy."""
+
+    backtrack: bool = True
+    access: bool = True
+    restart: bool = True
+
+
+FULL = Policy()
 
 
 def failures(view, row):
@@ -52,7 +65,7 @@ def failures(view, row):
     return faults
 
 
-def diagnose(view, history):
+def diagnose(view, history, *, policy=FULL):
     if not history or len(history) >= LIMIT or any(r["passed"] for r in history):
         raise ValueError("Recovery requires a failed attempt and remaining budget")
     issues = [failures(view, r) for r in history]
@@ -68,7 +81,7 @@ def diagnose(view, history):
             -len(issues[i]),
         )
 
-    best = max(range(len(history)), key=quality)
+    best = max(range(len(history)), key=quality) if policy.backtrack else len(history) - 1
     anchor = history[best]
     feasible = anchor["trade"]["feasible"]
     near = feasible and TARGET - anchor["score"] <= NEAR
@@ -97,7 +110,7 @@ def diagnose(view, history):
         focus=focus,
         issues=faults,
         losses=losses,
-        widths=[primary, BEAM - primary],
+        widths=[primary, BEAM - primary] if policy.restart else [BEAM],
     )
 
 
@@ -225,17 +238,20 @@ def branches(view, request, diag):
     return (("local" if local else "access", primary), ("restart", alternate))
 
 
-def recover(view, request, history):
+def recover(view, request, history, *, policy=FULL):
     request.check(view["moving"])
-    diag = diagnose(view, history)
+    diag = diagnose(view, history, policy=policy)
     index = diag["anchor"] - 1
     anchor = history[index]
     previous = [Plan.model_validate(r["plan"]) for r in history]
     previous.append(previous.pop(index))
-    axes = escape_axes(view)
+    axes = escape_axes(view) if policy.access else {}
     choices = []
     evidence = []
-    for (name, goal), beam in zip(branches(view, request, diag), diag["widths"], strict=True):
+    search = branches(view, request, diag)
+    if not policy.restart:
+        search = search[:1]
+    for (name, goal), beam in zip(search, diag["widths"], strict=True):
         local = name == "local"
         guide = (
             make_guide(view, axes, previous[-1], diag["focus"], local)
