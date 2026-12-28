@@ -1,0 +1,234 @@
+{
+  "dataset": "placement-recovery-0.6.2",
+  "model": "deepseek:deepseek-flash",
+  "limit": 3,
+  "beam": 48,
+  "cases": {
+    "ORBIT-01C": {
+      "sha256": "104f6b04b09c9bdff990920064e2695183d63e897a64e18cd3f8ec9d57cb7421",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-01S": {
+      "sha256": "0fa0f3180ddf542b4531260c4c5f40a85fbc98d73e335a703bd6a55c838e089b",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-02C": {
+      "sha256": "5e935a359022968586057e24c6baed2cb4a7e3ff619847708600986fd8d7e774",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-02S": {
+      "sha256": "b39e1d99965121f0e30b9688c1ca3d6127e8ee8e6780a7275859086e7cf6012d",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-03C": {
+      "sha256": "158cd3ddaa3a097a03c45e0b1b99d7486869ca55ab9166d24931c6ec869e5c92",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-03S": {
+      "sha256": "3901d4dc8d394d4317e36175d3ba0179d6cdb84304b4a68aef76e7883b4e7013",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-04C": {
+      "sha256": "3c555676536b99ddfc02a3ca8766b24f6a38dc3069f90aac13562725edc6b2e0",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-04S": {
+      "sha256": "43cdbbb0b7d68c1ea8078672ee9e12d7ce0aabeae572b3000fca17c21fd2e7b8",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ],
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "hard"
+    },
+    "ORBIT-05S": {
+      "sha256": "9709f66a680f96297a72a0ea91721d37c88ba5f29818ab03bb1f88b2d4551ddc",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "ORBIT-06C": {
+      "sha256": "d925ff4a2e246bec90a678f3e2ff583b3c766f268971b3c7f9f576877cecd624",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "additional"
+    },
+    "ORBIT-06S": {
+      "sha256": "f4648a6ed2e7d54a04a45a5b65c0994bb40128133577e0b138dfa4ce38cadd43",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "additional"
+    },
+    "ORBIT-07C": {
+      "sha256": "dc2a74ce3b231a8c4305e70f9796e164a1f0fdeb8c4020da43a9f6cf50055b7f",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "additional"
+    },
+    "ORBIT-07S": {
+      "sha256": "7c31049931a16d6260d0e2074aacbb36df3d1296a373f5e1b3e5f260470dddb6",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "additional"
+    },
+    "ORBIT-08C": {
+      "sha256": "08acae409df7add44f0a1a91f0c63777416121c7a9ab40244804e380fbcc216c",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ]
+      ],
+      "split": "additional"
+    },
+    "RP2040-01S": {
+      "sha256": "ed3eeb447e3c1001a34388973352230af6296301746c227feed85537e7dca14f",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "RP2040-02C": {
+      "sha256": "3f188e842091f1dab7d0cb476ef2483f570033d315e5e8fb75cf363d98a61cac",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ],
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "hard"
+    },
+    "RP2040-02S": {
+      "sha256": "3ae612fc9fa2203a7abb7133beed2f05fb0c3c17e7d5611d9840f9eda6ea5ab7",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    },
+    "RP2040-03C": {
+      "sha256": "c488d2ac1180eb346f4517f52653412c65b35c9f7af63907b2737fc7bbc26ccc",
+      "orders": [
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ],
+        [
+          "recovery",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "hard"
+    },
+    "RP2040-03S": {
+      "sha256": "9cd1de7e6282b19be7ac24f756777366c29ec422f3804a34236ab14868ee7513",
+      "orders": [
+        [
+          "baseline",
+          "recovery"
+        ]
+      ],
+      "split": "other"
+    }
+  }
+}
