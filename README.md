@@ -12,6 +12,25 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.1 · DeepSeek plans local PCB repairs
+
+[DeepSeek Flash](docs/eco/agent/README.md) chose which nets to keep, extend or
+reroute and when to request human review. In one run on the nine ECO orders it
+passed **5/9 on the first submission and 8/9 within three submissions**.
+Six were physical repairs and two were justified reviews. On E09 the model
+reversed an incorrect review decision, preserved a frozen net and rerouted
+the other one. E01 remained unsolved.
+
+```sh
+uv run copperloop eco report docs/eco/agent/summary.json
+uv run copperloop bench fetch
+uv run copperloop eco replay docs/eco/agent/summary.json
+```
+
+The [interactive report](docs/eco/agent/report.png) rebuilds offline. Physical
+replay uses KiCad CLI 10. To start a new paid run, set `DEEPSEEK_API_KEY` and
+use `uv run copperloop eco run --case E09`. Omit `--case` for all nine.
+
 ## v0.7.0 · Local engineering changes on routed boards
 
 Move an LED 2 mm and reconnect its two nets. KiCad finds no errors or opens,

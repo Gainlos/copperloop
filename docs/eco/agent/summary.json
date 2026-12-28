@@ -1,0 +1,2750 @@
+{
+  "protocol": "eco-agent-0.7.1",
+  "dataset": "eco-0.7.0",
+  "model": "deepseek:deepseek-flash",
+  "kicad": "10.0.8",
+  "rows": [
+    {
+      "case": "E01",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E01",
+        "board": "orbit",
+        "purpose": "调整指示灯开孔",
+        "start": {
+          "ref": "D1",
+          "x": 162.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "target": {
+          "ref": "D1",
+          "x": 164.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "nets": [
+          "Net-(D1-K)",
+          "Net-(D1-A)"
+        ],
+        "width": 0.25,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+      },
+      "observation": {
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "width": 0.25,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "nets": {
+          "Net-(D1-K)": {
+            "pad_before": [
+              162.7875,
+              86.5
+            ],
+            "pad_after": [
+              164.7875,
+              86.5
+            ],
+            "bounds_after": [
+              164.35,
+              86.025,
+              165.225,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "27015e11-5f6b-4253-a023-c90a81bc483e",
+                "start": [
+                  162.7875,
+                  84.85
+                ],
+                "end": [
+                  162.6375,
+                  84.7
+                ]
+              },
+              {
+                "uuid": "6eb58c1e-6ecf-4122-9ecb-b4d4adf12197",
+                "start": [
+                  162.7875,
+                  86.5
+                ],
+                "end": [
+                  162.7875,
+                  84.85
+                ]
+              }
+            ]
+          },
+          "Net-(D1-A)": {
+            "pad_before": [
+              161.2125,
+              86.5
+            ],
+            "pad_after": [
+              163.2125,
+              86.5
+            ],
+            "bounds_after": [
+              162.775,
+              86.025,
+              163.65,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "0be06328-6323-48d0-807f-4d0600c051c5",
+                "start": [
+                  158.825,
+                  86.5
+                ],
+                "end": [
+                  158.575,
+                  86.25
+                ]
+              },
+              {
+                "uuid": "dd7993e0-8773-4d7b-919c-74ff26fb7df6",
+                "start": [
+                  161.2125,
+                  86.5
+                ],
+                "end": [
+                  158.825,
+                  86.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "Net-(D1-K)",
+                "action": "extend"
+              },
+              {
+                "net": "Net-(D1-A)",
+                "action": "extend"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": "No collinear extension on Net-(D1-K)",
+          "grade": null
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "Net-(D1-K)",
+                "action": "reroute"
+              },
+              {
+                "net": "Net-(D1-A)",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E01",
+            "board": "orbit",
+            "review": null,
+            "pose": {
+              "ref": "D1",
+              "x": 164.0,
+              "y": 86.5,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52
+            },
+            "routes": {
+              "Net-(D1-K)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      164.7875,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.5
+                    ]
+                  ],
+                  [
+                    [
+                      163,
+                      84.8
+                    ],
+                    [
+                      163,
+                      84.7
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.4
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.4
+                    ],
+                    [
+                      163,
+                      84.8
+                    ]
+                  ],
+                  [
+                    [
+                      163,
+                      84.7
+                    ],
+                    [
+                      162.6375,
+                      84.7
+                    ]
+                  ]
+                ],
+                "original_mm": 1.862132,
+                "length_mm": 3.012742,
+                "retained_mm": 0.0
+              },
+              "Net-(D1-A)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      163.2125,
+                      86.25
+                    ],
+                    [
+                      158.575,
+                      86.25
+                    ]
+                  ],
+                  [
+                    [
+                      163.2125,
+                      86.5
+                    ],
+                    [
+                      163.2125,
+                      86.25
+                    ]
+                  ]
+                ],
+                "original_mm": 2.741053,
+                "length_mm": 4.8875,
+                "retained_mm": 0.0
+              }
+            },
+            "inside_mm2": 5.75928586,
+            "outside_mm2": 0.062509565,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": false
+            },
+            "passed": false,
+            "score": 0
+          }
+        },
+        {
+          "decision": {
+            "edits": [],
+            "review_net": "Net-(D1-K)"
+          },
+          "issue": null,
+          "grade": {
+            "case": "E01",
+            "board": "orbit",
+            "review": "Net-(D1-K)",
+            "pose": {
+              "ref": "D1",
+              "x": 162.0,
+              "y": 86.5,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52
+            },
+            "routes": {},
+            "inside_mm2": 0.0,
+            "outside_mm2": 0.0,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "conflict": false,
+              "named_net": false,
+              "unchanged": true
+            },
+            "passed": false,
+            "score": 0
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 4,
+        "input_tokens": 6480,
+        "output_tokens": 592,
+        "elapsed_seconds": 7.98
+      }
+    },
+    {
+      "case": "E02",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E02",
+        "board": "orbit",
+        "purpose": "调整指示灯开孔",
+        "start": {
+          "ref": "D1",
+          "x": 162.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "target": {
+          "ref": "D1",
+          "x": 164.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "nets": [
+          "Net-(D1-K)",
+          "Net-(D1-A)"
+        ],
+        "width": 0.25,
+        "outside_limit": 0.1,
+        "locked_segment": null,
+        "frozen_net": null,
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.1 mm²。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+      },
+      "observation": {
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.1 mm²。",
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "width": 0.25,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.1,
+        "locked_segment": null,
+        "frozen_net": null,
+        "nets": {
+          "Net-(D1-K)": {
+            "pad_before": [
+              162.7875,
+              86.5
+            ],
+            "pad_after": [
+              164.7875,
+              86.5
+            ],
+            "bounds_after": [
+              164.35,
+              86.025,
+              165.225,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "27015e11-5f6b-4253-a023-c90a81bc483e",
+                "start": [
+                  162.7875,
+                  84.85
+                ],
+                "end": [
+                  162.6375,
+                  84.7
+                ]
+              },
+              {
+                "uuid": "6eb58c1e-6ecf-4122-9ecb-b4d4adf12197",
+                "start": [
+                  162.7875,
+                  86.5
+                ],
+                "end": [
+                  162.7875,
+                  84.85
+                ]
+              }
+            ]
+          },
+          "Net-(D1-A)": {
+            "pad_before": [
+              161.2125,
+              86.5
+            ],
+            "pad_after": [
+              163.2125,
+              86.5
+            ],
+            "bounds_after": [
+              162.775,
+              86.025,
+              163.65,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "0be06328-6323-48d0-807f-4d0600c051c5",
+                "start": [
+                  158.825,
+                  86.5
+                ],
+                "end": [
+                  158.575,
+                  86.25
+                ]
+              },
+              {
+                "uuid": "dd7993e0-8773-4d7b-919c-74ff26fb7df6",
+                "start": [
+                  161.2125,
+                  86.5
+                ],
+                "end": [
+                  158.825,
+                  86.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "Net-(D1-A)",
+                "action": "reroute"
+              },
+              {
+                "net": "Net-(D1-K)",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E02",
+            "board": "orbit",
+            "review": null,
+            "pose": {
+              "ref": "D1",
+              "x": 164.0,
+              "y": 86.5,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52
+            },
+            "routes": {
+              "Net-(D1-K)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      163,
+                      84.7
+                    ],
+                    [
+                      162.6375,
+                      84.7
+                    ]
+                  ],
+                  [
+                    [
+                      163,
+                      84.8
+                    ],
+                    [
+                      163,
+                      84.7
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.4
+                    ],
+                    [
+                      163,
+                      84.8
+                    ]
+                  ],
+                  [
+                    [
+                      164.7875,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.5
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.4
+                    ]
+                  ]
+                ],
+                "original_mm": 1.862132,
+                "length_mm": 3.012742,
+                "retained_mm": 0.0
+              },
+              "Net-(D1-A)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      163.2125,
+                      86.25
+                    ],
+                    [
+                      158.575,
+                      86.25
+                    ]
+                  ],
+                  [
+                    [
+                      163.2125,
+                      86.5
+                    ],
+                    [
+                      163.2125,
+                      86.25
+                    ]
+                  ]
+                ],
+                "original_mm": 2.741053,
+                "length_mm": 4.8875,
+                "retained_mm": 0.0
+              }
+            },
+            "inside_mm2": 5.75928586,
+            "outside_mm2": 0.062509565,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 85.827
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": 3613,
+        "output_tokens": 842,
+        "elapsed_seconds": 6.95
+      }
+    },
+    {
+      "case": "E03",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E03",
+        "board": "orbit",
+        "purpose": "调整指示灯开孔",
+        "start": {
+          "ref": "D1",
+          "x": 162.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "target": {
+          "ref": "D1",
+          "x": 164.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "nets": [
+          "Net-(D1-K)",
+          "Net-(D1-A)"
+        ],
+        "width": 0.25,
+        "outside_limit": 0.1,
+        "locked_segment": "0be06328-6323-48d0-807f-4d0600c051c5",
+        "frozen_net": null,
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.1 mm²。保留线段 0be06328-6323-48d0-807f-4d0600c051c5 的标识及全部属性。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+      },
+      "observation": {
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.1 mm²。保留线段 0be06328-6323-48d0-807f-4d0600c051c5 的标识及全部属性。",
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "width": 0.25,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.1,
+        "locked_segment": "0be06328-6323-48d0-807f-4d0600c051c5",
+        "frozen_net": null,
+        "nets": {
+          "Net-(D1-K)": {
+            "pad_before": [
+              162.7875,
+              86.5
+            ],
+            "pad_after": [
+              164.7875,
+              86.5
+            ],
+            "bounds_after": [
+              164.35,
+              86.025,
+              165.225,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "27015e11-5f6b-4253-a023-c90a81bc483e",
+                "start": [
+                  162.7875,
+                  84.85
+                ],
+                "end": [
+                  162.6375,
+                  84.7
+                ]
+              },
+              {
+                "uuid": "6eb58c1e-6ecf-4122-9ecb-b4d4adf12197",
+                "start": [
+                  162.7875,
+                  86.5
+                ],
+                "end": [
+                  162.7875,
+                  84.85
+                ]
+              }
+            ]
+          },
+          "Net-(D1-A)": {
+            "pad_before": [
+              161.2125,
+              86.5
+            ],
+            "pad_after": [
+              163.2125,
+              86.5
+            ],
+            "bounds_after": [
+              162.775,
+              86.025,
+              163.65,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "0be06328-6323-48d0-807f-4d0600c051c5",
+                "start": [
+                  158.825,
+                  86.5
+                ],
+                "end": [
+                  158.575,
+                  86.25
+                ]
+              },
+              {
+                "uuid": "dd7993e0-8773-4d7b-919c-74ff26fb7df6",
+                "start": [
+                  161.2125,
+                  86.5
+                ],
+                "end": [
+                  158.825,
+                  86.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "Net-(D1-A)",
+                "action": "extend"
+              },
+              {
+                "net": "Net-(D1-K)",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E03",
+            "board": "orbit",
+            "review": null,
+            "pose": {
+              "ref": "D1",
+              "x": 164.0,
+              "y": 86.5,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52
+            },
+            "routes": {
+              "Net-(D1-K)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      164.7875,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.5
+                    ]
+                  ],
+                  [
+                    [
+                      163,
+                      84.8
+                    ],
+                    [
+                      163,
+                      84.7
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.4
+                    ],
+                    [
+                      163,
+                      84.8
+                    ]
+                  ],
+                  [
+                    [
+                      164.6,
+                      86.5
+                    ],
+                    [
+                      164.6,
+                      86.4
+                    ]
+                  ],
+                  [
+                    [
+                      163,
+                      84.7
+                    ],
+                    [
+                      162.6375,
+                      84.7
+                    ]
+                  ]
+                ],
+                "original_mm": 1.862132,
+                "length_mm": 3.012742,
+                "retained_mm": 0.0
+              },
+              "Net-(D1-A)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      158.825,
+                      86.5
+                    ],
+                    [
+                      158.575,
+                      86.25
+                    ]
+                  ],
+                  [
+                    [
+                      163.2125,
+                      86.5
+                    ],
+                    [
+                      158.825,
+                      86.5
+                    ]
+                  ]
+                ],
+                "original_mm": 2.741053,
+                "length_mm": 4.741053,
+                "retained_mm": 2.741053
+              }
+            },
+            "inside_mm2": 4.25395892,
+            "outside_mm2": 8e-09,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 91.891
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": 3942,
+        "output_tokens": 954,
+        "elapsed_seconds": 6.85
+      }
+    },
+    {
+      "case": "E04",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E04",
+        "board": "orbit",
+        "purpose": "调整指示灯开孔",
+        "start": {
+          "ref": "D1",
+          "x": 162.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "target": {
+          "ref": "D1",
+          "x": 164.0,
+          "y": 86.5,
+          "angle": 180
+        },
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "nets": [
+          "Net-(D1-K)",
+          "Net-(D1-A)"
+        ],
+        "width": 0.25,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "Net-(D1-K)",
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 Net-(D1-K) 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+      },
+      "observation": {
+        "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 Net-(D1-K) 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "window": [
+          157.0,
+          83.0,
+          167.0,
+          88.0
+        ],
+        "width": 0.25,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "Net-(D1-K)",
+        "nets": {
+          "Net-(D1-K)": {
+            "pad_before": [
+              162.7875,
+              86.5
+            ],
+            "pad_after": [
+              164.7875,
+              86.5
+            ],
+            "bounds_after": [
+              164.35,
+              86.025,
+              165.225,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "27015e11-5f6b-4253-a023-c90a81bc483e",
+                "start": [
+                  162.7875,
+                  84.85
+                ],
+                "end": [
+                  162.6375,
+                  84.7
+                ]
+              },
+              {
+                "uuid": "6eb58c1e-6ecf-4122-9ecb-b4d4adf12197",
+                "start": [
+                  162.7875,
+                  86.5
+                ],
+                "end": [
+                  162.7875,
+                  84.85
+                ]
+              }
+            ]
+          },
+          "Net-(D1-A)": {
+            "pad_before": [
+              161.2125,
+              86.5
+            ],
+            "pad_after": [
+              163.2125,
+              86.5
+            ],
+            "bounds_after": [
+              162.775,
+              86.025,
+              163.65,
+              86.975
+            ],
+            "gap_mm": 1.4375,
+            "segments": [
+              {
+                "uuid": "0be06328-6323-48d0-807f-4d0600c051c5",
+                "start": [
+                  158.825,
+                  86.5
+                ],
+                "end": [
+                  158.575,
+                  86.25
+                ]
+              },
+              {
+                "uuid": "dd7993e0-8773-4d7b-919c-74ff26fb7df6",
+                "start": [
+                  161.2125,
+                  86.5
+                ],
+                "end": [
+                  158.825,
+                  86.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [],
+            "review_net": "Net-(D1-K)"
+          },
+          "issue": null,
+          "grade": {
+            "case": "E04",
+            "board": "orbit",
+            "review": "Net-(D1-K)",
+            "pose": {
+              "ref": "D1",
+              "x": 162.0,
+              "y": 86.5,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52
+            },
+            "routes": {},
+            "inside_mm2": 0.0,
+            "outside_mm2": 0.0,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "conflict": true,
+              "named_net": true,
+              "unchanged": true
+            },
+            "passed": true,
+            "score": 100
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": 3395,
+        "output_tokens": 390,
+        "elapsed_seconds": 4.37
+      }
+    },
+    {
+      "case": "E05",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E05",
+        "board": "orbit",
+        "purpose": "移动指示灯支路串联电阻",
+        "start": {
+          "ref": "R5",
+          "x": 160.0,
+          "y": 108.5,
+          "angle": 270
+        },
+        "target": {
+          "ref": "R5",
+          "x": 159.0,
+          "y": 108.5,
+          "angle": 270
+        },
+        "window": [
+          151.0,
+          98.0,
+          164.0,
+          112.0
+        ],
+        "nets": [
+          "LED1",
+          "Net-(D3-A)"
+        ],
+        "width": 0.25,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "prompt": "移动指示灯支路串联电阻。把 R5 的中心移到 (159, 108.5) mm，保持朝向。只可调整 LED1 和 Net-(D3-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 151–164、Y 98–112 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+      },
+      "observation": {
+        "prompt": "移动指示灯支路串联电阻。把 R5 的中心移到 (159, 108.5) mm，保持朝向。只可调整 LED1 和 Net-(D3-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 151–164、Y 98–112 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "window": [
+          151.0,
+          98.0,
+          164.0,
+          112.0
+        ],
+        "width": 0.25,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "nets": {
+          "LED1": {
+            "pad_before": [
+              160.0,
+              107.675
+            ],
+            "pad_after": [
+              159.0,
+              107.675
+            ],
+            "bounds_after": [
+              158.52500000000003,
+              107.27499999999999,
+              159.47500000000002,
+              108.075
+            ],
+            "gap_mm": 0.4,
+            "segments": [
+              {
+                "uuid": "d59ce232-4c19-494b-8de1-16d82ac29b41",
+                "start": [
+                  160,
+                  105
+                ],
+                "end": [
+                  154.75,
+                  99.75
+                ]
+              },
+              {
+                "uuid": "e3d3eb5f-1825-431d-b2b3-94e563da4c7a",
+                "start": [
+                  154.75,
+                  99.75
+                ],
+                "end": [
+                  153.1625,
+                  99.75
+                ]
+              },
+              {
+                "uuid": "e3efc6d7-86d2-48f2-b14b-5916e94f63a5",
+                "start": [
+                  160,
+                  107.675
+                ],
+                "end": [
+                  160,
+                  105
+                ]
+              }
+            ]
+          },
+          "Net-(D3-A)": {
+            "pad_before": [
+              160.0,
+              109.325
+            ],
+            "pad_after": [
+              159.0,
+              109.325
+            ],
+            "bounds_after": [
+              158.52499999999998,
+              108.925,
+              159.47499999999997,
+              109.72500000000001
+            ],
+            "gap_mm": 0.4,
+            "segments": [
+              {
+                "uuid": "5b7f8288-2221-47bf-b20a-689f035d551e",
+                "start": [
+                  160.0975,
+                  109.325
+                ],
+                "end": [
+                  161.75,
+                  107.6725
+                ]
+              },
+              {
+                "uuid": "7c16eadf-a4a5-4be8-befc-09323b9f7250",
+                "start": [
+                  160,
+                  109.325
+                ],
+                "end": [
+                  160.0975,
+                  109.325
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "LED1",
+                "action": "extend"
+              },
+              {
+                "net": "Net-(D3-A)",
+                "action": "extend"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": "No collinear extension on LED1",
+          "grade": null
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "LED1",
+                "action": "reroute"
+              },
+              {
+                "net": "Net-(D3-A)",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E05",
+            "board": "orbit",
+            "review": null,
+            "pose": {
+              "ref": "R5",
+              "x": 159.0,
+              "y": 108.5,
+              "angle": 270
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 52,
+              "silk_overlap": 1,
+              "silk_over_copper": 1
+            },
+            "routes": {
+              "LED1": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      154.8,
+                      99.8
+                    ],
+                    [
+                      154.6,
+                      99.8
+                    ]
+                  ],
+                  [
+                    [
+                      154.6,
+                      99.8
+                    ],
+                    [
+                      154.6,
+                      99.75
+                    ]
+                  ],
+                  [
+                    [
+                      159,
+                      107.675
+                    ],
+                    [
+                      159,
+                      104
+                    ]
+                  ],
+                  [
+                    [
+                      154.6,
+                      99.75
+                    ],
+                    [
+                      153.1625,
+                      99.75
+                    ]
+                  ],
+                  [
+                    [
+                      159,
+                      104
+                    ],
+                    [
+                      154.8,
+                      99.8
+                    ]
+                  ]
+                ],
+                "original_mm": 11.687121,
+                "length_mm": 11.302197,
+                "retained_mm": 7.377197
+              },
+              "Net-(D3-A)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      161.75,
+                      107.6725
+                    ],
+                    [
+                      161.75,
+                      107.8
+                    ]
+                  ],
+                  [
+                    [
+                      161.75,
+                      107.8
+                    ],
+                    [
+                      160.4,
+                      107.8
+                    ]
+                  ],
+                  [
+                    [
+                      159,
+                      109.2
+                    ],
+                    [
+                      159,
+                      109.325
+                    ]
+                  ],
+                  [
+                    [
+                      160.4,
+                      107.8
+                    ],
+                    [
+                      159,
+                      109.2
+                    ]
+                  ]
+                ],
+                "original_mm": 2.434488,
+                "length_mm": 3.582399,
+                "retained_mm": 0.0
+              }
+            },
+            "inside_mm2": 7.236004323,
+            "outside_mm2": 5.4e-08,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 94.711
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 3,
+        "input_tokens": 4865,
+        "output_tokens": 302,
+        "elapsed_seconds": 5.86
+      }
+    },
+    {
+      "case": "E06",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E06",
+        "board": "rp2040",
+        "purpose": "让出测试夹具空间",
+        "start": {
+          "ref": "R1",
+          "x": 112.75,
+          "y": 106.9,
+          "angle": 0
+        },
+        "target": {
+          "ref": "R1",
+          "x": 112.75,
+          "y": 107.9,
+          "angle": 0
+        },
+        "window": [
+          103.0,
+          104.0,
+          119.0,
+          110.0
+        ],
+        "nets": [
+          "/USB_CONN_D+",
+          "/USB_D+"
+        ],
+        "width": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "prompt": "让出测试夹具空间。把 R1 的中心移到 (112.75, 107.9) mm，保持朝向。只可调整 /USB_CONN_D+ 和 /USB_D+ 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 103–119、Y 104–110 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "d3a2dacaa035f87893e38a03540c358adf7cc497"
+      },
+      "observation": {
+        "prompt": "让出测试夹具空间。把 R1 的中心移到 (112.75, 107.9) mm，保持朝向。只可调整 /USB_CONN_D+ 和 /USB_D+ 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 103–119、Y 104–110 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "window": [
+          103.0,
+          104.0,
+          119.0,
+          110.0
+        ],
+        "width": 0.2,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "nets": {
+          "/USB_CONN_D+": {
+            "pad_before": [
+              112.24,
+              106.9
+            ],
+            "pad_after": [
+              112.24,
+              107.9
+            ],
+            "bounds_after": [
+              111.97,
+              107.58000000000001,
+              112.50999999999999,
+              108.22
+            ],
+            "gap_mm": 0.58,
+            "segments": [
+              {
+                "uuid": "b9ba64c6-03b1-4454-8202-ff8305ad8e3c",
+                "start": [
+                  111.65,
+                  106.5
+                ],
+                "end": [
+                  112.05,
+                  106.9
+                ]
+              },
+              {
+                "uuid": "ea2699f0-75a1-4f3a-a2fb-b48866a1b613",
+                "start": [
+                  105.35,
+                  106.5
+                ],
+                "end": [
+                  111.65,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "ec3b84bb-6bca-4bcd-8233-fe93c98b4c9f",
+                "start": [
+                  112.05,
+                  106.9
+                ],
+                "end": [
+                  112.24,
+                  106.9
+                ]
+              }
+            ]
+          },
+          "/USB_D+": {
+            "pad_before": [
+              113.26,
+              106.9
+            ],
+            "pad_after": [
+              113.26,
+              107.9
+            ],
+            "bounds_after": [
+              112.99000000000001,
+              107.58000000000001,
+              113.53,
+              108.22
+            ],
+            "gap_mm": 0.58,
+            "segments": [
+              {
+                "uuid": "2a9ae9d6-f860-4bf4-a320-f72987170a75",
+                "start": [
+                  113.26,
+                  106.9
+                ],
+                "end": [
+                  113.55,
+                  106.9
+                ]
+              },
+              {
+                "uuid": "c6b6d628-e5a6-4381-9330-2b6cf14cf743",
+                "start": [
+                  117.412,
+                  106.5
+                ],
+                "end": [
+                  117.4125,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "e333498e-86cb-46e2-81d5-52304e379a02",
+                "start": [
+                  113.95,
+                  106.5
+                ],
+                "end": [
+                  117.4125,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "f60a486d-cc67-47d2-bf45-ae5cf29b410e",
+                "start": [
+                  113.55,
+                  106.9
+                ],
+                "end": [
+                  113.95,
+                  106.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/USB_CONN_D+",
+                "action": "keep"
+              },
+              {
+                "net": "/USB_D+",
+                "action": "keep"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E06",
+            "board": "rp2040",
+            "review": null,
+            "pose": {
+              "ref": "R1",
+              "x": 112.75,
+              "y": 107.9,
+              "angle": 0
+            },
+            "errors": 0,
+            "unconnected": 2,
+            "warnings": {
+              "track_dangling": 2,
+              "lib_footprint_issues": 35
+            },
+            "routes": {
+              "/USB_CONN_D+": {
+                "connected": false,
+                "spec": true,
+                "clear": false,
+                "segments": [
+                  [
+                    [
+                      111.65,
+                      106.5
+                    ],
+                    [
+                      112.05,
+                      106.9
+                    ]
+                  ],
+                  [
+                    [
+                      105.35,
+                      106.5
+                    ],
+                    [
+                      111.65,
+                      106.5
+                    ]
+                  ],
+                  [
+                    [
+                      112.05,
+                      106.9
+                    ],
+                    [
+                      112.24,
+                      106.9
+                    ]
+                  ]
+                ],
+                "original_mm": 7.055685,
+                "length_mm": 7.055685,
+                "retained_mm": 7.055685
+              },
+              "/USB_D+": {
+                "connected": false,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      113.26,
+                      106.9
+                    ],
+                    [
+                      113.55,
+                      106.9
+                    ]
+                  ],
+                  [
+                    [
+                      117.412,
+                      106.5
+                    ],
+                    [
+                      117.4125,
+                      106.5
+                    ]
+                  ],
+                  [
+                    [
+                      113.95,
+                      106.5
+                    ],
+                    [
+                      117.4125,
+                      106.5
+                    ]
+                  ],
+                  [
+                    [
+                      113.55,
+                      106.9
+                    ],
+                    [
+                      113.95,
+                      106.5
+                    ]
+                  ]
+                ],
+                "original_mm": 4.318185,
+                "length_mm": 4.318185,
+                "retained_mm": 4.318185
+              }
+            },
+            "inside_mm2": 2.29267152,
+            "outside_mm2": 5.9e-08,
+            "checks": {
+              "drc": true,
+              "connected": false,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": false,
+              "route_connectivity": false,
+              "no_dangling": false,
+              "locality": true
+            },
+            "passed": false,
+            "score": 0
+          }
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/USB_CONN_D+",
+                "action": "extend"
+              },
+              {
+                "net": "/USB_D+",
+                "action": "extend"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": "No collinear extension on /USB_CONN_D+",
+          "grade": null
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/USB_CONN_D+",
+                "action": "reroute"
+              },
+              {
+                "net": "/USB_D+",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E06",
+            "board": "rp2040",
+            "review": null,
+            "pose": {
+              "ref": "R1",
+              "x": 112.75,
+              "y": 107.9,
+              "angle": 0
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 35
+            },
+            "routes": {
+              "/USB_CONN_D+": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      109.8,
+                      107.8
+                    ],
+                    [
+                      109.8,
+                      107.9
+                    ]
+                  ],
+                  [
+                    [
+                      109.8,
+                      107.9
+                    ],
+                    [
+                      112.24,
+                      107.9
+                    ]
+                  ],
+                  [
+                    [
+                      108.6,
+                      106.6
+                    ],
+                    [
+                      109.8,
+                      107.8
+                    ]
+                  ],
+                  [
+                    [
+                      108.6,
+                      106.5
+                    ],
+                    [
+                      108.6,
+                      106.6
+                    ]
+                  ],
+                  [
+                    [
+                      105.35,
+                      106.5
+                    ],
+                    [
+                      108.6,
+                      106.5
+                    ]
+                  ]
+                ],
+                "original_mm": 7.055685,
+                "length_mm": 7.587056,
+                "retained_mm": 3.25
+              },
+              "/USB_D+": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      113.26,
+                      106.5
+                    ],
+                    [
+                      117.4125,
+                      106.5
+                    ]
+                  ],
+                  [
+                    [
+                      113.26,
+                      107.9
+                    ],
+                    [
+                      113.26,
+                      106.5
+                    ]
+                  ]
+                ],
+                "original_mm": 4.318185,
+                "length_mm": 5.5525,
+                "retained_mm": 3.4625
+              }
+            },
+            "inside_mm2": 6.128902696,
+            "outside_mm2": 7.8e-08,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 94.558
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 4,
+        "input_tokens": 7195,
+        "output_tokens": 425,
+        "elapsed_seconds": 7.96
+      }
+    },
+    {
+      "case": "E07",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E07",
+        "board": "rp2040",
+        "purpose": "让出测试夹具空间",
+        "start": {
+          "ref": "R1",
+          "x": 112.75,
+          "y": 106.9,
+          "angle": 0
+        },
+        "target": {
+          "ref": "R1",
+          "x": 112.75,
+          "y": 107.9,
+          "angle": 0
+        },
+        "window": [
+          103.0,
+          104.0,
+          119.0,
+          110.0
+        ],
+        "nets": [
+          "/USB_CONN_D+",
+          "/USB_D+"
+        ],
+        "width": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "/USB_D+",
+        "prompt": "让出测试夹具空间。把 R1 的中心移到 (112.75, 107.9) mm，保持朝向。只可调整 /USB_CONN_D+ 和 /USB_D+ 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 103–119、Y 104–110 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 /USB_D+ 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "d3a2dacaa035f87893e38a03540c358adf7cc497"
+      },
+      "observation": {
+        "prompt": "让出测试夹具空间。把 R1 的中心移到 (112.75, 107.9) mm，保持朝向。只可调整 /USB_CONN_D+ 和 /USB_D+ 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 103–119、Y 104–110 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 /USB_D+ 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "window": [
+          103.0,
+          104.0,
+          119.0,
+          110.0
+        ],
+        "width": 0.2,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "/USB_D+",
+        "nets": {
+          "/USB_CONN_D+": {
+            "pad_before": [
+              112.24,
+              106.9
+            ],
+            "pad_after": [
+              112.24,
+              107.9
+            ],
+            "bounds_after": [
+              111.97,
+              107.58000000000001,
+              112.50999999999999,
+              108.22
+            ],
+            "gap_mm": 0.58,
+            "segments": [
+              {
+                "uuid": "b9ba64c6-03b1-4454-8202-ff8305ad8e3c",
+                "start": [
+                  111.65,
+                  106.5
+                ],
+                "end": [
+                  112.05,
+                  106.9
+                ]
+              },
+              {
+                "uuid": "ea2699f0-75a1-4f3a-a2fb-b48866a1b613",
+                "start": [
+                  105.35,
+                  106.5
+                ],
+                "end": [
+                  111.65,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "ec3b84bb-6bca-4bcd-8233-fe93c98b4c9f",
+                "start": [
+                  112.05,
+                  106.9
+                ],
+                "end": [
+                  112.24,
+                  106.9
+                ]
+              }
+            ]
+          },
+          "/USB_D+": {
+            "pad_before": [
+              113.26,
+              106.9
+            ],
+            "pad_after": [
+              113.26,
+              107.9
+            ],
+            "bounds_after": [
+              112.99000000000001,
+              107.58000000000001,
+              113.53,
+              108.22
+            ],
+            "gap_mm": 0.58,
+            "segments": [
+              {
+                "uuid": "2a9ae9d6-f860-4bf4-a320-f72987170a75",
+                "start": [
+                  113.26,
+                  106.9
+                ],
+                "end": [
+                  113.55,
+                  106.9
+                ]
+              },
+              {
+                "uuid": "c6b6d628-e5a6-4381-9330-2b6cf14cf743",
+                "start": [
+                  117.412,
+                  106.5
+                ],
+                "end": [
+                  117.4125,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "e333498e-86cb-46e2-81d5-52304e379a02",
+                "start": [
+                  113.95,
+                  106.5
+                ],
+                "end": [
+                  117.4125,
+                  106.5
+                ]
+              },
+              {
+                "uuid": "f60a486d-cc67-47d2-bf45-ae5cf29b410e",
+                "start": [
+                  113.55,
+                  106.9
+                ],
+                "end": [
+                  113.95,
+                  106.5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [],
+            "review_net": "/USB_D+"
+          },
+          "issue": null,
+          "grade": {
+            "case": "E07",
+            "board": "rp2040",
+            "review": "/USB_D+",
+            "pose": {
+              "ref": "R1",
+              "x": 112.75,
+              "y": 106.9,
+              "angle": 0
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 35
+            },
+            "routes": {},
+            "inside_mm2": 0.0,
+            "outside_mm2": 0.0,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "conflict": true,
+              "named_net": true,
+              "unchanged": true
+            },
+            "passed": true,
+            "score": 100
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": 3534,
+        "output_tokens": 199,
+        "elapsed_seconds": 3.67
+      }
+    },
+    {
+      "case": "E08",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E08",
+        "board": "flight",
+        "purpose": "调整 USB 支路电阻位置",
+        "start": {
+          "ref": "R12",
+          "x": 161.075,
+          "y": 96.55,
+          "angle": 180
+        },
+        "target": {
+          "ref": "R12",
+          "x": 161.075,
+          "y": 95.55,
+          "angle": 180
+        },
+        "window": [
+          157.0,
+          91.0,
+          167.0,
+          101.0
+        ],
+        "nets": [
+          "/usb_mcu+",
+          "Net-(R12-Pad2)"
+        ],
+        "width": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "prompt": "调整 USB 支路电阻位置。把 R12 的中心移到 (161.075, 95.55) mm，保持朝向。只可调整 /usb_mcu+ 和 Net-(R12-Pad2) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 157–167、Y 91–101 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "d6dfbbb90a5bd5004c119a9a1ffc37b7ca904f28"
+      },
+      "observation": {
+        "prompt": "调整 USB 支路电阻位置。把 R12 的中心移到 (161.075, 95.55) mm，保持朝向。只可调整 /usb_mcu+ 和 Net-(R12-Pad2) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 157–167、Y 91–101 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+        "window": [
+          157.0,
+          91.0,
+          167.0,
+          101.0
+        ],
+        "width": 0.2,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": null,
+        "nets": {
+          "/usb_mcu+": {
+            "pad_before": [
+              161.9,
+              96.55
+            ],
+            "pad_after": [
+              161.9,
+              95.55
+            ],
+            "bounds_after": [
+              161.49999999999997,
+              95.075,
+              162.29999999999998,
+              96.02499999999999
+            ],
+            "gap_mm": 0.395,
+            "segments": [
+              {
+                "uuid": "1711e8de-3b56-4ab8-a12c-119fa363d0d0",
+                "start": [
+                  161.93,
+                  96.52
+                ],
+                "end": [
+                  161.9,
+                  96.55
+                ]
+              },
+              {
+                "uuid": "3d714e1d-2dae-4cf3-ae9d-b03c00714990",
+                "start": [
+                  164.775,
+                  96.52
+                ],
+                "end": [
+                  161.93,
+                  96.52
+                ]
+              },
+              {
+                "uuid": "983851e9-f972-4c78-b34a-e68cab0b9ab2",
+                "start": [
+                  161.93,
+                  96.52
+                ],
+                "end": [
+                  161.9,
+                  96.55
+                ]
+              }
+            ]
+          },
+          "Net-(R12-Pad2)": {
+            "pad_before": [
+              160.25,
+              96.55
+            ],
+            "pad_after": [
+              160.25,
+              95.55
+            ],
+            "bounds_after": [
+              159.85,
+              95.075,
+              160.65,
+              96.02499999999999
+            ],
+            "gap_mm": 0.0,
+            "segments": [
+              {
+                "uuid": "14b9437c-9eb2-4d37-8e2f-03996a59f06b",
+                "start": [
+                  162,
+                  94.8
+                ],
+                "end": [
+                  160.25,
+                  96.55
+                ]
+              },
+              {
+                "uuid": "1ea39409-0852-4728-aecd-51028873f577",
+                "start": [
+                  162,
+                  94.8
+                ],
+                "end": [
+                  160.25,
+                  96.55
+                ]
+              },
+              {
+                "uuid": "b33dad4e-3814-4d5c-bbb9-c829426c2a91",
+                "start": [
+                  162,
+                  93.1
+                ],
+                "end": [
+                  162,
+                  94.8
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/usb_mcu+",
+                "action": "reroute"
+              },
+              {
+                "net": "Net-(R12-Pad2)",
+                "action": "reroute"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E08",
+            "board": "flight",
+            "review": null,
+            "pose": {
+              "ref": "R12",
+              "x": 161.075,
+              "y": 95.55,
+              "angle": 180
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 65,
+              "silk_over_copper": 3
+            },
+            "routes": {
+              "/usb_mcu+": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      161.9,
+                      95.55
+                    ],
+                    [
+                      161.9,
+                      96.52
+                    ]
+                  ],
+                  [
+                    [
+                      161.9,
+                      96.52
+                    ],
+                    [
+                      164.775,
+                      96.52
+                    ]
+                  ]
+                ],
+                "original_mm": 2.887426,
+                "length_mm": 3.845,
+                "retained_mm": 2.845
+              },
+              "Net-(R12-Pad2)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      162,
+                      93.8
+                    ],
+                    [
+                      162,
+                      93.1
+                    ]
+                  ],
+                  [
+                    [
+                      160.25,
+                      95.55
+                    ],
+                    [
+                      162,
+                      93.8
+                    ]
+                  ]
+                ],
+                "original_mm": 4.174874,
+                "length_mm": 3.174874,
+                "retained_mm": 0.7
+              }
+            },
+            "inside_mm2": 6e-09,
+            "outside_mm2": 1.64e-06,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 95.02
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 2,
+        "input_tokens": 3329,
+        "output_tokens": 242,
+        "elapsed_seconds": 4.65
+      }
+    },
+    {
+      "case": "E09",
+      "order": {
+        "dataset": "eco-0.7.0",
+        "id": "E09",
+        "board": "rp2040",
+        "purpose": "微调指示灯限流电阻",
+        "start": {
+          "ref": "R6",
+          "x": 120.8,
+          "y": 102.0,
+          "angle": 90
+        },
+        "target": {
+          "ref": "R6",
+          "x": 120.8,
+          "y": 102.25,
+          "angle": 90
+        },
+        "window": [
+          117.0,
+          100.0,
+          124.0,
+          106.0
+        ],
+        "nets": [
+          "/LED",
+          "Net-(D1-A)"
+        ],
+        "width": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "Net-(D1-A)",
+        "prompt": "微调指示灯限流电阻。把 R6 的中心移到 (120.8, 102.25) mm，保持朝向。只可调整 /LED 和 Net-(D1-A) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 117–124、Y 100–106 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 Net-(D1-A) 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "layer": "F.Cu",
+        "clearance_mm": 0.2,
+        "edge_mm": 0.3,
+        "units": "mm",
+        "source": "d3a2dacaa035f87893e38a03540c358adf7cc497"
+      },
+      "observation": {
+        "prompt": "微调指示灯限流电阻。把 R6 的中心移到 (120.8, 102.25) mm，保持朝向。只可调整 /LED 和 Net-(D1-A) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 117–124、Y 100–106 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 Net-(D1-A) 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+        "window": [
+          117.0,
+          100.0,
+          124.0,
+          106.0
+        ],
+        "width": 0.2,
+        "clearance_mm": 0.2,
+        "outside_limit": 0.001,
+        "locked_segment": null,
+        "frozen_net": "Net-(D1-A)",
+        "nets": {
+          "/LED": {
+            "pad_before": [
+              120.8,
+              102.51
+            ],
+            "pad_after": [
+              120.8,
+              102.76
+            ],
+            "bounds_after": [
+              120.48,
+              102.49000000000001,
+              121.11999999999999,
+              103.03
+            ],
+            "gap_mm": 0.0,
+            "segments": [
+              {
+                "uuid": "791bfaea-4cb4-4ddf-84c3-352c3030a7e0",
+                "start": [
+                  120.8,
+                  102.51
+                ],
+                "end": [
+                  120.25,
+                  103.06
+                ]
+              },
+              {
+                "uuid": "dfc0de20-350f-4950-b0f8-309151970cf3",
+                "start": [
+                  120.25,
+                  103.06
+                ],
+                "end": [
+                  120.25,
+                  104.0625
+                ]
+              }
+            ]
+          },
+          "Net-(D1-A)": {
+            "pad_before": [
+              120.8,
+              101.49
+            ],
+            "pad_after": [
+              120.8,
+              101.74
+            ],
+            "bounds_after": [
+              120.48,
+              101.47,
+              121.11999999999999,
+              102.00999999999999
+            ],
+            "gap_mm": 0.0,
+            "segments": [
+              {
+                "uuid": "6bb91135-9014-45f9-9bd6-2390c42f5d25",
+                "start": [
+                  119.9775,
+                  101.49
+                ],
+                "end": [
+                  119.5,
+                  101.0125
+                ]
+              },
+              {
+                "uuid": "a0ca0dfc-5700-4419-b32d-6b23e712e56a",
+                "start": [
+                  120.8,
+                  101.49
+                ],
+                "end": [
+                  119.9775,
+                  101.49
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "attempts": [
+        {
+          "decision": {
+            "edits": [],
+            "review_net": "Net-(D1-A)"
+          },
+          "issue": null,
+          "grade": {
+            "case": "E09",
+            "board": "rp2040",
+            "review": "Net-(D1-A)",
+            "pose": {
+              "ref": "R6",
+              "x": 120.8,
+              "y": 102.0,
+              "angle": 90
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 35
+            },
+            "routes": {},
+            "inside_mm2": 0.0,
+            "outside_mm2": 0.0,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "conflict": false,
+              "named_net": true,
+              "unchanged": true
+            },
+            "passed": false,
+            "score": 0
+          }
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/LED",
+                "action": "extend"
+              },
+              {
+                "net": "Net-(D1-A)",
+                "action": "keep"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": "No collinear extension on /LED",
+          "grade": null
+        },
+        {
+          "decision": {
+            "edits": [
+              {
+                "net": "/LED",
+                "action": "reroute"
+              },
+              {
+                "net": "Net-(D1-A)",
+                "action": "keep"
+              }
+            ],
+            "review_net": null
+          },
+          "issue": null,
+          "grade": {
+            "case": "E09",
+            "board": "rp2040",
+            "review": null,
+            "pose": {
+              "ref": "R6",
+              "x": 120.8,
+              "y": 102.25,
+              "angle": 90
+            },
+            "errors": 0,
+            "unconnected": 0,
+            "warnings": {
+              "lib_footprint_issues": 35
+            },
+            "routes": {
+              "/LED": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      120.25,
+                      103.2
+                    ],
+                    [
+                      120.25,
+                      104.0625
+                    ]
+                  ],
+                  [
+                    [
+                      120.8,
+                      103.2
+                    ],
+                    [
+                      120.25,
+                      103.2
+                    ]
+                  ],
+                  [
+                    [
+                      120.8,
+                      102.76
+                    ],
+                    [
+                      120.8,
+                      103.2
+                    ]
+                  ]
+                ],
+                "original_mm": 1.780317,
+                "length_mm": 1.8525,
+                "retained_mm": 0.8625
+              },
+              "Net-(D1-A)": {
+                "connected": true,
+                "spec": true,
+                "clear": true,
+                "segments": [
+                  [
+                    [
+                      119.9775,
+                      101.49
+                    ],
+                    [
+                      119.5,
+                      101.0125
+                    ]
+                  ],
+                  [
+                    [
+                      120.8,
+                      101.49
+                    ],
+                    [
+                      119.9775,
+                      101.49
+                    ]
+                  ]
+                ],
+                "original_mm": 1.497787,
+                "length_mm": 1.497787,
+                "retained_mm": 1.497787
+              }
+            },
+            "inside_mm2": 0.193036526,
+            "outside_mm2": 1.47e-07,
+            "checks": {
+              "drc": true,
+              "connected": true,
+              "target": true,
+              "placement": true,
+              "preserved": true,
+              "locks": true,
+              "route_geometry": true,
+              "route_connectivity": true,
+              "no_dangling": true,
+              "locality": true
+            },
+            "passed": true,
+            "score": 96.985
+          }
+        }
+      ],
+      "error": null,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 4,
+        "input_tokens": 6734,
+        "output_tokens": 497,
+        "elapsed_seconds": 6.58
+      }
+    }
+  ]
+}

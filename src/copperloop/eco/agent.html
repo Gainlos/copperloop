@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CopperLoop v0.7.1 · DeepSeek 局部 ECO 决策回放</title>
+    <style>
+      :root {
+        --bg: #f6f3eb;
+        --card: #fffdf8;
+        --ink: #1b2420;
+        --muted: #5c6862;
+        --head: #143026;
+        --copper: #b86530;
+        --copper-bg: #f7e8dc;
+        --ok: #1f7a53;
+        --ok-bg: #e3f3eb;
+        --bad: #b43b2f;
+        --bad-bg: #fbe8e6;
+        --line: #dfd9cb;
+        --net0: #b86530;
+        --net1: #1e6f78;
+        --orig: #9aa39e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      header {
+        background: var(--head);
+        color: #f4f1e8;
+        padding: 14px 18px;
+        border-bottom: 3px solid var(--copper);
+      }
+      .h-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .h-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .h-title span {
+        color: #e29a64;
+        font-weight: 600;
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      .h-meta {
+        font-size: 12px;
+        color: #c7d3cd;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .h-meta b {
+        color: #fff;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .kpi {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+      .kpi .l {
+        font-size: 11px;
+        color: #b8c7c0;
+      }
+      .kpi .v {
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+        margin-top: 2px;
+      }
+      .kpi .s {
+        font-size: 11px;
+        color: #e29a64;
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 14px;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .cbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        font:
+          12px/1.3 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+      }
+      .cbtn:hover {
+        border-color: var(--copper);
+      }
+      .cbtn.act {
+        background: var(--head);
+        color: #fff;
+        border-color: var(--head);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .dot.ok {
+        background: var(--ok);
+      }
+      .dot.bad {
+        background: var(--bad);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+        gap: 12px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .ctitle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--head);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+        margin: 0 0 10px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .tab {
+        padding: 4px 10px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .tab.act {
+        background: var(--copper);
+        color: #fff;
+        border-color: var(--copper);
+      }
+      .badge {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .b-ok {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .b-bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      .b-cu {
+        background: var(--copper-bg);
+        color: var(--copper);
+      }
+      .b-nu {
+        background: #ece9e0;
+        color: var(--muted);
+      }
+      .prompt {
+        background: #f3efe4;
+        border-left: 3px solid var(--copper);
+        padding: 8px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 8px;
+      }
+      .kv {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .kv b {
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .tbl th,
+      .tbl td {
+        border-bottom: 1px solid var(--line);
+        padding: 5px 6px;
+        text-align: left;
+      }
+      .tbl th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 8px;
+      }
+      .chk {
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+      }
+      .chk.ok {
+        background: var(--ok-bg);
+        color: var(--ok);
+        border-color: #bfe2d0;
+      }
+      .chk.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+        border-color: #ebb8b3;
+        font-weight: 700;
+      }
+      .err {
+        background: var(--bad-bg);
+        color: var(--bad);
+        border: 1px solid #ebb8b3;
+        border-radius: 5px;
+        padding: 7px 9px;
+        font-size: 12px;
+        margin-top: 8px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .svg-wrap {
+        position: relative;
+        background: #fbfaf6;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .svg-wrap svg {
+        display: block;
+        width: 100%;
+        height: 420px;
+        cursor: grab;
+      }
+      .svg-wrap svg:active {
+        cursor: grabbing;
+      }
+      @media (max-width: 600px) {
+        .svg-wrap svg {
+          height: 300px;
+        }
+      }
+      .svg-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      .sbtn {
+        padding: 3px 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 11px;
+        color: var(--ink);
+      }
+      .sbtn.on {
+        background: var(--head);
+        color: #fff;
+        border-color: var(--head);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .lg {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .sw {
+        width: 14px;
+        height: 3px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--copper);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px 12px;
+      }
+
+      header {
+        padding: 18px max(16px, calc((100vw - 1280px) / 2));
+      }
+      .h-title {
+        font-size: 21px;
+      }
+      .h-title span {
+        display: inline-block;
+      }
+      .h-meta {
+        font-size: 13px;
+      }
+      .kpi {
+        padding: 10px 14px;
+      }
+      .kpi .v {
+        font-size: 23px;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi .l,
+      .kpi .s {
+        font-size: 12px;
+      }
+      .kpi .s {
+        color: #f5bb8b;
+      }
+      main {
+        max-width: 1312px;
+        padding: 16px;
+      }
+      .nav {
+        gap: 5px;
+      }
+      .cbtn {
+        flex: 1;
+        justify-content: center;
+        font-size: 13px;
+        padding: 8px 5px;
+        min-width: 100px;
+      }
+      .cbtn.act {
+        box-shadow: inset 0 -3px #c47c47;
+      }
+      .cbtn.act .dot.ok {
+        background: #7cd5b4;
+      }
+      .cbtn.act .dot.bad {
+        background: #ffa590;
+      }
+      .ctitle {
+        font-size: 15px;
+        flex-wrap: wrap;
+      }
+      .prompt {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .tab {
+        padding: 7px 13px;
+      }
+      .tab.act {
+        background: #93461d;
+      }
+      .tabs {
+        align-items: center;
+      }
+      .kv,
+      .tbl,
+      .chk {
+        font-size: 13px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .chk {
+        font-size: 12px;
+      }
+      .svg-wrap svg {
+        height: 290px;
+      }
+      .legend {
+        font-size: 12px;
+      }
+      .legend .sw {
+        height: 5px;
+      }
+      .svg-wrap {
+        background: #f7f7f1;
+      }
+      .sbtn {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .sbtn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .mono {
+        overflow-wrap: anywhere;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .tbl td:not(:first-child) {
+        white-space: nowrap;
+      }
+      .raw {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .raw summary {
+        cursor: pointer;
+      }
+      .raw pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 680px) {
+        header {
+          padding: 12px;
+        }
+        .h-title {
+          font-size: 17px;
+        }
+        .h-title span {
+          font-size: 11px;
+        }
+        .h-meta {
+          gap: 6px;
+          font-size: 11px;
+        }
+        main {
+          padding: 9px;
+        }
+        .card {
+          padding: 10px;
+        }
+        .kpi {
+          padding: 6px 9px;
+        }
+        .kpi .v {
+          font-size: 18px;
+        }
+        .kpi .s {
+          font-size: 10px;
+        }
+        .nav {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cbtn {
+          padding: 6px 2px;
+          min-width: 0;
+          font-size: 12px;
+        }
+        .grid {
+          display: block;
+        }
+        .kv {
+          font-size: 12px;
+        }
+        .tbl {
+          font-size: 11px;
+        }
+        .tbl th,
+        .tbl td {
+          padding: 6px 3px;
+        }
+        .prompt {
+          font-size: 13px;
+        }
+        .ctitle {
+          font-size: 14px;
+        }
+        .svg-wrap svg {
+          height: 230px;
+        }
+        .tab {
+          padding: 6px 9px;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+        .chk {
+          font-size: 11px;
+        }
+        .tabs {
+          gap: 4px;
+        }
+        .grid > .card {
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="hdr"></header>
+    <main>
+      <div id="nav" class="nav"></div>
+      <div id="view"></div>
+      <div class="raw">
+        每道工单最多提交 3 次，每次都从原板开始。复核与改板分别统计。Agent
+        耗时包含模型、工具和提交验证，不含原板准备。局部图仅显示两条目标网络。
+      </div>
+    </main>
+    <script type="application/json" id="report-data">
+      __DATA__
+    </script>
+    <script>
+      (() => {
+        const ACT = { keep: "保留 (keep)", extend: "延长 (extend)", reroute: "重布 (reroute)" };
+        const CHK = {
+          drc: "DRC",
+          connected: "连通",
+          target: "目标位置",
+          placement: "布局边界",
+          preserved: "固定对象",
+          locks: "锁定保护",
+          route_geometry: "走线几何",
+          route_connectivity: "走线连通",
+          no_dangling: "无悬空线",
+          locality: "窗外铺铜",
+          conflict: "冲突识别",
+          named_net: "网名准确",
+          unchanged: "原板未动",
+        };
+        const NETC = ["#b86530", "#1e6f78", "#7c4d8b", "#3d7a3d"];
+        const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const N = (v) => {
+          if (v == null) return null;
+          const x = Number(v);
+          return Number.isFinite(x) ? x : null;
+        };
+        const fmt = (v, d = 2) => {
+          const x = N(v);
+          return x === null ? "-" : x.toFixed(d);
+        };
+        const fmtInt = (v) => {
+          const x = N(v);
+          return x === null ? "-" : Math.round(x).toLocaleString("zh-CN");
+        };
+        let data = { model: "", kicad: "", rows: [] };
+        try {
+          const raw = JSON.parse(document.getElementById("report-data").textContent || "{}");
+          if (raw && typeof raw === "object") data = raw;
+        } catch {}
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const st = { ci: 0, ai: 0, showOrig: true, showNew: true };
+        const lastAtt = (r) =>
+          Array.isArray(r?.attempts) && r.attempts.length ? r.attempts[r.attempts.length - 1] : null;
+        const isPass = (a) => Boolean(a && a.grade && a.grade.passed === true);
+        const isReview = (a) => {
+          if (!a) return false;
+          const d = a.decision || {},
+            rts = a.grade?.routes || {};
+          return (
+            Boolean(d.review_net) ||
+            (Array.isArray(d.edits) && d.edits.length === 0 && Object.keys(rts).length === 0)
+          );
+        };
+        function renderHdr() {
+          let p1 = 0,
+            pf = 0,
+            pEdit = 0,
+            pRev = 0,
+            tokIn = 0,
+            tokOut = 0,
+            sec = 0;
+          for (const r of rows) {
+            const atts = Array.isArray(r?.attempts) ? r.attempts : [];
+            if (isPass(atts[0])) p1++;
+            const la = lastAtt(r);
+            if (isPass(la)) {
+              pf++;
+              if (isReview(la)) pRev++;
+              else pEdit++;
+            }
+            const u = r?.usage || {};
+            tokIn += N(u.input_tokens) || 0;
+            tokOut += N(u.output_tokens) || 0;
+            sec += N(u.elapsed_seconds) || 0;
+          }
+          const n = rows.length;
+          document.getElementById("hdr").innerHTML = `
+    <div class="h-top">
+      <div class="h-title">DeepSeek 局部 ECO 决策回放<span>CopperLoop v0.7.1</span></div>
+      <div class="h-meta"><span>模型 <b>${esc(data.model || "-")}</b></span><span>KiCad <b>${esc(data.kicad || "-")}</b></span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">首轮通过</div><div class="v">${p1} / ${n}</div><div class="s">另有 ${pf - p1} 题纠错后通过</div></div>
+      <div class="kpi"><div class="l">最终通过</div><div class="v">${pf} / ${n}</div><div class="s">实际改板 ${pEdit} · 正确复核 ${pRev}</div></div>
+      <div class="kpi"><div class="l">模型用量 · Tokens</div><div class="v">${fmtInt(tokIn + tokOut)}</div><div class="s">入 ${fmtInt(tokIn)} / 出 ${fmtInt(tokOut)}</div></div>
+      <div class="kpi"><div class="l">Agent 累计耗时</div><div class="v">${fmt(sec, 1)} s</div><div class="s">均 ${n ? fmt(sec / n, 1) : "-"} s/单</div></div>
+    </div>`;
+        }
+        function renderNav() {
+          const el = document.getElementById("nav");
+          if (!rows.length) {
+            el.innerHTML = '<span class="empty">无工单数据</span>';
+            return;
+          }
+          el.innerHTML = rows
+            .map((r, i) => {
+              const ok = isPass(lastAtt(r));
+              return `<button class="cbtn${i === st.ci ? " act" : ""}" data-i="${i}"><span class="dot ${ok ? "ok" : "bad"}"></span><b>${esc(r.case)}</b> ${!ok ? "失败" : isReview(lastAtt(r)) ? "复核" : r.attempts.length > 1 ? "纠错" : "改板"}</button>`;
+            })
+            .join("");
+          el.querySelectorAll(".cbtn").forEach(
+            (b) =>
+              (b.onclick = () => {
+                st.ci = +b.dataset.i;
+                const a = rows[st.ci]?.attempts || [];
+                st.ai = Math.max(0, a.length - 1);
+                renderNav();
+                renderView();
+              }),
+          );
+        }
+        function buildSvg(r, att) {
+          const obs = r?.observation?.nets || {},
+            ord = r?.order || {},
+            rts = att?.grade?.routes || {};
+          const rev = isReview(att),
+            netNames = [
+              ...new Set([
+                ...(Array.isArray(ord.nets) ? ord.nets : []),
+                ...Object.keys(obs),
+                ...Object.keys(rts),
+              ]),
+            ];
+          const colorOf = (k) => NETC[Math.max(0, netNames.indexOf(k)) % NETC.length];
+          let x0 = 1e9,
+            y0 = 1e9,
+            x1 = -1e9,
+            y1 = -1e9;
+          const add = (x, y) => {
+            const nx = N(x),
+              ny = N(y);
+            if (nx !== null && ny !== null) {
+              if (nx < x0) x0 = nx;
+              if (nx > x1) x1 = nx;
+              if (ny < y0) y0 = ny;
+              if (ny > y1) y1 = ny;
+              return [nx, ny];
+            }
+            return null;
+          };
+          const w = Array.isArray(ord.window) && ord.window.length === 4 ? ord.window.map(N) : null;
+          let wRect = "";
+          if (w && w.every((v) => v !== null)) {
+            add(w[0], w[1]);
+            add(w[2], w[3]);
+            wRect = `<rect x="${Math.min(w[0], w[2])}" y="${Math.min(w[1], w[3])}" width="${Math.abs(w[2] - w[0])}" height="${Math.abs(w[3] - w[1])}" fill="#f0f2e8" stroke="#b86530" stroke-dasharray="1.5 1.2" vector-effect="non-scaling-stroke" stroke-width="1.2"/>`;
+          }
+          let origL = "",
+            newL = "",
+            pads = "";
+          for (const [k, v] of Object.entries(obs)) {
+            const segs = Array.isArray(v?.segments) ? v.segments : [];
+            for (const s of segs) {
+              const a = add(s?.start?.[0], s?.start?.[1]),
+                b = add(s?.end?.[0], s?.end?.[1]);
+              if (a && b)
+                origL += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#9aa39e" stroke-linecap="round" stroke-width="${Number(ord.width)}" opacity=".76"/>`;
+            }
+            const [l, t, u, b] = v.bounds_after.map(Number);
+            add(l, t);
+            add(u, b);
+            pads += `<rect x="${l}" y="${t}" width="${u - l}" height="${b - t}" rx=".05" fill="${colorOf(k)}" fill-opacity=".18" stroke="${colorOf(k)}" vector-effect="non-scaling-stroke" stroke-width="1.6"><title>${esc(k)} 目标焊盘</title></rect>`;
+          }
+          for (const [k, v] of Object.entries(rts)) {
+            const segs = Array.isArray(v?.segments) ? v.segments : [],
+              col = colorOf(k);
+            for (const s of segs) {
+              const a = add(s?.[0]?.[0], s?.[0]?.[1]),
+                b = add(s?.[1]?.[0], s?.[1]?.[1]);
+              if (a && b)
+                newL += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-linecap="round" stroke-width="${Number(ord.width)}"><title>${esc(k)} 新走线</title></line>`;
+            }
+          }
+          const tp = ord.target ? add(ord.target.x, ord.target.y) : null;
+          if (x0 > x1) {
+            x0 = 0;
+            y0 = 0;
+            x1 = 100;
+            y1 = 100;
+          }
+          const span = Math.max(x1 - x0, y1 - y0, 1),
+            pad = span * 0.1,
+            vx = x0 - pad,
+            vy = y0 - pad,
+            vw = x1 - x0 + pad * 2,
+            vh = y1 - y0 + pad * 2,
+            r2 = span * 0.024;
+          let tgt = "";
+          if (tp)
+            tgt = `<g><circle cx="${tp[0]}" cy="${tp[1]}" r="${r2}" fill="none" stroke="#b43b2f" vector-effect="non-scaling-stroke" stroke-width="1.8"/><line x1="${tp[0] - r2 * 1.4}" y1="${tp[1]}" x2="${tp[0] + r2 * 1.4}" y2="${tp[1]}" stroke="#b43b2f" vector-effect="non-scaling-stroke" stroke-width="1.2"/><line x1="${tp[0]}" y1="${tp[1] - r2 * 1.4}" x2="${tp[0]}" y2="${tp[1] + r2 * 1.4}" stroke="#b43b2f" vector-effect="non-scaling-stroke" stroke-width="1.2"/><text x="${tp[0] + r2 * 1.3}" y="${tp[1] - r2 * 0.8}" font-size="${span * 0.032}" fill="#b43b2f" font-weight="700">${esc(ord.target.ref || "目标")}</text></g>`;
+          const svg = `<svg id="pcb-svg" role="img" aria-label="局部窗口内原走线、提交走线和目标焊盘" viewBox="${vx} ${vy} ${vw} ${vh}">${wRect}<g id="g-orig" style="display:${st.showOrig ? "" : "none"}">${origL}</g><g id="g-new" style="display:${st.showNew ? "" : "none"}">${newL}</g>${pads}${tgt}</svg>`;
+          const leg =
+            `<span class="lg"><i class="sw" style="background:#9aa39e"></i>原走线</span>` +
+            netNames
+              .map(
+                (k) =>
+                  `<span class="lg"><i class="sw" style="background:${colorOf(k)}"></i>${esc(k)}</span>`,
+              )
+              .join("") +
+            `<span class="lg"><i class="sw" style="background:#b43b2f"></i>目标元件中心</span><span class="lg"><i class="sw" style="border-top:2px dashed #b86530;height:0"></i>局部窗</span>`;
+          return { svg, leg, vb: [vx, vy, vw, vh], rev };
+        }
+        function bindSvg(initVb) {
+          const svg = document.getElementById("pcb-svg");
+          if (!svg) return;
+          let vb = [...initVb],
+            drag = null;
+          const set = () => svg.setAttribute("viewBox", vb.join(" "));
+          svg.onwheel = (e) => {
+            e.preventDefault();
+            if ((e.deltaY > 0 && vb[2] > initVb[2] * 3) || (e.deltaY < 0 && vb[2] < initVb[2] / 64)) return;
+            const f = e.deltaY > 0 ? 1.15 : 0.87,
+              { x: px, y: py } = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+                svg.getScreenCTM().inverse(),
+              );
+            vb = [px - (px - vb[0]) * f, py - (py - vb[1]) * f, vb[2] * f, vb[3] * f];
+            set();
+          };
+          svg.onpointerdown = (e) => {
+            drag = [e.clientX, e.clientY, ...vb];
+            svg.setPointerCapture(e.pointerId);
+          };
+          svg.onpointermove = (e) => {
+            if (!drag) return;
+            const m = svg.getScreenCTM();
+            vb[0] = drag[2] - (e.clientX - drag[0]) / m.a;
+            vb[1] = drag[3] - (e.clientY - drag[1]) / m.d;
+            set();
+          };
+          svg.onpointerup = () => (drag = null);
+          svg.onpointercancel = () => (drag = null);
+          const rst = document.getElementById("svg-rst");
+          if (rst)
+            rst.onclick = () => {
+              vb = [...initVb];
+              set();
+            };
+          const bo = document.getElementById("tog-o"),
+            bn = document.getElementById("tog-n");
+          if (bo)
+            bo.onclick = () => {
+              st.showOrig = !st.showOrig;
+              bo.classList.toggle("on", st.showOrig);
+              document.getElementById("g-orig").style.display = st.showOrig ? "" : "none";
+            };
+          if (bn)
+            bn.onclick = () => {
+              st.showNew = !st.showNew;
+              bn.classList.toggle("on", st.showNew);
+              document.getElementById("g-new").style.display = st.showNew ? "" : "none";
+            };
+        }
+        function renderView() {
+          const el = document.getElementById("view");
+          const r = rows[st.ci];
+          if (!r) {
+            el.innerHTML = '<div class="card empty">暂无可回放的工单</div>';
+            return;
+          }
+          const atts = Array.isArray(r.attempts) ? r.attempts : [],
+            att = atts[st.ai] || null,
+            ord = r.order || {},
+            u = r.usage || {},
+            g = att?.grade || null,
+            d = att?.decision || {};
+          const finalOk = isPass(lastAtt(r)),
+            attOk = isPass(att),
+            score = attOk ? (N(g.score) ?? 0) : 0,
+            rev = isReview(att);
+          const tabs = atts.length
+            ? atts
+                .map(
+                  (a, i) =>
+                    `<button class="tab${i === st.ai ? " act" : ""}" data-a="${i}">第 ${i + 1} 次 ${isPass(a) ? "✓" : "✗"}</button>`,
+                )
+                .join("")
+            : '<span class="badge b-nu">无提交记录</span>';
+          const edits = Array.isArray(d.edits) ? d.edits : [];
+          let decHtml = "";
+          if (!att) {
+            decHtml = '<div class="kv">未产生决策提交</div>';
+          } else if (rev) {
+            decHtml = `<div class="note">请求人工复核，原板未移动</div><div class="kv"><span>报出复核网名 <b>${esc(d.review_net || "（未报出）")}</b></span></div>`;
+          } else {
+            decHtml = `<table class="tbl"><thead><tr><th>网络</th><th>动作</th></tr></thead><tbody>${edits.map((e) => `<tr><td class="mono">${esc(e?.net)}</td><td><span class="badge b-cu">${esc(ACT[e?.action] || e?.action || "-")}</span></td></tr>`).join("") || '<tr><td colspan="2">-</td></tr>'}</tbody></table>${d.review_net ? `<div class="kv" style="margin-top:6px"><span>复核网名 <b>${esc(d.review_net)}</b></span></div>` : ""}`;
+          }
+          const chks =
+            g && g.checks && typeof g.checks === "object"
+              ? Object.entries(g.checks)
+                  .map(
+                    ([k, v]) =>
+                      `<span class="chk ${v ? "ok" : "bad"}">${v ? "✓" : "✗"} ${esc(CHK[k] || k)}</span>`,
+                  )
+                  .join("")
+              : "";
+          const rts = g && g.routes && typeof g.routes === "object" ? Object.entries(g.routes) : [];
+          let totOrig = 0,
+            totRet = 0;
+          const rtRows = rts
+            .map(([k, v]) => {
+              const o = N(v?.original_mm) || 0,
+                rt = N(v?.retained_mm) || 0,
+                ln = N(v?.length_mm);
+              totOrig += o;
+              totRet += rt;
+              const pct = o > 0 ? ((rt * 100) / o).toFixed(1) + "%" : "-";
+              return `<tr><td class="mono">${esc(k)}</td><td class="mono">${fmt(o, 2)}</td><td class="mono">${fmt(rt, 2)}</td><td class="mono">${pct}</td><td class="mono">${fmt(ln, 2)}</td></tr>`;
+            })
+            .join("");
+          const retAll = totOrig > 0 ? ((totRet * 100) / totOrig).toFixed(1) + "%" : "-";
+          const outA = N(g?.outside_mm2),
+            outLim = N(ord.outside_limit),
+            outOver = outA !== null && outLim !== null && outA > outLim;
+          const sv = buildSvg(r, att);
+          const gapRows = Object.entries(r.observation.nets)
+            .map(
+              ([name, v]) =>
+                `<tr><td class="mono">${esc(name)}</td><td>${fmt(v.gap_mm, 4)} mm</td><td>${name === ord.frozen_net ? "整网冻结" : v.segments.some((s) => s.uuid === ord.locked_segment) ? "线段锁定" : "可调整"}</td></tr>`,
+            )
+            .join("");
+          const failure = att?.issue
+            ?.replace("No collinear extension on ", "无法沿原方向延长 ")
+            .replace("No A* path on ", "A* 未找到通路 ");
+          const remaining = attOk ? 0 : 3 - st.ai - 1;
+          const notes = [];
+          if (g && !attOk) {
+            if (rev && !ord.frozen_net) notes.push("工单没有冻结网络，不能转人工。");
+            else if (rev && !g.checks.conflict) notes.push("移件后冻结网络仍保持连通，需要实际改板。");
+            else if (rev && !g.checks.named_net) notes.push("提交的网络名称与冻结网络不符。");
+            if (!rev && !g.checks.locality) notes.push("重新铺铜后，窗口外铜面变化超过工单上限。");
+            if (!rev && !g.checks.locks) notes.push("提交修改了受保护的走线。");
+            if (!rev && !g.checks.route_connectivity)
+              notes.push("有目标网络未连通，请检查移件后的焊盘接触。");
+          }
+          const verdict = attOk ? (rev ? "复核成立" : "改板通过") : "未通过";
+
+          el.innerHTML = `
+  <div class="card">
+    <div class="ctitle">
+      <span>工单 ${esc(r.case)} · ${esc(ord.board || "-")} <span class="badge ${finalOk ? "b-ok" : "b-bad"}">${finalOk ? "最终通过" : "最终失败"}</span></span>
+      <span class="kv"><span>请求 <b>${fmtInt(u.requests)}</b></span><span>工具 <b>${fmtInt(u.tool_calls)}</b></span><span>Tokens <b>${fmtInt((N(u.input_tokens) || 0) + (N(u.output_tokens) || 0))}</b></span><span>耗时 <b>${fmt(u.elapsed_seconds, 1)}s</b></span></span>
+    </div>
+    <div class="prompt">${esc(ord.prompt || "")}</div>
+    <div class="kv">
+      <span>网络 <b>${esc((ord.nets || []).join(", ") || "-")}</b></span>
+      <span>线宽 <b>${fmt(ord.width, 3)} mm</b></span>
+      <span>窗外上限 <b>${fmt(ord.outside_limit, 3)} mm²</b></span>
+      <span>目标元件 <b>${ord.target ? esc(ord.target.ref) + " (" + fmt(ord.target.x, 4) + ", " + fmt(ord.target.y, 4) + ")" : "-"}</b></span>
+    </div>
+    ${r.error ? `<div class="err">执行异常 · ${esc(r.error)}</div>` : ""}
+  </div>
+  <div class="tabs">${tabs}<span class="kv">${att ? (attOk ? "已通过，停止提交" : remaining ? "本轮后可再提交 " + remaining + " 次" : "已用完提交次数") : ""}</span></div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="ctitle"><span>模型决策</span>${att ? `<span class="badge ${attOk ? "b-ok" : "b-bad"}">${verdict} · ${fmt(score, 3)} 分</span>` : ""}</div>
+        ${decHtml}
+        ${att ? `<details class="raw"><summary>查看 submit_eco 参数</summary><pre>${esc(JSON.stringify({ decision: d }, null, 2))}</pre></details>` : ""}
+      </div>
+      <div class="card">
+        <div class="ctitle"><span>独立检查与反馈</span>${g ? `<span class="kv"><span>DRC <b>${fmtInt(g.errors)}</b></span><span>未连 <b>${fmtInt(g.unconnected)}</b></span></span>` : ""}</div>
+        ${notes.length ? `<div class="err" style="margin:0 0 10px">${notes.join(" ")}</div>` : ""}
+        ${att?.issue ? `<div class="err" style="margin-top:0;margin-bottom:8px">未生成板文件 · ${esc(failure)}</div>` : ""}
+        ${
+          g
+            ? `<div class="kv">
+
+          <span>旧线保留率 <b>${retAll}</b></span>
+          <span>窗外变化 <b style="color:${outOver ? "var(--bad)" : "inherit"}">${fmt(outA, 9)} / ${fmt(outLim, 3)} mm²</b></span>
+        </div>
+        <div class="checks">${chks || '<span class="kv">无检查明细</span>'}</div>
+        ${rtRows ? `<table class="tbl"><thead><tr><th>网络</th><th>原长mm</th><th>保留mm</th><th>保留率</th><th>新长mm</th></tr></thead><tbody>${rtRows}</tbody></table>` : `<div class="kv" style="margin-top:8px">${rev ? "复核无改线，原板未移动" : "无新走线数据"}</div>`}`
+            : '<div class="kv">本次未生成可评分的板文件，计 0 分</div>'
+        }
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span>局部走线</span><span class="kv">${sv.rev ? '<b style="color:var(--copper)">原板未移动</b>' : "滚轮缩放 · 拖拽平移"}</span></div>
+      <div class="svg-bar">
+        <div><button class="sbtn${st.showOrig ? " on" : ""}" id="tog-o">原走线</button> <button class="sbtn${st.showNew && rtRows ? " on" : ""}" id="tog-n" ${rtRows ? "" : "disabled"}>提交走线</button></div>
+        <button class="sbtn" id="svg-rst">重置视图</button>
+      </div>
+      <div class="svg-wrap">${sv.svg}</div>
+      <div class="legend">${sv.leg}</div>
+      <div class="raw">半透明矩形为目标焊盘。下表为移件后焊盘到同网原走线的最短距离。</div>
+      <table class="tbl"><thead><tr><th>网络</th><th>间距</th><th>规则</th></tr></thead><tbody>${gapRows}</tbody></table>
+    </div>
+  </div>`;
+          el.querySelectorAll(".tab").forEach(
+            (b) =>
+              (b.onclick = () => {
+                st.ai = +b.dataset.a;
+                renderView();
+              }),
+          );
+          bindSvg(sv.vb);
+        }
+        if (rows.length) {
+          const recovered = rows.findIndex(
+            (r) => r.attempts.length > 1 && isReview(r.attempts[0]) && isPass(lastAtt(r)),
+          );
+          st.ci = Math.max(0, recovered);
+          const a = rows[st.ci]?.attempts || [];
+          st.ai = Math.max(0, a.length - 1);
+        }
+        renderHdr();
+        renderNav();
+        renderView();
+      })();
+    </script>
+  </body>
+</html>

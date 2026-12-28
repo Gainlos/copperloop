@@ -9,6 +9,7 @@ from sexpdata import dumps
 
 from ..benchmark.runner import workspace
 from ..board import child, children, read_board, refill
+from ..models import DEFAULT_MODEL
 from ..placement.board import current
 from ..real.dataset import error_counts
 from ..real.edit import prepare
@@ -21,14 +22,17 @@ from .verifier import grade, locked
 def arguments(commands):
     parser = commands.add_parser("eco", help="Evaluate local changes on fully routed boards")
     actions = parser.add_subparsers(dest="action", required=True)
-    for action in ("list", "export", "grade", "verify", "replay", "report"):
+    for action in ("list", "export", "grade", "verify", "replay", "report", "run"):
         cmd = actions.add_parser(action)
         if action in ("export", "grade"):
             cmd.add_argument("--case", choices=ORDERS, required=True)
-        elif action in ("list", "verify"):
+        elif action in ("list", "verify", "run"):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
         else:
             cmd.add_argument("summary", type=Path)
+        if action == "run":
+            cmd.add_argument("--model", default=DEFAULT_MODEL)
+            cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action == "grade":
             cmd.add_argument("--board", type=Path, required=True)
             cmd.add_argument(
@@ -106,6 +110,15 @@ def calibrate(key, root, cache):
 
 
 def main(args):
+    prior = None
+    if args.action in ("report", "replay"):
+        prior = json.loads(args.summary.read_bytes())
+        if not isinstance(prior, dict) or not prior:
+            raise ValueError("Expected an ECO summary object")
+    if args.action == "run" or (prior and "protocol" in prior):
+        from .planner import main as agent_main
+
+        return agent_main(args, prior)
     if args.action == "list":
         for key in args.cases or ORDERS:
             o = ORDERS[key]
@@ -126,9 +139,7 @@ def main(args):
 
     from .report import report
 
-    prior = None
-    if args.action in ("report", "replay"):
-        prior = json.loads(args.summary.read_bytes())
+    if prior:
         report(root, prior, validate_only=args.action == "replay")
         if args.action == "report":
             return 0

@@ -1,34 +1,15 @@
 """Scripted calibration submissions. The grader never imports these controls."""
 
-from copy import deepcopy
+from shapely import union_all
 
-from shapely import LineString, union_all
-
-from ..board import child, children
+from ..board import children
 from ..placement.board import footprint, move, pins
 from ..planning.geometry import net, pads
 from ..routing.board import Scene
 from ..routing.search import NoPath, Policy, solve
+from .actions import extend, metal
 
 MODES = ("noop", "move", "reroute", "selective")
-
-
-def metal(track):
-    return LineString([child(track, k)[1:] for k in ("start", "end")])
-
-
-def extend(tracks, old, new):
-    """Extend a collinear terminal in its original direction, keeping the other end."""
-    for track in tracks:
-        for a, b in (("start", "end"), ("end", "start")):
-            if tuple(child(track, a)[1:]) != old:
-                continue
-            start = child(track, b)[1:]
-            if LineString([start, new]).covers(LineString([start, old])):
-                result = deepcopy(tracks)
-                child(result[tracks.index(track)], a)[1:] = new
-                return result
-    return None
 
 
 def propose(board, order, mode):
