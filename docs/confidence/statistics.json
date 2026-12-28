@@ -1,0 +1,1495 @@
+{
+  "groups": {
+    "start": {
+      "n": 31,
+      "modes": {
+        "guarded": {
+          "passed": 29,
+          "mean": 87.9204,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 26,
+          "mean": 81.1663,
+          "board_macro_pct": 80.179,
+          "gains": 3,
+          "losses": 0,
+          "delta": 6.7541
+        },
+        "full": {
+          "passed": 29,
+          "mean": 87.8703,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0501
+        },
+        "static": {
+          "passed": 27,
+          "mean": 80.799,
+          "board_macro_pct": 86.429,
+          "gains": 3,
+          "losses": 1,
+          "delta": 7.1214
+        },
+        "single": {
+          "passed": 29,
+          "mean": 86.8095,
+          "board_macro_pct": 96.429,
+          "gains": 1,
+          "losses": 1,
+          "delta": 1.1109
+        },
+        "original": {
+          "passed": 27,
+          "mean": 80.9689,
+          "board_macro_pct": 81.964,
+          "gains": 3,
+          "losses": 1,
+          "delta": 6.9515
+        }
+      },
+      "retries": 34,
+      "accepted": 2,
+      "fallbacks": 26,
+      "baseline": 6,
+      "acceptance_pct": 7.143,
+      "reasons": {
+        "small_gain": 24,
+        "weak_support": 20
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 6,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.259
+        },
+        "accepted": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0
+        },
+        "rejected": {
+          "n": 23,
+          "gains": 0,
+          "losses": 3,
+          "delta": -9.1034
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "flight/start": {
+      "n": 8,
+      "modes": {
+        "guarded": {
+          "passed": 8,
+          "mean": 87.6551,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 8,
+          "mean": 85.887,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 1.7681
+        },
+        "full": {
+          "passed": 8,
+          "mean": 87.6551,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 8,
+          "mean": 85.2795,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 2.3756
+        },
+        "single": {
+          "passed": 8,
+          "mean": 85.2795,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 2.3756
+        },
+        "original": {
+          "passed": 8,
+          "mean": 87.7549,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -0.0998
+        }
+      },
+      "retries": 8,
+      "accepted": 0,
+      "fallbacks": 8,
+      "baseline": 0,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "small_gain": 8,
+        "weak_support": 4
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 8,
+          "gains": 0,
+          "losses": 0,
+          "delta": -1.7681
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "orbit/start": {
+      "n": 14,
+      "modes": {
+        "guarded": {
+          "passed": 13,
+          "mean": 90.0779,
+          "board_macro_pct": 92.857,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 12,
+          "mean": 89.0291,
+          "board_macro_pct": 85.714,
+          "gains": 1,
+          "losses": 0,
+          "delta": 1.0488
+        },
+        "full": {
+          "passed": 13,
+          "mean": 89.9669,
+          "board_macro_pct": 92.857,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.111
+        },
+        "static": {
+          "passed": 12,
+          "mean": 88.1357,
+          "board_macro_pct": 85.714,
+          "gains": 1,
+          "losses": 0,
+          "delta": 1.9422
+        },
+        "single": {
+          "passed": 12,
+          "mean": 88.1357,
+          "board_macro_pct": 85.714,
+          "gains": 1,
+          "losses": 0,
+          "delta": 1.9422
+        },
+        "original": {
+          "passed": 13,
+          "mean": 88.8921,
+          "board_macro_pct": 92.857,
+          "gains": 0,
+          "losses": 0,
+          "delta": 1.1858
+        }
+      },
+      "retries": 16,
+      "accepted": 0,
+      "fallbacks": 14,
+      "baseline": 2,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "small_gain": 14,
+        "weak_support": 14
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.777
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 12,
+          "gains": 0,
+          "losses": 1,
+          "delta": -1.2236
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "rp2040/start": {
+      "n": 5,
+      "modes": {
+        "guarded": {
+          "passed": 5,
+          "mean": 89.8786,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 3,
+          "mean": 53.7686,
+          "board_macro_pct": 60.0,
+          "gains": 2,
+          "losses": 0,
+          "delta": 36.11
+        },
+        "full": {
+          "passed": 5,
+          "mean": 89.8786,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 3,
+          "mean": 54,
+          "board_macro_pct": 60.0,
+          "gains": 2,
+          "losses": 0,
+          "delta": 35.8786
+        },
+        "single": {
+          "passed": 5,
+          "mean": 91.2646,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -1.386
+        },
+        "original": {
+          "passed": 3,
+          "mean": 52.2028,
+          "board_macro_pct": 60.0,
+          "gains": 2,
+          "losses": 0,
+          "delta": 37.6758
+        }
+      },
+      "retries": 5,
+      "accepted": 2,
+      "fallbacks": 3,
+      "baseline": 0,
+      "acceptance_pct": 40.0,
+      "reasons": {
+        "weak_support": 1,
+        "small_gain": 2
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0
+        },
+        "rejected": {
+          "n": 3,
+          "gains": 0,
+          "losses": 2,
+          "delta": -60.1833
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "thermo/start": {
+      "n": 4,
+      "modes": {
+        "guarded": {
+          "passed": 3,
+          "mean": 78.4518,
+          "board_macro_pct": 75.0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 3,
+          "mean": 78.4518,
+          "board_macro_pct": 75.0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "full": {
+          "passed": 3,
+          "mean": 78.4518,
+          "board_macro_pct": 75.0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 4,
+          "mean": 79.6585,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 1,
+          "delta": -1.2067
+        },
+        "single": {
+          "passed": 4,
+          "mean": 79.6585,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 1,
+          "delta": -1.2067
+        },
+        "original": {
+          "passed": 3,
+          "mean": 75.6232,
+          "board_macro_pct": 75.0,
+          "gains": 1,
+          "losses": 1,
+          "delta": 2.8285
+        }
+      },
+      "retries": 5,
+      "accepted": 0,
+      "fallbacks": 1,
+      "baseline": 4,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 1
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 4,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "local": {
+      "n": 42,
+      "modes": {
+        "guarded": {
+          "passed": 40,
+          "mean": 86.528,
+          "board_macro_pct": 94.444,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 35,
+          "mean": 78.2527,
+          "board_macro_pct": 79.167,
+          "gains": 5,
+          "losses": 0,
+          "delta": 8.2753
+        },
+        "full": {
+          "passed": 38,
+          "mean": 85.6738,
+          "board_macro_pct": 86.111,
+          "gains": 2,
+          "losses": 0,
+          "delta": 0.8541
+        },
+        "static": {
+          "passed": 31,
+          "mean": 73.386,
+          "board_macro_pct": 68.056,
+          "gains": 9,
+          "losses": 0,
+          "delta": 13.142
+        },
+        "single": {
+          "passed": 37,
+          "mean": 83.6061,
+          "board_macro_pct": 93.056,
+          "gains": 4,
+          "losses": 1,
+          "delta": 2.9219
+        },
+        "original": {
+          "passed": 36,
+          "mean": 77.5612,
+          "board_macro_pct": 75.0,
+          "gains": 5,
+          "losses": 1,
+          "delta": 8.9668
+        }
+      },
+      "retries": 51,
+      "accepted": 0,
+      "fallbacks": 23,
+      "baseline": 28,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 23,
+        "small_gain": 12
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 22,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 20,
+          "gains": 0,
+          "losses": 3,
+          "delta": -15.5844
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "flight/local": {
+      "n": 10,
+      "modes": {
+        "guarded": {
+          "passed": 10,
+          "mean": 85.6347,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 10,
+          "mean": 85.6347,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "full": {
+          "passed": 10,
+          "mean": 85.6347,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 10,
+          "mean": 83.3354,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 2.2993
+        },
+        "single": {
+          "passed": 10,
+          "mean": 83.3354,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 2.2993
+        },
+        "original": {
+          "passed": 10,
+          "mean": 89.6124,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -3.9777
+        }
+      },
+      "retries": 11,
+      "accepted": 0,
+      "fallbacks": 3,
+      "baseline": 8,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 3
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 7,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 3,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "orbit/local": {
+      "n": 18,
+      "modes": {
+        "guarded": {
+          "passed": 17,
+          "mean": 91.2495,
+          "board_macro_pct": 94.444,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 15,
+          "mean": 89.5903,
+          "board_macro_pct": 83.333,
+          "gains": 2,
+          "losses": 0,
+          "delta": 1.6592
+        },
+        "full": {
+          "passed": 17,
+          "mean": 91.2495,
+          "board_macro_pct": 94.444,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 13,
+          "mean": 85.5292,
+          "board_macro_pct": 72.222,
+          "gains": 4,
+          "losses": 0,
+          "delta": 5.7203
+        },
+        "single": {
+          "passed": 13,
+          "mean": 85.5292,
+          "board_macro_pct": 72.222,
+          "gains": 4,
+          "losses": 0,
+          "delta": 5.7203
+        },
+        "original": {
+          "passed": 18,
+          "mean": 86.893,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 1,
+          "delta": 4.3565
+        }
+      },
+      "retries": 23,
+      "accepted": 0,
+      "fallbacks": 12,
+      "baseline": 11,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "small_gain": 11,
+        "weak_support": 12
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 9,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 9,
+          "gains": 0,
+          "losses": 2,
+          "delta": -3.3184
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "rp2040/local": {
+      "n": 6,
+      "modes": {
+        "guarded": {
+          "passed": 5,
+          "mean": 84.0278,
+          "board_macro_pct": 83.333,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 2,
+          "mean": 31.0785,
+          "board_macro_pct": 33.333,
+          "gains": 3,
+          "losses": 0,
+          "delta": 52.9493
+        },
+        "full": {
+          "passed": 3,
+          "mean": 78.0488,
+          "board_macro_pct": 50.0,
+          "gains": 2,
+          "losses": 0,
+          "delta": 5.979
+        },
+        "static": {
+          "passed": 0,
+          "mean": 14.7277,
+          "board_macro_pct": 0,
+          "gains": 5,
+          "losses": 0,
+          "delta": 69.3002
+        },
+        "single": {
+          "passed": 6,
+          "mean": 86.268,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 1,
+          "delta": -2.2402
+        },
+        "original": {
+          "passed": 0,
+          "mean": 14.7277,
+          "board_macro_pct": 0,
+          "gains": 5,
+          "losses": 0,
+          "delta": 69.3002
+        }
+      },
+      "retries": 9,
+      "accepted": 0,
+      "fallbacks": 4,
+      "baseline": 5,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 4,
+        "small_gain": 1
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 4,
+          "gains": 0,
+          "losses": 1,
+          "delta": -70.4555
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "thermo/local": {
+      "n": 8,
+      "modes": {
+        "guarded": {
+          "passed": 8,
+          "mean": 78.8962,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 8,
+          "mean": 78.8962,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "full": {
+          "passed": 8,
+          "mean": 78.8962,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 8,
+          "mean": 77.621,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 1.2752
+        },
+        "single": {
+          "passed": 8,
+          "mean": 77.621,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 1.2752
+        },
+        "original": {
+          "passed": 8,
+          "mean": 88.6257,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -9.7295
+        }
+      },
+      "retries": 8,
+      "accepted": 0,
+      "fallbacks": 4,
+      "baseline": 4,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 4
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 4,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 4,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "model": {
+      "n": 15,
+      "modes": {
+        "guarded": {
+          "passed": 13,
+          "mean": 80.8263,
+          "board_macro_pct": 93.75,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 8,
+          "mean": 44.311,
+          "board_macro_pct": 78.125,
+          "gains": 5,
+          "losses": 0,
+          "delta": 36.5153
+        },
+        "full": {
+          "passed": 9,
+          "mean": 76.0431,
+          "board_macro_pct": 81.25,
+          "gains": 4,
+          "losses": 0,
+          "delta": 4.7832
+        },
+        "static": {
+          "passed": 8,
+          "mean": 44.3881,
+          "board_macro_pct": 78.125,
+          "gains": 5,
+          "losses": 0,
+          "delta": 36.4382
+        },
+        "single": {
+          "passed": 15,
+          "mean": 81.2507,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 2,
+          "delta": -0.4243
+        },
+        "original": {
+          "passed": 8,
+          "mean": 45.8665,
+          "board_macro_pct": 78.125,
+          "gains": 5,
+          "losses": 0,
+          "delta": 34.9599
+        }
+      },
+      "retries": 22,
+      "accepted": 0,
+      "fallbacks": 15,
+      "baseline": 7,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 13,
+        "small_gain": 3
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 15,
+          "gains": 0,
+          "losses": 1,
+          "delta": -31.7321
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "flight/model": {
+      "n": 2,
+      "modes": {
+        "guarded": {
+          "passed": 2,
+          "mean": 85.2905,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 2,
+          "mean": 85.2905,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "full": {
+          "passed": 2,
+          "mean": 85.2905,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 2,
+          "mean": 85.2905,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "single": {
+          "passed": 2,
+          "mean": 85.2905,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "original": {
+          "passed": 2,
+          "mean": 87.824,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -2.5335
+        }
+      },
+      "retries": 2,
+      "accepted": 0,
+      "fallbacks": 2,
+      "baseline": 0,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 2
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "orbit/model": {
+      "n": 3,
+      "modes": {
+        "guarded": {
+          "passed": 3,
+          "mean": 81.7123,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 3,
+          "mean": 83.264,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -1.5517
+        },
+        "full": {
+          "passed": 3,
+          "mean": 81.7123,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 3,
+          "mean": 83.264,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -1.5517
+        },
+        "single": {
+          "passed": 3,
+          "mean": 83.264,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -1.5517
+        },
+        "original": {
+          "passed": 3,
+          "mean": 83.9963,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -2.284
+        }
+      },
+      "retries": 3,
+      "accepted": 0,
+      "fallbacks": 3,
+      "baseline": 0,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 3,
+        "small_gain": 1
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 3,
+          "gains": 0,
+          "losses": 0,
+          "delta": 1.5517
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "rp2040/model": {
+      "n": 8,
+      "modes": {
+        "guarded": {
+          "passed": 6,
+          "mean": 80.1535,
+          "board_macro_pct": 75.0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 1,
+          "mean": 11.1054,
+          "board_macro_pct": 12.5,
+          "gains": 5,
+          "losses": 0,
+          "delta": 69.0481
+        },
+        "full": {
+          "passed": 2,
+          "mean": 71.185,
+          "board_macro_pct": 25.0,
+          "gains": 4,
+          "losses": 0,
+          "delta": 8.9685
+        },
+        "static": {
+          "passed": 1,
+          "mean": 11.25,
+          "board_macro_pct": 12.5,
+          "gains": 5,
+          "losses": 0,
+          "delta": 68.9035
+        },
+        "single": {
+          "passed": 8,
+          "mean": 80.3672,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 2,
+          "delta": -0.2137
+        },
+        "original": {
+          "passed": 1,
+          "mean": 11.25,
+          "board_macro_pct": 12.5,
+          "gains": 5,
+          "losses": 0,
+          "delta": 68.9035
+        }
+      },
+      "retries": 15,
+      "accepted": 0,
+      "fallbacks": 8,
+      "baseline": 7,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 6,
+        "small_gain": 2
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 8,
+          "gains": 0,
+          "losses": 1,
+          "delta": -60.0796
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "thermo/model": {
+      "n": 2,
+      "modes": {
+        "guarded": {
+          "passed": 2,
+          "mean": 77.7245,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 2,
+          "mean": 77.7245,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "full": {
+          "passed": 2,
+          "mean": 77.7245,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "static": {
+          "passed": 2,
+          "mean": 77.7245,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "single": {
+          "passed": 2,
+          "mean": 77.7245,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "original": {
+          "passed": 2,
+          "mean": 85.18,
+          "board_macro_pct": 100,
+          "gains": 0,
+          "losses": 0,
+          "delta": -7.4555
+        }
+      },
+      "retries": 2,
+      "accepted": 0,
+      "fallbacks": 2,
+      "baseline": 0,
+      "acceptance_pct": 0.0,
+      "reasons": {
+        "weak_support": 2
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "accepted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        },
+        "rejected": {
+          "n": 2,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    }
+  },
+  "controls": {
+    "small_gain": {
+      "n": 31,
+      "modes": {
+        "guarded": {
+          "passed": 29,
+          "mean": 87.8831,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 26,
+          "mean": 81.1663,
+          "board_macro_pct": 80.179,
+          "gains": 3,
+          "losses": 0,
+          "delta": 6.7168
+        },
+        "full": {
+          "passed": 29,
+          "mean": 87.8703,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0128
+        },
+        "static": {
+          "passed": 27,
+          "mean": 80.799,
+          "board_macro_pct": 86.429,
+          "gains": 3,
+          "losses": 1,
+          "delta": 7.084
+        },
+        "single": {
+          "passed": 29,
+          "mean": 86.8095,
+          "board_macro_pct": 96.429,
+          "gains": 1,
+          "losses": 1,
+          "delta": 1.0736
+        },
+        "original": {
+          "passed": 27,
+          "mean": 80.9689,
+          "board_macro_pct": 81.964,
+          "gains": 3,
+          "losses": 1,
+          "delta": 6.9142
+        }
+      },
+      "retries": 35,
+      "accepted": 5,
+      "fallbacks": 24,
+      "baseline": 6,
+      "acceptance_pct": 17.241,
+      "reasons": {
+        "small_gain": 24
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 6,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.259
+        },
+        "accepted": {
+          "n": 3,
+          "gains": 0,
+          "losses": 0,
+          "delta": -0.3857
+        },
+        "rejected": {
+          "n": 22,
+          "gains": 0,
+          "losses": 3,
+          "delta": -9.4646
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    },
+    "weak_support": {
+      "n": 31,
+      "modes": {
+        "guarded": {
+          "passed": 29,
+          "mean": 87.639,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0
+        },
+        "adaptive": {
+          "passed": 26,
+          "mean": 81.1663,
+          "board_macro_pct": 80.179,
+          "gains": 3,
+          "losses": 0,
+          "delta": 6.4727
+        },
+        "full": {
+          "passed": 29,
+          "mean": 87.8703,
+          "board_macro_pct": 91.964,
+          "gains": 0,
+          "losses": 0,
+          "delta": -0.2313
+        },
+        "static": {
+          "passed": 27,
+          "mean": 80.799,
+          "board_macro_pct": 86.429,
+          "gains": 3,
+          "losses": 1,
+          "delta": 6.84
+        },
+        "single": {
+          "passed": 29,
+          "mean": 86.8095,
+          "board_macro_pct": 96.429,
+          "gains": 1,
+          "losses": 1,
+          "delta": 0.8295
+        },
+        "original": {
+          "passed": 27,
+          "mean": 80.9689,
+          "board_macro_pct": 81.964,
+          "gains": 3,
+          "losses": 1,
+          "delta": 6.6701
+        }
+      },
+      "retries": 37,
+      "accepted": 8,
+      "fallbacks": 22,
+      "baseline": 7,
+      "acceptance_pct": 26.667,
+      "reasons": {
+        "weak_support": 22
+      },
+      "first_decision": {
+        "baseline": {
+          "n": 6,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.259
+        },
+        "accepted": {
+          "n": 8,
+          "gains": 0,
+          "losses": 2,
+          "delta": -24.1923
+        },
+        "rejected": {
+          "n": 17,
+          "gains": 0,
+          "losses": 1,
+          "delta": -0.9318
+        },
+        "exhausted": {
+          "n": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": null
+        }
+      }
+    }
+  }
+}

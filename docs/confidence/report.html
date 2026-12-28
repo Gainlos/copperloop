@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CopperLoop v0.6.5 · 布局策略置信度</title>
+<style>
+:root{--ink:#152f2b;--sub:#536963;--edge:#d9e0d9;--paper:#f3f5f0;--white:#fff;--teal:#006c56;--mint:#cdf1d9;--copper:#a24b21;--peach:#f9e5d4;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h2{font-size:17px}h3{font-size:15px}
+button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--edge);background:var(--white);border-radius:7px;padding:7px 12px}
+button:hover,select:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid #e69643;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+small,.note,footer{color:var(--sub);font-size:12px}b, strong{font-weight:650}
+header{background:#103831;color:white}.page{width:min(1216px,94%);margin:auto}
+.flex,.brand,.tools,.buttons,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flex,.tools{justify-content:space-between}.brand{font-size:20px;font-weight:650;letter-spacing:-.7px}.brand small{font:12px var(--mono);letter-spacing:0;color:#bce1d1}
+header>.flex{min-height:64px;padding:10px 0}header span{font-size:12px;color:#b8dcd1}
+.tools{margin:26px 0 18px}h1{font-size:clamp(24px,2.7vw,32px);letter-spacing:-.04em;line-height:1.35}h1+p{color:var(--sub);margin-top:6px;font-size:13px}
+.buttons{gap:5px}#sources{border:1px solid var(--edge);padding:4px;background:#fff;border-radius:10px}
+#sources button{border-color:transparent;font-size:13px}#board{min-width:122px}
+section,article,aside{min-width:0;border-radius:14px;background:white;border:1px solid var(--edge);padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
+.summary{grid-template-columns:1.02fr 1.35fr 1.17fr;align-items:stretch;margin-bottom:16px}
+.summary section{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.hero{background:#13483e;color:white;position:relative;overflow:hidden;border:none}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#94dfc2 1px, transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 35%,#000);opacity:.23}
+.hero>*{position:relative}.hero .note{color:#c7e6d9}.hero em{font:500 26px var(--mono);color:#acd9c9}
+.big{font:600 56px/1.1 var(--mono);letter-spacing:-.08em;margin-right:8px}.lift{color:#a8eabd;font-weight:650}
+.num{font-family:var(--mono)}.mini{font:11px var(--mono);color:var(--sub);letter-spacing:.06em}
+.chart{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:6px 12px;font-size:13px}
+.chart .num{text-align:right}.bar,.stack{display:flex;overflow:hidden;background:#e8ede9;border-radius:3px;height:9px}
+.bar i{background:#91aba3}.bar i.main{background:#00795f}
+.stack{height:16px;gap:2px}.key{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:3px 8px;font-size:13px}
+.key i{width:9px;height:9px;border-radius:2px}.back{background:#cf7641}.direct{background:#77948d}.allow{background:#00846b}
+.positive{color:var(--teal)}.negative{color:var(--copper)}.strong{font-weight:700}
+.listHead{margin-bottom:12px}#cases{max-height:438px;overflow:auto;border-bottom:1px solid var(--edge)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}
+td,th{padding:9px 7px;text-align:right;border-bottom:1px solid var(--edge)}
+th{font-weight:550;color:var(--sub);background:#f1f5f2;font-size:12px;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child{text-align:left}
+#cases td{font:12px var(--mono);padding:0 7px}#cases td:first-child{padding-left:10px}
+#cases button{border:0;background:none;text-align:left;padding:12px 0;font-weight:600}
+#cases button:focus-visible{outline-offset:-2px}
+#cases tr[data-index]{cursor:pointer}#cases tr[data-index]:hover{background:#f4f9f6}
+#cases tr.active{background:#e1f3ea;box-shadow:inset 3px 0 0 var(--teal)}.badge{font:12px system-ui;padding:3px 7px;border-radius:5px;background:#edf1ee}
+.badge.win{background:var(--mint);color:var(--teal)}.badge.fail{background:var(--peach);color:#943e15}
+select{font-size:13px}#filter{padding:5px 10px}.scroll{overflow:auto}.legend{margin-top:10px}
+#comparison{border-top:1px solid var(--edge);margin-top:15px;padding-top:15px}
+#comparison .flex{gap:6px;margin:8px 0;font-size:12px}
+#comparison .flex b{color:var(--teal);font:600 14px var(--mono)}#comparison .flex p{background:var(--paper);flex:1 1 75px;padding:9px;border-radius:7px}
+#map{background:#0c3833;border-radius:9px;overflow:hidden;position:relative}
+#map svg{width:100%;height:205px;display:block}#map .score{position:absolute;top:9px;right:10px;color:white;background:#0b2a27db;border:1px solid #72998b;padding:4px 8px;border-radius:6px;font:13px var(--mono)}
+#switch{margin:12px 0 8px}#switch button{font-size:12px;padding:5px 9px}
+#detail .note{margin-top:6px}.step{background:#f5f7f4;padding:13px;border-radius:9px;margin-top:13px;border-left:3px solid #77948d}
+.step.fallback{border-color:#cf7641}.step.accept{border-color:var(--teal)}
+.step table{font-size:12px}.step th,.step td{padding:4px 5px}.step th{position:static;background:transparent}
+.step .decision{font-size:13px;margin:8px 0 5px}.step .flex{gap:5px}.step .points{font:600 16px var(--mono)}
+#extra{margin-top:16px}#extra summary{cursor:pointer;font-weight:650}
+#extra p{margin:9px 0 0;color:var(--sub);font-size:13px}footer{padding:18px 0 30px}
+@media(max-width:1000px){.summary{grid-template-columns:1fr 1fr}.summary section:last-child{grid-column:1/-1}.key{display:flex;flex-wrap:wrap;gap:4px 8px}.key b{margin-right:12px}.grid:not(.summary){grid-template-columns:minmax(0,1fr)}#cases{max-height:300px}}
+@media(max-width:610px){.page{width:94%}header span{font-size:11px}.brand{font-size:18px}.tools{margin:17px 0 12px}.tools .flex{width:100%}#sources{display:flex;width:100%}#sources button{padding:6px 3px;flex:1}section,article,aside{padding:14px}.grid{gap:10px}.summary{grid-template-columns:minmax(0,1fr);margin-bottom:10px}.summary section{gap:9px}.big{font-size:43px}.key{display:grid}.key b{margin:0}#cases td,#cases th{font-size:11px;padding:0 4px}#cases th{padding:8px 4px}#cases td:first-child{padding-left:5px}.step{padding:10px}#map svg{height:172px}.badge{font-size:11px;padding:3px 4px}.listHead h2{font-size:15px}.listHead{gap:5px}.step td,.step th{font-size:11px}.hero .note{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="page flex"><div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="#8ee3bb" stroke-width="2.5" aria-hidden="true"><path d="M26 8h-5l-4-4H9L4 9v14l5 5h12l6-6v-5H12"/><circle fill="#103831" cx="26" cy="8" r="3"/><circle cx="12" cy="17" r="3"/></svg>CopperLoop <small>v0.6.5</small></div><span id="version"></span></div></header>
+<main class="page">
+<div class="tools">
+<div><h1>何时该回退到完整恢复？</h1><p>每次留出一块 PCB，用另外三块板的历史测量判断是否值得切换布局策略。</p></div>
+<div class="flex"><div class="buttons" id="sources"><button data-source="start">公开起点</button><button data-source="local">局部搜索</button><button data-source="model">模型首轮</button></div><select id="board" aria-label="选择 PCB"></select></div>
+</div>
+<div class="grid summary" id="summary" aria-live="polite"></div>
+<div class="grid">
+<article>
+<div class="flex listHead"><h2>起点明细 <span id="count" class="mini"></span></h2>
+<select id="filter" aria-label="筛选明细"><option value="all">全部结果</option><option value="gained">新增通过</option><option value="lost">新增失败</option><option value="failed">仍未通过</option><option value="accepted">放行其他策略</option><option value="fallback">发生回退</option></select></div>
+<div id="cases"></div>
+<p class="note legend">按是否新增通过、得分变化排序。筛选仅作用于明细，点击起点查看布局。</p>
+<div id="comparison"></div>
+</article>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<section id="extra"><details><summary>评测口径与完整对照</summary><div class="scroll" id="allModes"></div>
+<p>公开起点是主实验。局部搜索与模型首轮来自历史失败布局，后续使用统一的两条重试指令。三组可能重叠，分开统计。所有板均已用于前期分析。</p>
+<p>效用 = 通过标记 + 得分 ÷ 500 − 重试次数 × 0.02。置信度由预期收益及相似训练板的支持票组成，不代表成功概率。每次决策的总束宽固定为 48，每轮只用 KiCad 验证一份布局，最多两轮。全部硬约束通过且得分至少 75 即停，保留最佳实测结果。</p>
+<p>板内效用按相似度加权。特征包含目标偏好、可行性、三类故障、当前得分、元件数及连接数。每块板须有曼哈顿距离不高于 0.5 的历史状态且板内预期收益为正，才能投出一票。回退采用完整恢复的原始预算，直接选择完整恢复沿用自适应预算。</p>
+</details></section>
+<footer class="flex"><span>CopperLoop · 本地离线报告</span><span>仅检查局部布局及指定网络的试布结果</span></footer>
+</main>
+<script id="report-data" type="application/json">__DATA__</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const D=JSON.parse($("report-data").textContent)
+const labels={guarded:"置信度回退",adaptive:"原自适应",full:"固定完整恢复",single:"单分支",static:"训练板最优固定策略",original:"原始求解器"}
+const policies={full:"完整恢复",single:"单分支",latest:"最近锚点",no_access:"关闭出线估计"}
+const fmt=(n,p=3)=>Number(n).toFixed(p)
+const signed=(n,p=3)=>(n>0?"+":"")+fmt(n,p)
+const chip=(label,val)=>`<span class="badge ${val}">${label}</span>`
+const ids=D.rows.map((r,i)=>i)
+let source="start", group, subset, current
+$("version").textContent="元件联合布局   /   KiCad "+D.kicad+"   /   离线评测"
+const gained=r=>r.scores.guarded>=75&&r.scores.adaptive<75
+const lost=r=>r.scores.guarded<75&&r.scores.adaptive>=75
+const filters={all:()=>true,gained,lost,failed:r=>r.scores.guarded<75&&!lost(r),
+    accepted:r=>r.attempts.some(a=>a.policy!=="full"),fallback:r=>r.attempts.some(a=>a.fallback)}
+function updateSource(value){
+  source=value
+  document.querySelectorAll("#sources button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.source===value))
+  const b=$("board"), prev=b.value, boards=[...new Set(D.rows.filter(r=>r.source===source).map(r=>r.board))]
+  b.innerHTML='<option value="">全部 PCB</option>'+boards.map(k=>`<option value="${k}">${k.toUpperCase()}</option>`).join("")
+  if(boards.includes(prev)) b.value=prev
+  refresh()
+}
+function refresh(){
+  const board=$("board").value
+  subset=ids.filter(i=>D.rows[i].source===source&&(!board||D.rows[i].board===board))
+  group=D.statistics.groups[(board?board+"/":"")+source]
+  const {n,modes:m,accepted,fallbacks,baseline,retries,acceptance_pct}=group
+  const g=m.guarded, a=m.adaptive, f=m.full
+  const bar=(k)=>`<span class="${k==="guarded"?"strong positive":""}">${labels[k]}</span>
+  <div class="bar"><i class="${k==="guarded"?"main":""}" style="width:${100*m[k].passed/n}%"></i></div>
+  <span class="num">${m[k].passed}/${n}</span><span class="num">${fmt(m[k].mean,2)}</span>`
+  const dist=[["back","证据不足，回退",fallbacks],["allow","放行其他策略",accepted],["direct","原提案为完整恢复",baseline]]
+  $("summary").innerHTML=`<section class="hero">
+    <div class="flex"><strong>置信度回退 · 通过数</strong><span class="lift">${fmt(100*g.passed/n,1)}%</span></div>
+    <div><span class="big">${g.passed}</span><em>/ ${n}</em></div>
+    <div>相比原自适应　<span class="lift">新增 ${a.gains}</span>　退步 ${a.losses}
+    <div class="note">相比固定完整恢复　新增 ${f.gains}　退步 ${f.losses}</div></div>
+  </section><section><div class="flex"><h2>同起点对照</h2><small>达标线 75 分</small></div>
+    <div class="chart"><small>策略</small><span></span><small style="text-align:right">通过</small><small style="text-align:right">均分</small>
+    ${["guarded","adaptive","full","single"].map(bar).join("")}</div>
+    <div class="note">原自适应为 v0.6.4。均分包含硬约束失败的零分。</div>
+  </section><section><div class="flex"><h2>策略去向</h2><small>${retries} 次重试</small></div>
+    <div class="stack">${dist.filter(d=>d[2]).map(d=>`<i class="${d[0]}" style="flex:${d[2]}"></i>`).join("")}</div>
+    <div class="key">${dist.map(d=>`<i class="${d[0]}"></i><span>${d[1]}</span><b class="num">${d[2]}</b>`).join("")}</div>
+    <p class="note">${acceptance_pct==null?"没有离开完整恢复的提案":`其他策略放行率　${accepted} / ${accepted+fallbacks} · ${fmt(acceptance_pct,1)}%`}</p></section>`
+  $("allModes").innerHTML=`<table><thead><tr><th>策略</th><th>通过</th><th>各板通过率均值</th><th>均分</th><th>回退组相对该组的分差</th></tr></thead>
+    <tbody>${Object.entries(m).map(([k,v])=>`<tr><td>${labels[k]}</td><td>${v.passed}/${n}</td><td>${fmt(v.board_macro_pct,2)}%</td><td>${fmt(v.mean,4)}</td><td>${signed(v.delta,4)}</td></tr>`).join("")}</tbody></table>`
+  const count=k=>subset.filter(i=>D.controls[k][D.rows[i].case]>=75).length
+  const first=group.first_decision
+  $("comparison").innerHTML=`<h3>首轮判断与原策略风险</h3>
+  <p class="note">首次拒绝的 ${first.rejected.n} 个起点中，原自适应相对固定完整恢复少通过 ${first.rejected.losses} 个，另新增通过 ${first.rejected.gains} 个。首次放行的 ${first.accepted.n} 个起点中，原自适应少通过 ${first.accepted.losses} 个，另新增通过 ${first.accepted.gains} 个。</p>`+
+  (source==="start"?`<div class="flex"><p>只看收益<br><b>${count("small_gain")}/${n}</b></p><p>只看支持票<br><b>${count("weak_support")}/${n}</b></p><p>两项都看<br><b>${g.passed}/${n}</b></p></div><small>补充实验在每轮分别移除一条规则，沿用相同起点、指令和预算。</small>`:"")
+  $("filter").value="all"
+  renderList()
+}
+function renderList(){
+  const change=i=>D.rows[i].scores.guarded-D.rows[i].scores.adaptive
+  const list=subset.filter(i=>filters[$("filter").value](D.rows[i])).sort((i,j)=>Number(gained(D.rows[j]))-Number(gained(D.rows[i]))||Math.abs(change(j))-Math.abs(change(i)))
+  $("count").textContent=list.length+" / "+group.n
+  const box=$("cases")
+  box.innerHTML=`<table><thead><tr><th>工单 · 起点</th><th>原自适应</th><th>回退组</th><th>结果</th></tr></thead><tbody>`+list.map(i=>{
+    const r=D.rows[i], s=r.scores
+    const tag=gained(r)?chip("新增通过","win"):lost(r)?chip("退步","fail"):s.guarded>=75?chip("通过",""):chip("未通过","fail")
+    return `<tr data-index="${i}"><td><button>${r.case} · S${String(r.index).padStart(2,"0")}</button></td>
+      <td>${fmt(s.adaptive)}</td><td class="${s.guarded>=75?"positive":"negative"} strong">${fmt(s.guarded)}</td><td>${tag}</td></tr>`
+  }).join("")+"</tbody></table>"
+  box.scrollTop=0
+  if(list.length) show(list[0])
+  else $("detail").innerHTML="<h2>当前没有符合条件的起点</h2><p class='note'>可切换起点来源、PCB 或明细筛选条件。</p>"
+}
+function layout(view,plan){
+  const [x,y,u,v]=view.window, pins={...view.fixed_pins}
+  const fixed=view.obstacles.map(o=>`<polygon points="${o.outline.join(" ")}" fill="#29544e" stroke="#547870" stroke-width=".045"/>`).join("")
+  let parts="",text=""
+  for(const {ref,x,y,angle} of plan.placements){
+    const part=view.moving[ref], [w,h]=angle%180?[...part.size].reverse():part.size
+    for(const [name,[a,b]] of Object.entries(part.offsets)){
+      const [dx,dy]=({0:[a,b],90:[b,-a],180:[-a,-b],270:[-b,a]})[angle]
+      pins[name]=[x+dx,y+dy]
+    }
+    parts+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx=".12" fill="#156e5b" stroke="#80dcba" stroke-width=".06"/>`
+    text+=`<text text-anchor="middle" x="${x}" y="${y+.15}" fill="white" paint-order="stroke" stroke="#0e4b40" stroke-width=".11" font-family="monospace" font-weight="600" font-size=".48">${ref}</text>`
+  }
+  const wires=view.links.map(l=>{
+    const [a,b]=pins[l.pin], [c,d]=pins[l.target]
+    const color=Math.hypot(c-a,d-b)>l.max_span?"#ff9264":"#ffd290"
+    return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-dasharray=".22 .12" stroke-width=".065"/>
+      <circle cx="${a}" cy="${b}" r=".115" fill="${color}"/><circle cx="${c}" cy="${d}" r=".115" fill="${color}"/>`
+  }).join("")
+  return `<svg viewBox="${x} ${y} ${u-x} ${v-y}" role="img" aria-label="按毫米等比例显示的局部布局">
+    <defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".033" fill="#679b8c"/></pattern>
+    <clipPath id="window"><rect x="${x}" y="${y}" width="${u-x}" height="${v-y}"/></clipPath></defs>
+    <g clip-path="url(#window)"><rect x="${x}" y="${y}" width="${u-x}" height="${v-y}" fill="url(#grid)"/>${fixed}${parts}${wires}${text}</g></svg>`
+}
+function evidence(a,i,winner){
+  const c=a.confidence, b=Object.entries(c.boards)
+  const isFull=a.proposed==="full"
+  const code=a.fallback?"fallback":isFull?"":"accept"
+  const reason={small_gain:"预期收益偏低",weak_support:"相似板支持不足"}
+  const summary=isFull?"原提案为完整恢复，沿用自适应预算。":
+    `预期收益 <b class="${c.gain<c.minimum?"negative":"positive"}">${signed(c.gain,6)}</b>（门槛 ${c.minimum}） · 支持 <b>${c.support}/${b.length}</b>（需 ${c.required} 票）`
+  const action=a.fallback?"回退":isFull?"直接采用":"放行"
+  return `<div class="step ${code}"><div class="flex"><strong>重试 ${i+1}　${policies[a.proposed]}${a.fallback?" → 完整恢复":""}</strong>
+  <span class="points ${a.passed?"positive":"negative"}">${fmt(a.score)} ${winner===i+1?"· 保留":""}</span></div>
+  <p class="decision">${chip(action,a.fallback?"fail":isFull?"":"win")}　${summary}</p>
+  ${isFull?"":`<div class="scroll"><table><thead><tr><th>训练板</th><th>最近距离</th><th>效用差</th><th>支持</th></tr></thead>
+  <tbody>${b.map(([name,t])=>`<tr class="num"><td>${name.toUpperCase()}</td><td>${fmt(t.distance)}</td><td>${signed(t.gain,6)}</td>
+    <td class="${t.supports?"positive strong":""}">${t.supports?"是":"否"}</td></tr>`).join("")}</tbody></table></div>`}
+  <p class="note">${a.fallback?c.reasons.map(k=>reason[k]).join("、")+"。":""}修复 / 重搜　${a.widths[0]} / ${a.widths[1]||0}　·　选中${({access:"全局修复",restart:"独立重搜",local:"局部修复"})[a.chosen]}　·　锚点 ${a.anchor===1?"起点":"重试 "+(a.anchor-1)}</p>
+  </div>`
+}
+function show(i){
+  current=i
+  const r=D.rows[i], v=D.views[r.case]
+  document.querySelectorAll("tr[data-index]").forEach(tr=>{
+    const active=Number(tr.dataset.index)===i
+    tr.classList.toggle("active",active)
+    tr.querySelector("button").setAttribute("aria-current",String(active))
+  })
+  $("detail").innerHTML=`<div class="flex"><h2>${r.case} · S${String(r.index).padStart(2,"0")}</h2><small>${v.trade.profile==="compact"?"紧凑优先":"隔离优先"} · ${Object.keys(v.moving).length} 个元件 · ${v.links.length} 条连接</small></div>
+    <div id="switch" class="buttons"><button data-plan="start">起点</button><button data-plan="adaptive">原自适应</button><button data-plan="full">固定完整恢复</button>
+    ${r.attempts.map((a,j)=>`<button data-plan="${j}">重试 ${j+1}${r.selected===j+1?" · 保留":""}</button>`).join("")}</div>
+    <div id="map"></div><p class="note">青色框为可移动元件，虚线为焊盘直连关系。实际试布结果以 KiCad 检查为准。</p>
+    ${r.attempts.map((a,j)=>evidence(a,j,r.selected)).join("")}`
+  $("switch").onclick=e=>{if(e.target.dataset.plan)draw(e.target.dataset.plan)}
+  draw(r.selected?String(r.selected-1):"start")
+}
+function draw(k){
+  const row=D.rows[current], old=D.poses[current][k], step=row.attempts[k]
+  const score=step?step.score:k==="start"?row.initial:row.scores[k]
+  $("map").innerHTML=layout(D.views[row.case],old||step.plan)+`<div class="score">${fmt(score)} 分</div>`
+  $("switch").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===k))
+}
+$("sources").onclick=e=>{if(e.target.dataset.source)updateSource(e.target.dataset.source)}
+$("cases").onclick=e=>{
+ const tr=e.target.closest("tr[data-index]")
+ if(!tr)return
+ show(Number(tr.dataset.index))
+ if(innerWidth<=1000) $("detail").scrollIntoView({block:"start"})
+}
+$("filter").onchange=renderList
+$("board").onchange=refresh
+updateSource("start")
+</script>
+</body>
+</html>

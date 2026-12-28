@@ -49,6 +49,20 @@ def check_decision(training, view, h, a, control):
     features = selector.features(view, previous["score"], previous["faults"])
     utilities = selector.rank(training, features)
     mode = "full" if control == "budget_only" else max(utilities, key=utilities.get)
+    fallback = False
+    if control in ("guard", "small_gain", "weak_support"):
+        decision = selector.assess(training, features, utilities)
+        if control != "guard":
+            blocked = control in decision["confidence"]["reasons"]
+            decision["confidence"]["reasons"] = [control] if blocked else []
+            decision.update(fallback=blocked, policy="full" if blocked else mode)
+        if (
+            any(a[k] != value for k, value in decision.items())
+            or a["fallback"] is not decision["fallback"]
+        ):
+            raise ValueError("Incorrect confidence or fallback")
+        mode = decision["policy"]
+        fallback = decision["fallback"]
     policy = selector.POLICIES[mode]
     best = (
         max(range(len(h)), key=lambda i: anchor_quality(h[i])) if policy.backtrack else len(h) - 1
@@ -57,7 +71,7 @@ def check_decision(training, view, h, a, control):
     widths = selector.allocate(
         policy, features, previous["score"], h[0]["score"] if len(h) > 1 else None
     )
-    if control == "policy_only" and policy.restart:
+    if (fallback or control == "policy_only") and policy.restart:
         w = (32 if near else 28) if len(h) == 1 else (20 if near else 16)
         widths = [w, BEAM - w]
     allowed = {"local" if near else "access"}
@@ -74,7 +88,7 @@ def check_decision(training, view, h, a, control):
         raise ValueError("Incorrect selection, anchor or search budget")
 
 
-def verify(rows, archive, tasks, bank, control=None):
+def verify(rows, archive, tasks, bank, control=None, *, adaptive_scores=None):
     expected = [
         (k, i)
         for k, case in archive["cases"].items()
@@ -104,12 +118,21 @@ def verify(rows, archive, tasks, bank, control=None):
         for a in r["attempts"]:
             if len(history) >= LIMIT or history[-1]["passed"]:
                 raise ValueError("Retry past pass or budget")
-            check_decision(training, view, history, a, control)
+            check_decision(
+                training,
+                view,
+                history,
+                a,
+                control or ("guard" if adaptive_scores is not None else None),
+            )
             check_measurement(view, a, seen)
             history.append(a)
         winner = max(range(len(history)), key=lambda i: quality(history[i]))
         scores = {m: state["arms"][m]["score"] for m in ("full", "original", "single")}
         scores.update(static=state["arms"][fixed]["score"], adaptive=history[winner]["score"])
+        if adaptive_scores is not None:
+            scores["guarded"] = scores["adaptive"]
+            scores["adaptive"] = adaptive_scores[key, index]
         if (
             r["scores"] != scores
             or r["selected"] != winner

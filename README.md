@@ -12,6 +12,23 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.5 · Confidence checks before switching placement strategies
+
+The [guarded selector](docs/confidence/README.md) switches away from full recovery
+only when the expected gain covers one retry and at least two nearby training
+boards support the change. The offline report shows the layouts, votes, expected
+gain and actual KiCad score for each retry.
+
+On 31 public starts it passed **29/31**, up from **26/31** with adaptive selection
+and level with fixed full recovery. It accepted just **2 of 28** proposed changes.
+Both single-check controls also passed 29. This retrospective comparison leaves
+the default solver unchanged.
+
+```sh
+uv run copperloop place solve docs/calibration/tasks/RP2040-02C.json --guard
+uv run python docs/confidence/guard_study.py --report docs/confidence/summary.json
+```
+
 ## v0.6.4 · Adaptive solver selection and search budgets
 
 [Leave one PCB out](docs/selection/README.md) and use the other three to select

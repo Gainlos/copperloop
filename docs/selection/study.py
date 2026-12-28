@@ -47,7 +47,7 @@ def inputs():
     return data, tasks, bank
 
 
-def run(folder, task, case, training, choose=selector.choose):
+def run(folder, task, case, training, choose=selector.choose, *, adaptive_scores=None):
     folder.mkdir()
     problem = load_public(folder, DEFAULT_CACHE, task)
     view = problem.view
@@ -89,6 +89,9 @@ def run(folder, task, case, training, choose=selector.choose):
         winner = retained(range(len(history)), history)
         scores = {m: state["arms"][m]["score"] for m in ("full", "single", "original")}
         scores.update(static=state["arms"][fixed]["score"], adaptive=history[winner]["score"])
+        if adaptive_scores is not None:
+            scores["guarded"] = scores["adaptive"]
+            scores["adaptive"] = adaptive_scores[task["id"], i]
         rows.append(
             dict(
                 case=task["id"],
