@@ -147,7 +147,7 @@ def trade_cost(view, footprints, points, goal):
     return result
 
 
-def batch_plans(view, mode, goal, previous, *, reserve=False):
+def batch_plans(view, mode, goal, previous, *, reserve=False, beam=BEAM, guide=None):
     if goal and goal.scope == "refine" and not previous:
         raise ValueError("Local refinement needs a measured placement")
     anchors = {p.ref: p for p in previous[-1].placements} if goal and goal.scope == "refine" else {}
@@ -179,7 +179,7 @@ def batch_plans(view, mode, goal, previous, *, reserve=False):
         for pin, xy in part["offsets"].items():
             lookup = np.array([rotate_offset(*xy, a) for a in (0, 90, 180, 270)])
             offsets[pin] = table[:2] + lookup[table[2].astype(int) // 90].T
-        width = 1 if mode == "pack" else BEAM
+        width = 1 if mode == "pack" else beam
         candidates = []
         for state in states:
             poses, rects, points = state
@@ -198,6 +198,8 @@ def batch_plans(view, mode, goal, previous, *, reserve=False):
                     footprints = {p.ref: r for p, r in zip(poses, rects, strict=True)}
                     footprints[name] = table[3:, indices]
                     costs = costs[0], costs[1] + trade_cost(view, footprints, coords, goal)
+                    if guide is not None:
+                        costs = costs[0], costs[1] + guide(footprints, coords)
             candidates.extend((cost, j, state) for cost, j in top(*costs, indices, width))
         states = []
         for _, i, (poses, rects, points) in sorted(candidates, key=lambda row: row[0])[:width]:
@@ -206,7 +208,7 @@ def batch_plans(view, mode, goal, previous, *, reserve=False):
             states.append(([*poses, pose], [*rects, table[3:, i]], points | pins))
         if not states:
             if anchors and isinstance(goal, TradeGoal) and not reserve:
-                return batch_plans(view, mode, goal, previous, reserve=True)
+                return batch_plans(view, mode, goal, previous, reserve=True, beam=beam, guide=guide)
             raise ValueError(f"No free joint placement at {name}")
     index = {name: i for i, name in enumerate(view["moving"])}
     options = [Plan(placements=sorted(poses, key=lambda p: index[p.ref])) for poses, _, _ in states]

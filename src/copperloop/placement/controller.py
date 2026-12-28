@@ -190,7 +190,11 @@ def submit_goal(problem, folder, goal, history):
     return record
 
 
-async def execute(folder, problem, mode, model):
+async def execute(folder, problem, mode, model, *, recover=False):
+    from .repair import diagnose, submit_repair
+
+    if recover and (mode not in COOPERATIVE or "trade" not in problem.view):
+        raise ValueError("Recovery requires cooperative trade-off search")
     path = folder / "observation.json"
     path.write_text(json.dumps(problem.view, indent=2) + "\n", encoding="utf-8")
     cooperative = mode in COOPERATIVE
@@ -234,7 +238,8 @@ async def execute(folder, problem, mode, model):
             goal = goal_type.model_validate(data)
             if goal != goal_type.model_validate(args["goal"]):
                 raise ValueError("MCP worker changed search goal")
-            record = submit_goal(problem, dest, goal, records)
+            submit = submit_repair if recover and records else submit_goal
+            record = submit(problem, dest, goal, records)
         else:
             plan = Plan.model_validate(data)
             if plan != Plan.model_validate(args):
@@ -242,7 +247,22 @@ async def execute(folder, problem, mode, model):
             record = problem.submit(dest, plan)
         records.append(record)
         if group:
-            return joint_feedback(problem.view, record, remaining())
+            reply = joint_feedback(problem.view, record, remaining())
+            if recover and remaining():
+                summary = diagnose(problem.view, records)
+                previous = records[summary["anchor"] - 1]
+                reply["recovery"] = dict(
+                    **summary,
+                    anchor_score=previous["score"],
+                    anchor_metrics=previous["trade"]["raw"],
+                    policy="The host splits one beam between your guided goal and a restart. "
+                    "Choose objective, coefficients and priority. Scope is local at the best "
+                    "anchor for refine, otherwise global. Avoid repeating failed net approaches. "
+                    "For an overlong link try minimax. Only one layout will be measured.",
+                )
+            if "repair" in record:
+                reply["chosen_branch"] = record["repair"]["chosen"]
+            return reply
         return feedback(record, remaining())
 
     return await run_planner(

@@ -282,6 +282,11 @@ def arguments(actions):
     )
     modes.add_argument("--live", action="store_true", help="Authorize a paid DeepSeek run")
     solve.add_argument("--dsh", action="store_true")
+    solve.add_argument(
+        "--recover",
+        action="store_true",
+        help="Split retries between a feedback-guided repair and a restart",
+    )
     for p in (cmd, solve):
         p.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
         p.add_argument("--out", type=Path, default=Path("runs"))
@@ -309,6 +314,8 @@ def load_public(root, cache, doc):
 
 
 def solve(args):
+    if args.recover and args.plan:
+        raise ValueError("A fixed plan cannot use --recover")
     if args.dsh and not args.live:
         raise ValueError("Use --dsh with --live")
     root = workspace(args.out)
@@ -321,7 +328,8 @@ def solve(args):
     else:
         mode = "hybrid" if args.live else "adaptive"
         model = live_model(DEFAULT_MODEL, dsh=args.dsh) if args.live else None
-        row = result(problem.task.id, mode, *asyncio.run(execute(root, problem, mode, model)))
+        outcome = asyncio.run(execute(root, problem, mode, model, recover=args.recover))
+        row = result(problem.task.id, mode + ("-recover" if args.recover else ""), *outcome)
     save(root / "result.json", row)
     print(f"{problem.task.id} {row['mode']} {row['score']} points, passed={row['passed']}")
     return 2 if row["error"] else 0
