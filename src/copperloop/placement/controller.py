@@ -190,10 +190,12 @@ def submit_goal(problem, folder, goal, history):
     return record
 
 
-async def execute(folder, problem, mode, model, *, recover=False):
+async def execute(folder, problem, mode, model, *, recover=False, select=False):
     from .repair import diagnose, submit_repair
 
-    if recover and (mode not in COOPERATIVE or "trade" not in problem.view):
+    if select:
+        from .selector import submit_selected
+    if (recover or select) and (mode not in COOPERATIVE or "trade" not in problem.view):
         raise ValueError("Recovery requires cooperative trade-off search")
     path = folder / "observation.json"
     path.write_text(json.dumps(problem.view, indent=2) + "\n", encoding="utf-8")
@@ -239,6 +241,8 @@ async def execute(folder, problem, mode, model, *, recover=False):
             if goal != goal_type.model_validate(args["goal"]):
                 raise ValueError("MCP worker changed search goal")
             submit = submit_repair if recover and records else submit_goal
+            if select and records:
+                submit = submit_selected
             record = submit(problem, dest, goal, records)
         else:
             plan = Plan.model_validate(data)
@@ -259,6 +263,13 @@ async def execute(folder, problem, mode, model, *, recover=False):
                     "Choose objective, coefficients and priority. Scope is local at the best "
                     "anchor for refine, otherwise global. Avoid repeating failed net approaches. "
                     "For an overlong link try minimax. Only one layout will be measured.",
+                )
+            if select and remaining():
+                from .selector import decide, training_for
+
+                reply["selection"] = decide(training_for(problem.task.board), problem.view, records)
+                reply["policy"] = (
+                    "Host chooses recovery scope and beam allocation. Choose objective, coefficients and priority."
                 )
             if "repair" in record:
                 reply["chosen_branch"] = record["repair"]["chosen"]

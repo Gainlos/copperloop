@@ -238,9 +238,17 @@ def branches(view, request, diag):
     return (("local" if local else "access", primary), ("restart", alternate))
 
 
-def recover(view, request, history, *, policy=FULL):
+def recover(view, request, history, *, policy=FULL, widths=None):
     request.check(view["moving"])
     diag = diagnose(view, history, policy=policy)
+    if widths is not None:
+        if (
+            len(widths) != 1 + int(policy.restart)
+            or any(type(w) is not int or w < 1 for w in widths)
+            or sum(widths) != BEAM
+        ):
+            raise ValueError("Invalid search allocation")
+        diag["widths"] = widths
     index = diag["anchor"] - 1
     anchor = history[index]
     previous = [Plan.model_validate(r["plan"]) for r in history]
