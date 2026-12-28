@@ -1,0 +1,858 @@
+{
+  "dataset": "placement-ablation-0.6.3",
+  "limit": 3,
+  "beam": 48,
+  "target": 75,
+  "arms": [
+    "full",
+    "latest",
+    "no_access",
+    "single",
+    "original"
+  ],
+  "cases": {
+    "FLIGHT-01C": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "2f780a02bf2ba49b6a34198ddaa468a7c0c2ccbd52b9647e836da90abeda335a",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "460f1ed8494d70a392b80296caf77f93c5f1fb23ede665031cd26a1471ef4312"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "f28131283657eba666d481711d718a0c5c79475dba733e59d7fd5d825529171d"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "hybrid-recover/R1"
+          ],
+          "sha256": "f3bf224f28828c0d3b5bf82b4000a237fcc9496967d9f62fde42f5b299067882"
+        }
+      ]
+    },
+    "FLIGHT-01S": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "c956e36577a4de2a40f4e59f9042e24302306204205c4290d776be0bb6629904",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "460f1ed8494d70a392b80296caf77f93c5f1fb23ede665031cd26a1471ef4312"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "f28131283657eba666d481711d718a0c5c79475dba733e59d7fd5d825529171d"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "fd4dc019807f30078d146c443c4048a8d44ee1daf6a7ed1eb7c2352f82c1e0c7"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L3"
+          ],
+          "sha256": "5893789470ffaf1eeeb0f1a21df17e16d97ba0906cea75abccaf092e09e51d44"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "hybrid-recover/R1"
+          ],
+          "sha256": "f883a889ef9e59d771631f802bb8ac60354c11866921b18262b77b8462519edd"
+        }
+      ]
+    },
+    "FLIGHT-02C": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "3a71915e01b3b0aea93535c4dacb29d6ea1e9381c1107e8df4ffe6e67e897136",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6d45d9d64b289cc36cf232bb88574396fb4653636f4f186498b68bd84346f493"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "16d46f54d61f9e25e041a0567f35f16063fc0e2aa4a94bbc9679546e5d80f1f2"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "d4e3836f2ef65c8d6cad70db32b67759caa788320cf7ef7206ed44a4246897c9"
+        }
+      ]
+    },
+    "FLIGHT-02S": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "6d87fa095f13018f52232b29ebb6fc4a6230a7f1c1ae813688e1bba1286003d1",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6d45d9d64b289cc36cf232bb88574396fb4653636f4f186498b68bd84346f493"
+        }
+      ]
+    },
+    "FLIGHT-03C": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "ca24d630586270c111ffc217b231df257b3741eb42842115f5cbe87488e21dfa",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8630549fd20ddca6ba10cc53a76c5bb260367fef9a14149e18d1f409fe6e8aac"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "72f6204c0b7bfe5d4af2adcd38e1de15a7630fe90b45ee152908e161368e751b"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "2cdbac7c26c05e12bd605de6e5bef43629c97d42db4f579a68fa93e785ba3975"
+        }
+      ]
+    },
+    "FLIGHT-03S": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "325e2bd07ca50cf92770a5bffa42a586e72a353934b18835c1c0fe8c1672771e",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8630549fd20ddca6ba10cc53a76c5bb260367fef9a14149e18d1f409fe6e8aac"
+        }
+      ]
+    },
+    "FLIGHT-04C": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "87e8c0f11cfac09bea47010d6d0df837711579b9f73cfe84bf3a3e1a74280cef",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "47d2520bc31e20f39242a8ae2d62edfb978dc5cc2523bcd0fe282999b82dd997"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "ca1493624afb1ec81d6852a1c87d8c009d914421441a648d403746985d73fa2b"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "2c6bb1d13ffa3699b9c3df187ec15d238712fc89cf6a5f789ad92cc912de9ac7"
+        }
+      ]
+    },
+    "FLIGHT-04S": {
+      "board": "flight",
+      "split": "new",
+      "sha256": "dedf190e0a644d561efc19e1a8d9f3a5f3efd8aa364eabae719d12208d1a4b28",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "47d2520bc31e20f39242a8ae2d62edfb978dc5cc2523bcd0fe282999b82dd997"
+        }
+      ]
+    },
+    "ORBIT-01C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "104f6b04b09c9bdff990920064e2695183d63e897a64e18cd3f8ec9d57cb7421",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "5b7c9725a43983704fd6e76f4e9e55599c2776779bbf43a4514d0104b7fad3a4"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "ee4193a381833b98d5a0ed6a7623b440da7658209e63b1ac875813252a11af79"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "f8440931d2368cb370a17008dfc9c161f21b76d1ba7c1d1d4ea98ae899672c10"
+        }
+      ]
+    },
+    "ORBIT-01S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "0fa0f3180ddf542b4531260c4c5f40a85fbc98d73e335a703bd6a55c838e089b",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "5b7c9725a43983704fd6e76f4e9e55599c2776779bbf43a4514d0104b7fad3a4"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "7276315412902872ad89bd66b2506db8ae1d0cef8cdcba6bb4e76643792e8fae"
+        }
+      ]
+    },
+    "ORBIT-02C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "5e935a359022968586057e24c6baed2cb4a7e3ff619847708600986fd8d7e774",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "be7179168522bac8278b93b5d70b1d2b86820acb4e05debefa3fcc8994d4b2df"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1",
+            "L2"
+          ],
+          "sha256": "a0784a99c6c561a9c20930ae6c246abf1715111b6fa275b3a9da1790277cb8bc"
+        }
+      ]
+    },
+    "ORBIT-02S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "b39e1d99965121f0e30b9688c1ca3d6127e8ee8e6780a7275859086e7cf6012d",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "be7179168522bac8278b93b5d70b1d2b86820acb4e05debefa3fcc8994d4b2df"
+        }
+      ]
+    },
+    "ORBIT-03C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "158cd3ddaa3a097a03c45e0b1b99d7486869ca55ab9166d24931c6ec869e5c92",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "457d0de4821f92c9b189778e8a9df62b6830e42f7bb5f842ed947da59dc9556f"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R1"
+          ],
+          "sha256": "cb93d38cfb256f31f30d6398c7493c17d6fa42075f93d4d701b52e1f84e8453e"
+        }
+      ]
+    },
+    "ORBIT-03S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "3901d4dc8d394d4317e36175d3ba0179d6cdb84304b4a68aef76e7883b4e7013",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "b2da6a65a625140557030ef3696cb046a0b7a563d2dcfa475283c99df9d744eb"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "e190610de6914a925f66837328d78e65e3f1bbc7c012ba26829b0249f2c760f8"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "bc9741b0716a2d7653d9f2efa87f2d44596bd34e9498a157a96f55edf56311aa"
+        }
+      ]
+    },
+    "ORBIT-04C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "3c555676536b99ddfc02a3ca8766b24f6a38dc3069f90aac13562725edc6b2e0",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8e5691b505750d10a67c476d4bde455c15f970b6d822846515a71701c0be2aaa"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "945f8a9318698b1c73454dc1e0ac9e41f49d3bb1fb3bee3a4bcbedd67ced69bc"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "baseline/R1"
+          ],
+          "sha256": "b6c73d6df65bd3a3b9d753e469d6d101493381454b0d681fd741aca670cf62e8"
+        }
+      ]
+    },
+    "ORBIT-04S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "43cdbbb0b7d68c1ea8078672ee9e12d7ce0aabeae572b3000fca17c21fd2e7b8",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8e5691b505750d10a67c476d4bde455c15f970b6d822846515a71701c0be2aaa"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "4be17375d117aae122c8fdac985d34477513644bde6baabda0ba0e7fe11d5a88"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "df430bb456d918ee784e8e4a8b3e8bf0ffc4053281a418de32e8ca43ccf8dad1"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "0801f32259c82abc0184c98fb3a17193a9308f9fea6a7c52eff44ca7dff18b4d"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R1"
+          ],
+          "sha256": "26ad2485e4f0792fc7707923f68b67fde676c326e2a5a11fa8894d9387f129b5"
+        }
+      ]
+    },
+    "ORBIT-05S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "9709f66a680f96297a72a0ea91721d37c88ba5f29818ab03bb1f88b2d4551ddc",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "300dcb3d1e3e2dc7a5d40a71005c1fdfce703b5ba33e7410504da48382ab39f7"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "1f7018e1514f7a3bde2f88fc0df5e28b9814127e647749946be3668de229a213"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "3513c2ee5fd9a3714f269bd45d788b557acaceb97528a2566e9f77a7b466f6f6"
+        }
+      ]
+    },
+    "ORBIT-06C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "d925ff4a2e246bec90a678f3e2ff583b3c766f268971b3c7f9f576877cecd624",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6863e84f71727152f949ddab47d02709e581bf38aa91d9c129b4511f3e708d25"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "e246df4457d1527333f97b1fc49846e2fb01dc5214e717386fcb88cf354851da"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "d527b946329baaab1ff35ba694f42ddc3354a5aaca53031ee42e54743d749dc2"
+        }
+      ]
+    },
+    "ORBIT-06S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "f4648a6ed2e7d54a04a45a5b65c0994bb40128133577e0b138dfa4ce38cadd43",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6863e84f71727152f949ddab47d02709e581bf38aa91d9c129b4511f3e708d25"
+        }
+      ]
+    },
+    "ORBIT-07C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "dc2a74ce3b231a8c4305e70f9796e164a1f0fdeb8c4020da43a9f6cf50055b7f",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8cd01a873e55cb75f461233d4924a178d631c7e104c7e69e594737ca44ab8021"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "c26a3866e3e978f3ea9236cb85a1189a55ca73819219a1114eb05310d61260fe"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "7d17eb4e27cfbba352005c03b89ea0aa8aaed01a0171b9d528ddbf5f258b4e1a"
+        }
+      ]
+    },
+    "ORBIT-07S": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "7c31049931a16d6260d0e2074aacbb36df3d1296a373f5e1b3e5f260470dddb6",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "8cd01a873e55cb75f461233d4924a178d631c7e104c7e69e594737ca44ab8021"
+        }
+      ]
+    },
+    "ORBIT-08C": {
+      "board": "orbit",
+      "split": "old",
+      "sha256": "08acae409df7add44f0a1a91f0c63777416121c7a9ab40244804e380fbcc216c",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "68304525ac7a3d5ea3a29d0ccc4057eef964de057e27550bac750dd64ba1e05f"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "ab095861ef876fa935b06d721b5d001f628f241b87b39d1a13c2334c22ac57e3"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "2d214c4608cbcd5dd3b09b81e40198d18070a88bcf5c8323b7039171f4378607"
+        }
+      ]
+    },
+    "RP2040-01S": {
+      "board": "rp2040",
+      "split": "old",
+      "sha256": "ed3eeb447e3c1001a34388973352230af6296301746c227feed85537e7dca14f",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "713df82ca214574155c5cbe55f4df2a01b5347a0767ec7afa7f00bada66557d9"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R1"
+          ],
+          "sha256": "e9823cdd72f5f5e35e0b3146bf02fdbd56b2b2aa136f8f1b2f1657b83625d9bf"
+        }
+      ]
+    },
+    "RP2040-02C": {
+      "board": "rp2040",
+      "split": "old",
+      "sha256": "3f188e842091f1dab7d0cb476ef2483f570033d315e5e8fb75cf363d98a61cac",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "c53dbb12cc549687ec66fac474d7d02fb91f22b937c7f64ec62303d86bd584e4"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1",
+            "L2"
+          ],
+          "sha256": "236f296529e251e634b221c00287bbfd18b5e6e14aba5c4329f93ca06755d57c"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L3"
+          ],
+          "sha256": "87ca03d3891623970a43de4a5a806122da7f81233aa0f3ba58346d889c338add"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "b6b3d063a211c7b2771c9b25def6080c91dcdbd379acb75ec967849d152d4247"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R1",
+            "recovery/R2"
+          ],
+          "sha256": "05c55759ad59eae6fe88274c109f352e16aa38f81dd69dc0b08fb5f1a5cbc427"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "baseline/R2",
+            "recovery/R3"
+          ],
+          "sha256": "825866b2aa3fb8ea2d2a7d71ecef569aa3ee36bee2198a9b830464bc91e7da51"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "baseline/R3"
+          ],
+          "sha256": "91d1a6cf6e605942377e4577b743e9ed6cbac7c039c51664b53164e268d60f0f"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "baseline/R4"
+          ],
+          "sha256": "4f1c1ac0750a70279b05ea92afa1270a618b58b548fd8a439abc2c325cd9800f"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R4"
+          ],
+          "sha256": "8ab1d0b39701f5c63396a332040507acfd4b92ed957d04425282a1b26adf0a17"
+        }
+      ]
+    },
+    "RP2040-02S": {
+      "board": "rp2040",
+      "split": "old",
+      "sha256": "3ae612fc9fa2203a7abb7133beed2f05fb0c3c17e7d5611d9840f9eda6ea5ab7",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "c53dbb12cc549687ec66fac474d7d02fb91f22b937c7f64ec62303d86bd584e4"
+        }
+      ]
+    },
+    "RP2040-03C": {
+      "board": "rp2040",
+      "split": "old",
+      "sha256": "c488d2ac1180eb346f4517f52653412c65b35c9f7af63907b2737fc7bbc26ccc",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6ba597e70ac43bc5a70e0c1285c0202d4882e111fb72599f4d9282edf20c63a8"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1",
+            "L2"
+          ],
+          "sha256": "97a7821cae7c4797154dbb88cde6c825a6d505f846d0c1f41d9d8b39391d5674"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L3"
+          ],
+          "sha256": "bfc2624b2bddd3d58074423dcf101e1423fe6ce3b48b0cb002725b84fd0dc3e6"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "213c4ea3edb9bafb717a2211b05e9026c76e3a270e1489ef0cc9658993c5d409"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "recovery/R1",
+            "recovery/R3",
+            "baseline/R3",
+            "recovery/R4"
+          ],
+          "sha256": "6eeb1effde5e2bf2a04f2b50296cf1007a422571f2b704f0588c65fa3ab1827f"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "baseline/R2",
+            "recovery/R2",
+            "baseline/R4"
+          ],
+          "sha256": "c18ccc3f167078627403483cdfdf69edd529271fa26fcda710ab55ae05f6e472"
+        }
+      ]
+    },
+    "RP2040-03S": {
+      "board": "rp2040",
+      "split": "old",
+      "sha256": "9cd1de7e6282b19be7ac24f756777366c29ec422f3804a34236ab14868ee7513",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "6ba597e70ac43bc5a70e0c1285c0202d4882e111fb72599f4d9282edf20c63a8"
+        }
+      ]
+    },
+    "THERMO-01C": {
+      "board": "thermo",
+      "split": "new",
+      "sha256": "5f64488712e65add33c4978b717a8bea25366f653c63bb149f80d5fff3a46f3c",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "1e5b4797f786eb961e42dba25853516c231d7c50de00a4838600431363e70797"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "78c28ebc136ac376c41d009ea0ff6d2b367847ebb81e82c831a4b5faceb62f03"
+        }
+      ]
+    },
+    "THERMO-01S": {
+      "board": "thermo",
+      "split": "new",
+      "sha256": "bc21fa44f5cf10576451c217a76b9da8ddedb2c3aeca6ab4a6e15e2a718426b8",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "1e5b4797f786eb961e42dba25853516c231d7c50de00a4838600431363e70797"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "8ca20074918c7cc75629545a20be80731d7c1a50ed09d1719ea7d1a83ad1bb20"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "b3ef3e0626a63fcd27711a3f6f217253b5093503e1a0a96304c3c3dfde42e1f5"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "1dfc40c6082c06ab88ba4cbfa00771e51e69af794594bc24bff94631e059782a"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "hybrid-recover/R1"
+          ],
+          "sha256": "4bb642aecc6400d36e6e2d40bae8f263a3b528075b24ed01ef086a484bb941ee"
+        }
+      ]
+    },
+    "THERMO-02C": {
+      "board": "thermo",
+      "split": "new",
+      "sha256": "ccadef018578da94d0d7c68c8515ce4e15044e4c04813fbb47678368ccf92746",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "110660c1668fb6666bb54987bfdaa56047181be01fee6c53ef2381316397002e"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "6b2f71140c06cb5b74f683eeb220f933138f3847c77ef518f223bccf8c10a0b5"
+        },
+        {
+          "source": "model",
+          "origin": [
+            "hybrid-recover/R1"
+          ],
+          "sha256": "f0e8cb7450f12a45a19f4b075aa0eed454ae00c1f66ea618e62778aa738a2b23"
+        }
+      ]
+    },
+    "THERMO-02S": {
+      "board": "thermo",
+      "split": "new",
+      "sha256": "a22553565f9fc9ff81f27b4418ae24bb1beaee3a245aca9b00a4d23c913e4e25",
+      "states": [
+        {
+          "source": "start",
+          "origin": [
+            "initial"
+          ],
+          "sha256": "110660c1668fb6666bb54987bfdaa56047181be01fee6c53ef2381316397002e"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L1"
+          ],
+          "sha256": "ccc71b0a17e8b0b5d71348b4b7d6b3cd6a826e3a52638a6a72495c114e27d37a"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L2"
+          ],
+          "sha256": "8e33e98b4f414294877fbcd0a0d7ba0483659f41304954774b6659fe6596743e"
+        },
+        {
+          "source": "local",
+          "origin": [
+            "L4"
+          ],
+          "sha256": "6c367c4c8989c9c829401135b5ca391404853add493da694e98d6c961f7a8fef"
+        }
+      ]
+    }
+  }
+}

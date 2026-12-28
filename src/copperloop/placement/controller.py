@@ -111,7 +111,7 @@ def rule_goal(view, prior):
                 priority.extend([link["pin"], link["target"]])
     names = [p.split(".")[0] for p in priority]
     first = list(dict.fromkeys(n for n in names if n in view["moving"]))
-    repeated = prior and first == prior["goal"]["first"]
+    repeated = prior and prior.get("goal") is not None and first == prior["goal"]["first"]
     return JointGoal(objective="shortest", scope="refine" if repeated else "global", first=first)
 
 
