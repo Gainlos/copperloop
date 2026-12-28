@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopperLoop · 布局失败恢复</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183933;--sub:#506862;--line:#d3dfd9;--teal:#09614e;--bg:#f3f6f3}
+body{margin:auto;padding:24px;max-width:1180px;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header b{font-size:19px;display:flex;align-items:center;gap:10px}
+header svg{background:#0d624f;border-radius:8px}
+h1{font-size:clamp(23px,4vw,32px);margin:24px 0 4px}h2{font-size:18px;margin:0}
+p,small{color:var(--sub)}small{font-size:13px}p{margin:6px 0 16px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 14px}
+button:hover,button:focus-visible{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white}
+nav{margin:20px 0 14px}
+section,article{padding:18px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+section{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#stats article:nth-child(2){border-color:#6db19a}
+strong{font-size:30px;line-height:1.4}
+.track{height:6px;border-radius:5px;background:#eef4f0;overflow:hidden;margin:8px 0 12px}
+.track i{display:block;background:#607b76;height:100%}
+#stats article:nth-child(2) .track i{background:#13846b}
+#stats article:last-child{background:#143e35;color:white}
+#stats article:last-child small{color:#c5dfd6}
+#stats .line{font-size:14px;margin-bottom:4px}
+#same{margin-top:12px}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#list button{font-size:13px;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#list span{white-space:nowrap}
+.score{padding:2px 6px;border-radius:5px;display:inline-block;text-align:center;font-style:normal;min-width:48px}
+.ok{background:#dcf0e6;color:#0b5644}.fail{background:#ffe5da;color:#90340e}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+#compare article{background:#f7faf8;padding:14px}
+#compare nav{margin:10px 0;gap:6px}
+#compare button{font-size:13px;padding:5px}
+#compare svg{width:100%;height:220px;background:#153a33;border-radius:8px;display:block;margin:10px 0}
+#compare p{margin:8px 0;font-size:14px}
+#compare h2{font-size:16px}
+#guide{margin:0}
+#key{padding-top:12px;border-top:1px solid var(--line)}
+#guide,footer{font-size:13px}
+footer{margin:15px 0;color:var(--sub)}
+@media(max-width:1060px){#list{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}#stats article:last-child{grid-column:1/-1}}
+@media(max-width:735px){body{padding:12px}nav{gap:6px}button{padding:6px 9px;font-size:13px}section,article{padding:11px}
+#list,#compare,.grid{grid-template-columns:1fr}#compare article{padding:9px}#list{max-height:214px;overflow:auto}#compare svg{height:184px}#stats strong{font-size:23px}}
+</style>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34" stroke="white" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="9" cy="11" r="3"/><circle cx="25" cy="23" r="3"/><path d="M12 11h6l7 8v1M9 14v1l7 8h6"/></svg>CopperLoop</b><small id="meta"></small></header>
+<h1>首次布局失败后，还能修好吗？</h1>
+<p>同一工单，两次独立对话。原策略根据最新结果继续求解，恢复策略在历史最佳方案与重新搜索之间分配预算。</p>
+<nav id="groups" aria-label="评测范围"><button data-id="hard">困难题复测</button><button data-id="regression">全套回归</button><button data-id="additional">新增组合</button></nav>
+<p id="scope"></p>
+<div class="grid" id="stats"></div>
+<section>
+<div class="line"><h2>逐轮对照</h2><small>原策略 → 恢复策略　·　绿色通过，橙色未通过</small></div>
+<div id="list"></div>
+<h2 id="key"></h2>
+<p id="guide">选择提交轮次查看局部布局。★ 为最终保留方案。灰色为固定封装，浅绿与橙色为两组可移动元件，白点为目标固定焊盘。图中省略试布走线。</p>
+<div id="compare"></div>
+</section>
+<footer>每种策略每轮最多三次 KiCad 实测，每次束宽上限为 48。全部硬约束通过且至少 75 分才达标。候选估分仅用于选择实测方案。困难题复测和全套回归有重叠，新增组合仍在 ORBIT 板上，结果仅描述本批工单。</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id)
+const {statistics:S,trials:T,protocol:P,views:V,kicad}=JSON.parse($("data").textContent)
+const modes=["baseline","recovery"],names=["原策略","恢复策略"]
+const fmt=n=>n==null?"—":Number(n).toFixed(2)
+const score=n=>'<i class="score '+(n>=75?'ok':'fail')+'">'+fmt(n)+'</i>'
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const scope={hard:"3 道开发中复盘过的困难题，各运行 4 轮。",regression:"原有 14 道入库任务，各取第 1 轮。",additional:"5 道新入库的 ORBIT 工单，各取第 1 轮。"}
+const branch={access:"全局修复",restart:"独立重搜",local:"局部细化"}
+const purpose={reroute:"处理硬约束失败",rebalance:"重新平衡目标",refine:"微调接近通过的布局"}
+$("meta").textContent="0.6.2　 /　 "+P.model+"　 /　 KiCad "+kicad
+function draw(k,a){
+ const v=V[k], [x,y,u,w]=v.window
+ const fixed=v.obstacles.map(o=>'<polygon fill="#46685f" points="'+o.outline.map(p=>p.join(",")).join(" ")+'"/>').join("")
+ const moving=a.plan.placements.map(p=>{
+  const part=v.moving[p.ref],[s,h]=part.size
+  const tint=Object.values(v.trade.groups)[0].includes(p.ref)?"#78dbbc":"#ffc276"
+  return '<g transform="translate('+Number(p.x)+' '+Number(p.y)+')"><rect x="'+(-s/2)+'" y="'+(-h/2)+'" width="'+s+'" height="'+h+'" rx=".07" fill="'+tint+'" transform="rotate('+(-Number(p.angle))+')"/><text text-anchor="middle" y=".15" font-weight="700" fill="#0e382c" font-size=".44">'+esc(p.ref)+'</text></g>'
+ }).join("")
+ const pins=Object.values(v.fixed_pins).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".12" fill="#fff"/>').join("")
+ return '<svg role="img" aria-label="局部布局" viewBox="'+[x,y,u-x,w-y].join(" ")+'">'+fixed+moving+pins+'</svg>'
+}
+function fault(a){
+ const info={span:"焊盘间距超限",length:"走线过长",blocked:"试布失败",geometry:"布局不合法",verification:"未通过验证"}
+ if(a.faults.length)return a.faults.map(f=>esc(f.net||"")+" "+info[f.kind]+(f.actual==null?"":" "+fmt(f.actual)+" / "+fmt(f.limit)+" mm")).join(" · ")
+ return a.score>=75?"通过全部检查":"硬约束通过，距离目标还差 "+fmt(75-a.score)+" 分"
+}
+function column(t,id){
+ const box=document.createElement("article")
+ function choose(index){
+   const a=t.attempts[index]
+   box.innerHTML='<div class="line"><h2>'+names[id]+'</h2><small>第 '+Number(t.position)+' 个执行 · '+Number(t.usage.input_tokens+t.usage.output_tokens).toLocaleString()+' tokens</small></div>'
+   if(t.error)box.innerHTML+='<p>'+esc(t.error)+' · 计零分</p>'
+   if(!a)return
+   const nav=document.createElement("nav")
+   t.attempts.forEach((step,i)=>{
+     const b=document.createElement("button")
+     b.innerHTML=(t.selected===i+1?"★ ":"")+"第 "+(i+1)+" 次 "+score(step.score)
+     b.setAttribute("aria-pressed",i===index);b.onclick=()=>choose(i);nav.append(b)
+   })
+   box.append(nav)
+   const r=a.repair
+   let text='<b>'+fault(a)+'</b>'+draw(t.case,a)+'<small>面积 '+fmt(a.raw.area)+' mm²　间距 '+fmt(a.raw.gap)+' mm　线长 '+fmt(a.raw.wire)+' mm　拥挤 '+fmt(a.raw.crowded)+' mm</small>'
+   if(r){
+     text+='<p>'+purpose[r.kind]+' · '+(r.backtrack?"退回":"基于")+'第 '+Number(r.anchor)+' 次布局</p>'
+     text+=r.branches.map(b=>'<div class="line"><small>'+(r.chosen===b.branch?"✓ ":"")+branch[b.branch]+' · 束宽 '+Number(b.beam)+'</small><small>'+b.options.length+' 份候选</small></div>').join("")
+     const chosen=r.branches.find(b=>b.branch===r.chosen).options[r.position-1]
+     text+='<p>选用'+branch[r.chosen]+'　估分 '+fmt(chosen.proxy)+' → 实测 '+fmt(a.score)+'</p>'
+   }else text+='<p>模型请求 · '+esc(a.goal.objective)+' / '+esc(a.goal.scope)+'</p>'
+   box.insertAdjacentHTML("beforeend",text)
+ }
+ choose((t.selected||1)-1)
+ return box
+}
+function show(group){
+ const g=S[group]
+ $("scope").textContent=scope[group]
+ for(const b of $("groups").children)b.setAttribute("aria-pressed",b.dataset.id===group)
+ $("stats").innerHTML=modes.map((mode,i)=>{
+   const r=g[mode]
+   return '<article><div class="line"><b>'+names[i]+'</b><small>均分 '+fmt(r.score)+'</small></div><strong>'+r.passed+' / '+r.n+'</strong><div class="track"><i style="width:'+100*r.passed/r.n+'%"></i></div><div class="line"><span>首次通过 '+r.first+'</span><span>重试通过 '+r.rescued+'</span></div><small>'+r.attempts+' 次提交 · '+r.tokens.toLocaleString()+' tokens · '+r.errors+' 异常</small></article>'
+ }).join("")+'<article><div class="line"><b>配对变化</b><small>通过状态</small></div><strong>'+g.gains+' 升　'+g.losses+' 降</strong><div id="same">相同首轮布局且都未通过　'+g.matched.n+' 对</div><small>其中最终通过 '+g.matched.baseline+' → '+g.matched.recovery+'　·　全组回溯 '+g.recovery.backtracked+' 次</small></article>'
+ const list=$("list")
+ list.replaceChildren()
+ let preferred=null,matchedGain=null
+ for(const [key,spec] of Object.entries(P.cases)){
+   if(group==="regression"?spec.split==="additional":spec.split!==group)continue
+   for(let i=1;i<=(group==="regression"?1:spec.orders.length);i++){
+     const pair=modes.map(m=>T[key].find(r=>r.repeat===i&&r.mode===m))
+     const starts=pair.map(r=>r.attempts[0]?.plan)
+     const same=starts.every(Boolean)&&JSON.stringify(starts[0])===JSON.stringify(starts[1])
+     const condition=starts.every(Boolean)?same?"首轮布局相同":"首轮布局不同":"首轮数据不全"
+     const b=document.createElement("button")
+     b.innerHTML='<span>'+key+' · R'+i+'</span><span>'+score(pair[0].score)+' → '+score(pair[1].score)+'</span>'
+     b.onclick=()=>{
+       for(const other of list.children)other.setAttribute("aria-pressed",other===b)
+       $("key").textContent=key+"　/　第 "+i+" 轮　/　"+(V[key].trade.profile==="compact"?"紧凑":"隔离")+"　/　"+condition
+       $("compare").replaceChildren(...pair.map(column))
+     }
+     list.append(b)
+     if(!pair[0].passed&&pair[1].passed){
+       preferred??=b
+       if(same)matchedGain??=b
+     }
+   }
+ }
+ ;(matchedGain||preferred||list.firstChild).click()
+}
+for(const b of $("groups").children)b.onclick=()=>show(b.dataset.id)
+show("hard")
+</script>
+</html>

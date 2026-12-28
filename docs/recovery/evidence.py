@@ -7,6 +7,7 @@ from statistics import mean
 
 from copperloop.placement.dataset import LIMIT, Plan, TradeGoal
 from copperloop.placement.memory import identity
+from copperloop.placement.repair import NEAR
 from copperloop.placement.search import BEAM
 from copperloop.placement.study import save
 from copperloop.placement.study_verify import LEGAL, measurements
@@ -23,6 +24,10 @@ def check_trial(row, view):
         or (not attempts and not row["error"])
     ):
         raise ValueError("Invalid submission count")
+    if row["error"] is not None and (
+        not isinstance(row["error"], str) or not row["error"].isidentifier()
+    ):
+        raise ValueError("Invalid trial error")
     usage = row["usage"]
     for k in ("requests", "tool_calls", "input_tokens", "output_tokens"):
         if type(usage[k]) is not int or usage[k] < 0:
@@ -31,6 +36,7 @@ def check_trial(row, view):
         raise ValueError("Invalid elapsed time")
     seen = set()
     grades = []
+    quality = []
     for i, a in enumerate(attempts):
         plan = Plan.model_validate(a["plan"])
         if (
@@ -50,15 +56,29 @@ def check_trial(row, view):
         if a["score"] != score or (score >= TARGET and i != len(attempts) - 1):
             raise ValueError("Score mismatch or continuation after pass")
         grades.append((all(checks.values()), score, all(checks[k] for k in LEGAL)))
+        faults = a["faults"]
+        if bool(faults) == grade["feasible"]:
+            raise ValueError("Inconsistent failure classification")
+        quality.append((*grades[-1], -sum(f["kind"] == "blocked" for f in faults), -len(faults)))
         repair = a["repair"]
         if not (row["mode"] == "recovery" and i):
             if repair is not None:
                 raise ValueError("Unexpected recovery")
             continue
         anchor = repair["anchor"]
+        best = max(range(i), key=quality.__getitem__)
+        feasible, previous, _ = grades[best]
+        near = feasible and TARGET - previous <= NEAR
+        kind = "refine" if near else "rebalance" if feasible else "reroute"
+        risk = any(
+            f["kind"] in {"blocked", "length"} for prev in attempts[:i] for f in prev["faults"]
+        )
         if (
             type(anchor) is not int
-            or not 1 <= anchor <= i
+            or anchor != best + 1
+            or repair["kind"] != kind
+            or repair["issues"] != attempts[best]["faults"]
+            or repair["route_risk"] is not risk
             or repair["backtrack"] is not (anchor != i)
             or repair["remaining"] != LIMIT - i
         ):
@@ -91,6 +111,7 @@ def check_trial(row, view):
     score = 0 if row["error"] else grades[winner][1]
     if (
         row.get("selected") != (None if winner is None else winner + 1)
+        or row["legal"] is not bool(not row["error"] and winner is not None and grades[winner][2])
         or row["score"] != score
         or row["passed"] is not (score >= TARGET)
     ):
@@ -180,9 +201,12 @@ def render(root, data, plan):
     validate(data, plan)
     statistics = analyze(data)
     save(root / "statistics.json", statistics)
+    from experiment import fixtures
+
+    views = {k: json.loads(p.read_bytes())["observation"] for k, p in fixtures().items()}
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     payload = json.dumps(
-        dict(**data, statistics=statistics), ensure_ascii=False, separators=(",", ":")
+        dict(**data, statistics=statistics, views=views), ensure_ascii=False, separators=(",", ":")
     )
     path = root / "index.html"
     path.write_text(template.replace("__DATA__", payload.replace("<", "\\u003c")), encoding="utf-8")

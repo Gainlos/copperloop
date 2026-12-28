@@ -1,0 +1,772 @@
+{
+  "hard": {
+    "baseline": {
+      "n": 12,
+      "passed": 8,
+      "score": 68.7433,
+      "first": 6,
+      "rescued": 2,
+      "earlier": 3,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 23,
+      "tokens": 106044,
+      "seconds": 86.57
+    },
+    "recovery": {
+      "n": 12,
+      "passed": 12,
+      "score": 81.3281,
+      "first": 3,
+      "rescued": 9,
+      "earlier": 0,
+      "backtracked": 1,
+      "errors": 0,
+      "attempts": 23,
+      "tokens": 107553,
+      "seconds": 81.67
+    },
+    "gains": 4,
+    "losses": 0,
+    "matched": {
+      "n": 2,
+      "baseline": 1,
+      "recovery": 2
+    }
+  },
+  "regression": {
+    "baseline": {
+      "n": 14,
+      "passed": 14,
+      "score": 91.0671,
+      "first": 13,
+      "rescued": 1,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 15,
+      "tokens": 75708,
+      "seconds": 71.86
+    },
+    "recovery": {
+      "n": 14,
+      "passed": 14,
+      "score": 87.4724,
+      "first": 9,
+      "rescued": 5,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 19,
+      "tokens": 90129,
+      "seconds": 82.66
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "additional": {
+    "baseline": {
+      "n": 5,
+      "passed": 5,
+      "score": 89.4694,
+      "first": 5,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 5,
+      "tokens": 26431,
+      "seconds": 27.15
+    },
+    "recovery": {
+      "n": 5,
+      "passed": 5,
+      "score": 92.0492,
+      "first": 5,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 5,
+      "tokens": 25883,
+      "seconds": 27.13
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-01C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 96.132,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5082,
+      "seconds": 5.11
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 95.08,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5098,
+      "seconds": 5.22
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-01S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 93.443,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5033,
+      "seconds": 4.78
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 98.308,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5163,
+      "seconds": 5.47
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-02C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 99.377,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4529,
+      "seconds": 4.5
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 92.996,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4685,
+      "seconds": 5.74
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-02S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 91.805,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4512,
+      "seconds": 5.0
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 91.805,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4760,
+      "seconds": 5.86
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-03C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 84.457,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4501,
+      "seconds": 4.95
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 80.129,
+      "first": 0,
+      "rescued": 1,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 2,
+      "tokens": 7610,
+      "seconds": 6.78
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-03S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 78.626,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4729,
+      "seconds": 5.36
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 79.675,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4530,
+      "seconds": 5.72
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-04C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 89.557,
+      "first": 0,
+      "rescued": 1,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 2,
+      "tokens": 8516,
+      "seconds": 8.04
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 82.883,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5186,
+      "seconds": 4.82
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-04S": {
+    "baseline": {
+      "n": 4,
+      "passed": 4,
+      "score": 79.1738,
+      "first": 4,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 4,
+      "tokens": 21306,
+      "seconds": 21.61
+    },
+    "recovery": {
+      "n": 4,
+      "passed": 4,
+      "score": 77.6705,
+      "first": 3,
+      "rescued": 1,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 5,
+      "tokens": 24769,
+      "seconds": 24.41
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-05S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 100,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4560,
+      "seconds": 4.72
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 95.892,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4757,
+      "seconds": 6.47
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-06C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 90.58,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5055,
+      "seconds": 4.43
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 90.58,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5124,
+      "seconds": 6.74
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-06S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 99.995,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5111,
+      "seconds": 5.4
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 90,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 4991,
+      "seconds": 4.97
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-07C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 84.306,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5389,
+      "seconds": 5.17
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 84.306,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5222,
+      "seconds": 4.87
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-07S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 90,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5349,
+      "seconds": 5.44
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 98.83,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5220,
+      "seconds": 4.88
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "ORBIT-08C": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 82.466,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5527,
+      "seconds": 6.71
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 96.53,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5326,
+      "seconds": 5.67
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "RP2040-01S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 90,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 6074,
+      "seconds": 4.45
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 90.534,
+      "first": 0,
+      "rescued": 1,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 2,
+      "tokens": 10066,
+      "seconds": 6.82
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "RP2040-02C": {
+    "baseline": {
+      "n": 4,
+      "passed": 1,
+      "score": 46.2948,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 2,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 10,
+      "tokens": 43529,
+      "seconds": 34.3
+    },
+    "recovery": {
+      "n": 4,
+      "passed": 4,
+      "score": 85.1208,
+      "first": 0,
+      "rescued": 4,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 9,
+      "tokens": 40422,
+      "seconds": 28.84
+    },
+    "gains": 3,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "RP2040-02S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 90,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5578,
+      "seconds": 5.25
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 90,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5468,
+      "seconds": 5.15
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  },
+  "RP2040-03C": {
+    "baseline": {
+      "n": 4,
+      "passed": 3,
+      "score": 80.7615,
+      "first": 1,
+      "rescued": 2,
+      "earlier": 1,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 9,
+      "tokens": 41209,
+      "seconds": 30.66
+    },
+    "recovery": {
+      "n": 4,
+      "passed": 4,
+      "score": 81.193,
+      "first": 0,
+      "rescued": 4,
+      "earlier": 0,
+      "backtracked": 1,
+      "errors": 0,
+      "attempts": 9,
+      "tokens": 42362,
+      "seconds": 28.42
+    },
+    "gains": 1,
+    "losses": 0,
+    "matched": {
+      "n": 2,
+      "baseline": 1,
+      "recovery": 2
+    }
+  },
+  "RP2040-03S": {
+    "baseline": {
+      "n": 1,
+      "passed": 1,
+      "score": 89.926,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5789,
+      "seconds": 4.27
+    },
+    "recovery": {
+      "n": 1,
+      "passed": 1,
+      "score": 89.926,
+      "first": 1,
+      "rescued": 0,
+      "earlier": 0,
+      "backtracked": 0,
+      "errors": 0,
+      "attempts": 1,
+      "tokens": 5702,
+      "seconds": 4.49
+    },
+    "gains": 0,
+    "losses": 0,
+    "matched": {
+      "n": 0,
+      "baseline": 0,
+      "recovery": 0
+    }
+  }
+}

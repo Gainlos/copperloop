@@ -8,6 +8,29 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.6.2 · 布局失败后的诊断与回溯
+
+开启 `--recover` 后，求解器区分布局违规、网络断路、走线超长和可行但分数不足。模型继续指定搜索目标和元件优先级。求解器选取历史最佳布局，按剩余次数把总束宽 48 分给修复和独立重搜，每轮只选一个候选交给 KiCad。每种策略最多提交三次，仍需通过全部硬约束且得分达到 75。
+
+| DeepSeek Flash 配对实测 | 原策略通过 | 恢复策略通过 | 均分变化 | 提交次数变化 |
+|---|---:|---:|---:|---:|
+| 3 道开发用困难题，各 4 轮 | 8/12 | 12/12 | 68.74 → 81.33 | 23 → 23 |
+| 原 14 题，各取第 1 轮 | 14/14 | 14/14 | 91.07 → 87.47 | 15 → 19 |
+| 新增 ORBIT 组合入库的 5 题 | 5/5 | 5/5 | 89.47 → 92.05 | 5 → 5 |
+
+前两行有 3 组重叠，共 28 组、56 次独立模型运行。两种策略首轮布局完全相同且都失败的仅有两组，最终原策略通过 1 组，恢复策略通过 2 组。三道困难题参与了开发，新增题沿用 ORBIT，仍需在新板上验证。原策略保持默认。
+
+```sh
+uv run python docs/recovery/experiment.py --report docs/recovery/summary.json
+uv run copperloop bench fetch
+uv run copperloop place solve docs/calibration/tasks/RP2040-02C.json --recover
+uv run python docs/recovery/experiment.py --replay docs/recovery/summary.json
+```
+
+第一条命令可离线生成交互报告。对照 RP2040-03C 第 3 轮，两边首次提交的 USB_D+ 走线都超过 9.5 mm 的限制。原策略保留第二次的 44.183 分，恢复策略第二次达到 81.193 分。第 4 轮可看到实际回溯。
+
+[评测协议](recovery/PROTOCOL.md) · [结果与复现](recovery/README.md) · [逐轮记录](recovery/summary.json) · [按题统计](recovery/statistics.json)
+
 ## v0.6.1 · 自动出题与难度校准
 
 按[预先固定的协议](calibration/PROTOCOL.md)，从 RP2040 和 ORBIT 的网络关系自动选件、组合相邻分支、生成局部窗口及扰动起点。原布局与六次参考搜索中最优的一份必须在新副本上再次达到 75 分。16 道新题有 14 道入库。RP2040-01C 未找到达标解，ORBIT-05C 起点已有 87.555 分。旧题单独审计，X1 和 X2 本轮未通过入库验证。X2 在上一版有达标记录，说明参考搜索存在漏检。

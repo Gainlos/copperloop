@@ -12,6 +12,24 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.6.2 · Recovering from failed placements
+
+[Compare 28 paired DeepSeek Flash runs](docs/recovery/README.md). After a failed
+submission, `--recover` diagnoses routing and geometry faults, returns to the
+best measured layout when useful and splits the search budget between repair
+and a fresh search. KiCad checks one selection per attempt.
+
+On three development tasks repeated four times, passes rose from **8/12 to
+12/12**. Both policies passed the full 14-task regression and the five added
+ORBIT tasks. In the regression, recovery used 19 vs 15 submissions and scored
+87.47 vs 91.07. First proposals varied independently. Recovery remains opt-in.
+
+```sh
+uv run python docs/recovery/experiment.py --report docs/recovery/summary.json
+uv run copperloop bench fetch
+uv run copperloop place solve docs/calibration/tasks/RP2040-02C.json --recover
+```
+
 ## v0.6.1 · Automatic tasks and difficulty calibration
 
 [Generate and verify local placement tasks](docs/calibration/README.md) from
