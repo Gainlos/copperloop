@@ -190,12 +190,14 @@ def submit_goal(problem, folder, goal, history):
     return record
 
 
-async def execute(folder, problem, mode, model, *, recover=False, select=False):
+async def execute(folder, problem, mode, model, *, recover=False, select=False, guard=False):
     from .repair import diagnose, submit_repair
 
-    if select:
-        from .selector import submit_selected
-    if (recover or select) and (mode not in COOPERATIVE or "trade" not in problem.view):
+    if sum((recover, select, guard)) > 1:
+        raise ValueError("Choose only one recovery mode")
+    if select or guard:
+        from .selector import decide, submit_selected, training_for
+    if (recover or select or guard) and (mode not in COOPERATIVE or "trade" not in problem.view):
         raise ValueError("Recovery requires cooperative trade-off search")
     path = folder / "observation.json"
     path.write_text(json.dumps(problem.view, indent=2) + "\n", encoding="utf-8")
@@ -240,10 +242,11 @@ async def execute(folder, problem, mode, model, *, recover=False, select=False):
             goal = goal_type.model_validate(data)
             if goal != goal_type.model_validate(args["goal"]):
                 raise ValueError("MCP worker changed search goal")
-            submit = submit_repair if recover and records else submit_goal
-            if select and records:
-                submit = submit_selected
-            record = submit(problem, dest, goal, records)
+            if (select or guard) and records:
+                record = submit_selected(problem, dest, goal, records, guard=guard)
+            else:
+                submit = submit_repair if recover and records else submit_goal
+                record = submit(problem, dest, goal, records)
         else:
             plan = Plan.model_validate(data)
             if plan != Plan.model_validate(args):
@@ -264,10 +267,10 @@ async def execute(folder, problem, mode, model, *, recover=False, select=False):
                     "anchor for refine, otherwise global. Avoid repeating failed net approaches. "
                     "For an overlong link try minimax. Only one layout will be measured.",
                 )
-            if select and remaining():
-                from .selector import decide, training_for
-
-                reply["selection"] = decide(training_for(problem.task.board), problem.view, records)
+            if (select or guard) and remaining():
+                reply["selection"] = decide(
+                    training_for(problem.task.board), problem.view, records, guard=guard
+                )
                 reply["policy"] = (
                     "Host chooses recovery scope and beam allocation. Choose objective, coefficients and priority."
                 )

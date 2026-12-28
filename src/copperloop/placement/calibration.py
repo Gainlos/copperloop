@@ -286,6 +286,11 @@ def arguments(actions):
         "--select", action="store_true", help="Select a recovery policy using other boards"
     )
     solve.add_argument(
+        "--guard",
+        action="store_true",
+        help="Require cross-board evidence to switch away from full recovery",
+    )
+    solve.add_argument(
         "--recover",
         action="store_true",
         help="Split retries between a feedback-guided repair and a restart",
@@ -317,10 +322,10 @@ def load_public(root, cache, doc):
 
 
 def solve(args):
-    if args.recover and args.select:
-        raise ValueError("Choose either --recover or --select")
-    if args.recover and args.plan:
-        raise ValueError("A fixed plan cannot use --recover")
+    if sum((args.recover, args.select, args.guard)) > 1:
+        raise ValueError("Choose only one of --recover, --select or --guard")
+    if (args.recover or args.guard) and args.plan:
+        raise ValueError("A fixed plan cannot use recovery")
     if args.dsh and not args.live:
         raise ValueError("Use --dsh with --live")
     root = workspace(args.out)
@@ -334,13 +339,18 @@ def solve(args):
         mode = "hybrid" if args.live else "adaptive"
         model = live_model(DEFAULT_MODEL, dsh=args.dsh) if args.live else None
         outcome = asyncio.run(
-            execute(root, problem, mode, model, recover=args.recover, select=args.select)
+            execute(
+                root,
+                problem,
+                mode,
+                model,
+                recover=args.recover,
+                select=args.select,
+                guard=args.guard,
+            )
         )
-        row = result(
-            problem.task.id,
-            mode + ("-recover" if args.recover else "-select" if args.select else ""),
-            *outcome,
-        )
+        suffix = next((f"-{k}" for k in ("recover", "select", "guard") if getattr(args, k)), "")
+        row = result(problem.task.id, mode + suffix, *outcome)
     save(root / "result.json", row)
     print(f"{problem.task.id} {row['mode']} {row['score']} points, passed={row['passed']}")
     return 2 if row["error"] else 0
