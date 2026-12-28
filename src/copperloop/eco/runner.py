@@ -1,0 +1,157 @@
+"""CLI for exporting, grading and replaying local engineering changes."""
+
+import json
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
+
+from sexpdata import dumps
+
+from ..benchmark.runner import workspace
+from ..board import child, children, read_board, refill
+from ..placement.board import current
+from ..real.dataset import error_counts
+from ..real.edit import prepare
+from ..real.sources import DEFAULT_CACHE, copy_rules, read_source
+from ..trial import kicad_version
+from .dataset import ORDERS, VERSION
+from .verifier import grade, locked
+
+
+def arguments(commands):
+    parser = commands.add_parser("eco", help="Evaluate local changes on fully routed boards")
+    actions = parser.add_subparsers(dest="action", required=True)
+    for action in ("list", "export", "grade", "verify", "replay", "report"):
+        cmd = actions.add_parser(action)
+        if action in ("export", "grade"):
+            cmd.add_argument("--case", choices=ORDERS, required=True)
+        elif action in ("list", "verify"):
+            cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
+        else:
+            cmd.add_argument("summary", type=Path)
+        if action == "grade":
+            cmd.add_argument("--board", type=Path, required=True)
+            cmd.add_argument(
+                "--review", metavar="FROZEN_NET", help="Submit a no-change conflict decision"
+            )
+        if action != "list":
+            cmd.add_argument("--out", type=Path, default=Path("runs"))
+        if action not in ("list", "report"):
+            cmd.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
+
+
+def write(path, data):
+    path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8"
+    )
+
+
+def stabilize_properties(source, upstream):
+    """KiCad synthesizes missing property UUIDs on import of older ORBIT files."""
+    changed = False
+    for fp in children(source, "footprint"):
+        for i, prop in enumerate(children(fp, "property")):
+            uid = child(prop, "uuid")
+            if uid[1].encode() not in upstream:
+                key = f"copperloop/eco/{child(fp, 'uuid')[1]}/{prop[1]}/{i}"
+                uid[1] = str(uuid5(NAMESPACE_URL, key))
+                changed = True
+    return changed
+
+
+def export(order, folder, cache):
+    if error_counts(prepare(folder, order.board, cache)) != (0, 0):
+        raise ValueError("Source must be connected and DRC clean")
+    before = folder / "before.kicad_pcb"
+    source = read_board(before)
+    if order.board == "orbit" and stabilize_properties(
+        source, read_source(order.board, cache)[".kicad_pcb"]
+    ):
+        before.write_text(dumps(source) + "\n", encoding="utf-8")
+        if error_counts(refill(before)) != (0, 0):
+            raise ValueError("Unexpected effects of stabilizing properties")
+        source = read_board(before)
+    if current(source, order.placement).placements[0] != order.start or (
+        (order.locked_segment or order.frozen_net) and not locked(source, order)
+    ):
+        raise ValueError("Source does not match the work order")
+    write(folder / "order.json", order.public())
+    return before
+
+
+def calibrate(key, root, cache):
+    from .controls import MODES, propose
+
+    order = ORDERS[key]
+    folder = root / key
+    folder.mkdir()
+    before = export(order, folder, cache)
+    source = read_board(before)
+    rows = []
+    for mode in MODES:
+        sub = folder / mode
+        sub.mkdir()
+        candidate, review = propose(source, order, mode)
+        submitted = sub / "submission.kicad_pcb"
+        if candidate is source:
+            submitted.write_bytes(before.read_bytes())
+        else:
+            submitted.write_text(dumps(candidate) + "\n", encoding="utf-8")
+        copy_rules(before, submitted)
+        row = dict(mode=mode, **grade(order, before, submitted, sub, review))
+        write(sub / "result.json", row)
+        rows.append(row)
+    print(key, [(r["mode"], r["score"]) for r in rows], flush=True)
+    return rows
+
+
+def main(args):
+    if args.action == "list":
+        for key in args.cases or ORDERS:
+            o = ORDERS[key]
+            print(key, o.board, o.public()["prompt"])
+        return 0
+    root = workspace(args.out)
+    if args.action in ("grade", "export"):
+        order = ORDERS[args.case]
+        before = export(order, root, args.cache)
+        if args.action == "export":
+            return 0
+        row = grade(order, before, args.board, root, args.review)
+        write(root / "result.json", row)
+        failed = [k for k, v in row["checks"].items() if not v]
+        verdict = "passed" if row["passed"] else "failed " + ", ".join(failed)
+        print(f"{order.id} {row['score']} points, {verdict}")
+        return 0 if row["passed"] else 1
+
+    from .report import report
+
+    prior = None
+    if args.action in ("report", "replay"):
+        prior = json.loads(args.summary.read_bytes())
+        report(root, prior, validate_only=args.action == "replay")
+        if args.action == "report":
+            return 0
+    keys = list(prior["orders"]) if prior else list(dict.fromkeys(args.cases or ORDERS))
+    with ProcessPoolExecutor(max_workers=min(4, len(keys))) as pool:
+        jobs = [pool.submit(calibrate, k, root, args.cache) for k in keys]
+        rows = [r for j in jobs for r in j.result()]
+    data = dict(
+        dataset=VERSION,
+        kicad=kicad_version(),
+        orders={k: ORDERS[k].public() for k in keys},
+        rows=rows,
+    )
+    write(root / "summary.json", data)
+    if prior and rows != prior["rows"]:
+        print("ECO replay mismatch")
+        return 1
+    report(root, data)
+    for key in keys:
+        trials = [r for r in rows if r["case"] == key]
+        if not any(r["passed"] for r in trials) or any(
+            r["passed"] and r["mode"] == "noop" for r in trials
+        ):
+            print(f"{key} requires a passing control and a failing unchanged submission")
+            return 1
+    return 0

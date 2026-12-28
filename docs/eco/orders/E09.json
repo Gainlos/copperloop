@@ -1,0 +1,38 @@
+{
+  "dataset": "eco-0.7.0",
+  "id": "E09",
+  "board": "rp2040",
+  "purpose": "微调指示灯限流电阻",
+  "start": {
+    "ref": "R6",
+    "x": 120.8,
+    "y": 102.0,
+    "angle": 90
+  },
+  "target": {
+    "ref": "R6",
+    "x": 120.8,
+    "y": 102.25,
+    "angle": 90
+  },
+  "window": [
+    117.0,
+    100.0,
+    124.0,
+    106.0
+  ],
+  "nets": [
+    "/LED",
+    "Net-(D1-A)"
+  ],
+  "width": 0.2,
+  "outside_limit": 0.001,
+  "locked_segment": null,
+  "frozen_net": "Net-(D1-A)",
+  "prompt": "微调指示灯限流电阻。把 R6 的中心移到 (120.8, 102.25) mm，保持朝向。只可调整 /LED 和 Net-(D1-A) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 117–124、Y 100–106 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 Net-(D1-A) 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+  "layer": "F.Cu",
+  "clearance_mm": 0.2,
+  "edge_mm": 0.3,
+  "units": "mm",
+  "source": "d3a2dacaa035f87893e38a03540c358adf7cc497"
+}

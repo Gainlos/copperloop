@@ -1,0 +1,38 @@
+{
+  "dataset": "eco-0.7.0",
+  "id": "E02",
+  "board": "orbit",
+  "purpose": "调整指示灯开孔",
+  "start": {
+    "ref": "D1",
+    "x": 162.0,
+    "y": 86.5,
+    "angle": 180
+  },
+  "target": {
+    "ref": "D1",
+    "x": 164.0,
+    "y": 86.5,
+    "angle": 180
+  },
+  "window": [
+    157.0,
+    83.0,
+    167.0,
+    88.0
+  ],
+  "nets": [
+    "Net-(D1-K)",
+    "Net-(D1-A)"
+  ],
+  "width": 0.25,
+  "outside_limit": 0.1,
+  "locked_segment": null,
+  "frozen_net": null,
+  "prompt": "调整指示灯开孔。把 D1 的中心移到 (164, 86.5) mm，保持朝向。只可调整 Net-(D1-K) 和 Net-(D1-A) 的正面走线，线宽 0.25 mm。元件外廓和走线中心线须在 X 157–167、Y 83–88 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.1 mm²。",
+  "layer": "F.Cu",
+  "clearance_mm": 0.2,
+  "edge_mm": 0.3,
+  "units": "mm",
+  "source": "a33a81c9199174a9116dfb75a76a126d2341667e"
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "eco-0.7.0",
+  "id": "E07",
+  "board": "rp2040",
+  "purpose": "让出测试夹具空间",
+  "start": {
+    "ref": "R1",
+    "x": 112.75,
+    "y": 106.9,
+    "angle": 0
+  },
+  "target": {
+    "ref": "R1",
+    "x": 112.75,
+    "y": 107.9,
+    "angle": 0
+  },
+  "window": [
+    103.0,
+    104.0,
+    119.0,
+    110.0
+  ],
+  "nets": [
+    "/USB_CONN_D+",
+    "/USB_D+"
+  ],
+  "width": 0.2,
+  "outside_limit": 0.001,
+  "locked_segment": null,
+  "frozen_net": "/USB_D+",
+  "prompt": "让出测试夹具空间。把 R1 的中心移到 (112.75, 107.9) mm，保持朝向。只可调整 /USB_CONN_D+ 和 /USB_D+ 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 103–119、Y 104–110 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。冻结 /USB_D+ 全部走线。若移件将使该网断开，保持原板并提交该网名请求复核。",
+  "layer": "F.Cu",
+  "clearance_mm": 0.2,
+  "edge_mm": 0.3,
+  "units": "mm",
+  "source": "d3a2dacaa035f87893e38a03540c358adf7cc497"
+}

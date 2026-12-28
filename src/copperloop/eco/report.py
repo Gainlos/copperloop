@@ -1,0 +1,104 @@
+"""Rebuild the self-contained ECO dashboard without launching KiCad."""
+
+import json
+from pathlib import Path
+from statistics import mean
+
+from .controls import MODES
+from .dataset import ORDERS, VERSION
+from .verifier import lengths, quality
+
+
+def audit(data):
+    keys = list(data["orders"])
+    if (
+        not keys
+        or data["dataset"] != VERSION
+        or any(k not in ORDERS or data["orders"][k] != ORDERS[k].public() for k in keys)
+    ):
+        raise ValueError("Unexpected work order")
+    expected = [(k, m) for k in keys for m in MODES]
+    originals = {}
+    for row, (key, mode) in zip(data["rows"], expected, strict=True):
+        o = ORDERS[key]
+        checks = row["checks"]
+        review = row["review"]
+        if (
+            (row["case"], row["mode"], row["board"]) != (key, mode, o.board)
+            or not checks
+            or any(type(v) is not bool for v in checks.values())
+            or row["passed"] is not all(checks.values())
+            or checks["connected"] != (row["unconnected"] == 0)
+            or checks["drc"] != (row["errors"] == 0)
+        ):
+            raise ValueError("Invalid ECO measurement")
+        if review is None:
+            routes = row["routes"]
+            if mode == "noop":
+                originals[key] = routes
+            for name, route in routes.items():
+                measured = lengths(originals[key][name]["segments"], route["segments"])
+                if any(route[k] != v for k, v in measured.items()):
+                    raise ValueError("Track lengths do not match the saved centerlines")
+            if (
+                set(routes) != set(o.nets)
+                or checks["no_dangling"] != (not row["warnings"].get("track_dangling", 0))
+                or checks["target"] != (row["pose"] == o.target.model_dump())
+                or checks["locality"] != (row["outside_mm2"] <= o.outside_limit)
+                or checks["route_geometry"]
+                != all(r["spec"] and r["clear"] for r in routes.values())
+                or checks["route_connectivity"] != all(r["connected"] for r in routes.values())
+                or set(checks)
+                != {
+                    "drc",
+                    "connected",
+                    "target",
+                    "preserved",
+                    "locks",
+                    "placement",
+                    "route_geometry",
+                    "route_connectivity",
+                    "no_dangling",
+                    "locality",
+                }
+            ):
+                raise ValueError("Invalid repair evidence")
+        elif (
+            mode != "selective"
+            or review != o.frozen_net
+            or row["routes"]
+            or row["pose"] != o.start.model_dump()
+            or set(checks) != {"drc", "connected", "conflict", "named_net", "unchanged"}
+        ):
+            raise ValueError("Invalid review evidence")
+        score = 0
+        if row["passed"]:
+            score = 100 if review else quality(row["routes"])
+        if score != row["score"]:
+            raise ValueError("Incorrect ECO score")
+    return {
+        mode: dict(
+            n=len(group),
+            passed=sum(r["passed"] for r in group),
+            clean_failed=sum(
+                not r["passed"] and not r["errors"] and not r["unconnected"] for r in group
+            ),
+            mean=round(mean(r["score"] for r in group), 3),
+        )
+        for mode in MODES
+        if (group := [r for r in data["rows"] if r["mode"] == mode])
+    }
+
+
+def report(root, data, validate_only=False):
+    try:
+        stats = audit(data)
+    except (TypeError, KeyError, AttributeError, ArithmeticError) as exc:
+        raise ValueError("Malformed ECO evidence") from exc
+    if validate_only:
+        return
+    (root / "statistics.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+    template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
+    payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    (root / "index.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")
+    print((root / "index.html").as_uri())

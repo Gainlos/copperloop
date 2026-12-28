@@ -1,0 +1,26 @@
+{
+  "noop": {
+    "n": 9,
+    "passed": 0,
+    "clean_failed": 9,
+    "mean": 0
+  },
+  "move": {
+    "n": 9,
+    "passed": 0,
+    "clean_failed": 1,
+    "mean": 0
+  },
+  "reroute": {
+    "n": 9,
+    "passed": 4,
+    "clean_failed": 5,
+    "mean": 41.124
+  },
+  "selective": {
+    "n": 9,
+    "passed": 9,
+    "clean_failed": 0,
+    "mean": 95.419
+  }
+}

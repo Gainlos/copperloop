@@ -117,10 +117,12 @@ def arguments(argv):
                 "--dsh", action="store_true", help="Read the dsh DeepSeek key for live runs"
             )
     from .competition.runner import arguments as competition_arguments
+    from .eco.runner import arguments as eco_arguments
     from .intent.runner import arguments as intent_arguments
     from .placement.runner import arguments as placement_arguments
     from .routing.runner import arguments as route_arguments
 
+    eco_arguments(cmd)
     route_arguments(cmd)
     competition_arguments(cmd)
     intent_arguments(cmd)
@@ -205,6 +207,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "eco":
+            from .eco.runner import main as eco
+
+            return eco(args)
         if args.command == "place":
             from .placement.runner import main as place
 

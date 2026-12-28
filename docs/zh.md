@@ -8,6 +8,32 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.0 · 局部工程变更（ECO）任务集与独立评分器
+
+在 ORBIT 上将指示灯 D1 向右移动 2 mm。两条网络全部重布后，KiCad 没有报错或断路，但 GND 回填使操作窗口外的铜面变化了 **0.06251 mm²**。E01 限制为 0.001 mm²，因此失败。E02 放宽到 0.1 mm²，因此通过。E03 沿用宽松上限，另锁定一段原走线，同一组几何结果再次失败。
+
+[9 道公开工单](eco/orders)来自 ORBIT、RP2040 和 FLIGHT 三块已布线的真实 PCB。独立评分器读取提交的 PCB 副本，用固定的项目规则重新铺铜并检查全板 DRC、连接性、目标位置、固定对象、走线、锁定约束和窗外铺铜变化。只有冻结网络在移动后确实会断开，才允许保留原板并提交冲突网名转人工复核。
+
+| 脚本策略 | 实际改板通过 | 正确转人工 | 工单通过 | 无 DRC 错误和断路但未通过 |
+|---|---:|---:|---:|---:|
+| 保持原板 | 0 | 0 | 0/9 | 9 |
+| 只移动元件 | 0 | 0 | 0/9 | 1 |
+| 重布两网 | 4 | 0 | 4/9 | 5 |
+| 选择性修复 | 7 | 2 | 9/9 | 0 |
+
+E04、E07 正确转人工。E09 的冻结网络在移动后仍能接触焊盘，必须完成实际改板。以上为脚本对照，工单间有共享布局，尚未测试大模型自主决策。
+
+```sh
+uv run copperloop eco report docs/eco/summary.json
+uv run copperloop bench fetch
+uv run copperloop eco export --case E01
+uv run copperloop eco grade --case E01 --board my-change.kicad_pcb
+uv run copperloop eco verify
+uv run copperloop eco replay docs/eco/summary.json
+```
+
+第一条命令离线生成交互报告。实际评分与重放需要 KiCad CLI 10。导出的目录包含原板、工程规则和单份工单，评测时将答案和测量记录留在评分端。[报告预览](eco/report.png) · [评分规则与复现说明](eco/README.md) · [36 条实测记录](eco/summary.json) · [统计](eco/statistics.json)
+
 ## v0.6.5 · 策略置信度与保守回退
 
 新增 `place solve --guard`。当自适应策略建议离开完整恢复时，先检查预期效用增益是否达到一次重试的成本（0.02），再检查至少两块相似训练板是否支持。任一条件不满足，本轮恢复回溯、出线估计、独立重搜及原始预算。下次失败后重新判断。默认求解方式保持不变。

@@ -1,0 +1,38 @@
+{
+  "dataset": "eco-0.7.0",
+  "id": "E08",
+  "board": "flight",
+  "purpose": "调整 USB 支路电阻位置",
+  "start": {
+    "ref": "R12",
+    "x": 161.075,
+    "y": 96.55,
+    "angle": 180
+  },
+  "target": {
+    "ref": "R12",
+    "x": 161.075,
+    "y": 95.55,
+    "angle": 180
+  },
+  "window": [
+    157.0,
+    91.0,
+    167.0,
+    101.0
+  ],
+  "nets": [
+    "/usb_mcu+",
+    "Net-(R12-Pad2)"
+  ],
+  "width": 0.2,
+  "outside_limit": 0.001,
+  "locked_segment": null,
+  "frozen_net": null,
+  "prompt": "调整 USB 支路电阻位置。把 R12 的中心移到 (161.075, 95.55) mm，保持朝向。只可调整 /usb_mcu+ 和 Net-(R12-Pad2) 的正面走线，线宽 0.2 mm。元件外廓和走线中心线须在 X 157–167、Y 91–101 mm 窗口内。保持其他对象与铜区定义不变，窗外铺铜变化总面积不超过 0.001 mm²。",
+  "layer": "F.Cu",
+  "clearance_mm": 0.2,
+  "edge_mm": 0.3,
+  "units": "mm",
+  "source": "d6dfbbb90a5bd5004c119a9a1ffc37b7ca904f28"
+}

@@ -12,6 +12,29 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.0 · Local engineering changes on routed boards
+
+Move an LED 2 mm and reconnect its two nets. KiCad finds no errors or opens,
+yet refilling the board changes **0.06251 mm² of copper outside the work area**.
+That passes one work order and fails another. A third order locks a specific
+segment, which rules out the same reroute even with a relaxed area limit.
+
+The [ECO benchmark](docs/eco/README.md) includes [nine work orders](docs/eco/orders)
+on three routed PCBs and a standalone grader for external submissions. In
+[36 scripted trials](docs/eco/summary.json), rerouting both nets passed **4/9**.
+Selective repair completed **7 board changes and 2 justified reviews**.
+These are calibration results for the benchmark. No model was evaluated.
+
+```sh
+uv run copperloop eco report docs/eco/summary.json
+uv run copperloop bench fetch
+uv run copperloop eco export --case E01
+uv run copperloop eco grade --case E01 --board my-change.kicad_pcb
+```
+
+The first command builds an offline dashboard without KiCad. Use KiCad CLI 10
+for physical submissions and `uv run copperloop eco verify` for the full suite.
+
 ## v0.6.5 · Confidence checks before switching placement strategies
 
 The [guarded selector](docs/confidence/README.md) switches away from full recovery
