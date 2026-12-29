@@ -1,0 +1,262 @@
+{
+  "rows": [
+    {
+      "card": "31c04ac37df95b5c2d37985756ddc89cfc6c56c166904135a1aa2868a3acd509",
+      "case": "E10",
+      "starts": [
+        16
+      ],
+      "kind": "strategy",
+      "answers": [
+        "X",
+        "Y",
+        "X",
+        "Y"
+      ],
+      "moves": [
+        "coupling",
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "relabel": 0,
+      "reorder": 0
+    },
+    {
+      "card": "d529e85ff3bbd57c7eb15e4689acf7edb64729795a5e50db16489d74b4678601",
+      "case": "E11",
+      "starts": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        14,
+        15
+      ],
+      "kind": "mixed",
+      "answers": [
+        "Y",
+        "Y",
+        "X",
+        "Y"
+      ],
+      "moves": [
+        "translate",
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "relabel": 1,
+      "reorder": 1
+    },
+    {
+      "card": "283210f762c97839c432c14edf61c5fef08cdc67e9959aafa5afd8c89f42eaa6",
+      "case": "E11",
+      "starts": [
+        8,
+        16
+      ],
+      "kind": "position",
+      "answers": [
+        "Y",
+        "Y",
+        "X",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "coupling",
+        "coupling",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 2
+    },
+    {
+      "card": "bc599be515544360eab9f2b9fccea03aa257cdcea5ffca0d17137f680716c12f",
+      "case": "E12",
+      "starts": [
+        4,
+        6,
+        9,
+        13,
+        15,
+        18
+      ],
+      "kind": "strategy",
+      "answers": [
+        "Y",
+        "X",
+        "Y",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 0
+    },
+    {
+      "card": "f604308cddbcf0f467b1d474acae33a913d095c1279427dce4db247a3a1f5651",
+      "case": "E12",
+      "starts": [
+        7,
+        10,
+        11,
+        19
+      ],
+      "kind": "position",
+      "answers": [
+        "Y",
+        "Y",
+        "X",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "coupling",
+        "coupling",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 2
+    },
+    {
+      "card": "2900994d0442880869402286c96e30628404cf9c84644f8eb182781959b9b23f",
+      "case": "E13",
+      "starts": [
+        1,
+        2,
+        3
+      ],
+      "kind": "mixed",
+      "answers": [
+        "Y",
+        "Y",
+        "Y",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "coupling",
+        "translate",
+        "translate"
+      ],
+      "relabel": 1,
+      "reorder": 1
+    },
+    {
+      "card": "e7f3b6727d1be6b2c04c58798859de49fb49b3197740bb9b83f611962847bc19",
+      "case": "E13",
+      "starts": [
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15
+      ],
+      "kind": "strategy",
+      "answers": [
+        "Y",
+        "X",
+        "Y",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 0
+    },
+    {
+      "card": "7309ada5a26cb4877729a862b711f98f1a579f5f286992994db9cd86e88e4b51",
+      "case": "E13",
+      "starts": [
+        8,
+        9,
+        16,
+        17
+      ],
+      "kind": "strategy",
+      "answers": [
+        "Y",
+        "X",
+        "Y",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 0
+    },
+    {
+      "card": "8ca5c4ffe6909d86e568bc0b930558e1e5dbfc7c8577f5a6bb36499b95134461",
+      "case": "E13",
+      "starts": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "kind": "strategy",
+      "answers": [
+        "Y",
+        "X",
+        "Y",
+        "X"
+      ],
+      "moves": [
+        "translate",
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "relabel": 0,
+      "reorder": 0
+    }
+  ],
+  "kinds": {
+    "strategy": 5,
+    "mixed": 2,
+    "position": 2
+  },
+  "scores": [
+    {
+      "passed": 62,
+      "attempts": 221
+    },
+    {
+      "passed": 73,
+      "attempts": 227
+    },
+    {
+      "passed": 76,
+      "attempts": 221
+    },
+    {
+      "passed": 70,
+      "attempts": 221
+    }
+  ],
+  "usage": {
+    "input_tokens": 25272,
+    "output_tokens": 1695
+  },
+  "relabel": 2,
+  "reorder": 6
+}

@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations, product
 
 from ...benchmark.runner import workspace
@@ -11,7 +10,6 @@ from ..report import render
 from ..runner import write
 from . import referee as f
 from .report import require
-from .runner import replay_case
 
 PROTOCOL = "eco-consistency-0.7.19"
 FIRST = "7f7302df6fd4edcd547d6629feb3d9b9313efbfe40948bb688c912eeef775a79"
@@ -133,21 +131,7 @@ def main(args, prior):
         data["answers"] = asyncio.run(collect(model, cards, root))
     summary = audit(data, first, cards, refs, stats)
     if args.action == "replay":
-        with ProcessPoolExecutor(max_workers=2) as pool:
-            jobs = [
-                pool.submit(
-                    replay_case,
-                    root / k,
-                    k,
-                    c["view"],
-                    dict(sweep=[], copy=None),
-                    c["rows"],
-                    args.cache,
-                )
-                for k, c in panel["cases"].items()
-            ]
-            for job in jobs:
-                job.result()
+        f.replay_panel(root, panel, args.cache)
     write(root / "summary.json", data)
     render(root, dict(**data, stats=summary, baseline=first), summary, "consistency.html")
     return 0

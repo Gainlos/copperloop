@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.20 · Label or position?
+
+Reversing position alone changed 6/18 choices. Relabeling the same positions
+changed 2/18. Two cards consistently followed the second position, none a fixed
+letter. This small four-presentation pilot reuses one earlier round.
+
+[Experiment](docs/eco/factorial/README.md) · [Paired replay](docs/eco/factorial/report.png) · [Statistics](docs/eco/factorial/statistics.json)
+
 ## v0.7.19 · Repeated choices with both presentations
 
 The same nine anonymous decisions were tested three times per order. Repeated

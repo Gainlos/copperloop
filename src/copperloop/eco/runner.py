@@ -44,22 +44,24 @@ def arguments(commands):
         "recover",
         "referee",
         "consistency",
+        "factorial",
         *ACTIONS,
     ):
         cmd = actions.add_parser(action)
-        if action in ("consistency", "report", "replay"):
+        if action in ("factorial", "consistency", "report", "replay"):
             cmd.add_argument(
                 "--baseline",
                 type=Path,
                 default=Path("docs/eco/referee/summary.json"),
                 help="First round of anonymous decisions",
             )
-        if action == "consistency":
+        if action in ("consistency", "factorial"):
+            n = 36 if action == "consistency" else 18
             cmd.add_argument(
-                "--live", action="store_true", help="Run 36 more billable DeepSeek requests"
+                "--live", action="store_true", help=f"Run {n} more billable DeepSeek requests"
             )
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
-        if action in ("consistency", "referee", "report", "replay"):
+        if action in ("factorial", "consistency", "referee", "report", "replay"):
             cmd.add_argument(
                 "--panel",
                 type=Path,
@@ -206,6 +208,10 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
+    if args.action == "factorial" or (prior and prior.get("protocol") == "eco-factorial-0.7.20"):
+        from .paired.factorial import main as factorial
+
+        return factorial(args, prior)
     if args.action == "consistency" or (
         prior and prior.get("protocol") == "eco-consistency-0.7.19"
     ):

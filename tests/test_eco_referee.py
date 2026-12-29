@@ -106,3 +106,19 @@ def test_original_run_is_frozen_and_all_repeats_reproduce(inputs):
     data["answers"][1]["slot"] = data["answers"][0]["slot"]
     with pytest.raises(ValueError, match="presentation order"):
         c.assemble(data, first, cards)
+
+
+def test_four_presentations_on_the_same_anonymous_decisions(inputs):
+    from copperloop.eco.paired import factorial as trial
+
+    _, cards, refs, stats = inputs
+    first = load("referee/summary.json")
+    data = load("factorial/summary.json")
+    summary = trial.audit(data, first, cards, refs, stats)
+    assert summary == load("factorial/statistics.json")
+    assert [r["passed"] for r in summary["scores"]] == [62, 73, 76, 70]
+    assert (summary["relabel"], summary["reorder"]) == (2, 6)
+    assert summary["kinds"] == dict(strategy=5, mixed=2, position=2)
+    data["answers"] = first["answers"]
+    with pytest.raises(ValueError, match="option order"):
+        trial.audit(data, first, cards, refs, stats)

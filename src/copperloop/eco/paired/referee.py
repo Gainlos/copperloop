@@ -247,6 +247,24 @@ def load_panel(path):
     return panel, cards, refs, stats
 
 
+def replay_panel(root, panel, cache):
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        jobs = [
+            pool.submit(
+                replay_case,
+                root / k,
+                k,
+                c["view"],
+                dict(sweep=[], copy=None),
+                c["rows"],
+                cache,
+            )
+            for k, c in panel["cases"].items()
+        ]
+        for job in jobs:
+            job.result()
+
+
 def main(args, prior):
     root = workspace(args.out)
     panel, cards, refs, stats = load_panel(args.panel)
@@ -263,21 +281,7 @@ def main(args, prior):
         data["answers"] = asyncio.run(collect(live_model(args.model, dsh=args.dsh), cards, root))
     summary = audit(data, panel, cards, refs, stats)
     if args.action == "replay":
-        with ProcessPoolExecutor(max_workers=2) as pool:
-            jobs = [
-                pool.submit(
-                    replay_case,
-                    root / k,
-                    k,
-                    c["view"],
-                    dict(sweep=[], copy=None),
-                    c["rows"],
-                    args.cache,
-                )
-                for k, c in panel["cases"].items()
-            ]
-            for job in jobs:
-                job.result()
+        replay_panel(root, panel, args.cache)
     write(root / "summary.json", data)
     render(root, dict(**data, cards=cards, stats=summary), summary, "referee.html")
     return 0

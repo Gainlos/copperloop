@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.20 · 模型总选 Y，还是总选第二项？
+
+分别控制策略位置和字母标签。只交换位置有 6/18 对改变策略，只换字母有 2/18 对改变。九种决策里，两种始终选第二项，零种始终选同一字母。每种排列只问一次。
+
+```sh
+uv run copperloop eco report docs/eco/factorial/summary.json
+uv run copperloop eco replay docs/eco/factorial/summary.json
+uv run copperloop eco factorial
+```
+
+[实验设计](eco/factorial/README.md) · [逐组对照](eco/factorial/report.png) · [统计](eco/factorial/statistics.json)
+
 ## v0.7.19 · 同序波动和换序差异
 
 固定输入做三轮对照。同序重复有 2/54 对选择不同，换序有 42/81 对选择不同。四种问题始终选 Y。Y 一直在第二位，暂时无法区分标签和顺序的影响。比较重复使用同一批回答。

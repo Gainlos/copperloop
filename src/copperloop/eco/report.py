@@ -112,6 +112,7 @@ def render(root, data, stats, filename):
     template = Path(__file__).with_name(filename).read_text(encoding="utf-8")
     for marker, resource in (
         ("__STUDY_CSS__", "study.css"),
+        ("__CHOICES_CSS__", "choices.css"),
         ("__PAIRED_OVERVIEW__", "paired_overview.css"),
         ("__PAIR_STYLE__", "pair_plot.css"),
         ("__PAIR_PLOT__", "pair_plot.js"),
