@@ -22,15 +22,18 @@ from .verifier import grade, locked
 def arguments(commands):
     parser = commands.add_parser("eco", help="Evaluate local changes on fully routed boards")
     actions = parser.add_subparsers(dest="action", required=True)
-    for action in ("list", "export", "grade", "verify", "replay", "report", "run"):
+    for action in ("list", "export", "grade", "verify", "replay", "report", "run", "study"):
         cmd = actions.add_parser(action)
         if action in ("export", "grade"):
             cmd.add_argument("--case", choices=ORDERS, required=True)
-        elif action in ("list", "verify", "run"):
+        elif action in ("list", "verify", "run", "study"):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
         else:
             cmd.add_argument("summary", type=Path)
-        if action == "run":
+        if action == "study":
+            cmd.add_argument("--repeats", type=int, choices=range(2, 9), default=4)
+            cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+        if action in ("run", "study"):
             cmd.add_argument("--model", default=DEFAULT_MODEL)
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action == "grade":
@@ -115,6 +118,10 @@ def main(args):
         prior = json.loads(args.summary.read_bytes())
         if not isinstance(prior, dict) or not prior:
             raise ValueError("Expected an ECO summary object")
+    if args.action == "study" or (prior and prior.get("protocol") == "eco-ablation-0.7.2"):
+        from .study import main as study_main
+
+        return study_main(args, prior)
     if args.action == "run" or (prior and "protocol" in prior):
         from .planner import main as agent_main
 

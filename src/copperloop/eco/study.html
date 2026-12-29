@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · ECO 决策消融实验</title>
+    <style>
+      :root {
+        --ink: #153731;
+        --sub: #526a65;
+        --line: #d9e1dd;
+        --teal: #087967;
+        --rust: #ac4c24;
+        --paper: #fff;
+        --foam: #e7f3ed;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        background: #f3f6f3;
+        color: var(--ink);
+      }
+      main,
+      header > div {
+        max-width: 1340px;
+        margin: auto;
+        padding: 22px 26px;
+      }
+      header {
+        background: #103b36;
+        color: #fcf9ed;
+        border-bottom: 3px solid #df8751;
+      }
+      header > div,
+      .spread,
+      .legend,
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header small {
+        color: #eead79;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        font-weight: 650;
+      }
+      header p {
+        color: #d1e9e3;
+        margin: 4px 0 0;
+      }
+      h1 {
+        font-size: 25px;
+        margin: 3px 0 0;
+        line-height: 1.25;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0;
+      }
+      .meta {
+        text-align: right;
+        line-height: 1.85;
+      }
+      section {
+        background: var(--paper);
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        min-width: 0;
+      }
+      .grid + section,
+      section + section,
+      .grid,
+      footer {
+        margin-top: 15px;
+      }
+      .legend,
+      .sub,
+      footer {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .legend {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 5px;
+        border-radius: 2px;
+      }
+      .start {
+        background: var(--teal);
+      }
+      .up {
+        background: #ea995c;
+      }
+      .fail {
+        background: #e6ebe8;
+      }
+      .headcards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin: 14px 0 0;
+      }
+      .big {
+        font-size: 30px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+      .count {
+        color: var(--sub);
+        font-weight: 500;
+        margin-left: 6px;
+      }
+      .track {
+        display: flex;
+        height: 10px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 8px 0;
+        background: #e6ebe8;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .grid section {
+        margin-top: 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: #f6f8f6;
+        border-radius: 6px;
+        padding: 5px 9px;
+        color: inherit;
+      }
+      button:hover {
+        border-color: var(--teal);
+      }
+      button:focus-visible {
+        outline: 2px solid #de743f;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .switch {
+        gap: 4px;
+        font-size: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 9px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      th {
+        color: var(--sub);
+        font-weight: 550;
+      }
+      td,
+      th {
+        padding: 8px 7px;
+        text-align: right;
+        border-bottom: 1px solid #e3e9e6;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      .heat th,
+      .heat td {
+        padding: 4px;
+        text-align: center;
+        border: none;
+      }
+      .heat td:first-child {
+        text-align: left;
+        line-height: 1.2;
+      }
+      .heat button {
+        border: 1px solid transparent;
+        background: var(--bg);
+        color: var(--fg);
+        font-weight: 600;
+        font-size: 13px;
+        width: 100%;
+        min-width: 47px;
+      }
+      .heat button[aria-pressed="true"] {
+        outline: 2px solid var(--rust);
+        outline-offset: 1px;
+      }
+      .heat button:hover {
+        border-color: var(--rust);
+      }
+      .prompt {
+        border-left: 3px solid #b6d9cc;
+        background: #f2f7f4;
+        padding: 9px 12px;
+        margin: 10px 0;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .good {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .bad {
+        color: #a94424;
+        font-weight: 600;
+      }
+      .rounds {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+      .rounds button {
+        font-size: 12px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 7px 0;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        margin: 2px 0;
+        color: var(--sub);
+      }
+      .chip {
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 5px;
+        padding: 2px 6px;
+        background: var(--foam);
+        margin-right: 6px;
+      }
+      details {
+        margin-top: 5px;
+        font-size: 12px;
+      }
+      summary {
+        color: var(--sub);
+        cursor: pointer;
+      }
+      pre {
+        padding: 9px;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        background: #f1f5f4;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .sub {
+        margin: 9px 0 0;
+      }
+      .effect {
+        border-left: 2px solid #dd996b;
+        padding-left: 10px;
+      }
+      #matrix,
+      #detail {
+        min-width: 0;
+      }
+      .label {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      footer {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 1020px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .meta {
+          text-align: left;
+        }
+        .headcards {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+      }
+      @media (max-width: 600px) {
+        main,
+        header > div {
+          padding: 13px 10px;
+        }
+        section {
+          padding: 12px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        .big {
+          font-size: 22px;
+        }
+        .count,
+        .label,
+        .sub,
+        .legend,
+        header p,
+        .meta {
+          font-size: 11px;
+        }
+        .heat th,
+        .heat td {
+          padding: 4px 2px;
+          font-size: 11px;
+        }
+        .heat button {
+          min-width: 41px;
+          padding: 6px 2px;
+          font-size: 12px;
+        }
+        .heat td:first-child {
+          white-space: normal;
+        }
+        .legend {
+          gap: 10px;
+        }
+        .rounds button {
+          padding: 4px 7px;
+        }
+        .headcards {
+          gap: 13px;
+        }
+        .grid {
+          gap: 11px;
+        }
+        .prompt {
+          font-size: 12px;
+        }
+        .cardtitle {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 900px) {
+        .scroll table,
+        .scroll tbody {
+          display: block;
+        }
+        .scroll thead {
+          display: none;
+        }
+        .scroll tr {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px 14px;
+          padding: 9px 0;
+          border-top: 1px solid var(--line);
+        }
+        .scroll td,
+        .scroll th {
+          padding: 0;
+          text-align: left;
+          border: 0;
+          white-space: normal;
+        }
+        .scroll td:first-child {
+          grid-column: 1/-1;
+          font-weight: 650;
+          color: var(--teal);
+        }
+        .scroll td:not(:first-child)::before {
+          display: block;
+          content: attr(data-title);
+          font-size: 11px;
+          color: var(--sub);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>COPPERLOOP · v0.7.2</small>
+          <h1>局部 ECO 决策消融实验</h1>
+          <p>Skill 与详细反馈如何影响改板决策？</p>
+        </div>
+        <div class="meta" id="meta"></div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="spread">
+          <h2>四组通过率</h2>
+          <div class="legend">
+            <span><i class="dot start"></i>首轮通过</span><span><i class="dot up"></i>重试通过</span
+            ><span><i class="dot fail"></i>最终未通过</span>
+          </div>
+        </div>
+        <div class="headcards" id="cards"></div>
+      </section>
+      <div class="grid">
+        <section>
+          <div class="spread">
+            <h2>逐工单表现</h2>
+            <div class="switch" id="switch"></div>
+          </div>
+          <div id="matrix"></div>
+          <p class="sub">每格为通过次数 / 重复次数。选择任意单元格查看该组的提交和实际反馈。</p>
+        </section>
+        <section id="detail"></section>
+      </div>
+      <section>
+        <h2>决策稳定性与代价</h2>
+        <div id="metrics" class="scroll"></div>
+        <p class="sub">
+          复核误报占比为被驳回的复核请求数除以全部复核请求数。同一工单的多轮实验两两配对，统计首次提交动作相同的次数，以及其中双方均失败的次数。Token
+          和耗时按会话平均，包含重试。
+        </p>
+      </section>
+      <section>
+        <h2>配对对照</h2>
+        <div id="pairs" class="scroll"></div>
+        <p id="effect" class="effect"></p>
+        <p class="sub">
+          同工单、同轮次配对。胜、负、平以右侧组相对左侧组的最终通过状态计算。首次提交前模型尚未看到评分反馈，两种反馈条件下的首轮差异不能归因于反馈。各题存在共享布局，结果仅描述本次样本。
+        </p>
+        <details>
+          <summary>查看共享提示与 ECO Skill</summary>
+          <pre id="prompts"></pre>
+        </details>
+      </section>
+      <footer>
+        所有组都能看到是否通过和剩余提交次数。详细反馈组还收到失败检查项或操作失败原因等诊断信息。每次提交从原板开始，最多三次，通过后停止。规则冲突时，保持原板并正确请求人工复核也计为通过。
+      </footer>
+    </main>
+    <script id="report-data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("report-data").textContent),
+        { arms, cases, repeats } = data.design,
+        S = data.stats;
+      const $ = (id) => document.getElementById(id),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      const titles = { base: "基础", feedback: "详细反馈", skill: "Skill", both: "Skill + 反馈" };
+      const percentage = (x, n) => (n ? ((100 * x) / n).toFixed(1) + "%" : "—"),
+        pp = (x) => (x > 0 ? "+" : "") + x.toFixed(1),
+        sum = (a) => a.toLocaleString("zh-CN");
+      const ok = (r, first) => !!r.attempts.at(first ? 0 : -1)?.grade?.passed;
+      const get = (key, a) => data.rows.filter((r) => r.case === key && r.arm === a);
+      const table = (head, body, cls = "") =>
+        '<table class="' +
+        cls +
+        '"><thead><tr>' +
+        head.map((h) => "<th>" + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        body
+          .map(
+            (row) =>
+              "<tr>" +
+              row.map((t, i) => '<td data-title="' + esc(head[i]) + '">' + t + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table>";
+      $("meta").innerHTML =
+        esc(data.model) +
+        " · KiCad " +
+        esc(data.kicad) +
+        "<br>" +
+        cases.length +
+        " 份工单 × " +
+        arms.length +
+        " 组 × " +
+        repeats +
+        " 轮 · " +
+        data.rows.length +
+        " 个会话";
+      $("cards").innerHTML = arms
+        .map((a) => {
+          const s = S.arms[a];
+          return (
+            '<div><b class="cardtitle">' +
+            titles[a] +
+            '</b><div><span class="big">' +
+            percentage(s.passed, s.n) +
+            '</span><span class="count">' +
+            s.passed +
+            " / " +
+            s.n +
+            '</span></div><div class="track"><div class="start" style="width:' +
+            (s.first * 100) / s.n +
+            '%"></div><div class="up" style="width:' +
+            (s.recovered * 100) / s.n +
+            '%"></div></div><div class="label">首轮 ' +
+            s.first +
+            " · 纠错 +" +
+            s.recovered +
+            " · 复核通过 " +
+            s.reviews +
+            "</div></div>"
+          );
+        })
+        .join("");
+      const example = data.rows.find(
+        (r) => r.arm === "both" && r.attempts[0]?.decision.review_net && !ok(r, true) && ok(r),
+      );
+      let key = example?.case || cases[0],
+        arm = "both",
+        round = example?.repeat || 1,
+        first = false;
+      function matrix() {
+        $("switch").innerHTML = ["最终通过", "首轮通过"]
+          .map((s, i) => '<button aria-pressed="' + (first === !!i) + '">' + s + "</button>")
+          .join("");
+        $("switch")
+          .querySelectorAll("button")
+          .forEach(
+            (b, i) =>
+              (b.onclick = () => {
+                first = !!i;
+                matrix();
+              }),
+          );
+        $("matrix").innerHTML = table(
+          ["工单", ...arms.map((a) => titles[a])],
+          cases.map((k) => {
+            const o = data.cases[k].order;
+            return [
+              "<b>" +
+                k +
+                '</b> <span class="label">' +
+                esc(o.board.toUpperCase()) +
+                " · " +
+                esc(o.target.ref) +
+                "</span>",
+              ...arms.map((a) => {
+                const v = get(k, a).filter((r) => ok(r, first)).length,
+                  p = v / repeats;
+                const bg =
+                  p === 0
+                    ? "#f9e3d9"
+                    : p === 1
+                      ? "#0f796a"
+                      : p >= 0.75
+                        ? "#97d0ba"
+                        : p >= 0.5
+                          ? "#cbe6d9"
+                          : "#ecf4ed";
+                return (
+                  '<button data-key="' +
+                  k +
+                  '" data-arm="' +
+                  a +
+                  '" aria-label="' +
+                  k +
+                  " " +
+                  titles[a] +
+                  " " +
+                  v +
+                  "/" +
+                  repeats +
+                  '" aria-pressed="' +
+                  (k === key && a === arm) +
+                  '" style="--bg:' +
+                  bg +
+                  ";--fg:" +
+                  (p === 1 ? "white" : p === 0 ? "#963712" : "#113e33") +
+                  '">' +
+                  v +
+                  " / " +
+                  repeats +
+                  "</button>"
+                );
+              }),
+            ];
+          }),
+          "heat",
+        );
+        $("matrix")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                key = b.dataset.key;
+                arm = b.dataset.arm;
+                round = 1;
+                matrix();
+                detail();
+                if (innerWidth <= 1020) $("detail").scrollIntoView({ block: "start" });
+              }),
+          );
+      }
+      const labels = { keep: "保留", extend: "延长", reroute: "重布" },
+        checks = {
+          drc: "DRC",
+          connected: "断路",
+          locks: "改动了锁定走线",
+          locality: "窗外铜面变化超限",
+          conflict: "冻结网络仍连通或不存在",
+          named_net: "复核网名错误",
+          route_geometry: "走线几何不合规",
+          route_connectivity: "目标网未连通",
+          no_dangling: "悬空线",
+          preserved: "固定对象",
+          target: "目标位置",
+          placement: "布局",
+          unchanged: "原板未改",
+        };
+      function detail() {
+        const group = get(key, arm),
+          r = group[round - 1],
+          u = r.usage,
+          o = data.cases[key].order;
+        const tabs = group
+          .map(
+            (x) =>
+              '<button aria-pressed="' +
+              (x.repeat === round) +
+              '">第 ' +
+              x.repeat +
+              " 轮 " +
+              (ok(x) ? "✓" : "×") +
+              "</button>",
+          )
+          .join("");
+        const html = r.attempts
+          .map((t, i) => {
+            const d = t.decision,
+              g = t.grade,
+              action = d.review_net
+                ? "请求复核 " + esc(d.review_net)
+                : d.edits.map((e) => esc(e.net) + " " + labels[e.action]).join(" · ");
+            const reason = t.issue
+              ? esc(t.issue)
+                  .replace("No collinear extension on ", "无法沿原方向延长 ")
+                  .replace("No A* path on ", "没有可用路径 ")
+              : Object.keys(g.checks)
+                  .filter((k) => !g.checks[k])
+                  .map((k) => checks[k] || esc(k))
+                  .join("、");
+            return (
+              '<div class="step"><div class="spread"><b><span class="chip">' +
+              (i + 1) +
+              "</span>" +
+              action +
+              '</b><span class="' +
+              (g?.passed ? "good" : "bad") +
+              '">' +
+              (g?.passed ? "通过 " + g.score + " 分" : "未通过") +
+              "</span></div>" +
+              (reason ? "<p>检查结果 · " + reason + "</p>" : "") +
+              (g?.checks.locality === false
+                ? "<p>窗外变化 " + Number(g.outside_mm2) + " / " + Number(o.outside_limit) + " mm²</p>"
+                : "") +
+              "<details><summary>模型实际收到的反馈</summary><pre>" +
+              esc(JSON.stringify(r.replies[i], null, 2)) +
+              "</pre></details></div>"
+            );
+          })
+          .join("");
+        $("detail").innerHTML =
+          '<div class="spread"><h2>' +
+          key +
+          " · " +
+          esc(o.purpose) +
+          "</h2><b>" +
+          titles[arm] +
+          '</b></div><div class="prompt">' +
+          esc(o.prompt) +
+          '</div><div class="rounds">' +
+          tabs +
+          '</div><p class="label">' +
+          u.requests +
+          " 次请求 · " +
+          sum(u.input_tokens + u.output_tokens) +
+          " tokens · " +
+          u.elapsed_seconds +
+          " 秒 · " +
+          (arm === "base" || arm === "skill" ? "仅返回通过状态与剩余次数" : "返回详细诊断") +
+          "</p>" +
+          html +
+          (r.error ? '<div class="bad">' + esc(r.error) + "</div>" : "");
+        $("detail")
+          .querySelectorAll("button")
+          .forEach(
+            (b, i) =>
+              (b.onclick = () => {
+                round = i + 1;
+                detail();
+              }),
+          );
+      }
+      $("metrics").innerHTML = table(
+        [
+          "组别",
+          "改板 / 复核通过",
+          "误报 / 复核请求",
+          "首次动作一致 / 配对",
+          "其中均失败",
+          "全轮通过工单",
+          "平均 tokens",
+          "平均耗时",
+        ],
+        arms.map((a) => {
+          const s = S.arms[a];
+          return [
+            titles[a],
+            s.repairs + " / " + s.reviews,
+            s.false_reviews +
+              " / " +
+              s.review_requests +
+              " · " +
+              percentage(s.false_reviews, s.review_requests),
+            s.agreement + " / " + s.pairs + " · " + percentage(s.agreement, s.pairs),
+            s.agreement_failed,
+            s.perfect + " / " + cases.length,
+            sum(Math.round(s.tokens / s.n)),
+            (s.seconds / s.n).toFixed(1) + " s",
+          ];
+        }),
+      );
+      $("pairs").innerHTML = table(
+        ["组别变化", "胜 / 负 / 平", "首轮差值（百分点）", "最终差值（百分点）", "平均 tokens 差值"],
+        Object.entries(S.contrasts).map(([key, v]) => [
+          key
+            .split("_to_")
+            .map((k) => titles[k])
+            .join(" → "),
+          [v.wins, v.losses, v.ties].join(" / "),
+          pp(v.first_pp),
+          pp(v.final_pp),
+          pp(v.tokens_per_session),
+        ]),
+      );
+      $("effect").textContent =
+        "将另一因素的两种条件等权平均后，详细反馈对应的最终通过率差值为 " +
+        pp(S.final_pp.feedback) +
+        " 个百分点，Skill 对应 " +
+        pp(S.final_pp.skill) +
+        " 个百分点。";
+      $("prompts").textContent = data.design.common + "\n\n" + data.design.skill;
+      matrix();
+      detail();
+    </script>
+  </body>
+</html>

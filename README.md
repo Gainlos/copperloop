@@ -12,6 +12,22 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.2 · ECO skill and feedback ablation
+
+In [144 live DeepSeek Flash sessions](docs/eco/study/README.md), the model passed
+**32/36 with detailed feedback**, 31/36 with feedback and a checklist, 26/36
+with basic verdicts and 24/36 with the checklist alone. All conditions had
+three submissions per order. The [interactive dashboard](docs/eco/study/report.png)
+shows the independent grade alongside exactly what each agent saw.
+
+```sh
+uv run copperloop eco report docs/eco/study/summary.json
+```
+
+The report works offline. See the [experiment protocol](docs/eco/study/README.md#reproduce)
+for physical replay and a new billable run. These four repetitions use nine
+related orders on three boards. The numbers describe this sample.
+
 ## v0.7.1 · DeepSeek plans local PCB repairs
 
 [DeepSeek Flash](docs/eco/agent/README.md) chose which nets to keep, extend or

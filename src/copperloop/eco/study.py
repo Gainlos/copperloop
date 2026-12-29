@@ -1,0 +1,195 @@
+"""Blocked 2 x 2 trial of an ECO checklist and detailed verifier feedback."""
+
+import asyncio
+import json
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from ..benchmark.runner import workspace
+from ..models import live_model
+from ..trial import kicad_version
+from .actions import LIMIT, Decision, feedback, passed
+from .dataset import ORDERS, VERSION
+from .planner import INSTRUCTIONS, execute, prepare, submit
+from .runner import write
+
+PROTOCOL = "eco-ablation-0.7.2"
+ARMS = ("base", "feedback", "skill", "both")
+SKILL = Path(__file__).with_name("eco_skill.md").read_text(encoding="utf-8")
+COMMON = INSTRUCTIONS.replace("examine the measurements and change", "reconsider and change")
+
+
+def detailed(arm):
+    return arm in ("feedback", "both")
+
+
+def instructions(arm):
+    return COMMON + ("\n\n" + SKILL if arm in ("skill", "both") else "")
+
+
+def design(keys, repeats):
+    return dict(
+        cases=keys,
+        repeats=repeats,
+        arms=list(ARMS),
+        limit=LIMIT,
+        common=COMMON,
+        skill=SKILL,
+    )
+
+
+def schedule(keys, repeats):
+    """Rotate the four conditions through launch slots within each case block."""
+    for number in range(1, repeats + 1):
+        for index, key in enumerate(keys):
+            for slot in range(4):
+                yield key, number, ARMS[(index + number - 1 + slot) % 4]
+
+
+def reply(trial, index, arm):
+    info = feedback(trial, 0 if passed(trial) else LIMIT - index)
+    if detailed(arm):
+        return info
+    return {k: info[k] for k in ("passed", "remaining")}
+
+
+def location(root, key, number, arm):
+    return root / key / f"r{number:02}" / arm
+
+
+def initialize(identifier, dsh):
+    global loop, model
+    loop = asyncio.Runner()
+    model = live_model(identifier, dsh=dsh)
+
+
+def session(root, key, number, arm):
+    folder = location(root, key, number, arm)
+    folder.mkdir(parents=True)
+    view = json.loads((root / key / "observation.json").read_bytes())
+    write(folder / "observation.json", view)
+    attempts, error, usage = loop.run(
+        execute(
+            folder,
+            root / key / "before.kicad_pcb",
+            ORDERS[key],
+            view,
+            model,
+            diagnostics=detailed(arm),
+            instructions=instructions(arm),
+        )
+    )
+    trace = json.loads((folder / "trace.json").read_bytes())
+    replies = [
+        event["result"]
+        for event in trace
+        if event["tool"] == "submit_eco"
+        and event.get("outcome") == "success"
+        and isinstance(event["result"], dict)
+        and "passed" in event["result"]
+    ]
+    if replies != [reply(t, i, arm) for i, t in enumerate(attempts, 1)]:
+        raise ValueError(f"Tool feedback mismatch on {key} {number} {arm}")
+    row = dict(
+        case=key,
+        repeat=number,
+        arm=arm,
+        attempts=attempts,
+        replies=replies,
+        error=error,
+        usage=usage,
+    )
+    write(folder / "result.json", row)
+    return row
+
+
+def inputs(root, keys, cache):
+    cases = {}
+    for key in keys:
+        _, view = prepare(root / key, ORDERS[key], cache)
+        cases[key] = dict(order=ORDERS[key].public(), observation=view)
+    return cases
+
+
+def run(root, args):
+    if not args.model.startswith("deepseek:"):
+        raise ValueError("ECO study requires deepseek:MODEL_NAME")
+    live_model(args.model, dsh=args.dsh)
+    keys = list(dict.fromkeys(args.cases or ORDERS))
+    data = dict(
+        protocol=PROTOCOL,
+        dataset=VERSION,
+        kicad=kicad_version(),
+        model=args.model,
+        design=design(keys, args.repeats),
+        cases=inputs(root, keys, args.cache),
+        rows=[],
+    )
+    write(root / "design.json", data)
+    tasks = list(schedule(keys, args.repeats))
+    print(f"{len(tasks)} sessions, {args.jobs} workers", flush=True)
+    with ProcessPoolExecutor(
+        max_workers=args.jobs, initializer=initialize, initargs=(args.model, args.dsh)
+    ) as pool:
+        futures = [pool.submit(session, root, *task) for task in tasks]
+        for i, future in enumerate(futures, 1):
+            row = future.result()
+            data["rows"].append(row)
+            score = bool(row["attempts"] and passed(row["attempts"][-1]))
+            print(
+                f"{i}/{len(tasks)}",
+                row["case"],
+                row["repeat"],
+                row["arm"],
+                len(row["attempts"]),
+                score,
+                row["error"],
+                flush=True,
+            )
+    write(root / "summary.json", data)
+    return data
+
+
+def replay_case(root, key, rows):
+    """Re-measure each distinct ordered decision once per fixed input."""
+    measured = {}
+    for row in rows:
+        for t in row["attempts"]:
+            choice = Decision.model_validate(t["decision"])
+            identity = choice.model_dump_json()
+            if identity not in measured:
+                folder = root / key / f"decision-{len(measured) + 1:02}"
+                folder.mkdir()
+                attempts = []
+                submit(folder, root / key / "before.kicad_pcb", ORDERS[key], attempts, choice)
+                measured[identity] = attempts[0]
+            if measured[identity] != t:
+                raise ValueError(f"{key} measured replay mismatch")
+    return len(measured)
+
+
+def replay(root, data, cache):
+    keys = data["design"]["cases"]
+    if inputs(root, keys, cache) != data["cases"]:
+        raise ValueError("ECO reference observation changed")
+    with ProcessPoolExecutor(max_workers=min(4, len(keys))) as pool:
+        jobs = {
+            key: pool.submit(replay_case, root, key, [r for r in data["rows"] if r["case"] == key])
+            for key in keys
+        }
+        for k, job in jobs.items():
+            print(k, job.result(), "distinct decisions matched", flush=True)
+    write(root / "summary.json", data)
+
+
+def main(args, data):
+    root = workspace(args.out)
+    if args.action == "study":
+        data = run(root, args)
+    from .study_report import report
+
+    if args.action == "replay":
+        report(root, data, validate_only=True)
+        replay(root, data, args.cache)
+    report(root, data)
+    return int(args.action == "study" and any(row["error"] for row in data["rows"]))

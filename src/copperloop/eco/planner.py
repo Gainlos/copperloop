@@ -48,7 +48,9 @@ def submit(folder, before, order, attempts, decision):
     return feedback(trial, 0 if passed(trial) else LIMIT - len(attempts))
 
 
-async def execute(folder, before, order, observation, model):
+async def execute(
+    folder, before, order, observation, model, *, instructions=INSTRUCTIONS, diagnostics=True
+):
     attempts = []
     inspected = False
 
@@ -74,14 +76,17 @@ async def execute(folder, before, order, observation, model):
             validate(order, attempts, choice)
         except ValueError as exc:
             raise ModelRetry(str(exc)) from exc
-        return submit(folder, before, order, attempts, choice)
+        result = submit(folder, before, order, attempts, choice)
+        if diagnostics:
+            return result
+        return {key: result[key] for key in ("passed", "remaining")}
 
     return await run_planner(
         folder,
         attempts,
         model,
         None,
-        INSTRUCTIONS,
+        instructions,
         observation["prompt"],
         ["copperloop.eco.server", str(folder / "observation.json")],
         allowed,

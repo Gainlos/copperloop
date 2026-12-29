@@ -1,0 +1,6 @@
+# Local engineering change checklist
+
+1. Separate whole-net freezes from single-segment locks. Check the moved pad against existing copper before requesting review. A freeze alone is not a conflict. A positive gap breaks contact on that net. If the frozen pad still touches its trace, preserve that net and evaluate the other one independently.
+2. For each movable terminal, compare the vector from its last bend to the old pad center with the displacement from old to new pad center. Extension requires a terminal ending at the old center, zero cross product and a positive dot product. A perpendicular displacement or a reversal needs another action. Check that an extension leaves every locked segment untouched.
+3. Choose actions per net. Preserve contact where possible, check for dangling ends, then consider a straight extension before replacing a trace. Route the more constrained net first when both need rerouting. Minimize changes near zone boundaries, especially under a tight outside-fill limit.
+4. If a submission fails, revise the affected part of the decision. A fill violation can require keeping more original copper even on an electrically connected board. Avoid claiming a review for a routing or clearance failure.
