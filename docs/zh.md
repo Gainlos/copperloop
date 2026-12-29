@@ -8,6 +8,34 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.5 · 两个电阻、四条网络、四次机会
+
+[先独立做 E10](eco/paired/E10.md)。在已布好的 RP2040 板上为测试夹具腾出两个位置。你要同时决定两个电阻的位移和四条网络的先后顺序，保留已有的过孔和引出段，并将两路长度差压到 1 mm 以内。
+
+![原始 USB 区域与新增的夹具禁入区](eco/paired/E10.svg)
+
+DeepSeek Flash 独立挑战 E10，**0/4** 通过。15 次提案中，4 次布局冲突，4 次无法布通，7 次成功出板但同时超出线长和长度差上限。在一组已验证的位置上，24 种布线顺序都能通过 DRC 和连通性检查，其中只有 12 种满足全部要求。
+
+| 工单 | 独立规划 | 参考 E10 成功示例后规划 | 固定位置校准 |
+|---|---:|---:|---:|
+| E10 · RP2040 USB | 0/4 | 不提供 | 12/24 |
+| E11 · FLIGHT USB | 1/4 | 2/4 | 12/24 |
+| E12 · ORBIT LED | 1/4 | 0/4 | 24/24 |
+
+直接复制 E10 的位置偏移和顺序，在两块目标板上都遇到布局冲突。允许模型参考示例后重新规划，两块板合计仍为 2/8，与独立规划相同。两块板上的变化方向相反，当前样本不足以证明泛化收益。20 个会话中有 7 个触及调用上限，均保留在分母中。六个已提交四次，另一个提交了三次。
+
+```sh
+# 无密钥、无需 KiCad 即可查看存档
+uv run copperloop eco report docs/eco/paired/summary.json
+
+# 以下命令需要 KiCad CLI 10。依次下载工程、进入练习、复验全部物理结果
+uv run copperloop bench fetch
+uv run copperloop eco practice --case E10
+uv run copperloop eco replay docs/eco/paired/summary.json
+```
+
+[评测设计与复现](eco/paired/README.md) · [报告截图](eco/paired/report.png) · [原始记录](eco/paired/summary.json)
+
 ## v0.7.4 · 几何约束拦截与 Agent 自主纠错
 
 在三组都强制预检的条件下，比较让 Agent 自行判断、提交时拦截冲突、提前限制 MCP 参数范围三种机制。dsh 启动两组独立实验，使用 DeepSeek Flash 和 KiCad 10.0.8。评分器、布线引擎、模型请求上限和原板保持一致。系统不会代替模型选择或修改方案。

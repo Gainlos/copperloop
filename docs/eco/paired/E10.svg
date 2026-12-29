@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 565" role="img" aria-labelledby="title desc">
+  <title id="title">E10 · RP2040 · USB ECO</title>
+  <desc id="desc">Original R1 and R2 courtyards, two fixture slots, four pairs of connection points and fixed portions of both D− networks. One grid square is one millimeter.</desc>
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 60V0H60" fill="none" stroke="#31554e" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="hatch" width=".14" height=".14" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width=".14" height=".14" fill="#92393d"/>
+      <path d="M0 0V.14" stroke="#ff98a0" stroke-width=".08"/>
+    </pattern>
+    <circle id="pin" r=".147" stroke-width=".066" fill="#102e2c"/>
+  </defs>
+  <rect width="1100" height="565" rx="20" fill="#102e2c"/>
+  <g font-family="system-ui,sans-serif" fill="#f2fff9">
+    <text x="70" y="39" font-size="20" font-weight="700">E10　 /　RP2040　 ·　 USB ECO</text>
+    <text x="1030" y="39" text-anchor="end" font-size="16" fill="#c2d6d0">BEFORE　 /　1 mm GRID　 /　F.Cu</text>
+    <g transform="translate(70 66)">
+      <rect width="960" height="420" fill="url(#grid)" stroke="#4c716a"/>
+      <g fill="#b2d2c6" font-size="15" text-anchor="end">
+        <text x="-12" y="6">103</text><text x="-12" y="186">106</text><text x="-12" y="426">110</text>
+      </g>
+      <g fill="#b2d2c6" font-size="15" text-anchor="middle">
+        <text y="443">103</text><text x="240" y="443">107</text><text x="480" y="443">111</text>
+        <text x="720" y="443">115</text><text x="960" y="443">119</text>
+      </g>
+      <g transform="scale(60) translate(-103 -103)" stroke-linejoin="round">
+        <g fill="none" stroke="#acbec1" stroke-width=".2" stroke-linecap="round">
+          <path d="M105.35 108.5H106.7L108.1 107.1 M113.95 106.1H117.4125"/>
+          <path d="M108.1 107.1V106.95L109.1 105.95" stroke-dasharray=".12 .19"/>
+        </g>
+        <g fill="url(#hatch)" stroke="#ffadb1" stroke-width=".028">
+          <rect x="111.9" y="105.95" width="1.25" height=".7"/>
+          <rect x="110.55" y="105.6" width=".4" height=".7"/>
+        </g>
+        <g fill="none" stroke-width=".044" stroke-dasharray=".08 .045">
+          <rect x="111.82" y="106.43" width="1.86" height=".94" stroke="#47e0c1"/>
+          <rect x="111.82" y="105.23" width="1.86" height=".94" stroke="#ffbd69"/>
+        </g>
+        <g stroke="#47e0c1">
+          <use href="#pin" x="105.35" y="106.5"/><use href="#pin" x="112.24" y="106.9"/>
+          <use href="#pin" x="113.26" y="106.9"/><use href="#pin" x="117.4125" y="106.5"/>
+        </g>
+        <g stroke="#ffbd69">
+          <use href="#pin" x="109.1" y="105.95"/><use href="#pin" x="112.24" y="105.7"/>
+          <use href="#pin" x="113.26" y="105.7"/><use href="#pin" x="113.95" y="106.1"/>
+        </g>
+      </g>
+      <g text-anchor="middle" font-size="17" font-weight="600">
+        <text x="585" y="239">R1</text><text x="585" y="168">R2</text>
+        <g fill="#47e0c1"><text x="141" y="186">1 · J1.3</text><text x="865" y="248">2 · U2.47</text></g>
+        <g fill="#ffbd69"><text x="366" y="150">3 · VIA</text><text x="697" y="159">4 · ESCAPE</text></g>
+        <g fill="#b2d2c6" font-weight="400"><text x="141" y="365">J1.2</text><text x="865" y="159">U2.46</text></g>
+      </g>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="70" y="544" fill="#47e0c1">1 + 2　D+</text>
+      <text x="224" y="544" fill="#ffbd69">3 + 4　D−</text>
+      <text x="380" y="544" fill="#ffadb1">▨　Fixture slots</text>
+      <text x="620" y="544" fill="#c2d6d0">━　Fixed F.Cu　　 ┄　Fixed B.Cu</text>
+    </g>
+  </g>
+</svg>

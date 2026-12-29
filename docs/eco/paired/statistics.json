@@ -1,0 +1,136 @@
+{
+  "boards": {
+    "E10": {
+      "passing_orders": 12,
+      "routable": 24,
+      "copy_passed": null,
+      "arms": {
+        "cold": {
+          "n": 4,
+          "first": 0,
+          "passed": 0,
+          "recovered": 0,
+          "attempts": 15,
+          "graded": 7,
+          "errors": 1,
+          "probed": 4,
+          "tokens": 56875,
+          "failures": {
+            "routing": 4,
+            "length": 7,
+            "skew": 7,
+            "placement": 4
+          }
+        }
+      }
+    },
+    "E11": {
+      "passing_orders": 12,
+      "routable": 12,
+      "copy_passed": false,
+      "arms": {
+        "cold": {
+          "n": 4,
+          "first": 1,
+          "passed": 1,
+          "recovered": 0,
+          "attempts": 13,
+          "graded": 11,
+          "errors": 1,
+          "probed": 4,
+          "tokens": 48893,
+          "failures": {
+            "skew": 10,
+            "placement": 2
+          }
+        },
+        "transfer": {
+          "n": 4,
+          "first": 0,
+          "passed": 2,
+          "recovered": 2,
+          "attempts": 13,
+          "graded": 5,
+          "errors": 2,
+          "probed": 4,
+          "tokens": 50505,
+          "failures": {
+            "placement": 8,
+            "skew": 3
+          }
+        }
+      }
+    },
+    "E12": {
+      "passing_orders": 24,
+      "routable": 24,
+      "copy_passed": false,
+      "arms": {
+        "cold": {
+          "n": 4,
+          "first": 0,
+          "passed": 1,
+          "recovered": 1,
+          "attempts": 14,
+          "graded": 9,
+          "errors": 2,
+          "probed": 4,
+          "tokens": 50469,
+          "failures": {
+            "skew": 8,
+            "placement": 5
+          }
+        },
+        "transfer": {
+          "n": 4,
+          "first": 0,
+          "passed": 0,
+          "recovered": 0,
+          "attempts": 16,
+          "graded": 13,
+          "errors": 1,
+          "probed": 4,
+          "tokens": 54878,
+          "failures": {
+            "skew": 13,
+            "placement": 3,
+            "length": 3
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "cold": {
+      "n": 8,
+      "first": 1,
+      "passed": 2,
+      "recovered": 1,
+      "attempts": 27,
+      "graded": 20,
+      "errors": 3,
+      "probed": 8,
+      "tokens": 99362,
+      "failures": {
+        "skew": 18,
+        "placement": 7
+      }
+    },
+    "transfer": {
+      "n": 8,
+      "first": 0,
+      "passed": 2,
+      "recovered": 2,
+      "attempts": 29,
+      "graded": 18,
+      "errors": 3,
+      "probed": 8,
+      "tokens": 105383,
+      "failures": {
+        "placement": 11,
+        "skew": 16,
+        "length": 3
+      }
+    }
+  }
+}

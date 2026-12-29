@@ -2,6 +2,11 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.5**, [try the paired ECO challenge](paired/E10.md) or explore the
+[cross-board study](paired/README.md). E10–E12 let the solver choose two placements
+and a four-net routing order. The rest of this page covers E01–E09 and their original
+fixed translations.
+
 A simulated enclosure change moves ORBIT's LED D1 by 2 mm. After both nets are rerouted, KiCad reports **zero errors and zero unconnected items**. Refilling the ground plane changes 0.06251 mm² outside the work window. This fails E01's 0.001 mm² limit. The same track geometry passes E02, whose limit is 0.1 mm². E03 allows that much change but locks a segment that the reroute removed.
 
 **An external solver can submit a saved board directly.** The [grader](../../src/copperloop/eco/verifier.py) loads the pinned starting project, copies the submitted PCB to a fresh workspace, applies the original project rules, reruns KiCad refill and DRC, then reads back the board. It never needs the solver's code, trace, score or DRC report.

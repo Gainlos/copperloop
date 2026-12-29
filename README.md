@@ -12,6 +12,31 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.5 · Can an agent move two components and reroute four competing nets?
+
+[Try E10 without seeing the solution](docs/eco/paired/E10.md). Clear two fixture slots on a
+routed RP2040 board. Pick both resistor offsets and a routing order in four attempts.
+The independent verifier checks the saved PCB, including locked copper, channel lengths
+and refill changes outside the work window.
+
+![E10 starting geometry with the two new fixture slots](docs/eco/paired/E10.svg)
+
+DeepSeek Flash passed **0/4** E10 sessions. At one known feasible placement, **all 24**
+routing orders passed KiCad DRC and connectivity, yet only **12** met the complete brief.
+On two other boards, independent planning and planning with one successful E10 example
+each passed **2/8** sessions. The effect went in opposite directions on the two targets.
+
+```sh
+# Practice without a model. Requires KiCad CLI 10.
+uv run copperloop bench fetch
+uv run copperloop eco practice --case E10
+
+# Explore the archived sessions and controls without KiCad or a model.
+uv run copperloop eco report docs/eco/paired/summary.json
+```
+
+[Study and limitations](docs/eco/paired/README.md) · [Dashboard](docs/eco/paired/report.png) · [Statistics](docs/eco/paired/statistics.json)
+
 ## v0.7.4 · Can an ECO agent correct a rejected plan?
 
 In [108 DeepSeek Flash sessions](docs/eco/guard/README.md), a host-side geometry check

@@ -16,6 +16,7 @@ from ..real.edit import prepare
 from ..real.sources import DEFAULT_CACHE, copy_rules, read_source
 from ..trial import kicad_version
 from .dataset import ORDERS, VERSION
+from .paired.orders import PAIRS, PROTOCOL
 from .verifier import grade, locked
 
 
@@ -33,18 +34,33 @@ def arguments(commands):
         "study",
         "preflight",
         "guard",
+        "challenge",
+        "practice",
     ):
         cmd = actions.add_parser(action)
-        if action in ("export", "grade"):
-            cmd.add_argument("--case", choices=ORDERS, required=True)
-        elif action in ("list", "verify", "run", "study", "preflight", "guard"):
+        if action == "practice":
+            cmd.add_argument("--case", choices=PAIRS, required=True)
+        elif action in ("export", "grade"):
+            cmd.add_argument("--case", choices=ORDERS | PAIRS, required=True)
+        elif action in ("list", "challenge"):
+            cmd.add_argument(
+                "--case",
+                dest="cases",
+                choices=PAIRS if action == "challenge" else ORDERS | PAIRS,
+                action="append",
+            )
+        elif action in ("verify", "run", "study", "preflight", "guard"):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
         else:
             cmd.add_argument("summary", type=Path)
-        if action in ("study", "preflight", "guard"):
+        if action == "challenge":
+            cmd.add_argument(
+                "--live", action="store_true", help="Also run billable DeepSeek sessions"
+            )
+        if action in ("study", "preflight", "guard", "challenge"):
             cmd.add_argument("--repeats", type=int, choices=range(2, 9), default=4)
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-        if action in ("run", "study", "preflight", "guard"):
+        if action in ("run", "study", "preflight", "guard", "challenge"):
             cmd.add_argument("--model", default=DEFAULT_MODEL)
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action == "guard":
@@ -83,7 +99,7 @@ def stabilize_properties(source, upstream):
     return changed
 
 
-def export(order, folder, cache):
+def prepare_source(order, folder, cache):
     if error_counts(prepare(folder, order.board, cache)) != (0, 0):
         raise ValueError("Source must be connected and DRC clean")
     before = folder / "before.kicad_pcb"
@@ -95,6 +111,11 @@ def export(order, folder, cache):
         if error_counts(refill(before)) != (0, 0):
             raise ValueError("Unexpected effects of stabilizing properties")
         source = read_board(before)
+    return before, source
+
+
+def export(order, folder, cache):
+    before, source = prepare_source(order, folder, cache)
     if current(source, order.placement).placements[0] != order.start or (
         (order.locked_segment or order.frozen_net) and not locked(source, order)
     ):
@@ -135,6 +156,14 @@ def main(args):
         prior = json.loads(args.summary.read_bytes())
         if not isinstance(prior, dict) or not prior:
             raise ValueError("Expected an ECO summary object")
+    if (
+        args.action == "challenge"
+        or getattr(args, "case", None) in PAIRS
+        or (prior and prior.get("protocol") == PROTOCOL)
+    ):
+        from .paired.runner import main as challenge_main
+
+        return challenge_main(args, prior)
     if args.action in ("study", "preflight", "guard") or (
         prior
         and prior.get("protocol")
@@ -148,8 +177,8 @@ def main(args):
 
         return agent_main(args, prior)
     if args.action == "list":
-        for key in args.cases or ORDERS:
-            o = ORDERS[key]
+        for key in args.cases or (ORDERS | PAIRS):
+            o = (ORDERS | PAIRS)[key]
             print(key, o.board, o.public()["prompt"])
         return 0
     root = workspace(args.out)
