@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.14 · 只移动一侧，两条通道都变长
+
+E11 P13 第三次提交只移动了短通道元件，但两路线长分别增加了 0.471 mm 和 0.283 mm。第四次改为联合调整，最终长度差 **1.597 mm**，通过 1.65 mm 限制。三块开发板的离线成绩从 56/57 到 57/57，其他 56 组路径没有变化。此前失败的试验分支也已单独保留。
+
+```sh
+uv run copperloop eco report docs/eco/coupling/summary.json
+uv run copperloop eco replay docs/eco/coupling/summary.json
+uv run copperloop eco coupling --jobs 3
+```
+
+[实验设计](eco/coupling/README.md) · [逐组对照](eco/coupling/report.png) · [统计](eco/coupling/statistics.json)
+
 ## v0.7.13 · 保留布线顺序，跳出重复的线长结果
 
 连续两次线长相同且仅长度差未通过时，尝试更远的短通道位置。已验证有效的布线先后关系会参与后续决策。三块板的 57 组已知条件从 **52 组通过提高到 56 组**，没有丢失原来的成功。E10 和 E12 均通过 19/19。E11 P13 最终长度差为 1.966 mm，超过 1.65 mm 上限。这是离线求解器实验，未新增模型会话。

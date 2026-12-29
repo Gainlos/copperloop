@@ -201,6 +201,42 @@
         }
       }
     </style>
+    <style>
+      #drift {
+        background: #edf4fc;
+        border-left: 3px solid #517ba9;
+        padding: 11px 15px;
+        border-radius: 5px;
+        margin-top: 14px;
+        line-height: 1.7;
+      }
+      #drift span {
+        display: block;
+        color: #405a70;
+      }
+      .lengthpair {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        column-gap: 10px;
+        font-size: 12px;
+        margin-top: 10px;
+      }
+      .lengthpair i {
+        display: block;
+        background: #19876f;
+        border-radius: 3px;
+        height: 7px;
+      }
+      .lengthpair .second {
+        background: #cd8024;
+      }
+      .lengthpair .rail {
+        background: #dfe8e5;
+        overflow: hidden;
+        border-radius: 3px;
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -235,6 +271,7 @@
           </div>
         </div>
         <div id="why" class="intro"></div>
+        <div id="drift" hidden></div>
         <div id="info"></div>
         <details id="batch">
           <summary>六组位置、逐项冲突和风险位置</summary>
@@ -270,6 +307,7 @@
           refine: "保留可布通方案",
           safeguard: "优先已验证位置",
           recall: "保留顺序与换位",
+          coupling: "联动调整",
         },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -295,6 +333,12 @@
         document.querySelector("h1").textContent = "保留已验证的顺序，跳出重复的线长结果";
         $("matrix").nextElementSibling.textContent =
           "蓝线标出轴向探测。全部 57 组均为已知条件。方格表示两侧的提交次数，× 表示用完机会仍未通过。";
+      }
+      if (arms.includes("coupling")) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.14";
+        document.querySelector("h1").textContent = "移动一个元件，为什么两条通道都变长了？";
+        $("matrix").nextElementSibling.textContent =
+          "蓝线为轴向探测。方格显示两种策略的提交次数，× 表示未通过。黄色表示两者验收结果不同。";
       }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
@@ -411,6 +455,27 @@
               ? "通过"
               : "未达标";
       }
+      function lengthBars(r, cap) {
+        if (!arms.includes("coupling") || r?.stage !== "grade") return "";
+        return (
+          '<div class="lengthpair">' +
+          r.lengths_mm
+            .map(
+              (x, i) =>
+                "<b>" +
+                "AB"[i] +
+                '</b><div class="rail"><i class="' +
+                (i ? "second" : "") +
+                '" style="width:' +
+                Math.min(100, (100 * x) / cap) +
+                '%"></i></div><span>' +
+                x.toFixed(3) +
+                " mm</span>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
       function armDisplay(row, side) {
         const n = steps[side],
           t = row.attempts[n],
@@ -462,7 +527,9 @@
                 "</button>",
             )
             .join("") +
-          "</nav><p>" +
+          "</nav>" +
+          lengthBars(reply, v.order.length) +
+          "<p>" +
           state +
           '</p><div class="intro">' +
           text +
@@ -497,6 +564,28 @@
             : g.changed
               ? "两种策略选择不同首案。"
               : "两种策略选择相同首案。");
+        const events = g.responses || [];
+        $("drift").hidden = !events.length;
+        $("drift").innerHTML = events
+          .map(
+            (d) =>
+              "<b>第 " +
+              (d.after - 1) +
+              " → " +
+              d.after +
+              " 次　·　" +
+              d.moved.toUpperCase() +
+              " 增长 " +
+              d.gain_mm.toFixed(3) +
+              " mm，" +
+              d.stationary.toUpperCase() +
+              " 元件未移动，走线增长 " +
+              d.drift_mm.toFixed(3) +
+              " mm</b><span>长度差实际缩小 " +
+              d.net_mm.toFixed(3) +
+              " mm。后续候选只允许原先静止的元件在已观测可放位置的凸包内换位，仍需正式提交验证。</span>",
+          )
+          .join("");
         $("probe").innerHTML = table(
           ["序号", "A 步数", "B 步数", "冲突"],
           b.sites.map((p, i) => [

@@ -45,9 +45,10 @@ def arguments(commands):
         "refine",
         "safeguard",
         "recall",
+        "coupling",
     ):
         cmd = actions.add_parser(action)
-        if action in ("recover", "margin", "restart", "refine", "safeguard", "recall"):
+        if action in ("recover", "margin", "restart", "refine", "safeguard", "recall", "coupling"):
             cmd.add_argument("--case", choices=PAIRS, dest="cases", action="append")
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
         elif action == "transfer":
@@ -174,7 +175,7 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
-    if args.action in ("margin", "restart", "refine", "safeguard", "recall") or (
+    if args.action in ("margin", "restart", "refine", "safeguard", "recall", "coupling") or (
         prior
         and prior.get("protocol")
         in (
@@ -183,6 +184,7 @@ def main(args):
             "eco-refine-0.7.11",
             "eco-safeguard-0.7.12",
             "eco-recall-0.7.13",
+            "eco-coupling-0.7.14",
         )
     ):
         from .paired.stress import main as margin

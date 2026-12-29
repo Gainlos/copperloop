@@ -1,0 +1,865 @@
+{
+  "arm": "release",
+  "probes": [
+    {
+      "sites": [
+        {
+          "a": [
+            0,
+            -4
+          ],
+          "b": [
+            3,
+            -5
+          ]
+        },
+        {
+          "a": [
+            0,
+            -3
+          ],
+          "b": [
+            7,
+            -2
+          ]
+        },
+        {
+          "a": [
+            0,
+            -5
+          ],
+          "b": [
+            3,
+            -6
+          ]
+        },
+        {
+          "a": [
+            -1,
+            -4
+          ],
+          "b": [
+            2,
+            -2
+          ]
+        },
+        {
+          "a": [
+            1,
+            -4
+          ],
+          "b": [
+            7,
+            -5
+          ]
+        },
+        {
+          "a": [
+            -1,
+            -5
+          ],
+          "b": [
+            3,
+            -2
+          ]
+        }
+      ],
+      "reply": {
+        "placement_problems": [
+          {},
+          {
+            "overlaps": [
+              [
+                "R13",
+                "U3"
+              ]
+            ],
+            "pad_clearance": [
+              [
+                "R13",
+                "track",
+                "Net-(U5-VBUS)"
+              ]
+            ]
+          },
+          {},
+          {},
+          {
+            "overlaps": [
+              [
+                "R13",
+                "U3"
+              ]
+            ],
+            "pad_clearance": [
+              [
+                "R12",
+                "track",
+                "Net-(U5-VBUS)"
+              ],
+              [
+                "R13",
+                "pad",
+                "/usb_mcu+"
+              ]
+            ]
+          },
+          {}
+        ]
+      },
+      "search": {
+        "part": "a",
+        "center": [
+          0,
+          -4
+        ],
+        "choices": [
+          {
+            "a": [
+              0,
+              -4
+            ],
+            "b": [
+              3,
+              -5
+            ],
+            "estimate_mm": [
+              7.2483,
+              7.2713
+            ],
+            "longest_first": [
+              4,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "a": [
+              0,
+              -3
+            ],
+            "b": [
+              7,
+              -2
+            ],
+            "estimate_mm": [
+              7.3216,
+              7.3183
+            ],
+            "longest_first": [
+              4,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "a": [
+              0,
+              -5
+            ],
+            "b": [
+              3,
+              -6
+            ],
+            "estimate_mm": [
+              7.1751,
+              7.198
+            ],
+            "longest_first": [
+              4,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "a": [
+              -1,
+              -4
+            ],
+            "b": [
+              2,
+              -2
+            ],
+            "estimate_mm": [
+              7.6751,
+              7.6844
+            ],
+            "longest_first": [
+              4,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "a": [
+              1,
+              -4
+            ],
+            "b": [
+              7,
+              -5
+            ],
+            "estimate_mm": [
+              6.8216,
+              6.9784
+            ],
+            "longest_first": [
+              4,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "a": [
+              -1,
+              -5
+            ],
+            "b": [
+              3,
+              -2
+            ],
+            "estimate_mm": [
+              7.6019,
+              7.6111
+            ],
+            "longest_first": [
+              4,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "a": [
+          0,
+          -4
+        ],
+        "b": [
+          3,
+          -5
+        ],
+        "order": [
+          4,
+          2,
+          1,
+          3
+        ]
+      },
+      "failure": {
+        "stage": "routing",
+        "failed_net": 2,
+        "blocking_indices": [
+          4
+        ]
+      },
+      "grade": null
+    },
+    {
+      "proposal": {
+        "a": [
+          0,
+          -4
+        ],
+        "b": [
+          3,
+          -5
+        ],
+        "order": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "failure": null,
+      "grade": {
+        "passed": false,
+        "score": 0,
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": false,
+          "locality": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "dangling": 0,
+        "positions": {
+          "placements": [
+            {
+              "ref": "R12",
+              "x": 161.075,
+              "y": 95.55,
+              "angle": 180
+            },
+            {
+              "ref": "R13",
+              "x": 161.775,
+              "y": 97.125,
+              "angle": 180
+            }
+          ]
+        },
+        "routes": [
+          {
+            "net": "/usb_mcu+",
+            "segments": [
+              [
+                [
+                  161.9,
+                  95.6
+                ],
+                [
+                  162.4,
+                  95.6
+                ]
+              ],
+              [
+                [
+                  164.775,
+                  96.4
+                ],
+                [
+                  164.775,
+                  96.52
+                ]
+              ],
+              [
+                [
+                  162.4,
+                  95.6
+                ],
+                [
+                  163.2,
+                  96.4
+                ]
+              ],
+              [
+                [
+                  163.2,
+                  96.4
+                ],
+                [
+                  164.775,
+                  96.4
+                ]
+              ],
+              [
+                [
+                  161.9,
+                  95.55
+                ],
+                [
+                  161.9,
+                  95.6
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 3.376371,
+            "original_mm": 2.887426,
+            "retained_mm": 0.0
+          },
+          {
+            "net": "Net-(R12-Pad2)",
+            "segments": [
+              [
+                [
+                  160.25,
+                  95.55
+                ],
+                [
+                  162,
+                  93.8
+                ]
+              ],
+              [
+                [
+                  162,
+                  93.8
+                ],
+                [
+                  162,
+                  93.1
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 3.174874,
+            "original_mm": 4.174874,
+            "retained_mm": 0.7
+          },
+          {
+            "net": "/usb_mcu-",
+            "segments": [
+              [
+                [
+                  162.6,
+                  97.125
+                ],
+                [
+                  164.775,
+                  97.125
+                ]
+              ],
+              [
+                [
+                  164.775,
+                  97.125
+                ],
+                [
+                  164.775,
+                  97.79
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 2.84,
+            "original_mm": 3.167315,
+            "retained_mm": 0.0
+          },
+          {
+            "net": "/usb_esd-",
+            "segments": [
+              [
+                [
+                  160.95,
+                  97.125
+                ],
+                [
+                  159.4,
+                  97.125
+                ]
+              ],
+              [
+                [
+                  159.4,
+                  93.8
+                ],
+                [
+                  160.1,
+                  93.1
+                ]
+              ],
+              [
+                [
+                  159.4,
+                  97.125
+                ],
+                [
+                  159.4,
+                  93.8
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 5.864949,
+            "original_mm": 5.817503,
+            "retained_mm": 0.0
+          }
+        ],
+        "lengths_mm": [
+          6.551245,
+          8.704949
+        ],
+        "skew_mm": 2.153704,
+        "outside_mm2": 1.726e-06
+      }
+    },
+    {
+      "proposal": {
+        "a": [
+          -1,
+          -4
+        ],
+        "b": [
+          3,
+          -5
+        ],
+        "order": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "failure": null,
+      "grade": {
+        "passed": false,
+        "score": 0,
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": false,
+          "locality": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "dangling": 0,
+        "positions": {
+          "placements": [
+            {
+              "ref": "R12",
+              "x": 160.825,
+              "y": 95.55,
+              "angle": 180
+            },
+            {
+              "ref": "R13",
+              "x": 161.775,
+              "y": 97.125,
+              "angle": 180
+            }
+          ]
+        },
+        "routes": [
+          {
+            "net": "/usb_mcu+",
+            "segments": [
+              [
+                [
+                  164.775,
+                  96.4
+                ],
+                [
+                  164.775,
+                  96.52
+                ]
+              ],
+              [
+                [
+                  161.65,
+                  95.55
+                ],
+                [
+                  161.65,
+                  95.6
+                ]
+              ],
+              [
+                [
+                  162.4,
+                  95.6
+                ],
+                [
+                  163.2,
+                  96.4
+                ]
+              ],
+              [
+                [
+                  161.65,
+                  95.6
+                ],
+                [
+                  162.4,
+                  95.6
+                ]
+              ],
+              [
+                [
+                  163.2,
+                  96.4
+                ],
+                [
+                  164.775,
+                  96.4
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 3.626371,
+            "original_mm": 2.887426,
+            "retained_mm": 0.0
+          },
+          {
+            "net": "Net-(R12-Pad2)",
+            "segments": [
+              [
+                [
+                  160.2,
+                  95.55
+                ],
+                [
+                  160.2,
+                  95.4
+                ]
+              ],
+              [
+                [
+                  160.2,
+                  95.4
+                ],
+                [
+                  162,
+                  93.6
+                ]
+              ],
+              [
+                [
+                  162,
+                  93.6
+                ],
+                [
+                  162,
+                  93.1
+                ]
+              ],
+              [
+                [
+                  160,
+                  95.55
+                ],
+                [
+                  160.2,
+                  95.55
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 3.395584,
+            "original_mm": 4.174874,
+            "retained_mm": 0.5
+          },
+          {
+            "net": "/usb_mcu-",
+            "segments": [
+              [
+                [
+                  162.6,
+                  97.125
+                ],
+                [
+                  164.775,
+                  97.125
+                ]
+              ],
+              [
+                [
+                  164.775,
+                  97.125
+                ],
+                [
+                  164.775,
+                  97.79
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 2.84,
+            "original_mm": 3.167315,
+            "retained_mm": 0.0
+          },
+          {
+            "net": "/usb_esd-",
+            "segments": [
+              [
+                [
+                  160.95,
+                  97.125
+                ],
+                [
+                  159.2,
+                  97.125
+                ]
+              ],
+              [
+                [
+                  159.2,
+                  94
+                ],
+                [
+                  160.1,
+                  93.1
+                ]
+              ],
+              [
+                [
+                  159.2,
+                  97.125
+                ],
+                [
+                  159.2,
+                  94
+                ]
+              ]
+            ],
+            "connected": true,
+            "spec": true,
+            "clear": true,
+            "chain": true,
+            "length_mm": 6.147792,
+            "original_mm": 5.817503,
+            "retained_mm": 0.0
+          }
+        ],
+        "lengths_mm": [
+          7.021955,
+          8.987792
+        ],
+        "skew_mm": 1.965837,
+        "outside_mm2": 1.686e-06
+      }
+    },
+    {
+      "proposal": {
+        "a": [
+          0,
+          -1
+        ],
+        "b": [
+          5,
+          -2
+        ],
+        "order": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "failure": {
+        "stage": "placement",
+        "problems": {
+          "overlaps": [
+            [
+              "R13",
+              "U3"
+            ]
+          ],
+          "pad_clearance": [
+            [
+              "R13",
+              "track",
+              "Net-(U5-VBUS)"
+            ]
+          ]
+        }
+      },
+      "grade": null
+    }
+  ],
+  "replies": [
+    {
+      "stage": "routing",
+      "failed_net": 2,
+      "blocking_indices": [
+        4
+      ],
+      "passed": false,
+      "remaining": 3
+    },
+    {
+      "stage": "grade",
+      "passed": false,
+      "remaining": 2,
+      "failed": [
+        "skew"
+      ],
+      "lengths_mm": [
+        6.551245,
+        8.704949
+      ],
+      "skew_mm": 2.153704,
+      "per_net_mm": [
+        3.376371,
+        3.174874,
+        2.84,
+        5.864949
+      ],
+      "outside_mm2": 1.726e-06,
+      "errors": 0,
+      "opens": 0,
+      "score": 0
+    },
+    {
+      "stage": "grade",
+      "passed": false,
+      "remaining": 1,
+      "failed": [
+        "skew"
+      ],
+      "lengths_mm": [
+        7.021955,
+        8.987792
+      ],
+      "skew_mm": 1.965837,
+      "per_net_mm": [
+        3.626371,
+        3.395584,
+        2.84,
+        6.147792
+      ],
+      "outside_mm2": 1.686e-06,
+      "errors": 0,
+      "opens": 0,
+      "score": 0
+    },
+    {
+      "stage": "placement",
+      "problems": {
+        "overlaps": [
+          [
+            "R13",
+            "U3"
+          ]
+        ],
+        "pad_clearance": [
+          [
+            "R13",
+            "track",
+            "Net-(U5-VBUS)"
+          ]
+        ]
+      },
+      "passed": false,
+      "remaining": 0
+    }
+  ]
+}

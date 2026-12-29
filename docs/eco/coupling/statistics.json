@@ -1,0 +1,2949 @@
+{
+  "groups": [
+    {
+      "case": "E10",
+      "index": 1,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 2,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 4,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 5,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 7,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            6
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 12,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -9,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -8,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -8,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 14,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 15,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            6,
+            8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E11",
+      "index": 1,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -1
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 2,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -1
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            7
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -3
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            7
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 10,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -3
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E11",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            7
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": 4,
+      "responses": [
+        {
+          "after": 3,
+          "moved": "a",
+          "stationary": "b",
+          "gain_mm": 0.47071,
+          "drift_mm": 0.282843,
+          "net_mm": 0.187867
+        }
+      ],
+      "edges": [],
+      "recall": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            5
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            0
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -7,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 17,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 19,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            0,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            0
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 5,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            6
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 8,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -9,
+            8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            9
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 12,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -3
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 13,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 14,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 16,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 17,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            7
+          ]
+        }
+      ],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "responses": [],
+      "edges": [],
+      "recall": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "coupling": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    }
+  ],
+  "totals": {
+    "n": 57,
+    "blocked": 33,
+    "changed": 0,
+    "both": 56,
+    "diverged": 1,
+    "gained": 1,
+    "lost": 0,
+    "neither": 0,
+    "saved_on_shared": 0,
+    "recall": {
+      "passed": 56,
+      "attempts": 183,
+      "graded": 98,
+      "first": 11,
+      "placements": 66
+    },
+    "coupling": {
+      "passed": 57,
+      "attempts": 183,
+      "graded": 98,
+      "first": 11,
+      "placements": 66
+    }
+  },
+  "splits": {
+    "original": {
+      "n": 9,
+      "blocked": 2,
+      "changed": 0,
+      "both": 9,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 9,
+        "attempts": 17,
+        "graded": 16,
+        "first": 5,
+        "placements": 0
+      },
+      "coupling": {
+        "passed": 9,
+        "attempts": 17,
+        "graded": 16,
+        "first": 5,
+        "placements": 0
+      }
+    },
+    "local": {
+      "n": 24,
+      "blocked": 18,
+      "changed": 0,
+      "both": 24,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 24,
+        "attempts": 88,
+        "graded": 40,
+        "first": 2,
+        "placements": 39
+      },
+      "coupling": {
+        "passed": 24,
+        "attempts": 88,
+        "graded": 40,
+        "first": 2,
+        "placements": 39
+      }
+    },
+    "axial": {
+      "n": 24,
+      "blocked": 13,
+      "changed": 0,
+      "both": 23,
+      "diverged": 1,
+      "gained": 1,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 23,
+        "attempts": 78,
+        "graded": 42,
+        "first": 4,
+        "placements": 27
+      },
+      "coupling": {
+        "passed": 24,
+        "attempts": 78,
+        "graded": 42,
+        "first": 4,
+        "placements": 27
+      }
+    }
+  },
+  "boards": {
+    "E10": {
+      "n": 19,
+      "blocked": 9,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 19,
+        "attempts": 70,
+        "graded": 57,
+        "first": 0,
+        "placements": 11
+      },
+      "coupling": {
+        "passed": 19,
+        "attempts": 70,
+        "graded": 57,
+        "first": 0,
+        "placements": 11
+      }
+    },
+    "E11": {
+      "n": 19,
+      "blocked": 12,
+      "changed": 0,
+      "both": 18,
+      "diverged": 1,
+      "gained": 1,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 18,
+        "attempts": 64,
+        "graded": 22,
+        "first": 2,
+        "placements": 25
+      },
+      "coupling": {
+        "passed": 19,
+        "attempts": 64,
+        "graded": 22,
+        "first": 2,
+        "placements": 25
+      }
+    },
+    "E12": {
+      "n": 19,
+      "blocked": 12,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "recall": {
+        "passed": 19,
+        "attempts": 49,
+        "graded": 19,
+        "first": 9,
+        "placements": 30
+      },
+      "coupling": {
+        "passed": 19,
+        "attempts": 49,
+        "graded": 19,
+        "first": 9,
+        "placements": 30
+      }
+    }
+  }
+}

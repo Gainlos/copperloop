@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.14 · Account for the other channel's detour
+
+The joint revision passed the last known FLIGHT condition on submission four.
+Skew fell to **1.597 mm** against a 1.65 mm cap. This moved the offline solver
+from 56/57 to 57/57 on the same three development boards. The 56 other paths
+did not change.
+
+[Experiment](docs/eco/coupling/README.md) · [Paired replay](docs/eco/coupling/report.png) · [Statistics](docs/eco/coupling/statistics.json)
+
 ## v0.7.13 · Remember routing priority and escape repeated length results
 
 The solver improved from **52/57 to 56/57** on known starts. All 19 RP2040

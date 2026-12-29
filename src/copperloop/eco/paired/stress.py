@@ -9,7 +9,7 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import margin, recall, recovery, refine, restart, safeguard, search, study
+from . import coupling, margin, recall, recovery, refine, restart, safeguard, search, study
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .report import audit_trial, audit_view, passed, require
@@ -21,8 +21,10 @@ RESTART = "eco-restart-0.7.10"
 REFINE = "eco-refine-0.7.11"
 SAFEGUARD = "eco-safeguard-0.7.12"
 RECALL = "eco-recall-0.7.13"
-EXTENDED = (SAFEGUARD, RECALL)
+COUPLING = "eco-coupling-0.7.14"
+EXTENDED = (SAFEGUARD, RECALL, COUPLING)
 POLICIES = {
+    COUPLING: ("recall", "coupling"),
     RECALL: ("safeguard", "recall"),
     SAFEGUARD: ("refine", "safeguard"),
     PROTOCOL: ARMS,
@@ -30,6 +32,7 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    COUPLING: (margin, restart, refine, safeguard, recall, coupling),
     RECALL: (margin, restart, refine, safeguard, recall),
     SAFEGUARD: (margin, restart, refine, safeguard),
     PROTOCOL: (margin,),
@@ -37,6 +40,7 @@ MODULES = {
     REFINE: (margin, restart, refine),
 }
 ACTIONS = {
+    "coupling": COUPLING,
     "recall": RECALL,
     "safeguard": SAFEGUARD,
     "margin": PROTOCOL,
@@ -79,6 +83,8 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "coupling":
+        return coupling.joint(view, batch, history) or decision(view, batch, "recall", history)
     if arm == "recall":
         original = decision(view, batch, "safeguard", history)
         return recall.revise(view, batch, history, original)
@@ -200,6 +206,14 @@ def pair_stats(key, i, view, rows):
         if at is None and len(a["attempts"]) != len(b["attempts"]):
             at = min(len(a["attempts"]), len(b["attempts"])) + 1
         divergence = dict(diverged_at=at)
+        if b["arm"] == "coupling":
+            events = []
+            history = []
+            for n, (trial, r) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
+                history.append((trial["proposal"], r))
+                if event := coupling.response(history):
+                    events.append(dict(after=n, **event))
+            divergence["responses"] = events
         prefix = (at - 1) if at else len(a["attempts"])
         require(a["attempts"][:prefix] == b["attempts"][:prefix], "common prefix")
     elif not changed:
