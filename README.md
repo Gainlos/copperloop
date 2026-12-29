@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.23 · Try a joint move after two one-sided failures
+
+When a mover changes position but hits the same neighbour and clearance
+problem twice, a joint translation can recover the layout. Development
+starts passed rose from 77/95 to 95/95. All 18 recoveries use the same
+proposal on E14. The earlier four boards keep their submission sequences.
+
+[Experiment](docs/eco/persistence/README.md) · [Paired replay](docs/eco/persistence/report.png) · [Statistics](docs/eco/persistence/statistics.json)
+
 ## v0.7.22 · The collision guard fails on a held-out thermostat PCB
 
 A fifth board reverses the earlier result. Repeated-contact translation passes

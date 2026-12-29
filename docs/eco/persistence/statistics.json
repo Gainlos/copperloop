@@ -1,0 +1,5070 @@
+{
+  "groups": [
+    {
+      "case": "E10",
+      "index": 1,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 2,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 4,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 5,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 7,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            6
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 12,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 4,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -9,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -8,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -8,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 14,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E10",
+      "index": 15,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            6,
+            8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E10",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E11",
+      "index": 1,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -1
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 2,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -1
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            7
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -3
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            7
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 10,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -3
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 2,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E11",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            7
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 3,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            8,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            8,
+            5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            0
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -7,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 17,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E11",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E11",
+      "index": 19,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            0,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            0
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 3,
+      "split": "original",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 5,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            7,
+            6
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 8,
+      "split": "local",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -9,
+            8
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            9
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 12,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -3
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 13,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 14,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 16,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 17,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E12",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -8,
+            9
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            7
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E12",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E13",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            6,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            6,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            6,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            9,
+            8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            -3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -7,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            5,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            2,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            4,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            7
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            7,
+            5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -8
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 13,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            -4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            0,
+            -2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            1,
+            -6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            1,
+            -3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -2,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            1,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            1,
+            -3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            2,
+            -5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            2,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            7
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E13",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            2,
+            0
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            5,
+            2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            -1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            6,
+            0
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 2,
+        "graded": 1,
+        "first": false,
+        "placements": 1
+      }
+    },
+    {
+      "case": "E14",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            4
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            6
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E14",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            5
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            6,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            3
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            2
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        }
+      ],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 3,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "edges": [],
+      "bilateral": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "persistence": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    }
+  ],
+  "totals": {
+    "n": 95,
+    "blocked": 70,
+    "changed": 0,
+    "both": 77,
+    "diverged": 18,
+    "gained": 18,
+    "lost": 0,
+    "neither": 0,
+    "saved_on_shared": 0,
+    "bilateral": {
+      "passed": 77,
+      "attempts": 294,
+      "graded": 118,
+      "first": 12,
+      "placements": 157
+    },
+    "persistence": {
+      "passed": 95,
+      "attempts": 276,
+      "graded": 136,
+      "first": 12,
+      "placements": 121
+    }
+  },
+  "splits": {
+    "original": {
+      "n": 15,
+      "blocked": 8,
+      "changed": 0,
+      "both": 12,
+      "diverged": 3,
+      "gained": 3,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 12,
+        "attempts": 35,
+        "graded": 19,
+        "first": 5,
+        "placements": 15
+      },
+      "persistence": {
+        "passed": 15,
+        "attempts": 32,
+        "graded": 22,
+        "first": 5,
+        "placements": 9
+      }
+    },
+    "local": {
+      "n": 40,
+      "blocked": 34,
+      "changed": 0,
+      "both": 32,
+      "diverged": 8,
+      "gained": 8,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 32,
+        "attempts": 136,
+        "graded": 48,
+        "first": 2,
+        "placements": 79
+      },
+      "persistence": {
+        "passed": 40,
+        "attempts": 128,
+        "graded": 56,
+        "first": 2,
+        "placements": 63
+      }
+    },
+    "axial": {
+      "n": 40,
+      "blocked": 28,
+      "changed": 0,
+      "both": 33,
+      "diverged": 7,
+      "gained": 7,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 33,
+        "attempts": 123,
+        "graded": 51,
+        "first": 5,
+        "placements": 63
+      },
+      "persistence": {
+        "passed": 40,
+        "attempts": 116,
+        "graded": 58,
+        "first": 5,
+        "placements": 49
+      }
+    }
+  },
+  "boards": {
+    "E10": {
+      "n": 19,
+      "blocked": 9,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 19,
+        "attempts": 70,
+        "graded": 57,
+        "first": 0,
+        "placements": 11
+      },
+      "persistence": {
+        "passed": 19,
+        "attempts": 70,
+        "graded": 57,
+        "first": 0,
+        "placements": 11
+      }
+    },
+    "E11": {
+      "n": 19,
+      "blocked": 12,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 19,
+        "attempts": 64,
+        "graded": 22,
+        "first": 2,
+        "placements": 25
+      },
+      "persistence": {
+        "passed": 19,
+        "attempts": 64,
+        "graded": 22,
+        "first": 2,
+        "placements": 25
+      }
+    },
+    "E12": {
+      "n": 19,
+      "blocked": 12,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 19,
+        "attempts": 49,
+        "graded": 19,
+        "first": 9,
+        "placements": 30
+      },
+      "persistence": {
+        "passed": 19,
+        "attempts": 49,
+        "graded": 19,
+        "first": 9,
+        "placements": 30
+      }
+    },
+    "E13": {
+      "n": 19,
+      "blocked": 19,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 19,
+        "attempts": 38,
+        "graded": 19,
+        "first": 0,
+        "placements": 19
+      },
+      "persistence": {
+        "passed": 19,
+        "attempts": 38,
+        "graded": 19,
+        "first": 0,
+        "placements": 19
+      }
+    },
+    "E14": {
+      "n": 19,
+      "blocked": 18,
+      "changed": 0,
+      "both": 1,
+      "diverged": 18,
+      "gained": 18,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "bilateral": {
+        "passed": 1,
+        "attempts": 73,
+        "graded": 1,
+        "first": 1,
+        "placements": 72
+      },
+      "persistence": {
+        "passed": 19,
+        "attempts": 55,
+        "graded": 19,
+        "first": 1,
+        "placements": 36
+      }
+    }
+  }
+}

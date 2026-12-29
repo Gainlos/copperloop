@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from sexpdata import loads
+from shapely import Polygon
 
 from copperloop.board import children, read_board
 from copperloop.cli import arguments
@@ -131,8 +132,11 @@ def test_rebuild_calibration_rejections_and_report_geometry(tmp_path):
         if k not in THERMO.placement.refs
         and min(g.distance(courtyard(footprint(root, n))) for n in THERMO.placement.refs) < 4.2
     }
-    asset = Path(stress.__file__).resolve().parents[1] / "thermo_courtyards.json"
-    assert expected == json.loads(asset.read_bytes())
+    asset = Path(stress.__file__).resolve().parents[1] / "fixture_geometry.json"
+    assert expected == {
+        name: list(Polygon(points).bounds)
+        for name, points in json.loads(asset.read_bytes())["E14"].items()
+    }
     for i, setup in enumerate(saved("discarded")):
         old = replace(THERMO, slots=tuple(tuple(s) for s in setup["slots"]))
         for j, t in enumerate(setup["trials"]):

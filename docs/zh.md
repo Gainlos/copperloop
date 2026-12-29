@@ -8,6 +8,21 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.23 · 单侧碰撞重复出现时，何时允许同步平移
+
+同一元件换位后仍撞上同一邻件，且再次触发同类型、同网络的焊盘间距冲突时，
+求解器可以尝试同步平移。五块开发板通过数从 77/95 提高到 95/95，提交从 294 次降至 276 次。
+前四块板的提交序列完全一致。新增通过的 18 组都来自 E14，并收敛到同一方案。
+E14 已参与规则设计，这组结果只能说明开发集回归表现。
+
+```sh
+uv run copperloop eco report docs/eco/persistence/summary.json
+uv run copperloop eco replay docs/eco/persistence/summary.json
+uv run copperloop eco persistence --jobs 3
+```
+
+[实验设计](eco/persistence/README.md) · [逐组对照](eco/persistence/report.png) · [统计](eco/persistence/statistics.json)
+
 ## v0.7.22 · 双侧碰撞规则在新板上失效
 
 在未参与双元件 ECO 调参的温控板上，重复碰撞后允许同步平移通过 19/19，要求两个元件同时受阻仅通过 1/19。其余 18 组都只有 R1 撞到固定邻件 U1。112 次提交仅含 7 个不同方案，其中 2 个通过。每轮仍只探测一次、检查六对位置，最多提交四次。
