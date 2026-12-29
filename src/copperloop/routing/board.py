@@ -35,6 +35,13 @@ class Case:
         return SIDES if self.barrier else SIDES[:1]
 
 
+@dataclass(frozen=True, kw_only=True)
+class PlatedTerminalCase(Case):
+    """Allow one fixed plated terminal on an otherwise front-only route."""
+
+    terminal: str
+
+
 CASES = {
     case.level: case
     for case in (
@@ -98,10 +105,17 @@ class Scene:
             for pad, xy, geom, sides in pads(fp):
                 if net(pad) == case.signal:
                     label = f"{ref}.{pad[1]}"
-                    if sides != ["F.Cu"] or label in self.pins:
+                    plated = isinstance(case, PlatedTerminalCase) and label == case.terminal
+                    if plated and (
+                        str(pad[2]) != "thru_hole" or "F.Cu" not in sides or case.barrier
+                    ):
+                        raise ValueError("Expected a plated terminal reachable on the front")
+                    if (not plated and sides != ["F.Cu"]) or label in self.pins:
                         raise ValueError("Expected unique front SMD pins")
                     self.pins[label] = xy
                     self.pads[label] = geom
+        if isinstance(case, PlatedTerminalCase) and case.terminal not in self.pins:
+            raise ValueError("Missing plated terminal")
         if pin_count is None:
             pin_count = 3 if case.level == "L4" else 2
         if len(self.pins) != pin_count:

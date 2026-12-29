@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.15 · A fourth board exposes a placement failure
+
+On MIDI4MiSTer the frozen v0.7.14 policy and an earlier solver both scored
+**0/19**. All 152 attempts failed placement. A separate calibration board passed
+the same verifier. The paired ECO task now supports named plated header terminals.
+
+[Experiment](docs/eco/holdout/README.md) · [Paired replay](docs/eco/holdout/report.png) · [Statistics](docs/eco/holdout/statistics.json)
+
 ## v0.7.14 · Account for the other channel's detour
 
 The joint revision passed the last known FLIGHT condition on submission four.

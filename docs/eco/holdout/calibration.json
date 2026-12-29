@@ -1,0 +1,231 @@
+{
+  "proposal": {
+    "a": [
+      0,
+      -2
+    ],
+    "b": [
+      0,
+      -2
+    ],
+    "order": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "failure": null,
+  "grade": {
+    "passed": true,
+    "score": 87.659,
+    "checks": {
+      "drc": true,
+      "connected": true,
+      "no_dangling": true,
+      "preserved": true,
+      "movement": true,
+      "placement": true,
+      "geometry": true,
+      "topology": true,
+      "length": true,
+      "skew": true,
+      "locality": true
+    },
+    "errors": 0,
+    "opens": 0,
+    "dangling": 0,
+    "positions": {
+      "placements": [
+        {
+          "ref": "R6",
+          "x": 152.75,
+          "y": 61.5,
+          "angle": 90
+        },
+        {
+          "ref": "R7",
+          "x": 154.75,
+          "y": 61.5,
+          "angle": 90
+        }
+      ]
+    },
+    "routes": [
+      {
+        "net": "Net-(R6-Pad1)",
+        "segments": [
+          [
+            [
+              152.75,
+              62.5
+            ],
+            [
+              152.75,
+              64.7636
+            ]
+          ]
+        ],
+        "connected": true,
+        "spec": true,
+        "clear": true,
+        "chain": true,
+        "length_mm": 14.994,
+        "original_mm": 14.494,
+        "retained_mm": 14.494
+      },
+      {
+        "net": "/MIDI_OUT_2",
+        "segments": [
+          [
+            [
+              154.38,
+              57.75
+            ],
+            [
+              154.2,
+              57.75
+            ]
+          ],
+          [
+            [
+              152.75,
+              59.2
+            ],
+            [
+              152.75,
+              60.5
+            ]
+          ],
+          [
+            [
+              154.2,
+              57.8
+            ],
+            [
+              152.8,
+              59.2
+            ]
+          ],
+          [
+            [
+              154.2,
+              57.75
+            ],
+            [
+              154.2,
+              57.8
+            ]
+          ],
+          [
+            [
+              152.8,
+              59.2
+            ],
+            [
+              152.75,
+              59.2
+            ]
+          ]
+        ],
+        "connected": true,
+        "spec": true,
+        "clear": true,
+        "chain": true,
+        "length_mm": 3.559899,
+        "original_mm": 3.925168,
+        "retained_mm": 0.0
+      },
+      {
+        "net": "Net-(R7-Pad1)",
+        "segments": [
+          [
+            [
+              154.75,
+              62.5
+            ],
+            [
+              154.75,
+              64.2714
+            ]
+          ]
+        ],
+        "connected": true,
+        "spec": true,
+        "clear": true,
+        "chain": true,
+        "length_mm": 10.85,
+        "original_mm": 10.35,
+        "retained_mm": 10.35
+      },
+      {
+        "net": "/MIDI_OUT_3",
+        "segments": [
+          [
+            [
+              156.8,
+              57.8
+            ],
+            [
+              154.8,
+              59.8
+            ]
+          ],
+          [
+            [
+              156.92,
+              57.75
+            ],
+            [
+              156.8,
+              57.75
+            ]
+          ],
+          [
+            [
+              154.75,
+              59.8
+            ],
+            [
+              154.75,
+              60.5
+            ]
+          ],
+          [
+            [
+              156.8,
+              57.75
+            ],
+            [
+              156.8,
+              57.8
+            ]
+          ],
+          [
+            [
+              154.8,
+              59.8
+            ],
+            [
+              154.75,
+              59.8
+            ]
+          ]
+        ],
+        "connected": true,
+        "spec": true,
+        "clear": true,
+        "chain": true,
+        "length_mm": 3.748427,
+        "original_mm": 4.148843,
+        "retained_mm": 0.0
+      }
+    ],
+    "lengths_mm": [
+      18.553899,
+      14.598427
+    ],
+    "skew_mm": 3.955472,
+    "outside_mm2": 9.27e-07
+  }
+}

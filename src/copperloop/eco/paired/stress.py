@@ -1,4 +1,4 @@
-"""Compare exact exclusions with one-grid extrapolation on matched, fixed placement probes."""
+"""Run and audit paired solver comparisons on matched, fixed placement probes."""
 
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
@@ -9,21 +9,18 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import coupling, margin, recall, recovery, refine, restart, safeguard, search, study
+from . import coupling, margin, midi, recall, recovery, refine, restart, safeguard, search, study
+from .midi import ALL_PAIRS, HOLDOUTS
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
+from .protocols import ACTIONS, COUPLING, HOLDOUT, PROTOCOL, RECALL, REFINE, RESTART, SAFEGUARD
 from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
-PROTOCOL = "eco-margin-0.7.9"
 ARMS = ("exact", "margin")
-RESTART = "eco-restart-0.7.10"
-REFINE = "eco-refine-0.7.11"
-SAFEGUARD = "eco-safeguard-0.7.12"
-RECALL = "eco-recall-0.7.13"
-COUPLING = "eco-coupling-0.7.14"
-EXTENDED = (SAFEGUARD, RECALL, COUPLING)
+EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT)
 POLICIES = {
+    HOLDOUT: ("margin", "coupling"),
     COUPLING: ("recall", "coupling"),
     RECALL: ("safeguard", "recall"),
     SAFEGUARD: ("refine", "safeguard"),
@@ -32,20 +29,13 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    HOLDOUT: (margin, restart, refine, safeguard, recall, coupling, midi),
     COUPLING: (margin, restart, refine, safeguard, recall, coupling),
     RECALL: (margin, restart, refine, safeguard, recall),
     SAFEGUARD: (margin, restart, refine, safeguard),
     PROTOCOL: (margin,),
     RESTART: (margin, restart),
     REFINE: (margin, restart, refine),
-}
-ACTIONS = {
-    "coupling": COUPLING,
-    "recall": RECALL,
-    "safeguard": SAFEGUARD,
-    "margin": PROTOCOL,
-    "restart": RESTART,
-    "refine": REFINE,
 }
 
 
@@ -109,7 +99,7 @@ def decision(view, batch, arm, history):
 def session(folder, key, view, plan, arm):
     """Run both policies separately. Only public data crosses the decision boundary."""
     folder.mkdir(parents=True)
-    order = PAIRS[key]
+    order = ALL_PAIRS[key]
     before = folder.parents[1] / "before.kicad_pcb"
     board = read_board(before)
     positions = sites(plan)
@@ -135,11 +125,11 @@ def session(folder, key, view, plan, arm):
 
 
 def run(root, args):
-    keys = list(dict.fromkeys(args.cases or PAIRS))
     protocol = ACTIONS[args.action]
+    keys = list(dict.fromkeys(args.cases or (HOLDOUTS if protocol == HOLDOUT else PAIRS)))
     data = dict(protocol=protocol, kicad=kicad_version(), design=design(keys, protocol), cases={})
     for k in keys:
-        _, view = export(root / k, PAIRS[k], args.cache)
+        _, view = export(root / k, ALL_PAIRS[k], args.cache)
         data["cases"][k] = dict(view=view, rows=[])
     write(root / "design.json", data)
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -156,8 +146,8 @@ def run(root, args):
 
 
 def validate(row, view, plan, arm):
-    order = PAIRS[view["order"]["id"]]
-    require(row["arm"] == arm, "margin arm")
+    order = ALL_PAIRS[view["order"]["id"]]
+    require(row["arm"] == arm, "paired solver arm")
     (batch,) = row["probes"]
     require(batch["search"] == plan and batch["sites"] == sites(plan), "generated sites")
     issues = batch["reply"]["placement_problems"]
@@ -280,16 +270,16 @@ def audit(data):
             protocol in POLICIES
             and keys
             and len(keys) == len(set(keys))
-            and set(keys) == set(data["cases"]) <= set(PAIRS)
+            and set(keys) == set(data["cases"]) <= set(HOLDOUTS if protocol == HOLDOUT else PAIRS)
             and data["design"] == design(keys, protocol),
-            "margin design",
+            "paired solver design",
         )
         arms = POLICIES[protocol]
         groups = []
         for key in keys:
             case = data["cases"][key]
             view = case["view"]
-            audit_view(view, PAIRS[key])
+            audit_view(view, ALL_PAIRS[key])
             records = iter(case["rows"])
             for i, plan in enumerate(schedule(view, protocol), 1):
                 rows = []
@@ -313,7 +303,7 @@ def audit(data):
             boards={k: summarize([p for p in groups if p["case"] == k], arms) for k in keys},
         )
     except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError, StopIteration) as exc:
-        raise ValueError("Malformed margin archive") from exc
+        raise ValueError("Malformed paired solver archive") from exc
 
 
 def main(args, prior):

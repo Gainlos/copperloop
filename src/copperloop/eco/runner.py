@@ -16,7 +16,9 @@ from ..real.edit import prepare
 from ..real.sources import DEFAULT_CACHE, copy_rules, read_source
 from ..trial import kicad_version
 from .dataset import ORDERS, VERSION
+from .paired.midi import ALL_PAIRS, HOLDOUTS
 from .paired.orders import PAIRS, PROTOCOL
+from .paired.protocols import ACTIONS
 from .verifier import grade, locked
 
 
@@ -40,30 +42,30 @@ def arguments(commands):
         "handoff",
         "transfer",
         "recover",
-        "margin",
-        "restart",
-        "refine",
-        "safeguard",
-        "recall",
-        "coupling",
+        *ACTIONS,
     ):
         cmd = actions.add_parser(action)
-        if action in ("recover", "margin", "restart", "refine", "safeguard", "recall", "coupling"):
-            cmd.add_argument("--case", choices=PAIRS, dest="cases", action="append")
+        if action == "recover" or action in ACTIONS:
+            cmd.add_argument(
+                "--case",
+                choices=HOLDOUTS if action == "holdout" else PAIRS,
+                dest="cases",
+                action="append",
+            )
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
         elif action == "transfer":
             cmd.add_argument("--case", choices=["E11", "E12"], dest="cases", action="append")
         elif action == "cooperate":
             cmd.add_argument("--case", choices=["E10"], default="E10")
         elif action == "practice":
-            cmd.add_argument("--case", choices=PAIRS, required=True)
+            cmd.add_argument("--case", choices=ALL_PAIRS, required=True)
         elif action in ("export", "grade"):
-            cmd.add_argument("--case", choices=ORDERS | PAIRS, required=True)
+            cmd.add_argument("--case", choices=ORDERS | ALL_PAIRS, required=True)
         elif action in ("list", "challenge"):
             cmd.add_argument(
                 "--case",
                 dest="cases",
-                choices=PAIRS if action == "challenge" else ORDERS | PAIRS,
+                choices=PAIRS if action == "challenge" else ORDERS | ALL_PAIRS,
                 action="append",
             )
         elif action in ("verify", "run", "study", "preflight", "guard"):
@@ -175,21 +177,10 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
-    if args.action in ("margin", "restart", "refine", "safeguard", "recall", "coupling") or (
-        prior
-        and prior.get("protocol")
-        in (
-            "eco-margin-0.7.9",
-            "eco-restart-0.7.10",
-            "eco-refine-0.7.11",
-            "eco-safeguard-0.7.12",
-            "eco-recall-0.7.13",
-            "eco-coupling-0.7.14",
-        )
-    ):
-        from .paired.stress import main as margin
+    if args.action in ACTIONS or (prior and prior.get("protocol") in ACTIONS.values()):
+        from .paired.stress import main as compare
 
-        return margin(args, prior)
+        return compare(args, prior)
     if args.action == "recover" or (prior and prior.get("protocol") == "eco-recovery-0.7.8"):
         from .paired.recovery import main as recover
 
@@ -204,7 +195,7 @@ def main(args):
         return cooperate(args, prior)
     if (
         args.action == "challenge"
-        or getattr(args, "case", None) in PAIRS
+        or getattr(args, "case", None) in ALL_PAIRS
         or (prior and prior.get("protocol") == PROTOCOL)
     ):
         from .paired.runner import main as challenge_main
@@ -223,8 +214,8 @@ def main(args):
 
         return agent_main(args, prior)
     if args.action == "list":
-        for key in args.cases or (ORDERS | PAIRS):
-            o = (ORDERS | PAIRS)[key]
+        for key in args.cases or (ORDERS | ALL_PAIRS):
+            o = (ORDERS | ALL_PAIRS)[key]
             print(key, o.board, o.public()["prompt"])
         return 0
     root = workspace(args.out)

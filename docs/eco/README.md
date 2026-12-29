@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.15**, examine [a fourth board and its placement failures](holdout/README.md).
+
 **For v0.7.14**, examine [cross-channel length changes on the last unsolved start](coupling/README.md).
 
 **For v0.7.13**, examine [routing priority and repeated length measurements](recall/README.md).

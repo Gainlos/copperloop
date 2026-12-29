@@ -13,6 +13,7 @@ from ...placement.board import current
 from ...trial import kicad_version
 from ..runner import prepare_source, write
 from .engine import observe
+from .midi import ALL_PAIRS
 from .orders import LIMIT, PAIRS, PROTOCOL, Proposal, Sites
 from .planner import execute, feedback, instructions, measure, probe, won
 from .verifier import grade
@@ -145,7 +146,7 @@ def run(root, args):
 
 
 def replay_case(folder, key, view, controls, rows, cache):
-    order = PAIRS[key]
+    order = ALL_PAIRS[key]
     before, actual = export(folder, order, cache)
     if actual != view:
         raise ValueError(f"{key} changed input")
@@ -176,7 +177,7 @@ def replay_case(folder, key, view, controls, rows, cache):
 
 def practice(folder, before, view, lines):
     """Use the agent's inspection, probe and proposal budgets without a model or controls."""
-    order = PAIRS[view["order"]["id"]]
+    order = ALL_PAIRS[view["order"]["id"]]
     root = read_board(before)
     print(json.dumps(view, ensure_ascii=False), flush=True)
     print(
@@ -215,7 +216,7 @@ def practice(folder, before, view, lines):
 def main(args, prior):
     root = workspace(args.out)
     if args.action in ("export", "grade", "practice"):
-        order = PAIRS[args.case]
+        order = ALL_PAIRS[args.case]
         if getattr(args, "review", None):
             raise ValueError("This work order requires both physical changes")
         before, view = export(root, order, args.cache)

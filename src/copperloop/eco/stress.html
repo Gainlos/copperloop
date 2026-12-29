@@ -297,6 +297,7 @@
         data = JSON.parse($("report-data").textContent),
         { groups, totals, splits } = data.stats,
         arms = data.design.arms,
+        holdout = data.protocol === "eco-holdout-0.7.15",
         restart = arms[0] !== "exact",
         extended = !!splits.axial,
         refine = arms.includes("refine"),
@@ -340,6 +341,12 @@
         $("matrix").nextElementSibling.textContent =
           "蓝线为轴向探测。方格显示两种策略的提交次数，× 表示未通过。黄色表示两者验收结果不同。";
       }
+      if (holdout) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.15";
+        document.querySelector("h1").textContent = "换到 MIDI 板，原策略还能布通吗？";
+        $("matrix").nextElementSibling.textContent =
+          "十九组探测都来自同一块新板。蓝线为轴向探测。× 表示四次提交均未通过。两侧共享初始决策。";
+      }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
         result = (r) => (r.passed ? r.attempts : "×"),
@@ -364,7 +371,9 @@
                   ? "已知轴向探测"
                   : "新增轴向探测"
                 : extended
-                  ? "已知对角探测"
+                  ? holdout
+                    ? "对角探测"
+                    : "已知对角探测"
                   : restart
                     ? "局部探测"
                     : "新增局部探测") +
@@ -497,7 +506,10 @@
               ? "长度差 " + reply.skew_mm.toFixed(3) + " mm，得分 " + reply.score.toFixed(2)
               : reply.stage === "routing"
                 ? "网络 " + reply.failed_net + " 布线受阻"
-                : "布局检查失败　" + Object.keys(reply.problems).map(esc).join(" / ");
+                : "布局检查失败　" +
+                  (reply.problems.overlaps?.length
+                    ? reply.problems.overlaps.map((p) => p.map(esc).join(" × ")).join("、")
+                    : Object.keys(reply.problems).map(esc).join(" / "));
         }
         return (
           '<article><div class="spread"><h3>' +
