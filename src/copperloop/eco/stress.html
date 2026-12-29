@@ -168,6 +168,39 @@
         }
       }
     </style>
+    <style>
+      .expanded #top {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .expanded #top section:last-child {
+        border-top: 3px solid #517ba9;
+      }
+      .expanded .matrix {
+        grid-template-columns: 100px repeat(19, minmax(0, 1fr));
+      }
+      .expanded .matrix .axial {
+        border-bottom: 3px solid #517ba9;
+      }
+      @media (max-width: 1000px) {
+        .expanded .matrix {
+          grid-template-columns: repeat(11, minmax(0, 1fr));
+        }
+        .expanded .matrix b {
+          grid-column: 1/-1;
+        }
+        .matrix .break {
+          grid-column-start: 1;
+        }
+      }
+      @media (max-width: 700px) {
+        .expanded #top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .expanded #top section:last-child {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -227,13 +260,15 @@
         data = JSON.parse($("report-data").textContent),
         { groups, totals, splits } = data.stats,
         arms = data.design.arms,
-        restart = arms.includes("restart"),
+        restart = arms[0] !== "exact",
+        extended = !!splits.axial,
         refine = arms.includes("refine"),
         labels = {
           exact: "排除已知冲突",
           margin: "连续碰撞降权",
           restart: "失败后全局换位",
           refine: "保留可布通方案",
+          safeguard: "优先已验证位置",
         },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -246,6 +281,13 @@
       if (refine) {
         $("edition").textContent = "COPPERLOOP　/　V0.7.11";
         document.querySelector("h1").textContent = "只剩线长差，如何保留已经布通的方案？";
+      }
+      if (extended) {
+        document.body.classList.add("expanded");
+        $("edition").textContent = "COPPERLOOP　/　V0.7.12";
+        document.querySelector("h1").textContent = "什么时候该优先选择已探测的位置？";
+        $("matrix").nextElementSibling.textContent =
+          "每块板先展示 3 组原始偏好和 8 组对角探测，蓝线标出新增的 8 组轴向探测。点击方格回放两侧的提交，× 表示未通过。";
       }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
@@ -264,7 +306,15 @@
         .map(
           ([k, s]) =>
             "<section><h2>" +
-            (k === "original" ? "原始探测" : restart ? "局部探测" : "新增局部探测") +
+            (k === "original"
+              ? "原始探测"
+              : k === "axial"
+                ? "新增轴向探测"
+                : extended
+                  ? "已知对角探测"
+                  : restart
+                    ? "局部探测"
+                    : "新增局部探测") +
             "</h2><strong>" +
             arms.map((a) => s[a].passed + " <span>/ " + s.n + "</span>").join(" → ") +
             '</strong><div class="intro">通过组数　·　' +
@@ -323,6 +373,8 @@
                   return (
                     '<button class="' +
                     cls +
+                    (g.split === "axial" ? " axial" : "") +
+                    (g.index === 12 ? " break" : "") +
                     '" data-pair="' +
                     i +
                     '" aria-pressed="' +

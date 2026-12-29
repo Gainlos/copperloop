@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.12 · Does a checked placement justify changing course?
+
+The checked-site preference fixed one RP2040 regression and lost a FLIGHT
+case. Both policies passed **52/57** starts, including 21/24 new axial probes.
+The report separates those probes from the 33 development conditions.
+
+[Experiment](docs/eco/safeguard/README.md) · [Paired replay](docs/eco/safeguard/report.png) · [Statistics](docs/eco/safeguard/statistics.json)
+
 ## v0.7.11 · Recover a routable incumbent after a near miss
 
 After a skew-only failure, hold the longer channel's placement and adjust

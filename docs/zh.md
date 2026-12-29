@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.12 · 已探测的位置是否更可靠
+
+在 33 组已知条件外，增加 24 组轴向探测，固定三块板和四次提交预算。优先使用已探测位置修复了 E10 P01，却让 E11 P10 退步。两组均通过 **52/57**，新增条件中均通过 21/24。
+
+```sh
+uv run copperloop eco report docs/eco/safeguard/summary.json
+uv run copperloop eco replay docs/eco/safeguard/summary.json
+uv run copperloop eco safeguard --jobs 3
+```
+
+[实验设计](eco/safeguard/README.md) · [逐组对照](eco/safeguard/report.png) · [统计](eco/safeguard/statistics.json)
+
 ## v0.7.11 · 保留能布通的方案，调整短通道
 
 在 33 组已知条件下，只有长度差未通过时，保留长通道的元件位置与布线顺序，重新选择短通道位置。通过数从 **24 提升到 31**，两组各用 106 次提交。新增通过八组，退步一组。原始偏好从 9/9 降到 8/9，局部探测从 15/24 升到 23/24。
