@@ -269,6 +269,7 @@
           restart: "失败后全局换位",
           refine: "保留可布通方案",
           safeguard: "优先已验证位置",
+          recall: "保留顺序与换位",
         },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -288,6 +289,12 @@
         document.querySelector("h1").textContent = "什么时候该优先选择已探测的位置？";
         $("matrix").nextElementSibling.textContent =
           "每块板先展示 3 组原始偏好和 8 组对角探测，蓝线标出新增的 8 组轴向探测。点击方格回放两侧的提交，× 表示未通过。";
+      }
+      if (arms.includes("recall")) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.13";
+        document.querySelector("h1").textContent = "保留已验证的顺序，跳出重复的线长结果";
+        $("matrix").nextElementSibling.textContent =
+          "蓝线标出轴向探测。全部 57 组均为已知条件。方格表示两侧的提交次数，× 表示用完机会仍未通过。";
       }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
@@ -309,7 +316,9 @@
             (k === "original"
               ? "原始探测"
               : k === "axial"
-                ? "新增轴向探测"
+                ? arms.includes("recall")
+                  ? "已知轴向探测"
+                  : "新增轴向探测"
                 : extended
                   ? "已知对角探测"
                   : restart

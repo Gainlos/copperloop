@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.13 · Remember routing priority and escape repeated length results
+
+The solver improved from **52/57 to 56/57** on known starts. All 19 RP2040
+starts passed under the original four-submission budget. FLIGHT P13 remains
+above the skew limit. These are offline results on three boards.
+
+[Experiment](docs/eco/recall/README.md) · [Paired replay](docs/eco/recall/report.png) · [Statistics](docs/eco/recall/statistics.json)
+
 ## v0.7.12 · Does a checked placement justify changing course?
 
 The checked-site preference fixed one RP2040 regression and lost a FLIGHT

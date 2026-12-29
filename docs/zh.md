@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.13 · 保留布线顺序，跳出重复的线长结果
+
+连续两次线长相同且仅长度差未通过时，尝试更远的短通道位置。已验证有效的布线先后关系会参与后续决策。三块板的 57 组已知条件从 **52 组通过提高到 56 组**，没有丢失原来的成功。E10 和 E12 均通过 19/19。E11 P13 最终长度差为 1.966 mm，超过 1.65 mm 上限。这是离线求解器实验，未新增模型会话。
+
+```sh
+uv run copperloop eco report docs/eco/recall/summary.json
+uv run copperloop eco replay docs/eco/recall/summary.json
+uv run copperloop eco recall --jobs 3
+```
+
+[实验设计](eco/recall/README.md) · [逐组对照](eco/recall/report.png) · [统计](eco/recall/statistics.json)
+
 ## v0.7.12 · 已探测的位置是否更可靠
 
 在 33 组已知条件外，增加 24 组轴向探测，固定三块板和四次提交预算。优先使用已探测位置修复了 E10 P01，却让 E11 P10 退步。两组均通过 **52/57**，新增条件中均通过 21/24。

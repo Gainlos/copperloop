@@ -9,7 +9,7 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import margin, recovery, refine, restart, safeguard, search, study
+from . import margin, recall, recovery, refine, restart, safeguard, search, study
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .report import audit_trial, audit_view, passed, require
@@ -20,19 +20,29 @@ ARMS = ("exact", "margin")
 RESTART = "eco-restart-0.7.10"
 REFINE = "eco-refine-0.7.11"
 SAFEGUARD = "eco-safeguard-0.7.12"
+RECALL = "eco-recall-0.7.13"
+EXTENDED = (SAFEGUARD, RECALL)
 POLICIES = {
+    RECALL: ("safeguard", "recall"),
     SAFEGUARD: ("refine", "safeguard"),
     PROTOCOL: ARMS,
     RESTART: ("margin", "restart"),
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    RECALL: (margin, restart, refine, safeguard, recall),
     SAFEGUARD: (margin, restart, refine, safeguard),
     PROTOCOL: (margin,),
     RESTART: (margin, restart),
     REFINE: (margin, restart, refine),
 }
-ACTIONS = {"safeguard": SAFEGUARD, "margin": PROTOCOL, "restart": RESTART, "refine": REFINE}
+ACTIONS = {
+    "recall": RECALL,
+    "safeguard": SAFEGUARD,
+    "margin": PROTOCOL,
+    "restart": RESTART,
+    "refine": REFINE,
+}
 
 
 def design(keys, protocol=PROTOCOL):
@@ -43,7 +53,7 @@ def design(keys, protocol=PROTOCOL):
         goals=list(study.GOALS),
         anchors=[list(p) for p in margin.CORNERS],
         parts=["a", "b"],
-        **(dict(axial_centres=[list(x) for x in safeguard.AXES]) if protocol == SAFEGUARD else {}),
+        **(dict(axial_centres=[list(x) for x in safeguard.AXES]) if protocol in EXTENDED else {}),
         limits=dict(probes=1, pairs=6, submissions=LIMIT),
         policy_files=base["policy_files"],
         fallback=base["fallback"],
@@ -60,7 +70,7 @@ def schedule(view, protocol=PROTOCOL):
     for goal in study.GOALS:
         yield search.shortlist(view, goal)
     yield from margin.locations(view)
-    if protocol == SAFEGUARD:
+    if protocol in EXTENDED:
         yield from safeguard.locations(view)
 
 
@@ -69,6 +79,9 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "recall":
+        original = decision(view, batch, "safeguard", history)
+        return recall.revise(view, batch, history, original)
     if not history:
         return margin.choose(view, batch, "exact" if arm == "exact" else "margin")
     if arm in ("refine", "safeguard"):
@@ -174,7 +187,7 @@ def pair_stats(key, i, view, rows):
     risks = margin.edges(view, batch)
     changed = first(a) != first(b)
     divergence = {}
-    if b["arm"] in ("restart", "refine", "safeguard"):
+    if b["arm"] != "margin":
         require(not changed, "restart changed initial decision")
         at = next(
             (
@@ -234,7 +247,7 @@ def summarize(pairs, arms=ARMS):
         both=len(shared),
         **(
             dict(diverged=sum(p["diverged_at"] is not None for p in pairs))
-            if test in ("restart", "refine", "safeguard")
+            if test != "margin"
             else {}
         ),
         gained=sum(p[test]["passed"] and not p[base]["passed"] for p in pairs),
@@ -279,7 +292,7 @@ def audit(data):
                 s: summarize([p for p in groups if p["split"] == s], arms)
                 for s in (
                     ("original", "local", "axial")
-                    if protocol == SAFEGUARD
+                    if protocol in EXTENDED
                     else ("original", "local")
                 )
             },
