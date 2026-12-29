@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.11**, examine [incumbent refinement and the E10 regression](refine/README.md).
+
 **For v0.7.10**, examine [global restarts after collision or routing failure](restart/README.md).
 
 **For v0.7.9**, examine [33 matched probe conditions and repeated obstacle hits](margin/README.md).

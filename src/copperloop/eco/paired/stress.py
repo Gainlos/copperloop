@@ -9,7 +9,7 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import margin, recovery, restart, search, study
+from . import margin, recovery, refine, restart, search, study
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .report import audit_trial, audit_view, passed, require
@@ -18,7 +18,10 @@ from .runner import export, replay_case
 PROTOCOL = "eco-margin-0.7.9"
 ARMS = ("exact", "margin")
 RESTART = "eco-restart-0.7.10"
-POLICIES = {PROTOCOL: ARMS, RESTART: ("margin", "restart")}
+REFINE = "eco-refine-0.7.11"
+POLICIES = {PROTOCOL: ARMS, RESTART: ("margin", "restart"), REFINE: ("restart", "refine")}
+MODULES = {PROTOCOL: (margin,), RESTART: (margin, restart), REFINE: (margin, restart, refine)}
+ACTIONS = {"margin": PROTOCOL, "restart": RESTART, "refine": REFINE}
 
 
 def design(keys, protocol=PROTOCOL):
@@ -32,16 +35,12 @@ def design(keys, protocol=PROTOCOL):
         limits=dict(probes=1, pairs=6, submissions=LIMIT),
         policy_files=base["policy_files"],
         fallback=base["fallback"],
-        **(
-            dict(
-                restart=sha256(
-                    Path(restart.__file__).read_bytes().replace(b"\r\n", b"\n")
-                ).hexdigest()
-            )
-            if protocol == RESTART
-            else {}
-        ),
-        margin=sha256(Path(margin.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+        **{
+            module.__name__.rsplit(".", 1)[-1]: sha256(
+                Path(module.__file__).read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest()
+            for module in MODULES[protocol]
+        },
     )
 
 
@@ -57,8 +56,12 @@ def sites(plan):
 
 def decision(view, batch, arm, history):
     if not history:
-        return margin.choose(view, batch, "margin" if arm == "restart" else arm)
-    if arm == "restart":
+        return margin.choose(view, batch, "exact" if arm == "exact" else "margin")
+    if arm == "refine":
+        revision = refine.refinement(view, batch, history)
+        if revision:
+            return revision
+    if arm in ("restart", "refine"):
         alternative = restart.alternative(view, batch, history)
         if alternative:
             return alternative
@@ -96,7 +99,7 @@ def session(folder, key, view, plan, arm):
 
 def run(root, args):
     keys = list(dict.fromkeys(args.cases or PAIRS))
-    protocol = RESTART if args.action == "restart" else PROTOCOL
+    protocol = ACTIONS[args.action]
     data = dict(protocol=protocol, kicad=kicad_version(), design=design(keys, protocol), cases={})
     for k in keys:
         _, view = export(root / k, PAIRS[k], args.cache)
@@ -153,7 +156,7 @@ def pair_stats(key, i, view, rows):
     risks = margin.edges(view, batch)
     changed = first(a) != first(b)
     divergence = {}
-    if b["arm"] == "restart":
+    if b["arm"] in ("restart", "refine"):
         require(not changed, "restart changed initial decision")
         at = next(
             (
@@ -209,7 +212,7 @@ def summarize(pairs, arms=ARMS):
         both=len(shared),
         **(
             dict(diverged=sum(p["diverged_at"] is not None for p in pairs))
-            if test == "restart"
+            if test in ("restart", "refine")
             else {}
         ),
         gained=sum(p[test]["passed"] and not p[base]["passed"] for p in pairs),

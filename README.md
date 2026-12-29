@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.11 · Recover a routable incumbent after a near miss
+
+After a skew-only failure, hold the longer channel's placement and adjust
+the shorter one. This improved **24/33 to 31/33** with 106 submissions per
+arm. Eight conditions improved and one previously passing E10 start regressed.
+
+[Experiment](docs/eco/refine/README.md) · [Paired replay](docs/eco/refine/report.png) · [Statistics](docs/eco/refine/statistics.json)
+
 ## v0.7.10 · When should a local solver switch sites?
 
 After a collision or routing dead end, the solver can switch to a new pair

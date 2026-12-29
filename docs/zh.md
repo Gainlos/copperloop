@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.11 · 保留能布通的方案，调整短通道
+
+在 33 组已知条件下，只有长度差未通过时，保留长通道的元件位置与布线顺序，重新选择短通道位置。通过数从 **24 提升到 31**，两组各用 106 次提交。新增通过八组，退步一组。原始偏好从 9/9 降到 8/9，局部探测从 15/24 升到 23/24。
+
+```sh
+uv run copperloop eco report docs/eco/refine/summary.json
+uv run copperloop eco replay docs/eco/refine/summary.json
+uv run copperloop eco refine --jobs 3
+```
+
+[实验设计](eco/refine/README.md) · [逐组对照](eco/refine/report.png) · [统计](eco/refine/statistics.json)
+
 ## v0.7.10 · 局部失败后何时换位置
 
 在相同的 33 组探测与首案上，布局碰撞、布线无路可走或连续两次布线失败后，尝试全局换位。通过数从 **17 增至 24**。原先通过的条件全部保留。新增的七组都在 E11，收敛到同一个解。E12 多用了两次提交，E10 的八组局部探测仍然失败。

@@ -228,7 +228,13 @@
         { groups, totals, splits } = data.stats,
         arms = data.design.arms,
         restart = arms.includes("restart"),
-        labels = { exact: "排除已知冲突", margin: "连续碰撞降权", restart: "失败后全局换位" },
+        refine = arms.includes("refine"),
+        labels = {
+          exact: "排除已知冲突",
+          margin: "连续碰撞降权",
+          restart: "失败后全局换位",
+          refine: "保留可布通方案",
+        },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
       __PAIR_PLOT__;
@@ -236,6 +242,10 @@
         $("edition").textContent = "COPPERLOOP　/　V0.7.10";
         document.querySelector("h1").textContent = "局部搜索受阻后，何时换位置？";
         $("different").hidden = !totals.diverged;
+      }
+      if (refine) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.11";
+        document.querySelector("h1").textContent = "只剩线长差，如何保留已经布通的方案？";
       }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
