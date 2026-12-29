@@ -333,7 +333,7 @@ def pair_stats(key, i, view, rows):
                             offset=p["a"],
                             conflicts=history[-2][1]["problems"]["pad_clearance"],
                         )
-                    divergence["transverse"] = delta
+                    divergence["axis_change"] = delta
         if b["arm"] == "coupling":
             events = []
             history = []

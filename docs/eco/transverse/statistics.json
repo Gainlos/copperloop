@@ -1,0 +1,5245 @@
+{
+  "groups": [
+    {
+      "case": "E14-48-AX",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            3
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AX",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            6,
+            0
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            3
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -4
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            3
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-AY",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -4,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": {
+        "submission": 4,
+        "previous": [
+          -4,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "hits": [
+          [
+            "R6",
+            "D2"
+          ]
+        ]
+      },
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            -1
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          -1
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            2
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BX",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": 4,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            -3,
+            0
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": {
+        "submission": 4,
+        "previous": [
+          -3,
+          0
+        ],
+        "offset": [
+          0,
+          -4
+        ],
+        "conflicts": [
+          [
+            "R1",
+            "via",
+            "/GND"
+          ],
+          [
+            "R1",
+            "track",
+            "/GND"
+          ]
+        ]
+      },
+      "edges": [],
+      "redirect": {
+        "passed": false,
+        "attempts": 4,
+        "graded": 0,
+        "first": false,
+        "placements": 4
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 4,
+        "graded": 1,
+        "first": false,
+        "placements": 3
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 1,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 2,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 3,
+      "split": "original",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 4,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 5,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            2
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 6,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            3,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 7,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            5,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            6,
+            7
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            8,
+            4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 8,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            -4
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 9,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -6,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            3
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -5,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            1
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 10,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 11,
+      "split": "local",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            1,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            4,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 12,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 13,
+      "split": "axial",
+      "blocked": false,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            -5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            2,
+            -5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 1,
+        "graded": 1,
+        "first": true,
+        "placements": 0
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 14,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -4,
+            5
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            3
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            1
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -2,
+            6
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "part": "a",
+          "offset": [
+            -1,
+            5
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 15,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 16,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            -4
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            -4,
+            3
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 17,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 18,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [
+        {
+          "part": "b",
+          "offset": [
+            -3,
+            6
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            5
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            0,
+            8
+          ]
+        },
+        {
+          "part": "b",
+          "offset": [
+            3,
+            6
+          ]
+        }
+      ],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    },
+    {
+      "case": "E14-48-BY",
+      "index": 19,
+      "split": "axial",
+      "blocked": true,
+      "changed": false,
+      "diverged_at": null,
+      "escapes": [
+        {
+          "submission": 3,
+          "offset": [
+            0,
+            -3
+          ],
+          "contacts": [
+            [
+              "R1",
+              "U1",
+              "track",
+              "/SDA"
+            ]
+          ]
+        }
+      ],
+      "turn": null,
+      "axis_change": null,
+      "edges": [],
+      "redirect": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      },
+      "transverse": {
+        "passed": true,
+        "attempts": 3,
+        "graded": 1,
+        "first": false,
+        "placements": 2
+      }
+    }
+  ],
+  "totals": {
+    "n": 76,
+    "blocked": 72,
+    "changed": 0,
+    "both": 58,
+    "diverged": 18,
+    "gained": 18,
+    "lost": 0,
+    "neither": 0,
+    "saved_on_shared": 0,
+    "redirect": {
+      "passed": 58,
+      "attempts": 251,
+      "graded": 58,
+      "first": 4,
+      "placements": 193
+    },
+    "transverse": {
+      "passed": 76,
+      "attempts": 251,
+      "graded": 76,
+      "first": 4,
+      "placements": 175
+    }
+  },
+  "splits": {
+    "original": {
+      "n": 12,
+      "blocked": 12,
+      "changed": 0,
+      "both": 9,
+      "diverged": 3,
+      "gained": 3,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 9,
+        "attempts": 39,
+        "graded": 9,
+        "first": 0,
+        "placements": 30
+      },
+      "transverse": {
+        "passed": 12,
+        "attempts": 39,
+        "graded": 12,
+        "first": 0,
+        "placements": 27
+      }
+    },
+    "local": {
+      "n": 32,
+      "blocked": 32,
+      "changed": 0,
+      "both": 24,
+      "diverged": 8,
+      "gained": 8,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 24,
+        "attempts": 112,
+        "graded": 24,
+        "first": 0,
+        "placements": 88
+      },
+      "transverse": {
+        "passed": 32,
+        "attempts": 112,
+        "graded": 32,
+        "first": 0,
+        "placements": 80
+      }
+    },
+    "axial": {
+      "n": 32,
+      "blocked": 28,
+      "changed": 0,
+      "both": 25,
+      "diverged": 7,
+      "gained": 7,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 25,
+        "attempts": 100,
+        "graded": 25,
+        "first": 4,
+        "placements": 75
+      },
+      "transverse": {
+        "passed": 32,
+        "attempts": 100,
+        "graded": 32,
+        "first": 4,
+        "placements": 68
+      }
+    }
+  },
+  "boards": {
+    "E14-48-AX": {
+      "n": 19,
+      "blocked": 18,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 19,
+        "attempts": 55,
+        "graded": 19,
+        "first": 1,
+        "placements": 36
+      },
+      "transverse": {
+        "passed": 19,
+        "attempts": 55,
+        "graded": 19,
+        "first": 1,
+        "placements": 36
+      }
+    },
+    "E14-48-AY": {
+      "n": 19,
+      "blocked": 18,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 19,
+        "attempts": 68,
+        "graded": 19,
+        "first": 1,
+        "placements": 49
+      },
+      "transverse": {
+        "passed": 19,
+        "attempts": 68,
+        "graded": 19,
+        "first": 1,
+        "placements": 49
+      }
+    },
+    "E14-48-BX": {
+      "n": 19,
+      "blocked": 18,
+      "changed": 0,
+      "both": 1,
+      "diverged": 18,
+      "gained": 18,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 1,
+        "attempts": 73,
+        "graded": 1,
+        "first": 1,
+        "placements": 72
+      },
+      "transverse": {
+        "passed": 19,
+        "attempts": 73,
+        "graded": 19,
+        "first": 1,
+        "placements": 54
+      }
+    },
+    "E14-48-BY": {
+      "n": 19,
+      "blocked": 18,
+      "changed": 0,
+      "both": 19,
+      "diverged": 0,
+      "gained": 0,
+      "lost": 0,
+      "neither": 0,
+      "saved_on_shared": 0,
+      "redirect": {
+        "passed": 19,
+        "attempts": 55,
+        "graded": 19,
+        "first": 1,
+        "placements": 36
+      },
+      "transverse": {
+        "passed": 19,
+        "attempts": 55,
+        "graded": 19,
+        "first": 1,
+        "placements": 36
+      }
+    }
+  }
+}

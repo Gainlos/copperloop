@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.27 · Size the last move from fixture geometry
+
+On the four known rectangles the adaptive move passes 76/76 starts,
+up from 58/76 at the same submission cost. All 18 recoveries share one
+solution on the narrower R6 fixture. Transfer to new boards remains open.
+
+[Experiment](docs/eco/transverse/README.md) · [Paired replay](docs/eco/transverse/report.png) · [Statistics](docs/eco/transverse/statistics.json)
+
 ## v0.7.26 · Test rectangular fixture clearances
 
 Changing one edge at a time lifts the frozen comparison from 45/76 to

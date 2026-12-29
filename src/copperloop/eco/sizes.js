@@ -1,5 +1,6 @@
 // Match probe indices across fixture conditions. Each condition regenerates its own sites.
-const rectangular = data.protocol === "eco-aspect-0.7.26";
+const transverse = arms.includes("transverse");
+const rectangular = transverse || data.protocol === "eco-aspect-0.7.26";
 const redirecting = arms.includes("redirect");
 const caseKeys = Object.keys(data.cases);
 const dimensions = Object.fromEntries(
@@ -30,6 +31,14 @@ if (rectangular) {
     " 末次等距转向共触发 " + groups.filter((g) => g.turn).length + " 次。";
   const preferred = groups.findIndex((g) => !g.redirect.passed && g.escapes.length);
   if (preferred >= 0) index = preferred;
+  if (transverse) {
+    $("edition").textContent = "COPPERLOOP　/　V0.7.27";
+    document.title = "CopperLoop · 按夹具尺寸换轴";
+    document.querySelector("h1").textContent = "换个方向，要移动几格才能避开夹具？";
+    $("summary").textContent +=
+      " 新增换轴规则触发 " + groups.filter((g) => g.axis_change).length + " 次。";
+    $("matrix").nextElementSibling.textContent += " 本轮复用已测工单，卡片只统计新增换轴规则。";
+  }
 } else if (redirecting) {
   $("edition").textContent = "COPPERLOOP　/　V0.7.25";
   document.title = "CopperLoop · 末次换向验证";
@@ -77,7 +86,9 @@ $("top").innerHTML = caseKeys
     const events = groups
       .filter((g) => g.case === key)
       .flatMap((g) => {
-        const moves = redirecting ? [g.turn].filter(Boolean) : g.escapes;
+        const moves = redirecting
+          ? [transverse ? g.axis_change : g.turn].filter(Boolean)
+          : g.escapes;
         return moves.map((e) => pair(g)[1].replies[e.submission - 1].passed);
       });
     const { slots, grid_mm: grid } = data.cases[key].view.order;
@@ -101,7 +112,7 @@ $("top").innerHTML = caseKeys
       arms.map((arm) => s[arm].passed + "<span> / " + s.n + "</span>").join(" → ") +
       "</strong><small>提交 " +
       arms.map((arm) => s[arm].attempts).join(" → ") +
-      (redirecting ? " 次<br>触发转向 " : " 次<br>触发平移 ") +
+      (transverse ? " 次<br>新增换轴 " : redirecting ? " 次<br>触发转向 " : " 次<br>触发平移 ") +
       events.length +
       " 次，当次通过 " +
       events.filter(Boolean).length +

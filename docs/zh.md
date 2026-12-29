@@ -8,6 +8,19 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.27 · 根据夹具尺寸调整最后一次移动的步数
+
+在四组已测长方形夹具上，两种策略各提交 251 次，通过数从 58/76 增至 76/76。
+新增通过的 18 组都来自 R6 夹具变窄的条件，采用同一方案。尚未验证新板上的效果。
+
+```sh
+uv run copperloop eco report docs/eco/transverse/summary.json
+uv run copperloop eco replay docs/eco/transverse/summary.json
+uv run copperloop eco transverse --jobs 3
+```
+
+[实验设计](eco/transverse/README.md) · [逐组对照](eco/transverse/report.png) · [统计](eco/transverse/statistics.json)
+
 ## v0.7.26 · 只改变长方形夹具的一条边
 
 四组新尺寸中，等距转向让通过数从 45/76 增至 58/76。

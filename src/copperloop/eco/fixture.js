@@ -1,5 +1,5 @@
 // Display neighbours only after the paired solver records have been audited.
-const persistence = arms.includes("persistence");
+const persistence = arms.includes("persistence") || arms.includes("transverse");
 const sitesBar = document.createElement("div");
 sitesBar.className = "spread";
 sitesBar.style.marginTop = "12px";
@@ -24,6 +24,7 @@ document.title = "CopperLoop · " + (persistence ? "持续碰撞恢复" : "E14 �
 labels.translate = "重复碰撞后同步平移";
 labels.persistence = "连续两次受阻后恢复";
 labels.redirect = "最后一次等距转向";
+labels.transverse = "按夹具尺寸调整步数";
 $("legend").textContent = arms.map((a) => labels[a]).join(" → ");
 $("matrix").nextElementSibling.textContent =
   (persistence ? "每行对应一块开发板。" : "每格为同一块板上的一组起点。") +
@@ -90,6 +91,17 @@ function recoveryNote(group) {
       " 次提交尝试同步平移" +
       offset +
       "。";
+    if (group.axis_change) {
+      const t = group.axis_change,
+        note = document.createElement("span");
+      note.textContent =
+        "第 3 次平移后仅剩焊盘间距冲突（" +
+        [...new Set(t.conflicts.map(([ref, , net]) => ref + " / " + net))].join("、") +
+        "）。右侧第 4 次换轴，在公开几何允许的位置中选择短距离平移 [" +
+        t.offset.join(", ") +
+        "] 格。";
+      $("drift").appendChild(note);
+    }
     if (group.turn) {
       const t = group.turn;
       const note = document.createElement("span");
@@ -98,7 +110,7 @@ function recoveryNote(group) {
         (t.submission - 1) +
         " 次平移后，" +
         t.hits.map((p) => p.join(" × ")).join("、") +
-        "。右侧第 " +
+        (arms.includes("transverse") ? "。两侧第 " : "。右侧第 ") +
         t.submission +
         " 次保持移动距离，改为 [" +
         t.offset.join(", ") +
