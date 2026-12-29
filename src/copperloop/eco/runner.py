@@ -16,9 +16,8 @@ from ..real.edit import prepare
 from ..real.sources import DEFAULT_CACHE, copy_rules, read_source
 from ..trial import kicad_version
 from .dataset import ORDERS, VERSION
-from .paired.midi import ALL_PAIRS, HOLDOUTS
 from .paired.orders import PAIRS, PROTOCOL
-from .paired.protocols import ACTIONS
+from .paired.protocols import ACTIONS, ALL_PAIRS, registry
 from .verifier import grade, locked
 
 
@@ -82,11 +81,7 @@ def arguments(commands):
         if action == "recover" or action in ACTIONS:
             cmd.add_argument(
                 "--case",
-                choices=ALL_PAIRS
-                if action in ("translate", "bilateral")
-                else HOLDOUTS
-                if action == "holdout"
-                else PAIRS,
+                choices=registry(ACTIONS[action]) if action in ACTIONS else PAIRS,
                 dest="cases",
                 action="append",
             )

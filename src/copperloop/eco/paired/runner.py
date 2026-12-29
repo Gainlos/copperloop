@@ -13,9 +13,9 @@ from ...placement.board import current
 from ...trial import kicad_version
 from ..runner import prepare_source, write
 from .engine import observe
-from .midi import ALL_PAIRS
 from .orders import LIMIT, PAIRS, PROTOCOL, Proposal, Sites
 from .planner import execute, feedback, instructions, measure, probe, won
+from .protocols import ALL_PAIRS
 from .verifier import grade
 
 # Host-only calibration witnesses. Never sent to the agent solving the same board.

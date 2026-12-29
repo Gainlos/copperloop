@@ -1,0 +1,216 @@
+{
+  "protocol": "eco-thermo-0.7.22",
+  "reference": "87d561e9ec3fe7d6cc6d58eb40e8894c105efe95",
+  "design": {
+    "cases": [
+      "E14"
+    ],
+    "arms": [
+      "translate",
+      "bilateral"
+    ],
+    "goals": [
+      "A",
+      "B",
+      "neutral"
+    ],
+    "anchors": [
+      [
+        -4,
+        -4
+      ],
+      [
+        -4,
+        4
+      ],
+      [
+        4,
+        -4
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "parts": [
+      "a",
+      "b"
+    ],
+    "axial_centres": [
+      [
+        -4,
+        0
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "limits": {
+      "probes": 1,
+      "pairs": 6,
+      "submissions": 4
+    },
+    "policy_files": {
+      "orders": "16f7eeb404b8fccd4f58638253d165dc5ae5a873efda1928e093244dff7ab603",
+      "engine": "1ecdfb31c0592874e315b8407ffac298df0cc51cdf84307ecc15885a8a9f9ded",
+      "verifier": "25337b2e71d767f021d0002d9bef19c0d1434745859cd87ee82a0d7c67075b94",
+      "search": "188b6d6b692b32b5ec97b996ee0ea709df605771348c41a762ddafd0dec12e40",
+      "planner": "e4483c3a40f33e291b82d1e842e4b844a0d2515bb79706119d39e4aab65101d1",
+      "server": "f37748470ee54608de361b78cc0dd0dd1bf19ca4ef171f175e1ee9bf7f73566f",
+      "team": "300a4599f7f3342131935bc3941830873abe0a3a794852b1f06d0bee233d4a6b"
+    },
+    "fallback": "b10a8bf1e685d98878f119c60b84fbcbbcf10b74b99ce056a66d393cfb3faf0a",
+    "margin": "4508bdda52e30c8c64856db4945501c687bab70ca54ca511715743c60a4a4cd6",
+    "restart": "7e017b4ba2c076f9aa0abb0c10aee7060a4b7d41d1eae55dfe00b27a7b066d4c",
+    "refine": "16cf48ded714f02f7d85a3d83d5dc82b8673c75ed321dcd63a8660a6f47a28bb",
+    "safeguard": "f2254d3681d8a6273fd396d0970a9ff56727fdd17d0470258512a8cc1d80ea5c",
+    "recall": "03c8c637446cba2d3e6ef884c457a9017220ae69033f17d24321812dd7dd4c53",
+    "coupling": "44cc5f4b96e1726fe585840295d7d0bf6745a7bb64aa93f354322b02330ec5cb",
+    "translate": "2f20c4ba4e31239306be01c3fdf631e21196f64e1f519ffe484e4272fe6eee5c",
+    "bilateral": "9b523111e8220c402885617bca3f9691c651ac788f54a40df050852d81b16601",
+    "thermo": "9c8e4b966fb3b4db2f43a8da2ebd1c9bcbfb6f4ef1543ee8da06ceb9726decc9"
+  },
+  "view": {
+    "order": {
+      "id": "E14",
+      "board": "thermo",
+      "start": [
+        [
+          "R1",
+          108.24,
+          125.6,
+          270
+        ],
+        [
+          "R6",
+          142.4,
+          133.6,
+          0
+        ]
+      ],
+      "nets": [
+        "/PWM",
+        "/OPTO_A",
+        "/K7R",
+        "/K7"
+      ],
+      "window": [
+        104.0,
+        106.0,
+        168.0,
+        138.0
+      ],
+      "slots": [
+        [
+          108.37,
+          126.48,
+          108.97,
+          127.08
+        ],
+        [
+          143.28,
+          133.73,
+          143.88,
+          134.33
+        ]
+      ],
+      "width": 0.25,
+      "skew": 7.75,
+      "length": 26.25,
+      "outside": 0.1,
+      "launches": [],
+      "protocol": "eco-pair-0.7.5",
+      "gap_mm": 0.2,
+      "grid_mm": 0.25,
+      "limit": 4,
+      "source": "0a238078bbd2c32b7ad64ea541808fe56f7a8fc9",
+      "prompt": "为两个测试夹具让位，移动 R1 和 R6，按自选顺序在正面重布四条网络。保留通孔焊盘 A1.5 和 J1.3，每路总长不超过 26.25 mm，两路长度差不超过 7.75 mm，窗外铺铜变化不超过 0.1 mm²。保持元件朝向、过孔和其他对象不变。",
+      "terminals": [
+        "A1.5",
+        null,
+        null,
+        "J1.3"
+      ]
+    },
+    "bodies": [
+      [
+        107.50999999999999,
+        124.11999999999999,
+        108.97,
+        127.08
+      ],
+      [
+        140.92000000000002,
+        132.87,
+        143.88,
+        134.32999999999998
+      ]
+    ],
+    "pins": [
+      {
+        "R1.1": [
+          108.24,
+          124.775
+        ],
+        "A1.5": [
+          107.38,
+          110.23
+        ]
+      },
+      {
+        "U1.1": [
+          108.235,
+          128.73
+        ],
+        "R1.2": [
+          108.24,
+          126.425
+        ]
+      },
+      {
+        "R6.1": [
+          141.575,
+          133.6
+        ],
+        "D2.2": [
+          139.45,
+          133.6
+        ]
+      },
+      {
+        "J1.3": [
+          164.6,
+          130.54
+        ],
+        "R6.2": [
+          143.225,
+          133.6
+        ]
+      }
+    ],
+    "fixed_length_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "starts": 19,
+  "primary": "paired pass gains and losses",
+  "diagnostics": [
+    "divergence",
+    "interventions",
+    "failure stage",
+    "distinct proposals",
+    "distinct passing proposals"
+  ]
+}

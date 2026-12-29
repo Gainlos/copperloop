@@ -21,13 +21,14 @@ from . import (
     safeguard,
     search,
     study,
+    thermo,
     translate,
 )
-from .midi import ALL_PAIRS, HOLDOUTS
-from .orders import LIMIT, PAIRS, Proposal, Sites
+from .orders import LIMIT, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .protocols import (
     ACTIONS,
+    ALL_PAIRS,
     BILATERAL,
     COUPLING,
     HOLDOUT,
@@ -36,14 +37,17 @@ from .protocols import (
     REFINE,
     RESTART,
     SAFEGUARD,
+    THERMOSTAT,
     TRANSLATE,
+    registry,
 )
 from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
 ARMS = ("exact", "margin")
-EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL)
+EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL, THERMOSTAT)
 POLICIES = {
+    THERMOSTAT: ("translate", "bilateral"),
     BILATERAL: ("translate", "bilateral"),
     TRANSLATE: ("coupling", "translate"),
     HOLDOUT: ("margin", "coupling"),
@@ -55,6 +59,17 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    THERMOSTAT: (
+        margin,
+        restart,
+        refine,
+        safeguard,
+        recall,
+        coupling,
+        translate,
+        bilateral,
+        thermo,
+    ),
     BILATERAL: (margin, restart, refine, safeguard, recall, coupling, midi, translate, bilateral),
     TRANSLATE: (margin, restart, refine, safeguard, recall, coupling, midi, translate),
     HOLDOUT: (margin, restart, refine, safeguard, recall, coupling, midi),
@@ -65,12 +80,6 @@ MODULES = {
     RESTART: (margin, restart),
     REFINE: (margin, restart, refine),
 }
-
-
-def registry(protocol):
-    if protocol in (TRANSLATE, BILATERAL):
-        return ALL_PAIRS
-    return HOLDOUTS if protocol == HOLDOUT else PAIRS
 
 
 def design(keys, protocol=PROTOCOL):

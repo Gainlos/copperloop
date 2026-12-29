@@ -54,10 +54,15 @@ def planes(root):
     return zones
 
 
+def copper_planes(root):
+    """Keep rule areas in the board and integrity checks, outside editable net queries."""
+    return ((k, z) for k, z in planes(root).items() if not children(z, "keepout"))
+
+
 def select(root, plan: Edit):
     matches = [
         z
-        for z in planes(root).values()
+        for _, z in copper_planes(root)
         if child(z, "net")[1] == plan.net and plan.layer in layers(z)
     ]
     if len(matches) != 1:
@@ -81,7 +86,7 @@ def describe(root):
                 "clearance_mm": clearance(z),
                 "bounds_mm": polygon(children(z, "polygon")[0]).bounds,
             }
-            for k, z in planes(root).items()
+            for k, z in copper_planes(root)
         ],
         "footprints": len(children(root, "footprint")),
         "vias": len(children(root, "via")),
