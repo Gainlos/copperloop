@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from copperloop.board import read_board
+from copperloop.eco.paired.aspect import ASPECTS
 from copperloop.eco.paired.cross import CROSS
 from copperloop.eco.paired.orders import Proposal
 from copperloop.eco.paired.planner import measure
@@ -31,8 +32,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="A new directory, separate from solver runs.")
     parser.add_argument("--cache", default=DEFAULT_CACHE, type=Path)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--cross", action="store_true", help="Include the v0.7.25 midpoint conditions."
     )
+    group.add_argument(
+        "--aspect", action="store_true", help="Check the four v0.7.26 rectangular fixtures."
+    )
     args = parser.parse_args()
-    calibrate(args.folder, args.cache, CROSS if args.cross else SIZES)
+    calibrate(args.folder, args.cache, ASPECTS if args.aspect else CROSS if args.cross else SIZES)

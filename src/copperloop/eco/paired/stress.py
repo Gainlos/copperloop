@@ -10,6 +10,7 @@ from ...trial import kicad_version
 from ..report import render
 from ..runner import write
 from . import (
+    aspect,
     bilateral,
     coupling,
     cross,
@@ -33,6 +34,7 @@ from .planner import feedback, measure, probe, won
 from .protocols import (
     ACTIONS,
     ALL_PAIRS,
+    ASPECT,
     BILATERAL,
     COUPLING,
     FIXTURE_SIZES,
@@ -63,8 +65,10 @@ EXTENDED = (
     PERSISTENCE,
     FIXTURE_SIZES,
     REDIRECT,
+    ASPECT,
 )
 POLICIES = {
+    ASPECT: ("persistence", "redirect"),
     REDIRECT: ("persistence", "redirect"),
     FIXTURE_SIZES: ("bilateral", "persistence"),
     PERSISTENCE: ("bilateral", "persistence"),
@@ -116,6 +120,7 @@ MODULES = {
 }
 MODULES[FIXTURE_SIZES] = (*MODULES[PERSISTENCE], sizes)
 MODULES[REDIRECT] = (*MODULES[FIXTURE_SIZES], cross, redirect)
+MODULES[ASPECT] = (*MODULES[REDIRECT], aspect)
 
 
 def design(keys, protocol=PROTOCOL):

@@ -422,7 +422,7 @@ wheels = [
 
 [[package]]
 name = "copperloop"
-version = "0.7.25"
+version = "0.7.26"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp-slim", extra = ["client"] },
