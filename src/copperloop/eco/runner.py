@@ -43,10 +43,23 @@ def arguments(commands):
         "transfer",
         "recover",
         "referee",
+        "consistency",
         *ACTIONS,
     ):
         cmd = actions.add_parser(action)
-        if action in ("referee", "report", "replay"):
+        if action in ("consistency", "report", "replay"):
+            cmd.add_argument(
+                "--baseline",
+                type=Path,
+                default=Path("docs/eco/referee/summary.json"),
+                help="First round of anonymous decisions",
+            )
+        if action == "consistency":
+            cmd.add_argument(
+                "--live", action="store_true", help="Run 36 more billable DeepSeek requests"
+            )
+            cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
+        if action in ("consistency", "referee", "report", "replay"):
             cmd.add_argument(
                 "--panel",
                 type=Path,
@@ -193,6 +206,12 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
+    if args.action == "consistency" or (
+        prior and prior.get("protocol") == "eco-consistency-0.7.19"
+    ):
+        from .paired.consistency import main as consistency
+
+        return consistency(args, prior)
     if args.action == "referee" or (prior and prior.get("protocol") == "eco-referee-0.7.18"):
         from .paired.referee import main as referee
 

@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.19 · Repeated choices with both presentations
+
+The same nine anonymous decisions were tested three times per order. Repeated
+answers disagreed in 2/54 same-order comparisons and 42/81 across orders.
+Four cards always selected Y. Label and position are still confounded.
+
+[Experiment](docs/eco/consistency/README.md) · [Paired replay](docs/eco/consistency/report.png) · [Statistics](docs/eco/consistency/statistics.json)
+
 ## v0.7.18 · DeepSeek chooses a recovery policy
 
 Swapping X and Y changed four of nine distinct model choices. Selected paths

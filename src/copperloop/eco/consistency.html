@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CopperLoop · 决策一致性</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1140px;
+      padding: 32px;
+      background: #f5f6f3;
+      color: #132f3a;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    section,
+    .legend,
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header {
+      border-bottom: 1px solid #bfcdcc;
+      padding-bottom: 16px;
+      font:
+        600 12px ui-monospace,
+        monospace;
+      letter-spacing: 0.09em;
+      color: #31645d;
+    }
+    h1 {
+      font-size: clamp(25px, 4vw, 40px);
+      margin: 22px 0 8px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    p {
+      margin: 0 0 20px;
+      color: #47626a;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stats div {
+      display: grid;
+      background: #fff;
+      padding: 16px;
+      border: 1px solid #d8e0dd;
+      border-radius: 12px;
+    }
+    .stats div:nth-child(2) {
+      background: #173c48;
+      color: #fff;
+    }
+    .stats strong {
+      font-size: 28px;
+    }
+    article {
+      background: #fff;
+      border: 1px solid #d8e0dd;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 14px;
+    }
+    button {
+      font: inherit;
+      border: 1px solid #c5d2d0;
+      border-radius: 7px;
+      padding: 6px 13px;
+      color: inherit;
+      background: #fff;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #146a61;
+      border-color: #146a61;
+      color: #fff;
+    }
+    button:hover {
+      border-color: #157462;
+    }
+    nav {
+      justify-content: start;
+      gap: 6px;
+    }
+    td,
+    th {
+      text-align: center;
+      padding: 7px 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    tr + tr,
+    tbody tr:first-child {
+      border-top: 1px solid #dce4e1;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:last-child,
+    th:last-child {
+      text-align: right;
+    }
+    .legend {
+      justify-content: start;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #49646d;
+    }
+    .dot {
+      display: inline-block;
+      border-radius: 4px;
+      margin: 1px;
+      background: #007569;
+      color: #fff;
+      width: 32px;
+      text-align: center;
+      line-height: 24px;
+      font-size: 13px;
+    }
+    .shift {
+      background: #315fa0;
+    }
+    .muted {
+      color: #42606b;
+    }
+    .small,
+    footer {
+      font-size: 13px;
+      color: #536b72;
+    }
+    footer {
+      margin-top: 14px;
+    }
+    .empty {
+      text-align: center !important;
+    }
+    .warn {
+      color: #9c480f;
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      body {
+        padding: 18px 12px;
+        font-size: 14px;
+      }
+      article {
+        padding: 14px 10px;
+      }
+      .dot {
+        width: 21px;
+      }
+      .stats {
+        gap: 4px;
+      }
+      .stats div {
+        padding: 9px;
+        font-size: 12px;
+      }
+      .stats strong {
+        font-size: 20px;
+      }
+      th,
+      td {
+        font-size: 12px;
+        padding: 6px 1px;
+      }
+      .wide {
+        display: none;
+      }
+      button {
+        font-size: 13px;
+        padding: 6px 9px;
+      }
+    }
+  </style>
+  <header><span>COPPERLOOP　/　V0.7.19</span><span id="model"></span></header>
+  <h1>是选项顺序，还是模型本身的波动？</h1>
+  <p id="intro"></p>
+  <div class="stats"></div>
+  <article>
+    <section>
+      <h2>每个问题的六次选择</h2>
+      <nav>
+        <button data-k="all">全部</button><button data-k="always_opposed">始终相反</button
+        ><button data-k="unstable">同序波动</button>
+      </nav>
+    </section>
+    <div class="legend">
+      <span><b class="dot">联</b> 联动调整</span
+      ><span><b class="dot shift">移</b> 同步平移</span>每列从左到右依次为第一、二、三轮
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>决策</th>
+          <th class="wide">起点数</th>
+          <th>原序</th>
+          <th>换序</th>
+          <th class="wide">同序差异</th>
+          <th>跨序差异</th>
+        </tr>
+      </thead>
+      <tbody id="choices"></tbody>
+    </table>
+  </article>
+  <article>
+    <h2>按全部起点回放</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>轮次</th>
+          <th>原序</th>
+          <th>换序</th>
+          <th>分歧回退</th>
+          <th>几何规则</th>
+          <th class="wide">选 Y 次数</th>
+        </tr>
+      </thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <div class="small">
+      每轮包含四块开发板上的 76 组起点。两种顺序选出的策略不同时，回退到双侧碰撞规则。
+    </div>
+  </article>
+  <footer><span id="usage"></span><span>每个回答会参与多次比较，各项计数彼此相关。</span></footer>
+  <script type="application/json" id="data">
+    __DATA__
+  </script>
+  <script>
+    const q = (s) => document.querySelector(s),
+      d = JSON.parse(q("#data").textContent),
+      s = d.stats,
+      t = s.totals;
+    q("#model").textContent = d.design.model;
+    q("#intro").textContent =
+      "固定 9 种匿名输入，每种顺序各问 3 次。有 " +
+      t.always_opposed +
+      " 种决策在两种顺序下始终相反，另有 " +
+      t.unstable +
+      " 种在相同顺序下也会改变。";
+    q(".stats").innerHTML = [
+      ["within", "同一顺序", "两种顺序各比较三对"],
+      ["between", "不同顺序", "每个原序回答对三个换序回答"],
+      ["paired", "同轮换序", "只比较同一轮的两次回答"],
+    ]
+      .map(
+        ([k, title, hint]) =>
+          "<div>" +
+          title +
+          "下的分歧<strong>" +
+          t[k] +
+          " / " +
+          s.comparisons[k] +
+          "</strong><span>" +
+          hint +
+          "</span></div>",
+      )
+      .join("");
+    const markers = (a) =>
+      a
+        .map((m) =>
+          m === "coupling" ? '<span class="dot">联</span>' : '<span class="dot shift">移</span>',
+        )
+        .join("");
+    function filter(k) {
+      document
+        .querySelectorAll("button")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+      q("#choices").innerHTML =
+        s.rows
+          .map((r, i) =>
+            k !== "all" && !r[k]
+              ? ""
+              : "<tr><td>" +
+                r.case +
+                " · " +
+                (i + 1) +
+                '</td><td class="wide">' +
+                r.starts.length +
+                "</td><td>" +
+                markers(r.native) +
+                "</td><td>" +
+                markers(r.swapped) +
+                '</td><td class="wide">' +
+                r.within +
+                ' / 6</td><td class="' +
+                (r.always_opposed ? "warn" : "") +
+                '">' +
+                r.between +
+                " / 9</td></tr>",
+          )
+          .join("") || '<tr><td class="empty" colspan="6">没有符合条件的决策</td></tr>';
+    }
+    document.querySelectorAll("button").forEach((b) => (b.onclick = () => filter(b.dataset.k)));
+    filter("all");
+    q("#scores").innerHTML = s.scores
+      .map(
+        (r, i) =>
+          "<tr><td>第 " +
+          (i + 1) +
+          " 轮</td>" +
+          ["native", "swapped", "consensus", "both_hit"]
+            .map((k) => "<td>" + r[k].passed + " / 76</td>")
+            .join("") +
+          '<td class="wide">' +
+          s.labels[i] +
+          " / 18</td></tr>",
+      )
+      .join("");
+    const total = (k) => s.usage.reduce((a, r) => a + r[k], 0);
+    q("#usage").textContent =
+      "54 次模型请求　·　输入 " +
+      total("input_tokens") +
+      " / 输出 " +
+      total("output_tokens") +
+      " tokens";
+  </script>
+</html>

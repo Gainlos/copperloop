@@ -1,0 +1,380 @@
+{
+  "rows": [
+    {
+      "card": "31c04ac37df95b5c2d37985756ddc89cfc6c56c166904135a1aa2868a3acd509",
+      "case": "E10",
+      "starts": [
+        16
+      ],
+      "native": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "swapped": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "within": 0,
+      "between": 0,
+      "paired": 0,
+      "always_opposed": false,
+      "unstable": false,
+      "passes": {
+        "coupling": 1,
+        "translate": 0
+      }
+    },
+    {
+      "card": "d529e85ff3bbd57c7eb15e4689acf7edb64729795a5e50db16489d74b4678601",
+      "case": "E11",
+      "starts": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        14,
+        15
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "within": 0,
+      "between": 9,
+      "paired": 3,
+      "always_opposed": true,
+      "unstable": false,
+      "passes": {
+        "coupling": 8,
+        "translate": 0
+      }
+    },
+    {
+      "card": "283210f762c97839c432c14edf61c5fef08cdc67e9959aafa5afd8c89f42eaa6",
+      "case": "E11",
+      "starts": [
+        8,
+        16
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "within": 0,
+      "between": 9,
+      "paired": 3,
+      "always_opposed": true,
+      "unstable": false,
+      "passes": {
+        "coupling": 2,
+        "translate": 0
+      }
+    },
+    {
+      "card": "bc599be515544360eab9f2b9fccea03aa257cdcea5ffca0d17137f680716c12f",
+      "case": "E12",
+      "starts": [
+        4,
+        6,
+        9,
+        13,
+        15,
+        18
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "translate",
+        "coupling",
+        "coupling"
+      ],
+      "within": 2,
+      "between": 6,
+      "paired": 2,
+      "always_opposed": false,
+      "unstable": true,
+      "passes": {
+        "coupling": 6,
+        "translate": 6
+      }
+    },
+    {
+      "card": "f604308cddbcf0f467b1d474acae33a913d095c1279427dce4db247a3a1f5651",
+      "case": "E12",
+      "starts": [
+        7,
+        10,
+        11,
+        19
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "within": 0,
+      "between": 9,
+      "paired": 3,
+      "always_opposed": true,
+      "unstable": false,
+      "passes": {
+        "coupling": 4,
+        "translate": 0
+      }
+    },
+    {
+      "card": "2900994d0442880869402286c96e30628404cf9c84644f8eb182781959b9b23f",
+      "case": "E13",
+      "starts": [
+        1,
+        2,
+        3
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "coupling",
+        "coupling",
+        "coupling"
+      ],
+      "within": 0,
+      "between": 9,
+      "paired": 3,
+      "always_opposed": true,
+      "unstable": false,
+      "passes": {
+        "coupling": 0,
+        "translate": 3
+      }
+    },
+    {
+      "card": "e7f3b6727d1be6b2c04c58798859de49fb49b3197740bb9b83f611962847bc19",
+      "case": "E13",
+      "starts": [
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "within": 0,
+      "between": 0,
+      "paired": 0,
+      "always_opposed": false,
+      "unstable": false,
+      "passes": {
+        "coupling": 0,
+        "translate": 8
+      }
+    },
+    {
+      "card": "7309ada5a26cb4877729a862b711f98f1a579f5f286992994db9cd86e88e4b51",
+      "case": "E13",
+      "starts": [
+        8,
+        9,
+        16,
+        17
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "within": 0,
+      "between": 0,
+      "paired": 0,
+      "always_opposed": false,
+      "unstable": false,
+      "passes": {
+        "coupling": 0,
+        "translate": 4
+      }
+    },
+    {
+      "card": "8ca5c4ffe6909d86e568bc0b930558e1e5dbfc7c8577f5a6bb36499b95134461",
+      "case": "E13",
+      "starts": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "native": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "swapped": [
+        "translate",
+        "translate",
+        "translate"
+      ],
+      "within": 0,
+      "between": 0,
+      "paired": 0,
+      "always_opposed": false,
+      "unstable": false,
+      "passes": {
+        "coupling": 0,
+        "translate": 4
+      }
+    }
+  ],
+  "totals": {
+    "within": 2,
+    "between": 42,
+    "paired": 14,
+    "always_opposed": 4,
+    "unstable": 1
+  },
+  "comparisons": {
+    "within": 54,
+    "between": 81,
+    "paired": 27
+  },
+  "scores": [
+    {
+      "coupling": {
+        "passed": 57,
+        "attempts": 259
+      },
+      "translate": {
+        "passed": 61,
+        "attempts": 221
+      },
+      "both_hit": {
+        "passed": 76,
+        "attempts": 221
+      },
+      "native": {
+        "passed": 62,
+        "attempts": 221
+      },
+      "swapped": {
+        "passed": 73,
+        "attempts": 227
+      },
+      "consensus": {
+        "passed": 76,
+        "attempts": 221
+      }
+    },
+    {
+      "coupling": {
+        "passed": 57,
+        "attempts": 259
+      },
+      "translate": {
+        "passed": 61,
+        "attempts": 221
+      },
+      "both_hit": {
+        "passed": 76,
+        "attempts": 221
+      },
+      "native": {
+        "passed": 62,
+        "attempts": 221
+      },
+      "swapped": {
+        "passed": 73,
+        "attempts": 227
+      },
+      "consensus": {
+        "passed": 76,
+        "attempts": 221
+      }
+    },
+    {
+      "coupling": {
+        "passed": 57,
+        "attempts": 259
+      },
+      "translate": {
+        "passed": 61,
+        "attempts": 221
+      },
+      "both_hit": {
+        "passed": 76,
+        "attempts": 221
+      },
+      "native": {
+        "passed": 62,
+        "attempts": 221
+      },
+      "swapped": {
+        "passed": 73,
+        "attempts": 227
+      },
+      "consensus": {
+        "passed": 76,
+        "attempts": 221
+      }
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 12636,
+      "output_tokens": 848
+    },
+    {
+      "input_tokens": 12636,
+      "output_tokens": 848
+    },
+    {
+      "input_tokens": 12636,
+      "output_tokens": 847
+    }
+  ],
+  "labels": [
+    13,
+    14,
+    14
+  ]
+}

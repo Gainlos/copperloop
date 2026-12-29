@@ -89,3 +89,20 @@ def test_one_bounded_structured_answer_without_live_credentials():
     assert len(calls) == 1
     assert result["choice"] == {"choice": "Y", "evidence": "skew"}
     assert result["prompt_sha256"] == f.digest("test")
+
+
+def test_original_run_is_frozen_and_all_repeats_reproduce(inputs):
+    from copperloop.eco.paired import consistency as c
+
+    _, cards, refs, stats = inputs
+    first = load("referee/summary.json")
+    assert f.digest(first) == c.FIRST
+    data = load("consistency/summary.json")
+    result = c.audit(data, first, cards, refs, stats)
+    assert result == load("consistency/statistics.json")
+    assert result["comparisons"] == {"paired": 27, "within": 54, "between": 81}
+    assert [result["totals"][k] for k in ("within", "between", "paired")] == [2, 42, 14]
+    assert result["scores"][0] == load("referee/statistics.json")["totals"]
+    data["answers"][1]["slot"] = data["answers"][0]["slot"]
+    with pytest.raises(ValueError, match="presentation order"):
+        c.assemble(data, first, cards)

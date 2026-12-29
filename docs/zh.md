@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.19 · 同序波动和换序差异
+
+固定输入做三轮对照。同序重复有 2/54 对选择不同，换序有 42/81 对选择不同。四种问题始终选 Y。Y 一直在第二位，暂时无法区分标签和顺序的影响。比较重复使用同一批回答。
+
+```sh
+uv run copperloop eco report docs/eco/consistency/summary.json
+uv run copperloop eco replay docs/eco/consistency/summary.json
+uv run copperloop eco consistency
+```
+
+[实验设计](eco/consistency/README.md) · [逐组对照](eco/consistency/report.png) · [统计](eco/consistency/statistics.json)
+
 ## v0.7.18 · DeepSeek 匿名选择后续策略
 
 把 40 组出现分歧的起点合并成 9 种输入，交换 X、Y 后有 4 种改变选择。按轨迹回放分别通过 62 和 73 组。分歧回退到双侧规则和单用规则都是 76 组。模型仅负责选策略，后续使用已验证的实测轨迹。
