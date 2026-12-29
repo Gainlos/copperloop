@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · ECO 几何预检实验</title>
+    <style>
+      __STUDY_CSS__
+    </style>
+    <style>
+      .headcards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .cardtitle {
+        font-size: 15px;
+      }
+      .headcards .label {
+        margin-top: 5px;
+      }
+      .false-reviews::before {
+        content: "· ";
+      }
+      .data {
+        border-radius: 6px;
+        background: #edf6f3;
+        margin: 8px 0;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .data table {
+        font-size: 12px;
+        margin-top: 3px;
+      }
+      .data th,
+      .data td {
+        padding: 4px;
+      }
+      .data b {
+        color: var(--teal);
+      }
+      .tag {
+        font-size: 12px;
+        background: #f3ede5;
+        color: #854327;
+        padding: 4px 7px;
+        border-radius: 5px;
+      }
+      .data p {
+        margin: 3px 0;
+      }
+      .heat td:first-child {
+        width: 28%;
+      }
+      .grid {
+        grid-template-columns: 1fr 1.13fr;
+      }
+      .heat button {
+        padding: 8px 6px;
+      }
+      .note {
+        font-size: 12px;
+        color: #994115;
+        background: #fff1e5;
+        padding: 7px 10px;
+        border-radius: 4px;
+      }
+      @media (max-width: 1020px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .headcards {
+          gap: 10px;
+        }
+        .big {
+          font-size: 20px;
+        }
+        .count {
+          display: block;
+          margin: 0;
+        }
+        .cardtitle {
+          font-size: 13px;
+        }
+        .headcards .label {
+          font-size: 11px;
+        }
+        .false-reviews {
+          display: block;
+          margin-top: 5px;
+        }
+        .false-reviews::before {
+          content: "";
+        }
+        .data {
+          padding: 6px;
+        }
+        .data td:first-child {
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        .data table {
+          font-size: 11px;
+        }
+        .data th,
+        .data td {
+          padding: 4px 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>COPPERLOOP · v0.7.3</small>
+          <h1>ECO 几何预检实验</h1>
+          <p>模型主动查几何数据，与提交前强制检查，效果有何不同？</p>
+        </div>
+        <div class="meta" id="meta"></div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="spread">
+          <h2>三组工单通过率</h2>
+          <div class="legend">
+            <span><i class="dot start"></i>首轮通过</span><span><i class="dot up"></i>重试通过</span
+            ><span><i class="dot fail"></i>最终未通过</span>
+          </div>
+        </div>
+        <div class="headcards" id="cards"></div>
+      </section>
+      <div class="grid">
+        <section>
+          <div class="spread">
+            <h2>逐工单表现</h2>
+            <div class="switch" id="switch"></div>
+          </div>
+          <div id="matrix"></div>
+          <p class="sub">
+            每格为通过次数 / 重复次数。点击查看提交和工具反馈。几何冲突标记由评测器事后生成。
+          </p>
+        </section>
+        <section id="detail"></section>
+      </div>
+      <section>
+        <h2>预检覆盖与决策错误</h2>
+        <div class="scroll" id="metrics"></div>
+        <p class="sub">
+          提前检查指调用时还没有提交，包括检查后未提交的会话。补查指首次提交后才检查。冲突按提交计数，首轮分母只包含有提交的会话。检查后冲突只统计模型已看到预检结果的提交。
+        </p>
+      </section>
+      <section>
+        <h2>执行成本与会话状态</h2>
+        <div class="scroll" id="usage"></div>
+        <p class="sub">
+          工单通过由独立评分器判定。正常通过还要求会话无异常结束。模型请求、工具调用、耗时和 Token
+          均按会话平均，包含预检和重试。
+        </p>
+      </section>
+      <section>
+        <h2>同题同轮对照</h2>
+        <div id="pairs" class="scroll"></div>
+        <p id="effect" class="effect"></p>
+        <p class="sub">
+          胜、负、平按右侧组相对左侧组的最终通过状态计算。同一轮仍为独立采样，工单之间也可能共享布局。结果仅描述本次样本。
+        </p>
+        <details>
+          <summary>查看各组提示</summary>
+          <pre id="prompts"></pre>
+        </details>
+      </section>
+      <footer>
+        三组均使用详细评分反馈。自主组按需调用几何预检，强制组须先调用才能提交。预检只提供几何事实，不替模型选择或更改动作。每份工单最多提交三次，均从原板开始。
+      </footer>
+    </main>
+    <script id="report-data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("report-data").textContent),
+        { arms, cases, repeats } = data.design,
+        S = data.stats;
+      const $ = (id) => document.getElementById(id),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      const titles = { off: "无预检", optional: "自主预检", required: "强制预检" };
+      const percentage = (x, n) => (n ? ((100 * x) / n).toFixed(1) + "%" : "—"),
+        pp = (x) => (x > 0 ? "+" : "") + x.toFixed(1),
+        sum = (a) => a.toLocaleString("zh-CN");
+      const ok = (r, first) => !!r.attempts.at(first ? 0 : -1)?.grade?.passed;
+      const get = (key, a) => data.rows.filter((r) => r.case === key && r.arm === a);
+      const table = (head, body, cls = "") =>
+        '<table class="' +
+        cls +
+        '"><thead><tr>' +
+        head.map((h) => "<th>" + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        body
+          .map(
+            (row) =>
+              "<tr>" +
+              row.map((t, i) => '<td data-title="' + esc(head[i]) + '">' + t + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table>";
+      $("meta").innerHTML =
+        esc(data.model) +
+        " · KiCad " +
+        esc(data.kicad) +
+        "<br>" +
+        cases.length +
+        " 份工单 × " +
+        arms.length +
+        " 组 × " +
+        repeats +
+        " 轮 · " +
+        data.rows.length +
+        " 个会话";
+      $("cards").innerHTML = arms
+        .map((a) => {
+          const s = S.arms[a];
+          return (
+            '<div><b class="cardtitle">' +
+            titles[a] +
+            '</b><div><span class="big">' +
+            percentage(s.passed, s.n) +
+            '</span><span class="count">' +
+            s.passed +
+            " / " +
+            s.n +
+            '</span></div><div class="track"><div class="start" style="width:' +
+            (s.first * 100) / s.n +
+            '%"></div><div class="up" style="width:' +
+            (s.recovered * 100) / s.n +
+            '%"></div></div><div class="label">首轮 ' +
+            s.first +
+            " · 纠错 +" +
+            s.recovered +
+            '</div><div class="label">提前检查 ' +
+            s.early +
+            " / " +
+            s.n +
+            ' <span class="false-reviews">误报 ' +
+            s.false_reviews +
+            "</span></div></div>"
+          );
+        })
+        .join("");
+      const example = data.rows.find(
+        (r) =>
+          r.arm === "required" &&
+          r.checks[0]?.facts.nets[data.cases[r.case].order.frozen_net]?.moved_pad_touches_old_copper &&
+          ok(r, true),
+      );
+      let key = example?.case || cases[0],
+        arm = "required",
+        round = example?.repeat || 1,
+        first = false;
+      function matrix() {
+        $("switch").innerHTML = ["最终通过", "首轮通过"]
+          .map((s, i) => '<button aria-pressed="' + (first === !!i) + '">' + s + "</button>")
+          .join("");
+        $("switch")
+          .querySelectorAll("button")
+          .forEach(
+            (b, i) =>
+              (b.onclick = () => {
+                first = !!i;
+                matrix();
+              }),
+          );
+        $("matrix").innerHTML = table(
+          ["工单", ...arms.map((a) => titles[a])],
+          cases.map((k) => {
+            const o = data.cases[k].order;
+            return [
+              "<b>" +
+                k +
+                '</b> <span class="label">' +
+                esc(o.board.toUpperCase()) +
+                " · " +
+                esc(o.target.ref) +
+                "</span>",
+              ...arms.map((a) => {
+                const v = get(k, a).filter((r) => ok(r, first)).length,
+                  p = v / repeats;
+                const bg =
+                  p === 0
+                    ? "#f9e3d9"
+                    : p === 1
+                      ? "#0f796a"
+                      : p >= 0.75
+                        ? "#97d0ba"
+                        : p >= 0.5
+                          ? "#cbe6d9"
+                          : "#ecf4ed";
+                return (
+                  '<button data-key="' +
+                  k +
+                  '" data-arm="' +
+                  a +
+                  '" aria-label="' +
+                  k +
+                  " " +
+                  titles[a] +
+                  " " +
+                  v +
+                  "/" +
+                  repeats +
+                  '" aria-pressed="' +
+                  (k === key && a === arm) +
+                  '" style="--bg:' +
+                  bg +
+                  ";--fg:" +
+                  (p === 1 ? "white" : p === 0 ? "#963712" : "#113e33") +
+                  '">' +
+                  v +
+                  " / " +
+                  repeats +
+                  "</button>"
+                );
+              }),
+            ];
+          }),
+          "heat",
+        );
+        $("matrix")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                key = b.dataset.key;
+                arm = b.dataset.arm;
+                round = 1;
+                matrix();
+                detail();
+                if (innerWidth <= 1020) $("detail").scrollIntoView({ block: "start" });
+              }),
+          );
+      }
+      const labels = { keep: "保留", extend: "延长", reroute: "重布" },
+        warnings = {
+          unsupported_review: "复核理由不成立",
+          no_contact: "保留的走线与焊盘分离",
+          not_forward: "无法沿原方向延长",
+          frozen_edit: "修改冻结网络",
+          locked_edit: "修改锁定线段",
+        },
+        checks = {
+          drc: "DRC",
+          connected: "断路",
+          locks: "改动了锁定走线",
+          locality: "窗外铜面变化超限",
+          conflict: "冻结网络仍连通或不存在",
+          named_net: "复核网名错误",
+          route_geometry: "走线几何不合规",
+          route_connectivity: "目标网未连通",
+          no_dangling: "悬空线",
+          preserved: "固定对象",
+          target: "目标位置",
+          placement: "布局",
+          unchanged: "原板未改",
+        };
+      function factBox(c) {
+        const rows = Object.entries(c.facts.nets).map(([net, f]) => [
+          esc(net),
+          f.moved_pad_touches_old_copper ? "接触" : Number(f.gap_mm) + " mm",
+          f.terminal_extends_straight ? "可延长" : "不可延长",
+          f.frozen ? "冻结" : f.contains_locked_segment ? "线段锁定" : "可调整",
+        ]);
+        return (
+          '<div class="data"><b>check_eco_geometry</b> · ' +
+          (c.after ? "第 " + c.after + " 次提交后补查" : "提交前检查") +
+          table(["网络", "移件后间距", "原方向延长", "约束"], rows) +
+          "<details><summary>查看 MCP 返回值</summary><pre>" +
+          esc(JSON.stringify(c.facts, null, 2)) +
+          "</pre></details></div>"
+        );
+      }
+      function detail() {
+        const group = get(key, arm),
+          r = group[round - 1],
+          u = r.usage,
+          o = data.cases[key].order;
+        const tabs = group
+          .map(
+            (x) =>
+              '<button aria-pressed="' +
+              (x.repeat === round) +
+              '">第 ' +
+              x.repeat +
+              " 轮 " +
+              (ok(x) ? "✓" : "×") +
+              "</button>",
+          )
+          .join("");
+        const html = r.attempts
+          .map((t, i) => {
+            const d = t.decision,
+              g = t.grade,
+              action = d.review_net
+                ? "请求复核 " + esc(d.review_net)
+                : d.edits.map((e) => esc(e.net) + " " + labels[e.action]).join(" · ");
+            const reason = t.issue
+              ? esc(t.issue)
+                  .replace("No collinear extension on ", "无法沿原方向延长 ")
+                  .replace("No A* path on ", "没有可用路径 ")
+              : Object.keys(g.checks)
+                  .filter((k) => !g.checks[k])
+                  .map((k) => checks[k] || esc(k))
+                  .join("、");
+            return (
+              (r.checks[0]?.after === i ? factBox(r.checks[0]) : "") +
+              '<div class="step"><div class="spread"><b><span class="chip">' +
+              (i + 1) +
+              "</span>" +
+              action +
+              '</b><span class="' +
+              (g?.passed ? "good" : "bad") +
+              '">' +
+              (g?.passed ? "通过 " + g.score + " 分" : "未通过") +
+              "</span></div>" +
+              Object.entries(r.flags[i])
+                .map(
+                  ([name, reasons]) =>
+                    '<p><span class="tag">几何冲突 · ' +
+                    esc(name) +
+                    " · " +
+                    reasons.map((k) => warnings[k] || esc(k)).join("、") +
+                    "</span></p>",
+                )
+                .join("") +
+              (reason ? "<p>检查结果 · " + reason + "</p>" : "") +
+              (g?.checks.locality === false
+                ? "<p>窗外变化 " + Number(g.outside_mm2) + " / " + Number(o.outside_limit) + " mm²</p>"
+                : "") +
+              "<details><summary>提交时的工具反馈</summary><pre>" +
+              esc(JSON.stringify(r.replies[i], null, 2)) +
+              "</pre></details></div>"
+            );
+          })
+          .join("");
+        $("detail").innerHTML =
+          '<div class="spread"><h2>' +
+          key +
+          " · " +
+          esc(o.purpose) +
+          "</h2><b>" +
+          titles[arm] +
+          '</b></div><div class="prompt">' +
+          esc(o.prompt) +
+          '</div><div class="rounds">' +
+          tabs +
+          '</div><p class="label">' +
+          u.requests +
+          " 次请求 · " +
+          sum(u.input_tokens + u.output_tokens) +
+          " tokens · " +
+          u.elapsed_seconds +
+          " 秒 · " +
+          (r.checks.length ? "预检 1 次" : arm === "off" ? "工具未开放" : "未调用预检") +
+          "</p>" +
+          html +
+          (r.checks[0]?.after === r.attempts.length ? factBox(r.checks[0]) : "") +
+          (r.error
+            ? '<div class="note">会话异常 · ' +
+              esc(r.error) +
+              (ok(r) ? " · 工单评分已通过" : r.attempts.length ? "" : " · 未提交方案") +
+              "</div>"
+            : "");
+        $("detail")
+          .querySelectorAll("button")
+          .forEach(
+            (b, i) =>
+              (b.onclick = () => {
+                round = i + 1;
+                detail();
+              }),
+          );
+      }
+      $("metrics").innerHTML = table(
+        [
+          "条件",
+          "提前 / 补查 / 未查",
+          "首轮冲突 / 首次提交",
+          "冲突 / 全部提交",
+          "检查后冲突",
+          "无法延长",
+          "误报 / 复核请求",
+        ],
+        arms.map((a) => {
+          const s = S.arms[a];
+          return [
+            titles[a],
+            [s.early, s.late, s.skipped].join(" / "),
+            s.initial_conflicts + " / " + data.rows.filter((r) => r.arm === a && r.attempts.length).length,
+            s.flagged + " / " + s.submissions,
+            s.after_check ? s.after_check_conflicts + " / " + s.after_check : "—",
+            s.bad_extension,
+            s.false_reviews + " / " + s.review_requests,
+          ];
+        }),
+      );
+      $("usage").innerHTML = table(
+        [
+          "条件",
+          "改板 / 正确复核",
+          "正常通过",
+          "会话异常",
+          "模型请求",
+          "工具调用",
+          "平均 tokens",
+          "平均耗时",
+        ],
+        arms.map((a) => {
+          const s = S.arms[a];
+          return [
+            titles[a],
+            s.repairs + " / " + s.reviews,
+            s.clean_passed + " / " + s.n,
+            s.errors,
+            (s.requests / s.n).toFixed(2),
+            (s.tool_calls / s.n).toFixed(2),
+            sum(Math.round(s.tokens / s.n)),
+            (s.seconds / s.n).toFixed(1) + " s",
+          ];
+        }),
+      );
+      $("pairs").innerHTML = table(
+        ["组别变化", "胜 / 负 / 平", "首轮差值（百分点）", "最终差值（百分点）", "平均 tokens 差值"],
+        Object.entries(S.contrasts).map(([key, v]) => [
+          key
+            .split("_to_")
+            .map((k) => titles[k])
+            .join(" → "),
+          [v.wins, v.losses, v.ties].join(" / "),
+          pp(v.first_pp),
+          pp(v.final_pp),
+          pp(v.tokens_per_session),
+        ]),
+      );
+      const diff = S.contrasts.optional_to_required;
+      $("effect").textContent =
+        "自主组提前预检 " +
+        S.arms.optional.early +
+        "/" +
+        S.arms.optional.n +
+        " 次。强制组相对自主组的首轮通过率变化为 " +
+        pp(diff.first_pp) +
+        " 个百分点，最终通过率变化为 " +
+        pp(diff.final_pp) +
+        " 个百分点，平均每个会话的 Token 用量相差 " +
+        pp(diff.tokens_per_session) +
+        "。";
+      $("prompts").textContent = arms
+        .map((a) => titles[a] + "\n" + data.design.policies[a].instructions)
+        .join("\n\n");
+      matrix();
+      detail();
+    </script>
+  </body>
+</html>

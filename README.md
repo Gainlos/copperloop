@@ -12,6 +12,19 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.3 · Should an ECO agent have to check geometry?
+
+DeepSeek Flash used the optional MCP check before its first submission in **36/36**
+sessions. First submissions passed in **13/36** sessions without the tool,
+**30/36** with optional checks and **32/36** with mandatory checks. Both groups
+with the tool finished **34/36** sessions with a passing grade and no agent error.
+
+[See all 108 sessions](docs/eco/preflight/README.md) · [Dashboard preview](docs/eco/preflight/report.png)
+
+```sh
+uv run copperloop eco report docs/eco/preflight/summary.json
+```
+
 ## v0.7.2 · ECO skill and feedback ablation
 
 In [144 live DeepSeek Flash sessions](docs/eco/study/README.md), the model passed

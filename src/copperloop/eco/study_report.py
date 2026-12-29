@@ -99,12 +99,12 @@ def contrast(a, b):
     )
 
 
-def audit(data):
+def checked_groups(data, protocol, arms, definition, response):
     plan = data["design"]
     keys = plan["cases"]
     repeats = plan["repeats"]
     if (
-        data["protocol"] != PROTOCOL
+        data["protocol"] != protocol
         or data["dataset"] != VERSION
         or not re.fullmatch(r"deepseek:[\w.\-]+", data["model"])
         or not isinstance(data["kicad"], str)
@@ -114,20 +114,25 @@ def audit(data):
         or len(set(keys)) != len(keys)
         or set(keys) != set(data["cases"])
         or not set(keys) <= ORDERS.keys()
-        or plan != design(keys, repeats)
+        or plan != definition(keys, repeats)
     ):
         raise ValueError("Unexpected ECO study design")
-    groups = {k: [] for k in ARMS}
-    for (key, number, arm), row in zip(schedule(keys, repeats), data["rows"], strict=True):
+    groups = {k: [] for k in arms}
+    for (key, number, arm), row in zip(schedule(keys, repeats, arms), data["rows"], strict=True):
         if (row["case"], row["repeat"], row["arm"]) != (key, number, arm) or type(
             row["repeat"]
         ) is not int:
             raise ValueError("Missing, reordered or duplicated ECO study run")
         case = data["cases"][key]
         audit_row(dict(**row, order=case["order"], observation=case["observation"]))
-        if row["replies"] != [reply(t, i, arm) for i, t in enumerate(row["attempts"], 1)]:
+        if row["replies"] != [response(t, i, arm) for i, t in enumerate(row["attempts"], 1)]:
             raise ValueError("Feedback inconsistent with experimental arm or grade")
         groups[arm].append(row)
+    return groups
+
+
+def audit(data):
+    groups = checked_groups(data, PROTOCOL, ARMS, design, reply)
     contrasts = {
         f"{a}_to_{b}": contrast(groups[a], groups[b])
         for a, b in [

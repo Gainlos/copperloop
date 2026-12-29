@@ -11,6 +11,7 @@ from ..models import live_model
 from ..trial import kicad_version
 from .actions import LIMIT, PROTOCOL, Decision, feedback, measure, observe, passed, validate
 from .dataset import ORDERS, VERSION
+from .preflight import geometry
 from .runner import export, write
 
 INSTRUCTIONS = """You are responsible for a local engineering change on a routed PCB.
@@ -49,18 +50,33 @@ def submit(folder, before, order, attempts, decision):
 
 
 async def execute(
-    folder, before, order, observation, model, *, instructions=INSTRUCTIONS, diagnostics=True
+    folder,
+    before,
+    order,
+    observation,
+    model,
+    *,
+    instructions=INSTRUCTIONS,
+    diagnostics=True,
+    preflight="off",
 ):
     attempts = []
+    if preflight not in ("off", "optional", "required"):
+        raise ValueError("Unknown geometry policy")
     inspected = False
+    checked = False
 
     def allowed(name):
         if len(attempts) >= LIMIT or (attempts and passed(attempts[-1])):
             return False
-        return name == ("submit_eco" if inspected else "inspect_eco")
+        if not inspected:
+            return name == "inspect_eco"
+        if name == "check_eco_geometry":
+            return preflight != "off" and not checked
+        return name == "submit_eco" and (checked or preflight != "required")
 
     async def process(ctx, call_tool, name, args):
-        nonlocal inspected
+        nonlocal inspected, checked
         if not allowed(name):
             return {"stop": True}
         result = await call_tool(name, args)
@@ -68,6 +84,11 @@ async def execute(
             if result != observation:
                 raise RuntimeError("MCP observation mismatch")
             inspected = True
+            return result
+        if name == "check_eco_geometry":
+            if result != geometry(observation):
+                raise RuntimeError("MCP geometry mismatch")
+            checked = True
             return result
         choice = Decision.model_validate(result)
         if choice != Decision.model_validate(args["decision"]):

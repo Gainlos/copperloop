@@ -1,4 +1,4 @@
-"""Blocked 2 x 2 trial of an ECO checklist and detailed verifier feedback."""
+"""Shared execution and replay for blocked ECO studies, including the 2 × 2 skill trial."""
 
 import asyncio
 import json
@@ -38,12 +38,12 @@ def design(keys, repeats):
     )
 
 
-def schedule(keys, repeats):
-    """Rotate the four conditions through launch slots within each case block."""
+def schedule(keys, repeats, arms=ARMS):
+    """Rotate the conditions through launch slots within each case block."""
     for number in range(1, repeats + 1):
         for index, key in enumerate(keys):
-            for slot in range(4):
-                yield key, number, ARMS[(index + number - 1 + slot) % 4]
+            for slot in range(len(arms)):
+                yield key, number, arms[(index + number - 1 + slot) % len(arms)]
 
 
 def reply(trial, index, arm):
@@ -63,7 +63,7 @@ def initialize(identifier, dsh):
     model = live_model(identifier, dsh=dsh)
 
 
-def session(root, key, number, arm):
+def session(root, key, number, arm, options):
     folder = location(root, key, number, arm)
     folder.mkdir(parents=True)
     view = json.loads((root / key / "observation.json").read_bytes())
@@ -75,8 +75,7 @@ def session(root, key, number, arm):
             ORDERS[key],
             view,
             model,
-            diagnostics=detailed(arm),
-            instructions=instructions(arm),
+            **options,
         )
     )
     trace = json.loads((folder / "trace.json").read_bytes())
@@ -88,7 +87,10 @@ def session(root, key, number, arm):
         and isinstance(event["result"], dict)
         and "passed" in event["result"]
     ]
-    if replies != [reply(t, i, arm) for i, t in enumerate(attempts, 1)]:
+    if replies != [
+        reply(t, i, "feedback" if options["diagnostics"] else "base")
+        for i, t in enumerate(attempts, 1)
+    ]:
         raise ValueError(f"Tool feedback mismatch on {key} {number} {arm}")
     row = dict(
         case=key,
@@ -99,6 +101,10 @@ def session(root, key, number, arm):
         error=error,
         usage=usage,
     )
+    if "preflight" in options:
+        from .geometry_study import collect
+
+        row["checks"] = collect(trace, view, arm, attempts)
     write(folder / "result.json", row)
     return row
 
@@ -116,22 +122,34 @@ def run(root, args):
         raise ValueError("ECO study requires deepseek:MODEL_NAME")
     live_model(args.model, dsh=args.dsh)
     keys = list(dict.fromkeys(args.cases or ORDERS))
+    if args.action == "preflight":
+        from . import geometry_study as experiment
+
+        protocol = experiment.PROTOCOL
+        plan = experiment.design(keys, args.repeats)
+        policies = {arm: experiment.options(arm) for arm in experiment.ARMS}
+    else:
+        protocol = PROTOCOL
+        plan = design(keys, args.repeats)
+        policies = {
+            arm: dict(diagnostics=detailed(arm), instructions=instructions(arm)) for arm in ARMS
+        }
     data = dict(
-        protocol=PROTOCOL,
+        protocol=protocol,
         dataset=VERSION,
         kicad=kicad_version(),
         model=args.model,
-        design=design(keys, args.repeats),
+        design=plan,
         cases=inputs(root, keys, args.cache),
         rows=[],
     )
     write(root / "design.json", data)
-    tasks = list(schedule(keys, args.repeats))
+    tasks = list(schedule(keys, args.repeats, plan["arms"]))
     print(f"{len(tasks)} sessions, {args.jobs} workers", flush=True)
     with ProcessPoolExecutor(
         max_workers=args.jobs, initializer=initialize, initargs=(args.model, args.dsh)
     ) as pool:
-        futures = [pool.submit(session, root, *task) for task in tasks]
+        futures = [pool.submit(session, root, *task, policies[task[-1]]) for task in tasks]
         for i, future in enumerate(futures, 1):
             row = future.result()
             data["rows"].append(row)
@@ -184,12 +202,15 @@ def replay(root, data, cache):
 
 def main(args, data):
     root = workspace(args.out)
-    if args.action == "study":
+    if args.action in ("study", "preflight"):
         data = run(root, args)
-    from .study_report import report
+    if data["protocol"] == PROTOCOL:
+        from .study_report import report
+    else:
+        from .geometry_report import report
 
     if args.action == "replay":
         report(root, data, validate_only=True)
         replay(root, data, args.cache)
     report(root, data)
-    return int(args.action == "study" and any(row["error"] for row in data["rows"]))
+    return int(args.action in ("study", "preflight") and any(row["error"] for row in data["rows"]))
