@@ -25,7 +25,9 @@ PERSISTENCE = "eco-persistence-0.7.23"
 FIXTURE_SIZES = "eco-sizes-0.7.24"
 REDIRECT = "eco-redirect-0.7.25"
 ASPECT = "eco-aspect-0.7.26"
+TRANSVERSE = "eco-transverse-0.7.27"
 ACTIONS = {
+    "transverse": TRANSVERSE,
     "aspect": ASPECT,
     "redirect": REDIRECT,
     "sizes": FIXTURE_SIZES,
@@ -45,7 +47,7 @@ ACTIONS = {
 
 def registry(protocol):
     """Each comparison retains its original board set when a new order is added."""
-    if protocol == ASPECT:
+    if protocol in (ASPECT, TRANSVERSE):
         return ASPECTS
     if protocol == REDIRECT:
         return CROSS

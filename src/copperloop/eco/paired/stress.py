@@ -12,6 +12,7 @@ from ..runner import write
 from . import (
     aspect,
     bilateral,
+    clearance,
     coupling,
     cross,
     margin,
@@ -48,6 +49,7 @@ from .protocols import (
     SAFEGUARD,
     THERMOSTAT,
     TRANSLATE,
+    TRANSVERSE,
     registry,
 )
 from .report import audit_trial, audit_view, passed, require
@@ -66,8 +68,10 @@ EXTENDED = (
     FIXTURE_SIZES,
     REDIRECT,
     ASPECT,
+    TRANSVERSE,
 )
 POLICIES = {
+    TRANSVERSE: ("redirect", "transverse"),
     ASPECT: ("persistence", "redirect"),
     REDIRECT: ("persistence", "redirect"),
     FIXTURE_SIZES: ("bilateral", "persistence"),
@@ -121,6 +125,7 @@ MODULES = {
 MODULES[FIXTURE_SIZES] = (*MODULES[PERSISTENCE], sizes)
 MODULES[REDIRECT] = (*MODULES[FIXTURE_SIZES], cross, redirect)
 MODULES[ASPECT] = (*MODULES[REDIRECT], aspect)
+MODULES[TRANSVERSE] = (*MODULES[ASPECT], clearance)
 
 
 def design(keys, protocol=PROTOCOL):
@@ -157,6 +162,8 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "transverse":
+        return clearance.change(view, batch, history) or decision(view, batch, "redirect", history)
     if arm == "redirect":
         return redirect.turn(view, batch, history) or decision(view, batch, "persistence", history)
     if arm == "persistence":
@@ -290,7 +297,7 @@ def pair_stats(key, i, view, rows):
         if at is None and len(a["attempts"]) != len(b["attempts"]):
             at = min(len(a["attempts"]), len(b["attempts"])) + 1
         divergence = dict(diverged_at=at)
-        if b["arm"] in ("persistence", "redirect"):
+        if b["arm"] in ("persistence", "redirect", "transverse"):
             history = []
             escapes = []
             for n, (trial, reply) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
@@ -305,7 +312,7 @@ def pair_stats(key, i, view, rows):
                     )
                 history.append((trial["proposal"], reply))
             divergence["escapes"] = escapes
-            if b["arm"] == "redirect":
+            if b["arm"] in ("redirect", "transverse"):
                 turn = None
                 if len(history) == LIMIT and (p := redirect.turn(view, batch, history[:-1])):
                     require(history[-1][0] == p, "equal-distance turn")
@@ -316,6 +323,17 @@ def pair_stats(key, i, view, rows):
                         hits=history[-2][1]["problems"]["overlaps"],
                     )
                 divergence["turn"] = turn
+                if b["arm"] == "transverse":
+                    delta = None
+                    if len(history) == LIMIT and (p := clearance.change(view, batch, history[:-1])):
+                        require(turn is None and history[-1][0] == p, "transverse move")
+                        delta = dict(
+                            submission=LIMIT,
+                            previous=history[-2][0]["a"],
+                            offset=p["a"],
+                            conflicts=history[-2][1]["problems"]["pad_clearance"],
+                        )
+                    divergence["transverse"] = delta
         if b["arm"] == "coupling":
             events = []
             history = []
