@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.10 · 局部失败后何时换位置
+
+在相同的 33 组探测与首案上，布局碰撞、布线无路可走或连续两次布线失败后，尝试全局换位。通过数从 **17 增至 24**。原先通过的条件全部保留。新增的七组都在 E11，收敛到同一个解。E12 多用了两次提交，E10 的八组局部探测仍然失败。
+
+```sh
+uv run copperloop eco report docs/eco/restart/summary.json
+uv run copperloop eco replay docs/eco/restart/summary.json
+uv run copperloop eco restart --jobs 3
+```
+
+[实验设计](eco/restart/README.md) · [逐组对照](eco/restart/report.png) · [统计](eco/restart/statistics.json)
+
 ## v0.7.9 · 连续碰撞后的下一格风险
 
 元件连续两格碰到同一个固定物体时，降低延长线上下一格的优先级。ORBIT 两组已知条件都从第二次通过变为首案通过。新增的 24 组局部探测中，首案与后续轨迹全部相同，两种策略均只通过 8/24。33 组条件来自三块板，共 210 次实际提交。

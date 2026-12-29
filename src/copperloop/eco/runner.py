@@ -41,9 +41,10 @@ def arguments(commands):
         "transfer",
         "recover",
         "margin",
+        "restart",
     ):
         cmd = actions.add_parser(action)
-        if action in ("recover", "margin"):
+        if action in ("recover", "margin", "restart"):
             cmd.add_argument("--case", choices=PAIRS, dest="cases", action="append")
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
         elif action == "transfer":
@@ -170,7 +171,9 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
-    if args.action == "margin" or (prior and prior.get("protocol") == "eco-margin-0.7.9"):
+    if args.action in ("margin", "restart") or (
+        prior and prior.get("protocol") in ("eco-margin-0.7.9", "eco-restart-0.7.10")
+    ):
         from .paired.stress import main as margin
 
         return margin(args, prior)

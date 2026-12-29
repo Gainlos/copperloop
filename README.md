@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.10 · When should a local solver switch sites?
+
+After a collision or routing dead end, the solver can switch to a new pair
+from the full geometric search. Passes increased from **17/33 to 24/33**.
+All seven gains converged to the same FLIGHT solution. The four-submission
+limit, six probe pairs and first actions stayed fixed.
+
+[Experiment](docs/eco/restart/README.md) · [Paired replay](docs/eco/restart/report.png) · [Statistics](docs/eco/restart/statistics.json)
+
 ## v0.7.9 · Can the solver predict the next collision?
 
 A one-grid penalty saved two attempts on the known ORBIT cases. It changed

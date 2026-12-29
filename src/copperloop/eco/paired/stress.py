@@ -9,7 +9,7 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import margin, recovery, search, study
+from . import margin, recovery, restart, search, study
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .report import audit_trial, audit_view, passed, require
@@ -17,19 +17,30 @@ from .runner import export, replay_case
 
 PROTOCOL = "eco-margin-0.7.9"
 ARMS = ("exact", "margin")
+RESTART = "eco-restart-0.7.10"
+POLICIES = {PROTOCOL: ARMS, RESTART: ("margin", "restart")}
 
 
-def design(keys):
+def design(keys, protocol=PROTOCOL):
     base = recovery.design(keys)
     return dict(
         cases=keys,
-        arms=list(ARMS),
+        arms=list(POLICIES[protocol]),
         goals=list(study.GOALS),
         anchors=[list(p) for p in margin.CORNERS],
         parts=["a", "b"],
         limits=dict(probes=1, pairs=6, submissions=LIMIT),
         policy_files=base["policy_files"],
         fallback=base["fallback"],
+        **(
+            dict(
+                restart=sha256(
+                    Path(restart.__file__).read_bytes().replace(b"\r\n", b"\n")
+                ).hexdigest()
+            )
+            if protocol == RESTART
+            else {}
+        ),
         margin=sha256(Path(margin.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
     )
 
@@ -46,7 +57,11 @@ def sites(plan):
 
 def decision(view, batch, arm, history):
     if not history:
-        return margin.choose(view, batch, arm)
+        return margin.choose(view, batch, "margin" if arm == "restart" else arm)
+    if arm == "restart":
+        alternative = restart.alternative(view, batch, history)
+        if alternative:
+            return alternative
     hint = search.next_hint(view, batch, history)
     return hint["proposal"] if hint else None
 
@@ -81,7 +96,8 @@ def session(folder, key, view, plan, arm):
 
 def run(root, args):
     keys = list(dict.fromkeys(args.cases or PAIRS))
-    data = dict(protocol=PROTOCOL, kicad=kicad_version(), design=design(keys), cases={})
+    protocol = RESTART if args.action == "restart" else PROTOCOL
+    data = dict(protocol=protocol, kicad=kicad_version(), design=design(keys, protocol), cases={})
     for k in keys:
         _, view = export(root / k, PAIRS[k], args.cache)
         data["cases"][k] = dict(view=view, rows=[])
@@ -91,7 +107,7 @@ def run(root, args):
             (k, pool.submit(session, root / k / f"p{i:02}" / arm, k, c["view"], plan, arm))
             for k, c in data["cases"].items()
             for i, plan in enumerate(schedule(c["view"]), 1)
-            for arm in ARMS
+            for arm in POLICIES[protocol]
         ]
         for key, job in jobs:
             data["cases"][key]["rows"].append(job.result())
@@ -136,7 +152,23 @@ def pair_stats(key, i, view, rows):
     issues = batch["reply"]["placement_problems"]
     risks = margin.edges(view, batch)
     changed = first(a) != first(b)
-    if not changed:
+    divergence = {}
+    if b["arm"] == "restart":
+        require(not changed, "restart changed initial decision")
+        at = next(
+            (
+                n
+                for n, (x, y) in enumerate(zip(a["attempts"], b["attempts"], strict=False), 1)
+                if x["proposal"] != y["proposal"]
+            ),
+            None,
+        )
+        if at is None and len(a["attempts"]) != len(b["attempts"]):
+            at = min(len(a["attempts"]), len(b["attempts"])) + 1
+        divergence = dict(diverged_at=at)
+        prefix = (at - 1) if at else len(a["attempts"])
+        require(a["attempts"][:prefix] == b["attempts"][:prefix], "common prefix")
+    elif not changed:
         require(a["attempts"] == b["attempts"], "same action changed downstream")
 
     def result(row):
@@ -154,13 +186,15 @@ def pair_stats(key, i, view, rows):
         split="original" if "goal" in batch["search"] else "local",
         blocked=all(issues),
         changed=changed,
+        **divergence,
         edges=[dict(part="ab"[part], offset=list(pos)) for part, pos in sorted(risks)],
         **{row["arm"]: result(row) for row in rows},
     )
 
 
-def summarize(pairs):
-    shared = [p for p in pairs if p["exact"]["passed"] and p["margin"]["passed"]]
+def summarize(pairs, arms=ARMS):
+    base, test = arms
+    shared = [p for p in pairs if p[base]["passed"] and p[test]["passed"]]
 
     def counts(arm):
         return {
@@ -173,25 +207,32 @@ def summarize(pairs):
         blocked=sum(p["blocked"] for p in pairs),
         changed=sum(p["changed"] for p in pairs),
         both=len(shared),
-        gained=sum(p["margin"]["passed"] and not p["exact"]["passed"] for p in pairs),
-        lost=sum(p["exact"]["passed"] and not p["margin"]["passed"] for p in pairs),
-        neither=sum(not (p["exact"]["passed"] or p["margin"]["passed"]) for p in pairs),
-        saved_on_shared=sum(p["exact"]["attempts"] - p["margin"]["attempts"] for p in shared),
-        **{arm: counts(arm) for arm in ARMS},
+        **(
+            dict(diverged=sum(p["diverged_at"] is not None for p in pairs))
+            if test == "restart"
+            else {}
+        ),
+        gained=sum(p[test]["passed"] and not p[base]["passed"] for p in pairs),
+        lost=sum(p[base]["passed"] and not p[test]["passed"] for p in pairs),
+        neither=sum(not (p[base]["passed"] or p[test]["passed"]) for p in pairs),
+        saved_on_shared=sum(p[base]["attempts"] - p[test]["attempts"] for p in shared),
+        **{arm: counts(arm) for arm in arms},
     )
 
 
 def audit(data):
     try:
         keys = data["design"]["cases"]
+        protocol = data["protocol"]
         require(
-            data["protocol"] == PROTOCOL
+            protocol in POLICIES
             and keys
             and len(keys) == len(set(keys))
             and set(keys) == set(data["cases"]) <= set(PAIRS)
-            and data["design"] == design(keys),
+            and data["design"] == design(keys, protocol),
             "margin design",
         )
+        arms = POLICIES[protocol]
         groups = []
         for key in keys:
             case = data["cases"][key]
@@ -200,7 +241,7 @@ def audit(data):
             records = iter(case["rows"])
             for i, plan in enumerate(schedule(view), 1):
                 rows = []
-                for arm in ARMS:
+                for arm in arms:
                     r = next(records)
                     validate(r, view, plan, arm)
                     rows.append(r)
@@ -208,11 +249,12 @@ def audit(data):
             require(not list(records), "unexpected session")
         return dict(
             groups=groups,
-            totals=summarize(groups),
+            totals=summarize(groups, arms),
             splits={
-                s: summarize([p for p in groups if p["split"] == s]) for s in ("original", "local")
+                s: summarize([p for p in groups if p["split"] == s], arms)
+                for s in ("original", "local")
             },
-            boards={k: summarize([p for p in groups if p["case"] == k]) for k in keys},
+            boards={k: summarize([p for p in groups if p["case"] == k], arms) for k in keys},
         )
     except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError, StopIteration) as exc:
         raise ValueError("Malformed margin archive") from exc

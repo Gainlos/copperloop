@@ -197,7 +197,8 @@
         <div class="spread">
           <h2 id="focus"></h2>
           <div class="switch">
-            <button id="previous">上一组</button><button id="next">下一组</button>
+            <button hidden id="different">下一处分歧</button><button id="previous">上一组</button
+            ><button id="next">下一组</button>
           </div>
         </div>
         <div id="why" class="intro"></div>
@@ -226,10 +227,16 @@
         data = JSON.parse($("report-data").textContent),
         { groups, totals, splits } = data.stats,
         arms = data.design.arms,
-        labels = { exact: "排除已知冲突", margin: "连续碰撞降权" },
+        restart = arms.includes("restart"),
+        labels = { exact: "排除已知冲突", margin: "连续碰撞降权", restart: "失败后全局换位" },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
       __PAIR_PLOT__;
+      if (restart) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.10";
+        document.querySelector("h1").textContent = "局部搜索受阻后，何时换位置？";
+        $("different").hidden = !totals.diverged;
+      }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
         result = (r) => (r.passed ? r.attempts : "×"),
@@ -247,11 +254,11 @@
         .map(
           ([k, s]) =>
             "<section><h2>" +
-            (k === "original" ? "原始探测" : "新增局部探测") +
+            (k === "original" ? "原始探测" : restart ? "局部探测" : "新增局部探测") +
             "</h2><strong>" +
             arms.map((a) => s[a].passed + " <span>/ " + s.n + "</span>").join(" → ") +
-            '</strong><div class="intro">通过组数　·　首案改变 ' +
-            s.changed +
+            '</strong><div class="intro">通过组数　·　' +
+            (restart ? "路径改变 " + s.diverged : "首案改变 " + s.changed) +
             " 组<br>总提交 " +
             arms.map((a) => s[a].attempts).join(" → ") +
             " 次</div></section>",
@@ -286,7 +293,7 @@
         " 轮。";
       let index = Math.max(
           0,
-          groups.findIndex((g) => g.changed),
+          groups.findIndex((g) => (restart ? g.diverged_at : g.changed)),
         ),
         steps = [];
       function matrix() {
@@ -412,7 +419,13 @@
         $("why").textContent =
           issues.filter((x) => Object.keys(x).length).length +
           " / 6 组位置冲突。" +
-          (g.changed ? "两种策略选择不同首案。" : "两种策略选择相同首案。");
+          (restart
+            ? g.diverged_at
+              ? "首案相同。第 " + g.diverged_at + " 次提交开始分歧。"
+              : "两种策略的完整提交序列相同。"
+            : g.changed
+              ? "两种策略选择不同首案。"
+              : "两种策略选择相同首案。");
         $("probe").innerHTML = table(
           ["序号", "A 步数", "B 步数", "冲突"],
           b.sites.map((p, i) => [
@@ -426,7 +439,7 @@
           "连续碰撞延长线上的位置　" +
           (g.edges.map((e) => e.part.toUpperCase() + " [" + e.offset.join(", ") + "]").join("　") ||
             "无");
-        steps = rows.map(() => 0);
+        steps = rows.map((r) => Math.max(0, Math.min(g.diverged_at || 1, r.attempts.length) - 1));
         frame();
       }
       document.addEventListener("click", (e) => {
@@ -437,7 +450,15 @@
           frame();
           return;
         }
-        if (b.dataset.pair !== undefined) index = +b.dataset.pair;
+        if (b.id === "different") {
+          for (let i = 1; i <= groups.length; i++) {
+            let j = (index + i) % groups.length;
+            if (groups[j].diverged_at) {
+              index = j;
+              break;
+            }
+          }
+        } else if (b.dataset.pair !== undefined) index = +b.dataset.pair;
         else index = (index + groups.length + (b.id === "previous" ? -1 : 1)) % groups.length;
         show();
       });
