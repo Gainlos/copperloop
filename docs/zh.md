@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.18 · DeepSeek 匿名选择后续策略
+
+把 40 组出现分歧的起点合并成 9 种输入，交换 X、Y 后有 4 种改变选择。按轨迹回放分别通过 62 和 73 组。分歧回退到双侧规则和单用规则都是 76 组。模型仅负责选策略，后续使用已验证的实测轨迹。
+
+```sh
+uv run copperloop eco report docs/eco/referee/summary.json
+uv run copperloop eco replay docs/eco/referee/summary.json
+uv run copperloop eco referee
+```
+
+[实验设计](eco/referee/README.md) · [逐组对照](eco/referee/report.png) · [统计](eco/referee/statistics.json)
+
 ## v0.7.17 · 根据双侧碰撞决定是否同步移动
 
 仅在上一次提交时两个元件都撞到固定邻件，才考虑同步平移。旧板找回 15 组，MIDI 保留 19 组，两边总提交次数均为 221。76/76 来自四块开发板上的重复起点，仍需用新项目检验迁移能力。

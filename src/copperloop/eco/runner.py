@@ -42,9 +42,21 @@ def arguments(commands):
         "handoff",
         "transfer",
         "recover",
+        "referee",
         *ACTIONS,
     ):
         cmd = actions.add_parser(action)
+        if action in ("referee", "report", "replay"):
+            cmd.add_argument(
+                "--panel",
+                type=Path,
+                default=Path("docs/eco/translate/summary.json"),
+                help="Frozen v0.7.16 panel for the ECO referee",
+            )
+        if action == "referee":
+            cmd.add_argument("--live", action="store_true", help="Make 18 billable DeepSeek calls")
+            cmd.add_argument("--model", default=DEFAULT_MODEL)
+            cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action == "recover" or action in ACTIONS:
             cmd.add_argument(
                 "--case",
@@ -74,7 +86,7 @@ def arguments(commands):
             )
         elif action in ("verify", "run", "study", "preflight", "guard"):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
-        else:
+        elif action in ("report", "replay", "handoff"):
             cmd.add_argument("summary", type=Path)
         if action in ("challenge", "cooperate", "transfer"):
             cmd.add_argument(
@@ -181,6 +193,10 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
+    if args.action == "referee" or (prior and prior.get("protocol") == "eco-referee-0.7.18"):
+        from .paired.referee import main as referee
+
+        return referee(args, prior)
     if args.action in ACTIONS or (prior and prior.get("protocol") in ACTIONS.values()):
         from .paired.stress import main as compare
 

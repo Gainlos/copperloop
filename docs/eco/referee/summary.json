@@ -1,0 +1,320 @@
+{
+  "protocol": "eco-referee-0.7.18",
+  "model": "deepseek:deepseek-flash",
+  "design": {
+    "source": "b272fefff823043cad8ff1fe8327b71cfaee4c7a8616ff95a302bfda6efd009c",
+    "instructions": "Choose the next step for two movable PCB components A and B.\nBoth candidates are untested and lead to different deterministic recovery policies.\nChoose the policy most likely to finish a legal board within the remaining submissions.\nThe six initial placement probes were all blocked. History lists actual failed placements,\nincluding counts of distinct fixed neighbours and copper conflicts per mover.\nOffsets are integer grid steps from the original positions, positive y down.\nRectangles are [left, top, right, bottom] in mm. Estimate includes fixed copper and may\nmiss detours. Each channel must meet the length cap and the absolute length difference\nlimit. Route order lists nets 1,2 for A and 3,4 for B, routed sequentially.\nUse the choose tool once with X or Y and the most relevant evidence category.",
+    "settings": {
+      "max_tokens": 200,
+      "temperature": 0,
+      "timeout": 35,
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "enum": [
+            "X",
+            "Y"
+          ],
+          "title": "Choice",
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "displacement",
+            "collisions",
+            "separation",
+            "length",
+            "skew",
+            "order"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "evidence"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "methods": [
+      "coupling",
+      "translate",
+      "both_hit",
+      "native",
+      "swapped",
+      "consensus"
+    ],
+    "prompts": [
+      {
+        "card": "283210f762c97839c432c14edf61c5fef08cdc67e9959aafa5afd8c89f42eaa6",
+        "swap": 0,
+        "sha256": "7de3515b56ab3ffbbd8fc29f8761f459c028cbe16b852576147bd58f994d96d0"
+      },
+      {
+        "card": "2900994d0442880869402286c96e30628404cf9c84644f8eb182781959b9b23f",
+        "swap": 1,
+        "sha256": "b830c9bfa9c80f8f61c3ae313a62690a97ae0d6dc1966acad62bd0f2b3f2cc88"
+      },
+      {
+        "card": "31c04ac37df95b5c2d37985756ddc89cfc6c56c166904135a1aa2868a3acd509",
+        "swap": 0,
+        "sha256": "1f0af9c3c3d74e71968d31571401532b3e435f611d8f67adaa4b4bfd8caf2fcc"
+      },
+      {
+        "card": "7309ada5a26cb4877729a862b711f98f1a579f5f286992994db9cd86e88e4b51",
+        "swap": 1,
+        "sha256": "20a6ab03d95f35f0c8d80c329b7b07d34a8986603081b7e232b1e4c8b1d879c4"
+      },
+      {
+        "card": "8ca5c4ffe6909d86e568bc0b930558e1e5dbfc7c8577f5a6bb36499b95134461",
+        "swap": 0,
+        "sha256": "266e8f48c034043f67aa95cbd1db19fb5ef2c31a27c319c7a14684e7552f5e45"
+      },
+      {
+        "card": "bc599be515544360eab9f2b9fccea03aa257cdcea5ffca0d17137f680716c12f",
+        "swap": 1,
+        "sha256": "ab65421535bb769f78ab1ed413e8c0133269c6119de50168923436a102f07a31"
+      },
+      {
+        "card": "d529e85ff3bbd57c7eb15e4689acf7edb64729795a5e50db16489d74b4678601",
+        "swap": 0,
+        "sha256": "3be3174fcc3603cf60e5e66603ec59f304856d96fd3eca441e69526c13cfbf7a"
+      },
+      {
+        "card": "e7f3b6727d1be6b2c04c58798859de49fb49b3197740bb9b83f611962847bc19",
+        "swap": 1,
+        "sha256": "37dd5288b49cf0f3b5a404c7c455961be38f1830a1dbbb0169b28ad3fe0dee12"
+      },
+      {
+        "card": "f604308cddbcf0f467b1d474acae33a913d095c1279427dce4db247a3a1f5651",
+        "swap": 0,
+        "sha256": "87a85dc4a2b50306d9fb49ba93e2930784280f1b04026202effa9682b5f85230"
+      },
+      {
+        "card": "283210f762c97839c432c14edf61c5fef08cdc67e9959aafa5afd8c89f42eaa6",
+        "swap": 1,
+        "sha256": "2491faab97e338052bb0fd359247bcf9b4d3542d8d7b75e81e701654014203f8"
+      },
+      {
+        "card": "2900994d0442880869402286c96e30628404cf9c84644f8eb182781959b9b23f",
+        "swap": 0,
+        "sha256": "54d69e098c980d01764fcd6dd21ab43d2eb6db74f61181d3bd7cf31a26e45fd9"
+      },
+      {
+        "card": "31c04ac37df95b5c2d37985756ddc89cfc6c56c166904135a1aa2868a3acd509",
+        "swap": 1,
+        "sha256": "1031c73062095c221b38debb6115d960b6343e0598a59ff28828062508cb6adc"
+      },
+      {
+        "card": "7309ada5a26cb4877729a862b711f98f1a579f5f286992994db9cd86e88e4b51",
+        "swap": 0,
+        "sha256": "8eb7b7f22bf836ca976916824456a75c37522bbc8ff991b6b123cc5f263f49de"
+      },
+      {
+        "card": "8ca5c4ffe6909d86e568bc0b930558e1e5dbfc7c8577f5a6bb36499b95134461",
+        "swap": 1,
+        "sha256": "681c823d130e6c05744b4eeb768ca0e6f01556520db2ec74a00a1e421d58e456"
+      },
+      {
+        "card": "bc599be515544360eab9f2b9fccea03aa257cdcea5ffca0d17137f680716c12f",
+        "swap": 0,
+        "sha256": "c03363d03b5ec1443ec6a8f84bc33307930fe8c7544d09c95c502c543232d81a"
+      },
+      {
+        "card": "d529e85ff3bbd57c7eb15e4689acf7edb64729795a5e50db16489d74b4678601",
+        "swap": 1,
+        "sha256": "1290b80c4b6c92b96e4cf12fb48a0934de095db8f9c2e1a027b6b75c2460e380"
+      },
+      {
+        "card": "e7f3b6727d1be6b2c04c58798859de49fb49b3197740bb9b83f611962847bc19",
+        "swap": 0,
+        "sha256": "d8f68413ee964355eef2f3a01c2869f804816f77b5098f2f48c9856650a47822"
+      },
+      {
+        "card": "f604308cddbcf0f467b1d474acae33a913d095c1279427dce4db247a3a1f5651",
+        "swap": 1,
+        "sha256": "5ffbc40c3af37ac63fa51725f4851d7da259832cca91d9d0e035bad8d63e5b85"
+      }
+    ],
+    "budget": {
+      "requests": 18,
+      "per_prompt": 1,
+      "probes": 1,
+      "pairs": 6,
+      "submissions": 4
+    }
+  },
+  "answers": [
+    {
+      "prompt_sha256": "7de3515b56ab3ffbbd8fc29f8761f459c028cbe16b852576147bd58f994d96d0",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 686,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "b830c9bfa9c80f8f61c3ae313a62690a97ae0d6dc1966acad62bd0f2b3f2cc88",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "1f0af9c3c3d74e71968d31571401532b3e435f611d8f67adaa4b4bfd8caf2fcc",
+      "choice": {
+        "choice": "X",
+        "evidence": "length"
+      },
+      "input_tokens": 705,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "20a6ab03d95f35f0c8d80c329b7b07d34a8986603081b7e232b1e4c8b1d879c4",
+      "choice": {
+        "choice": "X",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "266e8f48c034043f67aa95cbd1db19fb5ef2c31a27c319c7a14684e7552f5e45",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "ab65421535bb769f78ab1ed413e8c0133269c6119de50168923436a102f07a31",
+      "choice": {
+        "choice": "X",
+        "evidence": "length"
+      },
+      "input_tokens": 707,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "3be3174fcc3603cf60e5e66603ec59f304856d96fd3eca441e69526c13cfbf7a",
+      "choice": {
+        "choice": "Y",
+        "evidence": "skew"
+      },
+      "input_tokens": 723,
+      "output_tokens": 48
+    },
+    {
+      "prompt_sha256": "37dd5288b49cf0f3b5a404c7c455961be38f1830a1dbbb0169b28ad3fe0dee12",
+      "choice": {
+        "choice": "X",
+        "evidence": "collisions"
+      },
+      "input_tokens": 688,
+      "output_tokens": 48
+    },
+    {
+      "prompt_sha256": "87a85dc4a2b50306d9fb49ba93e2930784280f1b04026202effa9682b5f85230",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 745,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "2491faab97e338052bb0fd359247bcf9b4d3542d8d7b75e81e701654014203f8",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 686,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "54d69e098c980d01764fcd6dd21ab43d2eb6db74f61181d3bd7cf31a26e45fd9",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "1031c73062095c221b38debb6115d960b6343e0598a59ff28828062508cb6adc",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 705,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "8eb7b7f22bf836ca976916824456a75c37522bbc8ff991b6b123cc5f263f49de",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "681c823d130e6c05744b4eeb768ca0e6f01556520db2ec74a00a1e421d58e456",
+      "choice": {
+        "choice": "X",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "c03363d03b5ec1443ec6a8f84bc33307930fe8c7544d09c95c502c543232d81a",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 707,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "1290b80c4b6c92b96e4cf12fb48a0934de095db8f9c2e1a027b6b75c2460e380",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 723,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "d8f68413ee964355eef2f3a01c2869f804816f77b5098f2f48c9856650a47822",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 688,
+      "output_tokens": 47
+    },
+    {
+      "prompt_sha256": "5ffbc40c3af37ac63fa51725f4851d7da259832cca91d9d0e035bad8d63e5b85",
+      "choice": {
+        "choice": "Y",
+        "evidence": "length"
+      },
+      "input_tokens": 745,
+      "output_tokens": 47
+    }
+  ]
+}

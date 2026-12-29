@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.18 · DeepSeek chooses a recovery policy
+
+Swapping X and Y changed four of nine distinct model choices. Selected paths
+passed 62 or 73 of 76 starts. Deferring disagreements to the geometric rule
+matched the rule alone at 76. These are real decisions on frozen continuations.
+
+[Experiment](docs/eco/referee/README.md) · [Paired replay](docs/eco/referee/report.png) · [Statistics](docs/eco/referee/statistics.json)
+
 ## v0.7.17 · Both movers must hit fixed neighbours
 
 A guard on the most recent placement failure keeps the 19 MIDI successes and
