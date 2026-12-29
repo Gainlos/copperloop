@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.17 · Both movers must hit fixed neighbours
+
+A guard on the most recent placement failure keeps the 19 MIDI successes and
+recovers all 15 earlier regressions. Both arms used 221 submissions. The
+76/76 result covers four development boards with repeated starting conditions.
+
+[Experiment](docs/eco/bilateral/README.md) · [Paired replay](docs/eco/bilateral/report.png) · [Statistics](docs/eco/bilateral/statistics.json)
+
 ## v0.7.16 · Rigid translations under collision pressure
 
 Moving both parts together after repeated collisions rescues all 19 MIDI starts

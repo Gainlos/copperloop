@@ -310,6 +310,7 @@
           recall: "保留顺序与换位",
           coupling: "联动调整",
           translate: "同步小幅移动",
+          bilateral: "双侧碰撞才平移",
         },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -353,6 +354,10 @@
         document.querySelector("h1").textContent = "重复碰撞后，同时移动两个元件有用吗？";
         $("matrix").nextElementSibling.textContent =
           "蓝线为轴向探测。黄色表示两种策略的结果不同。四块板均为开发阶段已见的样本，每格统计一个探测条件。";
+      }
+      if (arms.includes("bilateral")) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.17";
+        document.querySelector("h1").textContent = "只有一侧受阻时，需要同时移动吗？";
       }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
@@ -612,6 +617,12 @@
             .map((t) => {
               const prior = rows[1].attempts[t.submission - 2].proposal;
               const pair = t.hits.map((p) => esc(p.join(" × "))).join("、");
+              if (t.movers?.length === 1)
+                return (
+                  "<b>第 " + t.submission + " 次　·　仅 " + esc(t.movers[0]) +
+                  " 撞到固定邻件，跳过同步移动</b><span>重复碰撞　" + pair +
+                  "。未采用的平移为 [" + t.offset.join(", ") + "] 格，继续由原策略选位。</span>"
+                );
               const d = (x, y) => unit * (Math.hypot(...x) + Math.hypot(...y));
               return (
                 "<b>第 " +

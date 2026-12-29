@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.17**, examine [the effect of requiring both movers to hit fixed neighbours](bilateral/README.md).
+
 **For v0.7.16**, examine [the gains and losses from moving both parts together](translate/README.md).
 
 **For v0.7.15**, examine [a fourth board and its placement failures](holdout/README.md).

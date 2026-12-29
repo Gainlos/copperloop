@@ -10,6 +10,7 @@ from ...trial import kicad_version
 from ..report import render
 from ..runner import write
 from . import (
+    bilateral,
     coupling,
     margin,
     midi,
@@ -27,6 +28,7 @@ from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
 from .protocols import (
     ACTIONS,
+    BILATERAL,
     COUPLING,
     HOLDOUT,
     PROTOCOL,
@@ -40,8 +42,9 @@ from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
 ARMS = ("exact", "margin")
-EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE)
+EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL)
 POLICIES = {
+    BILATERAL: ("translate", "bilateral"),
     TRANSLATE: ("coupling", "translate"),
     HOLDOUT: ("margin", "coupling"),
     COUPLING: ("recall", "coupling"),
@@ -52,6 +55,7 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    BILATERAL: (margin, restart, refine, safeguard, recall, coupling, midi, translate, bilateral),
     TRANSLATE: (margin, restart, refine, safeguard, recall, coupling, midi, translate),
     HOLDOUT: (margin, restart, refine, safeguard, recall, coupling, midi),
     COUPLING: (margin, restart, refine, safeguard, recall, coupling),
@@ -64,7 +68,7 @@ MODULES = {
 
 
 def registry(protocol):
-    if protocol == TRANSLATE:
+    if protocol in (TRANSLATE, BILATERAL):
         return ALL_PAIRS
     return HOLDOUTS if protocol == HOLDOUT else PAIRS
 
@@ -103,6 +107,8 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "bilateral":
+        return bilateral.move(view, batch, history) or decision(view, batch, "coupling", history)
     if arm == "translate":
         return translate.compact(view, batch, history) or decision(view, batch, "coupling", history)
     if arm == "coupling":
@@ -236,7 +242,7 @@ def pair_stats(key, i, view, rows):
                 if event := coupling.response(history):
                     events.append(dict(after=n, **event))
             divergence["responses"] = events
-        if b["arm"] == "translate":
+        if b["arm"] in ("translate", "bilateral"):
             history = []
             steps = []
             for n, (t, r) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
@@ -246,6 +252,11 @@ def pair_stats(key, i, view, rows):
                         dict(
                             submission=n,
                             offset=moved["a"],
+                            **(
+                                dict(movers=bilateral.involved(view, history))
+                                if b["arm"] == "bilateral"
+                                else {}
+                            ),
                             hits=[
                                 list(p) for p in sorted(translate.repeated(view, batch, history))
                             ],

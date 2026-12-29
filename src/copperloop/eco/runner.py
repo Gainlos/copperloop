@@ -49,7 +49,7 @@ def arguments(commands):
             cmd.add_argument(
                 "--case",
                 choices=ALL_PAIRS
-                if action == "translate"
+                if action in ("translate", "bilateral")
                 else HOLDOUTS
                 if action == "holdout"
                 else PAIRS,

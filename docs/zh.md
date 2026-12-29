@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.17 · 根据双侧碰撞决定是否同步移动
+
+仅在上一次提交时两个元件都撞到固定邻件，才考虑同步平移。旧板找回 15 组，MIDI 保留 19 组，两边总提交次数均为 221。76/76 来自四块开发板上的重复起点，仍需用新项目检验迁移能力。
+
+```sh
+uv run copperloop eco report docs/eco/bilateral/summary.json
+uv run copperloop eco replay docs/eco/bilateral/summary.json
+uv run copperloop eco bilateral --jobs 3
+```
+
+[实验设计](eco/bilateral/README.md) · [逐组对照](eco/bilateral/report.png) · [统计](eco/bilateral/statistics.json)
+
 ## v0.7.16 · 重复碰撞后同步平移
 
 E13 的 19 组起点全部恢复，前三块板却丢了 15 组，其中 E11 丢了 10 组。总通过数从 57 增到 61，四块板都已参与开发。保留全部失败轨迹，探测、评分和四次提交上限不变。

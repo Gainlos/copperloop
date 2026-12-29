@@ -8,7 +8,9 @@ RECALL = "eco-recall-0.7.13"
 COUPLING = "eco-coupling-0.7.14"
 HOLDOUT = "eco-holdout-0.7.15"
 TRANSLATE = "eco-translate-0.7.16"
+BILATERAL = "eco-bilateral-0.7.17"
 ACTIONS = {
+    "bilateral": BILATERAL,
     "translate": TRANSLATE,
     "holdout": HOLDOUT,
     "coupling": COUPLING,
