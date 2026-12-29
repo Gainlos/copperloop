@@ -10,6 +10,7 @@ from ..models import live_model
 from ..trial import kicad_version
 from .actions import LIMIT, Decision, feedback, passed
 from .dataset import ORDERS, VERSION
+from .guard import REJECTED, rejection_reply
 from .planner import INSTRUCTIONS, execute, prepare, submit
 from .runner import write
 
@@ -47,6 +48,8 @@ def schedule(keys, repeats, arms=ARMS):
 
 
 def reply(trial, index, arm):
+    if trial["issue"] == REJECTED:
+        return rejection_reply(trial, LIMIT - index)
     info = feedback(trial, 0 if passed(trial) else LIMIT - index)
     if detailed(arm):
         return info
@@ -89,7 +92,7 @@ def session(root, key, number, arm, options):
     ]
     if replies != [
         reply(t, i, "feedback" if options["diagnostics"] else "base")
-        for i, t in enumerate(attempts, 1)
+        for i, t in enumerate(attempts, 2 if "handoff" in options else 1)
     ]:
         raise ValueError(f"Tool feedback mismatch on {key} {number} {arm}")
     row = dict(
@@ -104,16 +107,20 @@ def session(root, key, number, arm, options):
     if "preflight" in options:
         from .geometry_study import collect
 
-        row["checks"] = collect(trace, view, arm, attempts)
+        row["checks"] = collect(trace, view, options["preflight"], attempts)
     write(folder / "result.json", row)
     return row
 
 
-def inputs(root, keys, cache):
+def inputs(root, keys, cache, *, repair=False):
     cases = {}
     for key in keys:
         _, view = prepare(root / key, ORDERS[key], cache)
         cases[key] = dict(order=ORDERS[key].public(), observation=view)
+        if repair:
+            from .handoff import prepare_handoffs
+
+            cases[key]["handoffs"] = prepare_handoffs(root / key, key, view)
     return cases
 
 
@@ -121,12 +128,19 @@ def run(root, args):
     if not args.model.startswith("deepseek:"):
         raise ValueError("ECO study requires deepseek:MODEL_NAME")
     live_model(args.model, dsh=args.dsh)
-    keys = list(dict.fromkeys(args.cases or ORDERS))
-    if args.action == "preflight":
-        from . import geometry_study as experiment
+    repair = args.action == "guard" and args.repair
+    if repair:
+        from .handoff import ORIGINS, context, repair_design
+
+    keys = list(dict.fromkeys(args.cases or (ORIGINS if repair else ORDERS)))
+    if args.action in ("preflight", "guard"):
+        if args.action == "guard":
+            from . import guard_study as experiment
+        else:
+            from . import geometry_study as experiment
 
         protocol = experiment.PROTOCOL
-        plan = experiment.design(keys, args.repeats)
+        plan = (repair_design if repair else experiment.design)(keys, args.repeats)
         policies = {arm: experiment.options(arm) for arm in experiment.ARMS}
     else:
         protocol = PROTOCOL
@@ -140,7 +154,7 @@ def run(root, args):
         kicad=kicad_version(),
         model=args.model,
         design=plan,
-        cases=inputs(root, keys, args.cache),
+        cases=inputs(root, keys, args.cache, repair=repair),
         rows=[],
     )
     write(root / "design.json", data)
@@ -149,7 +163,12 @@ def run(root, args):
     with ProcessPoolExecutor(
         max_workers=args.jobs, initializer=initialize, initargs=(args.model, args.dsh)
     ) as pool:
-        futures = [pool.submit(session, root, *task, policies[task[-1]]) for task in tasks]
+        futures = []
+        for key, number, arm in tasks:
+            options = policies[arm].copy()
+            if repair:
+                options["handoff"] = context(data["cases"][key]["handoffs"][arm])
+            futures.append(pool.submit(session, root, key, number, arm, options))
         for i, future in enumerate(futures, 1):
             row = future.result()
             data["rows"].append(row)
@@ -173,6 +192,10 @@ def replay_case(root, key, rows):
     measured = {}
     for row in rows:
         for t in row["attempts"]:
+            # The audit recomputes every rejection from the observation. Replay
+            # verifies that observation against KiCad before reaching this point.
+            if t["issue"] == REJECTED:
+                continue
             choice = Decision.model_validate(t["decision"])
             identity = choice.model_dump_json()
             if identity not in measured:
@@ -188,7 +211,7 @@ def replay_case(root, key, rows):
 
 def replay(root, data, cache):
     keys = data["design"]["cases"]
-    if inputs(root, keys, cache) != data["cases"]:
+    if inputs(root, keys, cache, repair="handoffs" in data["design"]) != data["cases"]:
         raise ValueError("ECO reference observation changed")
     with ProcessPoolExecutor(max_workers=min(4, len(keys))) as pool:
         jobs = {
@@ -202,10 +225,12 @@ def replay(root, data, cache):
 
 def main(args, data):
     root = workspace(args.out)
-    if args.action in ("study", "preflight"):
+    if args.action in ("study", "preflight", "guard"):
         data = run(root, args)
     if data["protocol"] == PROTOCOL:
         from .study_report import report
+    elif data["protocol"] == "eco-guard-0.7.4":
+        from .guard_report import report
     else:
         from .geometry_report import report
 
@@ -213,4 +238,6 @@ def main(args, data):
         report(root, data, validate_only=True)
         replay(root, data, args.cache)
     report(root, data)
-    return int(args.action in ("study", "preflight") and any(row["error"] for row in data["rows"]))
+    return int(
+        args.action in ("study", "preflight", "guard") and any(row["error"] for row in data["rows"])
+    )

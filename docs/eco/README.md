@@ -1,6 +1,6 @@
 # Local engineering changes on routed PCBs
 
-[中文说明](../zh.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
+[中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
 A simulated enclosure change moves ORBIT's LED D1 by 2 mm. After both nets are rerouted, KiCad reports **zero errors and zero unconnected items**. Refilling the ground plane changes 0.06251 mm² outside the work window. This fails E01's 0.001 mm² limit. The same track geometry passes E02, whose limit is 0.1 mm². E03 allows that much change but locks a segment that the reroute removed.
 

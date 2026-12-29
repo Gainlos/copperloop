@@ -99,7 +99,7 @@ def contrast(a, b):
     )
 
 
-def checked_groups(data, protocol, arms, definition, response):
+def checked_groups(data, protocol, arms, definition, response, *, guarded=False):
     plan = data["design"]
     keys = plan["cases"]
     repeats = plan["repeats"]
@@ -124,7 +124,10 @@ def checked_groups(data, protocol, arms, definition, response):
         ) is not int:
             raise ValueError("Missing, reordered or duplicated ECO study run")
         case = data["cases"][key]
-        audit_row(dict(**row, order=case["order"], observation=case["observation"]))
+        audit_row(
+            dict(**row, order=case["order"], observation=case["observation"]),
+            policy=arm if guarded else None,
+        )
         if row["replies"] != [response(t, i, arm) for i, t in enumerate(row["attempts"], 1)]:
             raise ValueError("Feedback inconsistent with experimental arm or grade")
         groups[arm].append(row)

@@ -11,6 +11,7 @@ from ..models import live_model
 from ..trial import kicad_version
 from .actions import LIMIT, PROTOCOL, Decision, feedback, measure, observe, passed, validate
 from .dataset import ORDERS, VERSION
+from .guard import POLICIES, rejection, rejection_reply
 from .preflight import geometry
 from .runner import export, write
 
@@ -40,13 +41,21 @@ def prepare(folder, order, cache):
     return before, observation
 
 
-def submit(folder, before, order, attempts, decision):
+def submit(folder, before, order, attempts, decision, *, policy=None, facts=None, limit=LIMIT):
+    if len(attempts) >= limit:
+        raise ValueError("No submissions remaining")
     validate(order, attempts, decision)
     path = folder / f"{len(attempts) + 1:02}"
-    trial = measure(before, order, decision, path)
+    trial = rejection(policy, facts, decision.model_dump(mode="json")) if policy else None
+    if trial:
+        path.mkdir()
+    else:
+        trial = measure(before, order, decision, path)
     write(path / "attempt.json", trial)
     attempts.append(trial)
-    return feedback(trial, 0 if passed(trial) else LIMIT - len(attempts))
+    if "conflicts" in trial:
+        return rejection_reply(trial, limit - len(attempts))
+    return feedback(trial, 0 if passed(trial) else limit - len(attempts))
 
 
 async def execute(
@@ -59,24 +68,38 @@ async def execute(
     instructions=INSTRUCTIONS,
     diagnostics=True,
     preflight="off",
+    policy=None,
+    handoff=None,
 ):
     attempts = []
     if preflight not in ("off", "optional", "required"):
         raise ValueError("Unknown geometry policy")
+    if policy is not None and (
+        policy not in POLICIES or preflight != "required" or not diagnostics
+    ):
+        raise ValueError("Guard policies require preflight and detailed feedback")
+    limit = LIMIT
+    if handoff is not None:
+        from .handoff import instruction
+
+        if policy is None:
+            raise ValueError("Recovery requires an ECO guard policy")
+        instructions += instruction(handoff)
+        limit -= 1
     inspected = False
-    checked = False
+    facts = None
 
     def allowed(name):
-        if len(attempts) >= LIMIT or (attempts and passed(attempts[-1])):
+        if len(attempts) >= limit or (attempts and passed(attempts[-1])):
             return False
         if not inspected:
             return name == "inspect_eco"
         if name == "check_eco_geometry":
-            return preflight != "off" and not checked
-        return name == "submit_eco" and (checked or preflight != "required")
+            return preflight != "off" and facts is None
+        return name == "submit_eco" and (facts is not None or preflight != "required")
 
     async def process(ctx, call_tool, name, args):
-        nonlocal inspected, checked
+        nonlocal inspected, facts
         if not allowed(name):
             return {"stop": True}
         result = await call_tool(name, args)
@@ -88,20 +111,27 @@ async def execute(
         if name == "check_eco_geometry":
             if result != geometry(observation):
                 raise RuntimeError("MCP geometry mismatch")
-            checked = True
+            facts = result
             return result
         choice = Decision.model_validate(result)
         if choice != Decision.model_validate(args["decision"]):
             raise RuntimeError("MCP decision mismatch")
+        if handoff and choice.model_dump(mode="json") == handoff["decision"]:
+            raise ModelRetry("Revise the previous failed proposal.")
         try:
             validate(order, attempts, choice)
         except ValueError as exc:
             raise ModelRetry(str(exc)) from exc
-        result = submit(folder, before, order, attempts, choice)
+        result = submit(
+            folder, before, order, attempts, choice, policy=policy, facts=facts, limit=limit
+        )
         if diagnostics:
             return result
         return {key: result[key] for key in ("passed", "remaining")}
 
+    worker = ["copperloop.eco.server", str(folder / "observation.json")]
+    if policy == "mask":
+        worker.append("--mask")
     return await run_planner(
         folder,
         attempts,
@@ -109,7 +139,7 @@ async def execute(
         None,
         instructions,
         observation["prompt"],
-        ["copperloop.eco.server", str(folder / "observation.json")],
+        worker,
         allowed,
         process,
     )

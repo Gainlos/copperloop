@@ -9,6 +9,19 @@
       __STUDY_CSS__
     </style>
     <style>
+      #events {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      #events button {
+        font-size: 12px;
+      }
+      .domain {
+        margin: 8px 0;
+        font-size: 13px;
+      }
       .headcards {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -140,16 +153,27 @@
             <div class="switch" id="switch"></div>
           </div>
           <div id="matrix"></div>
-          <p class="sub">
+          <p class="sub" id="guide">
             每格为通过次数 / 重复次数。点击查看提交和工具反馈。几何冲突标记由评测器事后生成。
           </p>
+          <div id="jumps" hidden>
+            <h3>跳转至拦截记录</h3>
+            <div id="events"></div>
+          </div>
         </section>
         <section id="detail"></section>
       </div>
-      <section>
-        <h2>预检覆盖与决策错误</h2>
-        <div class="scroll" id="metrics"></div>
+      <section id="corrections" hidden>
+        <h2>拦截后的自主纠错</h2>
+        <div class="scroll" id="fixes"></div>
         <p class="sub">
+          还有剩余次数的拦截才计入纠错机会。下一次没有几何冲突，只表示通过前置检查。实际通过还需要独立评分。每个会话可能触发多次拦截。
+        </p>
+      </section>
+      <section>
+        <h2 id="metric-title">预检覆盖与决策错误</h2>
+        <div class="scroll" id="metrics"></div>
+        <p class="sub" id="metric-caption">
           提前检查指调用时还没有提交，包括检查后未提交的会话。补查指首次提交后才检查。冲突按提交计数，首轮分母只包含有提交的会话。检查后冲突只统计模型已看到预检结果的提交。
         </p>
       </section>
@@ -190,7 +214,37 @@
             /[&<>"']/g,
             (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
           );
-      const titles = { off: "无预检", optional: "自主预检", required: "强制预检" };
+      const guarded = data.protocol === "eco-guard-0.7.4";
+      const repair = guarded && !!data.design.handoffs;
+      const titles = guarded
+        ? { facts: "仅给事实", intercept: "提交时拦截", mask: "动态限制" }
+        : { off: "无预检", optional: "自主预检", required: "强制预检" };
+      const blocked = (t) => t.issue === "geometry_rejected";
+      if (guarded) {
+        const heading = repair ? "ECO 历史错误方案修正" : "ECO 决策拦截与自主纠错";
+        document.title = "CopperLoop · " + heading;
+        document.querySelector("header small").textContent = "COPPERLOOP · v0.7.4";
+        document.querySelector("h1").textContent = heading;
+        document.querySelector("header p").textContent =
+          "同一份几何事实下，Agent 能否主动避开违规动作，或在被拦截后自行修正？";
+        $("guide").textContent = "选择单元格查看每次决策。三组都先查几何，每次拦截占用一次提案机会。";
+        $("corrections").hidden = false;
+        $("metric-title").textContent = "提案去向与板级评分";
+        $("metric-caption").textContent =
+          "每个提案只统计一次冲突。拦截发生在改板之前。进入执行的提案中，生成板文件的交给 KiCad 和评分器，其余计为构建失败。";
+        document.querySelector("footer").textContent =
+          "三组使用相同的工单、提示、预检和评分反馈。提交时拦截组返回冲突原因，动态限制组还会收窄 MCP 参数范围。所有提案均由模型给出，每个会话最多三次。";
+      }
+      if (repair) {
+        document.querySelector("header p").textContent =
+          "三组接手相同的历史错误方案，各有两次机会自行修正。首轮通过指第一次修正即通过。";
+        $("guide").textContent =
+          "展开工单中的历史提案，查看各组收到的失败原因。所有统计仅计入模型新提出的修正方案。";
+        document.querySelector("footer").textContent =
+          "各组从原板重新开始。仅给事实组收到历史方案实际执行后的反馈，另外两组收到几何拦截结果。历史提案由测试程序提供，评分记录与自主决策实验分开保存。";
+        document.querySelector("#prompts").parentElement.querySelector("summary").textContent =
+          "查看三组的基础提示";
+      }
       const percentage = (x, n) => (n ? ((100 * x) / n).toFixed(1) + "%" : "—"),
         pp = (x) => (x > 0 ? "+" : "") + x.toFixed(1),
         sum = (a) => a.toLocaleString("zh-CN");
@@ -244,26 +298,43 @@
             s.first +
             " · 纠错 +" +
             s.recovered +
-            '</div><div class="label">提前检查 ' +
-            s.early +
-            " / " +
-            s.n +
-            ' <span class="false-reviews">误报 ' +
-            s.false_reviews +
+            '</div><div class="label">' +
+            (guarded ? "提案 " + s.submissions : "提前检查 " + s.early + " / " + s.n) +
+            ' <span class="false-reviews">' +
+            (guarded ? "拦截 " + s.blocked : "误报 " + s.false_reviews) +
             "</span></div></div>"
           );
         })
         .join("");
-      const example = data.rows.find(
-        (r) =>
-          r.arm === "required" &&
-          r.checks[0]?.facts.nets[data.cases[r.case].order.frozen_net]?.moved_pad_touches_old_copper &&
-          ok(r, true),
-      );
+      const stops = data.rows.filter((r) => r.attempts.some(blocked));
+      const example = guarded
+        ? stops.find((r) => ok(r)) || stops[0] || data.rows.find((r) => r.arm === "mask")
+        : data.rows.find(
+            (r) =>
+              r.arm === "required" &&
+              r.checks[0]?.facts.nets[data.cases[r.case].order.frozen_net]?.moved_pad_touches_old_copper &&
+              ok(r, true),
+          );
       let key = example?.case || cases[0],
-        arm = "required",
+        arm = example?.arm || arms[0],
         round = example?.repeat || 1,
         first = false;
+      if (stops.length) {
+        $("jumps").hidden = false;
+        for (const r of stops) {
+          const b = document.createElement("button");
+          b.textContent = [r.case, titles[r.arm], "第 " + r.repeat + " 轮", ok(r) ? "✓" : "×"].join(" · ");
+          b.onclick = () => {
+            key = r.case;
+            arm = r.arm;
+            round = r.repeat;
+            matrix();
+            detail();
+            $("detail").scrollIntoView({ block: "nearest" });
+          };
+          $("events").append(b);
+        }
+      }
       function matrix() {
         $("switch").innerHTML = ["最终通过", "首轮通过"]
           .map((s, i) => '<button aria-pressed="' + (first === !!i) + '">' + s + "</button>")
@@ -369,6 +440,22 @@
           placement: "布局",
           unchanged: "原板未改",
         };
+      function domainBox() {
+        if (arm !== "mask") return "";
+        const domain = data.domains[key];
+        const options = domain.reviews.length
+          ? "仅可请求复核 " + domain.reviews.map(esc).join("、")
+          : Object.entries(domain.nets)
+              .map(([net, actions]) => esc(net) + " · " + actions.map((a) => labels[a]).join(" 或 "))
+              .join("<br>");
+        return (
+          '<details class="domain"><summary>动态限制 · 可用动作与 MCP 参数</summary>' +
+          options +
+          "<pre>" +
+          esc(JSON.stringify(data.schemas[key], null, 2)) +
+          "</pre></details>"
+        );
+      }
       function factBox(c) {
         const rows = Object.entries(c.facts.nets).map(([net, f]) => [
           esc(net),
@@ -382,7 +469,25 @@
           table(["网络", "移件后间距", "原方向延长", "约束"], rows) +
           "<details><summary>查看 MCP 返回值</summary><pre>" +
           esc(JSON.stringify(c.facts, null, 2)) +
-          "</pre></details></div>"
+          "</pre></details></div>" +
+          domainBox()
+        );
+      }
+      function historyBox() {
+        if (!repair) return "";
+        const entry = data.cases[key].handoffs[arm],
+          d = entry.trial.decision,
+          actions = d.review_net
+            ? "请求复核 " + esc(d.review_net)
+            : d.edits.map((e) => esc(e.net) + " " + labels[e.action]).join(" · ");
+        return (
+          '<div class="note history"><b>历史提案 · ' +
+          (blocked(entry.trial) ? "已拦截" : "执行失败") +
+          "</b><br>" +
+          actions +
+          "<details><summary>查看模型收到的补充提示与反馈</summary><pre><code>" +
+          esc(data.appendices[key][arm]) +
+          "</code></pre></details></div>"
         );
       }
       function detail() {
@@ -409,14 +514,16 @@
               action = d.review_net
                 ? "请求复核 " + esc(d.review_net)
                 : d.edits.map((e) => esc(e.net) + " " + labels[e.action]).join(" · ");
-            const reason = t.issue
-              ? esc(t.issue)
-                  .replace("No collinear extension on ", "无法沿原方向延长 ")
-                  .replace("No A* path on ", "没有可用路径 ")
-              : Object.keys(g.checks)
-                  .filter((k) => !g.checks[k])
-                  .map((k) => checks[k] || esc(k))
-                  .join("、");
+            const reason = blocked(t)
+              ? "未执行 · 剩余 " + r.replies[i].remaining + " 次提案机会"
+              : t.issue
+                ? esc(t.issue)
+                    .replace("No collinear extension on ", "无法沿原方向延长 ")
+                    .replace("No A* path on ", "没有可用路径 ")
+                : Object.keys(g.checks)
+                    .filter((k) => !g.checks[k])
+                    .map((k) => checks[k] || esc(k))
+                    .join("、");
             return (
               (r.checks[0]?.after === i ? factBox(r.checks[0]) : "") +
               '<div class="step"><div class="spread"><b><span class="chip">' +
@@ -426,7 +533,7 @@
               '</b><span class="' +
               (g?.passed ? "good" : "bad") +
               '">' +
-              (g?.passed ? "通过 " + g.score + " 分" : "未通过") +
+              (blocked(t) ? "已拦截" : g?.passed ? "通过 " + g.score + " 分" : "未通过") +
               "</span></div>" +
               Object.entries(r.flags[i])
                 .map(
@@ -468,6 +575,7 @@
           " 秒 · " +
           (r.checks.length ? "预检 1 次" : arm === "off" ? "工具未开放" : "未调用预检") +
           "</p>" +
+          historyBox() +
           html +
           (r.checks[0]?.after === r.attempts.length ? factBox(r.checks[0]) : "") +
           (r.error
@@ -486,29 +594,64 @@
               }),
           );
       }
-      $("metrics").innerHTML = table(
-        [
-          "条件",
-          "提前 / 补查 / 未查",
-          "首轮冲突 / 首次提交",
-          "冲突 / 全部提交",
-          "检查后冲突",
-          "无法延长",
-          "误报 / 复核请求",
-        ],
-        arms.map((a) => {
-          const s = S.arms[a];
-          return [
-            titles[a],
-            [s.early, s.late, s.skipped].join(" / "),
-            s.initial_conflicts + " / " + data.rows.filter((r) => r.arm === a && r.attempts.length).length,
-            s.flagged + " / " + s.submissions,
-            s.after_check ? s.after_check_conflicts + " / " + s.after_check : "—",
-            s.bad_extension,
-            s.false_reviews + " / " + s.review_requests,
-          ];
-        }),
-      );
+      if (guarded) {
+        $("fixes").innerHTML = table(
+          ["条件", "拦截次数", "纠错机会", "再次提交", "下次无冲突", "下次通过", "最终通过 / 被拦截会话"],
+          arms.map((a) => {
+            const s = S.arms[a];
+            return [
+              titles[a],
+              s.blocked,
+              s.correction_opportunities,
+              s.next_submitted,
+              s.next_legal,
+              s.next_pass,
+              s.blocked_sessions ? s.passed_after_block + " / " + s.blocked_sessions : "—",
+            ];
+          }),
+        );
+      }
+      $("metrics").innerHTML = guarded
+        ? table(
+            ["条件", "冲突 / 全部提案", "拦截", "进入执行", "构建失败", "完成评分", "误报 / 复核请求"],
+            arms.map((a) => {
+              const s = S.arms[a];
+              return [
+                titles[a],
+                s.flagged + " / " + s.submissions,
+                s.blocked,
+                s.executed,
+                s.build_failures,
+                s.graded,
+                s.false_reviews + " / " + s.review_requests,
+              ];
+            }),
+          )
+        : table(
+            [
+              "条件",
+              "提前 / 补查 / 未查",
+              "首轮冲突 / 首次提交",
+              "冲突 / 全部提交",
+              "检查后冲突",
+              "无法延长",
+              "误报 / 复核请求",
+            ],
+            arms.map((a) => {
+              const s = S.arms[a];
+              return [
+                titles[a],
+                [s.early, s.late, s.skipped].join(" / "),
+                s.initial_conflicts +
+                  " / " +
+                  data.rows.filter((r) => r.arm === a && r.attempts.length).length,
+                s.flagged + " / " + s.submissions,
+                s.after_check ? s.after_check_conflicts + " / " + s.after_check : "—",
+                s.bad_extension,
+                s.false_reviews + " / " + s.review_requests,
+              ];
+            }),
+          );
       $("usage").innerHTML = table(
         [
           "条件",
@@ -547,13 +690,15 @@
           pp(v.tokens_per_session),
         ]),
       );
-      const diff = S.contrasts.optional_to_required;
+      const diff = guarded ? S.contrasts.intercept_to_mask : S.contrasts.optional_to_required;
       $("effect").textContent =
-        "自主组提前预检 " +
-        S.arms.optional.early +
-        "/" +
-        S.arms.optional.n +
-        " 次。强制组相对自主组的首轮通过率变化为 " +
+        (guarded
+          ? "动态限制组相对提交时拦截组的首轮通过率变化为 "
+          : "自主组提前预检 " +
+            S.arms.optional.early +
+            "/" +
+            S.arms.optional.n +
+            " 次。强制组相对自主组的首轮通过率变化为 ") +
         pp(diff.first_pp) +
         " 个百分点，最终通过率变化为 " +
         pp(diff.final_pp) +

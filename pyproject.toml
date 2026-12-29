@@ -1,6 +1,6 @@
 [project]
 name = "copperloop"
-version = "0.7.3"
+version = "0.7.4"
 description = "KiCad agent benchmarks for copper pours, routing and component placement with independent verification."
 readme = "README.md"
 license = "LicenseRef-MITNC-1.0"
@@ -21,7 +21,7 @@ dependencies = [
 copperloop = "copperloop.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.12"]
+dev = ["jsonschema>=4.18,<5", "pytest>=8,<10", "ruff>=0.12"]
 
 [build-system]
 requires = ["hatchling"]

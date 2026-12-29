@@ -32,20 +32,27 @@ def arguments(commands):
         "run",
         "study",
         "preflight",
+        "guard",
     ):
         cmd = actions.add_parser(action)
         if action in ("export", "grade"):
             cmd.add_argument("--case", choices=ORDERS, required=True)
-        elif action in ("list", "verify", "run", "study", "preflight"):
+        elif action in ("list", "verify", "run", "study", "preflight", "guard"):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
         else:
             cmd.add_argument("summary", type=Path)
-        if action in ("study", "preflight"):
+        if action in ("study", "preflight", "guard"):
             cmd.add_argument("--repeats", type=int, choices=range(2, 9), default=4)
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-        if action in ("run", "study", "preflight"):
+        if action in ("run", "study", "preflight", "guard"):
             cmd.add_argument("--model", default=DEFAULT_MODEL)
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
+        if action == "guard":
+            cmd.add_argument(
+                "--repair",
+                action="store_true",
+                help="Correct five pinned historical proposals with two new decisions each",
+            )
         if action == "grade":
             cmd.add_argument("--board", type=Path, required=True)
             cmd.add_argument(
@@ -128,8 +135,10 @@ def main(args):
         prior = json.loads(args.summary.read_bytes())
         if not isinstance(prior, dict) or not prior:
             raise ValueError("Expected an ECO summary object")
-    if args.action in ("study", "preflight") or (
-        prior and prior.get("protocol") in ("eco-ablation-0.7.2", "eco-preflight-0.7.3")
+    if args.action in ("study", "preflight", "guard") or (
+        prior
+        and prior.get("protocol")
+        in ("eco-ablation-0.7.2", "eco-preflight-0.7.3", "eco-guard-0.7.4")
     ):
         from .study import main as study_main
 

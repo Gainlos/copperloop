@@ -50,7 +50,7 @@ def geometry(view):
 
 
 def conflicts(facts, decision):
-    """Classify submitted actions for reporting only. Never change or veto a proposal."""
+    """Return conflicts without editing the proposal. Policy enforcement lives in guard."""
     nets = facts["nets"]
     review = decision["review_net"]
     if review:

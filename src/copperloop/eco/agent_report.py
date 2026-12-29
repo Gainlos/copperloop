@@ -38,7 +38,7 @@ def originals(order, view):
     return tracks
 
 
-def audit_row(row):
+def audit_row(row, *, policy=None):
     order = ORDERS[row["case"]]
     usage = row["usage"]
     attempts = row["attempts"]
@@ -58,9 +58,22 @@ def audit_row(row):
     ):
         raise ValueError("Invalid ECO run")
     original = originals(order, row["observation"])
+    if policy is not None:
+        from .guard import rejection
+        from .preflight import geometry
+
+        facts = geometry(row["observation"])
     for i, trial in enumerate(attempts):
         choice = Decision.model_validate(trial["decision"])
         validate(order, attempts[:i], choice)
+        if policy is not None:
+            blocked = rejection(policy, facts, choice.model_dump(mode="json"))
+            if blocked:
+                if trial != blocked:
+                    raise ValueError("Missing or invalid geometry rejection")
+                continue
+            if "conflicts" in trial:
+                raise ValueError("Unexpected geometry rejection")
         grade = trial["grade"]
         if grade is None:
             allowed = {

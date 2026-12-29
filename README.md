@@ -12,6 +12,25 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.4 · Can an ECO agent correct a rejected plan?
+
+In [108 DeepSeek Flash sessions](docs/eco/guard/README.md), a host-side geometry check
+blocked **three conflicting proposals** before any board edits. Each time the agent
+submitted a passing correction on its next try. Showing geometry facts alone yielded
+35/36 passes. Both enforcement policies reached 36/36.
+
+In a [separate recovery experiment](docs/eco/guard/README.md#matched-recovery),
+each policy inherited the same five historical mistakes twice. The first correction
+passed 8/10 times with facts alone, 10/10 with structured rejections and 9/10 with
+a narrower MCP schema plus the same checks.
+
+```sh
+uv run copperloop eco report docs/eco/guard/summary.json
+uv run copperloop eco report docs/eco/guard/repair/summary.json
+```
+
+[Main dashboard](docs/eco/guard/report.png) · [Recovery dashboard](docs/eco/guard/repair/report.png)
+
 ## v0.7.3 · Should an ECO agent have to check geometry?
 
 DeepSeek Flash used the optional MCP check before its first submission in **36/36**

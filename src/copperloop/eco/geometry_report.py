@@ -60,13 +60,12 @@ def summarize_geometry(rows, facts):
     return result
 
 
-def audit(data):
-    groups = checked_groups(data, PROTOCOL, ARMS, design, lambda t, i, arm: reply(t, i, "feedback"))
+def validate_geometry(data, groups, *, mandatory=False):
     facts = {k: geometry(v["observation"]) for k, v in data["cases"].items()}
     for arm, rows in groups.items():
         for row in rows:
             view = data["cases"][row["case"]]["observation"]
-            validate_checks(arm, row["checks"], view, row["attempts"])
+            validate_checks("required" if mandatory else arm, row["checks"], view, row["attempts"])
             if row["error"] == "NoSubmission" and row["attempts"]:
                 raise ValueError("NoSubmission contradicts a recorded attempt")
             # A provider failure may stop the session before inspect_eco completes.
@@ -77,6 +76,12 @@ def audit(data):
             for t in row["attempts"]:
                 if passed(t) and conflicts(facts[row["case"]], t["decision"]):
                     raise ValueError("A passing grade contradicts measured geometry")
+    return facts
+
+
+def audit(data):
+    groups = checked_groups(data, PROTOCOL, ARMS, design, lambda t, i, arm: reply(t, i, "feedback"))
+    facts = validate_geometry(data, groups)
     return dict(
         arms={k: summarize_geometry(rows, facts) for k, rows in groups.items()},
         contrasts={
@@ -93,10 +98,14 @@ def report(root, data, validate_only=False):
         raise ValueError("Malformed preflight evidence") from exc
     if validate_only:
         return
+    render(root, annotate(data, stats), stats, "preflight.html")
+
+
+def annotate(data, stats):
     # Derived annotations are shown to the evaluator only after the sessions finish.
     facts = {k: geometry(v["observation"]) for k, v in data["cases"].items()}
     annotated = [
         dict(**r, flags=[conflicts(facts[r["case"]], t["decision"]) for t in r["attempts"]])
         for r in data["rows"]
     ]
-    render(root, dict(data, stats=stats, facts=facts, rows=annotated), stats, "preflight.html")
+    return dict(data, stats=stats, facts=facts, rows=annotated)
