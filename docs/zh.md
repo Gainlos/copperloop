@@ -8,6 +8,20 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.26 · 只改变长方形夹具的一条边
+
+四组新尺寸中，等距转向让通过数从 45/76 增至 58/76。
+R1 夹具增高时多通过 13 组，R6 夹具变窄时仍有 18 组共同失败。
+向左移动三格能避开夹具，却触发铜间距冲突。向上避开夹具至少需要四格。
+
+```sh
+uv run copperloop eco report docs/eco/aspect/summary.json
+uv run copperloop eco replay docs/eco/aspect/summary.json
+uv run copperloop eco aspect --jobs 3
+```
+
+[实验设计](eco/aspect/README.md) · [逐组对照](eco/aspect/report.png) · [统计](eco/aspect/statistics.json)
+
 ## v0.7.25 · 碰撞转移后，用最后一次提交等距转向
 
 同步平移把碰撞转移到另一元件时，最后一次尝试垂直方向的等距移动，前三次提交保持一致。

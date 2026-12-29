@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.26 · Test rectangular fixture clearances
+
+Changing one edge at a time lifts the frozen comparison from 45/76 to
+58/76 passes. All 13 recoveries occur after increasing R1 fixture height.
+A narrower R6 fixture leaves 18 shared failures. A three-step horizontal
+move clears it, but the perpendicular move needs at least four steps.
+
+[Experiment](docs/eco/aspect/README.md) · [Paired replay](docs/eco/aspect/report.png) · [Statistics](docs/eco/aspect/statistics.json)
+
 ## v0.7.25 · Change direction on the last submission
 
 When a joint move transfers a collision to the other component, try a

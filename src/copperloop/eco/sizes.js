@@ -1,10 +1,15 @@
 // Match probe indices across fixture conditions. Each condition regenerates its own sites.
+const rectangular = data.protocol === "eco-aspect-0.7.26";
 const redirecting = arms.includes("redirect");
 const caseKeys = Object.keys(data.cases);
 const dimensions = Object.fromEntries(
   caseKeys.map((k) => [
     k,
-    data.cases[k].view.order.slots.map(([x, , right]) => (right - x).toFixed(1)),
+    data.cases[k].view.order.slots.map(([x, y, right, bottom]) => {
+      const w = (right - x).toFixed(1),
+        h = (bottom - y).toFixed(1);
+      return rectangular ? w + "×" + h : w;
+    }),
   ]),
 );
 $("edition").textContent = "COPPERLOOP　/　V0.7.24";
@@ -15,7 +20,17 @@ $("matrix").nextElementSibling.textContent =
   "每行是同一块温控板的不同夹具尺寸，单位为 mm。黄色表示结果不同，橙色为共同失败，蓝线为轴向探测。" +
   "点上方卡片切换尺寸，保留探测编号。实际探测位置随尺寸重新生成。";
 
-if (redirecting) {
+if (rectangular) {
+  $("edition").textContent = "COPPERLOOP　/　V0.7.26";
+  document.title = "CopperLoop · 长方形夹具对照";
+  document.querySelector("h1").textContent = "只改变一条边，等距转向还有效吗？";
+  $("matrix").nextElementSibling.textContent =
+    "以 R1 边长 0.4 mm、R6 边长 0.8 mm 的方形夹具为参照，每行只将其中一条边调整到 0.6 mm。尺寸为宽 × 高。黄色表示结果不同，橙色为共同失败。点击尺寸卡片保留探测编号。";
+  $("summary").textContent +=
+    " 末次等距转向共触发 " + groups.filter((g) => g.turn).length + " 次。";
+  const preferred = groups.findIndex((g) => !g.redirect.passed && g.escapes.length);
+  if (preferred >= 0) index = preferred;
+} else if (redirecting) {
   $("edition").textContent = "COPPERLOOP　/　V0.7.25";
   document.title = "CopperLoop · 末次换向验证";
   document.querySelector("h1").textContent = "碰撞转移到另一侧，最后一次该往哪走？";
@@ -65,15 +80,20 @@ $("top").innerHTML = caseKeys
         const moves = redirecting ? [g.turn].filter(Boolean) : g.escapes;
         return moves.map((e) => pair(g)[1].replies[e.submission - 1].passed);
       });
-    const badge = redirecting
-      ? "<em>" + (data.fresh.includes(key) ? "新增" : "已测") + "</em>"
+    const { slots, grid_mm: grid } = data.cases[key].view.order;
+    // E14 variant slots all share the positive corner of the original courtyard.
+    const travel = (axis) =>
+      1 + Math.floor((Math.max(...slots.map((r) => r[axis + 2] - r[axis])) + 1e-9) / grid);
+    const limits = rectangular
+      ? "<br>单轴平移避开夹具至少左移 " + travel(0) + " 格或上移 " + travel(1) + " 格"
       : "";
+    const badge = data.fresh ? "<em>" + (data.fresh.includes(key) ? "新增" : "已测") + "</em>" : "";
     return (
       '<button data-size="' +
       i +
       '"><b>R1 ' +
       a +
-      "　/　R6 " +
+      (rectangular ? "<br>R6 " : "　/　R6 ") +
       b +
       " mm</b>" +
       badge +
@@ -85,7 +105,9 @@ $("top").innerHTML = caseKeys
       events.length +
       " 次，当次通过 " +
       events.filter(Boolean).length +
-      " 次</small></button>"
+      " 次" +
+      limits +
+      "</small></button>"
     );
   })
   .join("");
@@ -110,11 +132,15 @@ function showSizes() {
     .querySelectorAll("[data-size]")
     .forEach((button, i) => {
       button.setAttribute("aria-pressed", String(key === caseKeys[i]));
-      if (redirecting) button.dataset.fresh = String(data.fresh.includes(caseKeys[i]));
+      if (data.fresh) button.dataset.fresh = String(data.fresh.includes(caseKeys[i]));
     });
   $("matrix")
     .querySelectorAll(".matrix b")
     .forEach((heading, i) => {
-      heading.textContent = dimensions[caseKeys[i]].join(" / ") + " mm";
+      if (rectangular) {
+        const dims = dimensions[caseKeys[i]];
+        const j = dims.findIndex((d) => d.includes("0.6"));
+        heading.textContent = (j ? "R6 " : "R1 ") + (dims[j].startsWith("0.6") ? "改宽" : "改高");
+      } else heading.textContent = dimensions[caseKeys[i]].join(" / ") + " mm";
     });
 }
