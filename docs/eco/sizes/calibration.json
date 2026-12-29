@@ -1,0 +1,1066 @@
+{
+  "E14-44": {
+    "proposal": {
+      "a": [
+        0,
+        -4
+      ],
+      "b": [
+        0,
+        -5
+      ],
+      "order": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "failure": null,
+    "grade": {
+      "passed": true,
+      "score": 80.044,
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "preserved": true,
+        "movement": true,
+        "placement": true,
+        "geometry": true,
+        "topology": true,
+        "length": true,
+        "skew": true,
+        "locality": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "dangling": 0,
+      "positions": {
+        "placements": [
+          {
+            "ref": "R1",
+            "x": 108.24,
+            "y": 124.6,
+            "angle": 270
+          },
+          {
+            "ref": "R6",
+            "x": 142.4,
+            "y": 132.35,
+            "angle": 0
+          }
+        ]
+      },
+      "routes": [
+        {
+          "net": "/PWM",
+          "segments": [
+            [
+              [
+                108.6,
+                123.775
+              ],
+              [
+                108.24,
+                123.775
+              ]
+            ],
+            [
+              [
+                107.38,
+                110.23
+              ],
+              [
+                108.6,
+                110.23
+              ]
+            ],
+            [
+              [
+                108.6,
+                110.23
+              ],
+              [
+                108.6,
+                123.775
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 15.125,
+          "original_mm": 14.145584,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/OPTO_A",
+          "segments": [
+            [
+              [
+                108.235,
+                125.425
+              ],
+              [
+                108.235,
+                128.73
+              ]
+            ],
+            [
+              [
+                108.24,
+                125.425
+              ],
+              [
+                108.235,
+                125.425
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 3.31,
+          "original_mm": 1.1,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7R",
+          "segments": [
+            [
+              [
+                139.6,
+                133.6
+              ],
+              [
+                140.8,
+                132.4
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.4
+              ],
+              [
+                140.8,
+                132.35
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.35
+              ],
+              [
+                141.575,
+                132.35
+              ]
+            ],
+            [
+              [
+                139.45,
+                133.6
+              ],
+              [
+                139.6,
+                133.6
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 2.672056,
+          "original_mm": 1.5,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7",
+          "segments": [
+            [
+              [
+                163,
+                132.4
+              ],
+              [
+                162.2,
+                133.2
+              ]
+            ],
+            [
+              [
+                162.2,
+                133.2
+              ],
+              [
+                143.225,
+                133.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.6
+              ],
+              [
+                163,
+                132.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.54
+              ],
+              [
+                164.6,
+                130.6
+              ]
+            ],
+            [
+              [
+                163,
+                132.2
+              ],
+              [
+                163,
+                132.4
+              ]
+            ],
+            [
+              [
+                143.225,
+                133.2
+              ],
+              [
+                143.225,
+                132.35
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 23.479113,
+          "original_mm": 20.811269,
+          "retained_mm": 0.0
+        }
+      ],
+      "lengths_mm": [
+        18.435,
+        26.151169
+      ],
+      "skew_mm": 7.716169,
+      "outside_mm2": 0.0
+    }
+  },
+  "E14-48": {
+    "proposal": {
+      "a": [
+        0,
+        -4
+      ],
+      "b": [
+        0,
+        -5
+      ],
+      "order": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "failure": null,
+    "grade": {
+      "passed": true,
+      "score": 80.044,
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "preserved": true,
+        "movement": true,
+        "placement": true,
+        "geometry": true,
+        "topology": true,
+        "length": true,
+        "skew": true,
+        "locality": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "dangling": 0,
+      "positions": {
+        "placements": [
+          {
+            "ref": "R1",
+            "x": 108.24,
+            "y": 124.6,
+            "angle": 270
+          },
+          {
+            "ref": "R6",
+            "x": 142.4,
+            "y": 132.35,
+            "angle": 0
+          }
+        ]
+      },
+      "routes": [
+        {
+          "net": "/PWM",
+          "segments": [
+            [
+              [
+                107.38,
+                110.23
+              ],
+              [
+                108.6,
+                110.23
+              ]
+            ],
+            [
+              [
+                108.6,
+                110.23
+              ],
+              [
+                108.6,
+                123.775
+              ]
+            ],
+            [
+              [
+                108.6,
+                123.775
+              ],
+              [
+                108.24,
+                123.775
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 15.125,
+          "original_mm": 14.145584,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/OPTO_A",
+          "segments": [
+            [
+              [
+                108.24,
+                125.425
+              ],
+              [
+                108.235,
+                125.425
+              ]
+            ],
+            [
+              [
+                108.235,
+                125.425
+              ],
+              [
+                108.235,
+                128.73
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 3.31,
+          "original_mm": 1.1,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7R",
+          "segments": [
+            [
+              [
+                139.6,
+                133.6
+              ],
+              [
+                140.8,
+                132.4
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.35
+              ],
+              [
+                141.575,
+                132.35
+              ]
+            ],
+            [
+              [
+                139.45,
+                133.6
+              ],
+              [
+                139.6,
+                133.6
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.4
+              ],
+              [
+                140.8,
+                132.35
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 2.672056,
+          "original_mm": 1.5,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7",
+          "segments": [
+            [
+              [
+                164.6,
+                130.54
+              ],
+              [
+                164.6,
+                130.6
+              ]
+            ],
+            [
+              [
+                163,
+                132.4
+              ],
+              [
+                162.2,
+                133.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.6
+              ],
+              [
+                163,
+                132.2
+              ]
+            ],
+            [
+              [
+                163,
+                132.2
+              ],
+              [
+                163,
+                132.4
+              ]
+            ],
+            [
+              [
+                162.2,
+                133.2
+              ],
+              [
+                143.225,
+                133.2
+              ]
+            ],
+            [
+              [
+                143.225,
+                133.2
+              ],
+              [
+                143.225,
+                132.35
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 23.479113,
+          "original_mm": 20.811269,
+          "retained_mm": 0.0
+        }
+      ],
+      "lengths_mm": [
+        18.435,
+        26.151169
+      ],
+      "skew_mm": 7.716169,
+      "outside_mm2": 0.0
+    }
+  },
+  "E14-84": {
+    "proposal": {
+      "a": [
+        0,
+        -4
+      ],
+      "b": [
+        0,
+        -5
+      ],
+      "order": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "failure": null,
+    "grade": {
+      "passed": true,
+      "score": 81.166,
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "preserved": true,
+        "movement": true,
+        "placement": true,
+        "geometry": true,
+        "topology": true,
+        "length": true,
+        "skew": true,
+        "locality": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "dangling": 0,
+      "positions": {
+        "placements": [
+          {
+            "ref": "R1",
+            "x": 108.24,
+            "y": 124.6,
+            "angle": 270
+          },
+          {
+            "ref": "R6",
+            "x": 142.4,
+            "y": 132.35,
+            "angle": 0
+          }
+        ]
+      },
+      "routes": [
+        {
+          "net": "/PWM",
+          "segments": [
+            [
+              [
+                108.6,
+                123.775
+              ],
+              [
+                108.24,
+                123.775
+              ]
+            ],
+            [
+              [
+                108.6,
+                110.23
+              ],
+              [
+                108.6,
+                123.775
+              ]
+            ],
+            [
+              [
+                107.38,
+                110.23
+              ],
+              [
+                108.6,
+                110.23
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 15.125,
+          "original_mm": 14.145584,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/OPTO_A",
+          "segments": [
+            [
+              [
+                108.24,
+                125.425
+              ],
+              [
+                107.8,
+                125.425
+              ]
+            ],
+            [
+              [
+                107.8,
+                125.425
+              ],
+              [
+                107.8,
+                128.73
+              ]
+            ],
+            [
+              [
+                107.8,
+                128.73
+              ],
+              [
+                108.235,
+                128.73
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 4.18,
+          "original_mm": 1.1,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7R",
+          "segments": [
+            [
+              [
+                140.8,
+                132.4
+              ],
+              [
+                140.8,
+                132.35
+              ]
+            ],
+            [
+              [
+                139.45,
+                133.6
+              ],
+              [
+                139.6,
+                133.6
+              ]
+            ],
+            [
+              [
+                139.6,
+                133.6
+              ],
+              [
+                140.8,
+                132.4
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.35
+              ],
+              [
+                141.575,
+                132.35
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 2.672056,
+          "original_mm": 1.5,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7",
+          "segments": [
+            [
+              [
+                163,
+                132.4
+              ],
+              [
+                162.2,
+                133.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.6
+              ],
+              [
+                163,
+                132.2
+              ]
+            ],
+            [
+              [
+                163,
+                132.2
+              ],
+              [
+                163,
+                132.4
+              ]
+            ],
+            [
+              [
+                143.225,
+                133.2
+              ],
+              [
+                143.225,
+                132.35
+              ]
+            ],
+            [
+              [
+                162.2,
+                133.2
+              ],
+              [
+                143.225,
+                133.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.54
+              ],
+              [
+                164.6,
+                130.6
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 23.479113,
+          "original_mm": 20.811269,
+          "retained_mm": 0.0
+        }
+      ],
+      "lengths_mm": [
+        19.305,
+        26.151169
+      ],
+      "skew_mm": 6.846169,
+      "outside_mm2": 0.0
+    }
+  },
+  "E14-88": {
+    "proposal": {
+      "a": [
+        0,
+        -4
+      ],
+      "b": [
+        0,
+        -5
+      ],
+      "order": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "failure": null,
+    "grade": {
+      "passed": true,
+      "score": 81.166,
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "preserved": true,
+        "movement": true,
+        "placement": true,
+        "geometry": true,
+        "topology": true,
+        "length": true,
+        "skew": true,
+        "locality": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "dangling": 0,
+      "positions": {
+        "placements": [
+          {
+            "ref": "R1",
+            "x": 108.24,
+            "y": 124.6,
+            "angle": 270
+          },
+          {
+            "ref": "R6",
+            "x": 142.4,
+            "y": 132.35,
+            "angle": 0
+          }
+        ]
+      },
+      "routes": [
+        {
+          "net": "/PWM",
+          "segments": [
+            [
+              [
+                108.6,
+                123.775
+              ],
+              [
+                108.24,
+                123.775
+              ]
+            ],
+            [
+              [
+                107.38,
+                110.23
+              ],
+              [
+                108.6,
+                110.23
+              ]
+            ],
+            [
+              [
+                108.6,
+                110.23
+              ],
+              [
+                108.6,
+                123.775
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 15.125,
+          "original_mm": 14.145584,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/OPTO_A",
+          "segments": [
+            [
+              [
+                108.24,
+                125.425
+              ],
+              [
+                107.8,
+                125.425
+              ]
+            ],
+            [
+              [
+                107.8,
+                125.425
+              ],
+              [
+                107.8,
+                128.73
+              ]
+            ],
+            [
+              [
+                107.8,
+                128.73
+              ],
+              [
+                108.235,
+                128.73
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 4.18,
+          "original_mm": 1.1,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7R",
+          "segments": [
+            [
+              [
+                139.45,
+                133.6
+              ],
+              [
+                139.6,
+                133.6
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.4
+              ],
+              [
+                140.8,
+                132.35
+              ]
+            ],
+            [
+              [
+                139.6,
+                133.6
+              ],
+              [
+                140.8,
+                132.4
+              ]
+            ],
+            [
+              [
+                140.8,
+                132.35
+              ],
+              [
+                141.575,
+                132.35
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 2.672056,
+          "original_mm": 1.5,
+          "retained_mm": 0.0
+        },
+        {
+          "net": "/K7",
+          "segments": [
+            [
+              [
+                163,
+                132.4
+              ],
+              [
+                162.2,
+                133.2
+              ]
+            ],
+            [
+              [
+                143.225,
+                133.2
+              ],
+              [
+                143.225,
+                132.35
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.6
+              ],
+              [
+                163,
+                132.2
+              ]
+            ],
+            [
+              [
+                162.2,
+                133.2
+              ],
+              [
+                143.225,
+                133.2
+              ]
+            ],
+            [
+              [
+                164.6,
+                130.54
+              ],
+              [
+                164.6,
+                130.6
+              ]
+            ],
+            [
+              [
+                163,
+                132.2
+              ],
+              [
+                163,
+                132.4
+              ]
+            ]
+          ],
+          "connected": true,
+          "spec": true,
+          "clear": true,
+          "chain": true,
+          "length_mm": 23.479113,
+          "original_mm": 20.811269,
+          "retained_mm": 0.0
+        }
+      ],
+      "lengths_mm": [
+        19.305,
+        26.151169
+      ],
+      "skew_mm": 6.846169,
+      "outside_mm2": 0.0
+    }
+  }
+}

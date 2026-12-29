@@ -21,6 +21,7 @@ from . import (
     restart,
     safeguard,
     search,
+    sizes,
     study,
     thermo,
     translate,
@@ -32,6 +33,7 @@ from .protocols import (
     ALL_PAIRS,
     BILATERAL,
     COUPLING,
+    FIXTURE_SIZES,
     HOLDOUT,
     PERSISTENCE,
     PROTOCOL,
@@ -47,8 +49,19 @@ from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
 ARMS = ("exact", "margin")
-EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL, THERMOSTAT, PERSISTENCE)
+EXTENDED = (
+    SAFEGUARD,
+    RECALL,
+    COUPLING,
+    HOLDOUT,
+    TRANSLATE,
+    BILATERAL,
+    THERMOSTAT,
+    PERSISTENCE,
+    FIXTURE_SIZES,
+)
 POLICIES = {
+    FIXTURE_SIZES: ("bilateral", "persistence"),
     PERSISTENCE: ("bilateral", "persistence"),
     THERMOSTAT: ("translate", "bilateral"),
     BILATERAL: ("translate", "bilateral"),
@@ -96,6 +109,7 @@ MODULES = {
     RESTART: (margin, restart),
     REFINE: (margin, restart, refine),
 }
+MODULES[FIXTURE_SIZES] = (*MODULES[PERSISTENCE], sizes)
 
 
 def design(keys, protocol=PROTOCOL):
