@@ -1,0 +1,118 @@
+{
+  "protocol": "eco-redirect-0.7.25",
+  "design": {
+    "cases": [
+      "E14-44",
+      "E14-48",
+      "E14-84",
+      "E14-88",
+      "E14-46",
+      "E14-64",
+      "E14-86",
+      "E14-68"
+    ],
+    "arms": [
+      "persistence",
+      "redirect"
+    ],
+    "goals": [
+      "A",
+      "B",
+      "neutral"
+    ],
+    "anchors": [
+      [
+        -4,
+        -4
+      ],
+      [
+        -4,
+        4
+      ],
+      [
+        4,
+        -4
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "parts": [
+      "a",
+      "b"
+    ],
+    "axial_centres": [
+      [
+        -4,
+        0
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "limits": {
+      "probes": 1,
+      "pairs": 6,
+      "submissions": 4
+    },
+    "policy_files": {
+      "orders": "16f7eeb404b8fccd4f58638253d165dc5ae5a873efda1928e093244dff7ab603",
+      "engine": "1ecdfb31c0592874e315b8407ffac298df0cc51cdf84307ecc15885a8a9f9ded",
+      "verifier": "25337b2e71d767f021d0002d9bef19c0d1434745859cd87ee82a0d7c67075b94",
+      "search": "188b6d6b692b32b5ec97b996ee0ea709df605771348c41a762ddafd0dec12e40",
+      "planner": "e4483c3a40f33e291b82d1e842e4b844a0d2515bb79706119d39e4aab65101d1",
+      "server": "f37748470ee54608de361b78cc0dd0dd1bf19ca4ef171f175e1ee9bf7f73566f",
+      "team": "300a4599f7f3342131935bc3941830873abe0a3a794852b1f06d0bee233d4a6b"
+    },
+    "fallback": "b10a8bf1e685d98878f119c60b84fbcbbcf10b74b99ce056a66d393cfb3faf0a",
+    "margin": "4508bdda52e30c8c64856db4945501c687bab70ca54ca511715743c60a4a4cd6",
+    "restart": "7e017b4ba2c076f9aa0abb0c10aee7060a4b7d41d1eae55dfe00b27a7b066d4c",
+    "refine": "16cf48ded714f02f7d85a3d83d5dc82b8673c75ed321dcd63a8660a6f47a28bb",
+    "safeguard": "f2254d3681d8a6273fd396d0970a9ff56727fdd17d0470258512a8cc1d80ea5c",
+    "recall": "03c8c637446cba2d3e6ef884c457a9017220ae69033f17d24321812dd7dd4c53",
+    "coupling": "44cc5f4b96e1726fe585840295d7d0bf6745a7bb64aa93f354322b02330ec5cb",
+    "midi": "858d04c1b4c1cdaa68e92e9e7911c0f08179171ae6005f106afedd842fb66a95",
+    "thermo": "9c8e4b966fb3b4db2f43a8da2ebd1c9bcbfb6f4ef1543ee8da06ceb9726decc9",
+    "translate": "2f20c4ba4e31239306be01c3fdf631e21196f64e1f519ffe484e4272fe6eee5c",
+    "bilateral": "9b523111e8220c402885617bca3f9691c651ac788f54a40df050852d81b16601",
+    "persistence": "58e99ca814496a79c938afbcfdc4cb45d7aa4a8e691909290ea0aa0b0e842d69",
+    "sizes": "cf1fd27a019b5aab078de07a3ae261c22843d56fe013995498c0e2ff62241fe1",
+    "cross": "dfe28115527ed35721591ab647c6f1ee7e51b9e308b6b0c62e8225b113340a0b",
+    "redirect": "b75e3f57386b57af5aab30da58bc65d26235ae8c4d7e5186d2c34eb53ba4ce7d"
+  },
+  "previous_commit": "87b8ae1be42ddda98e5d66a0e5a3a94c4cea4d54",
+  "board": "E14",
+  "known": [
+    "E14-44",
+    "E14-48",
+    "E14-84",
+    "E14-88"
+  ],
+  "new": [
+    "E14-46",
+    "E14-64",
+    "E14-86",
+    "E14-68"
+  ],
+  "starts_per_case": 19,
+  "primary": "paired gains and losses on four unmeasured size conditions",
+  "secondary": [
+    "paired gains and losses on four known conditions",
+    "first three submissions unchanged",
+    "turns and their outcomes",
+    "attempts",
+    "unique passing proposals per condition"
+  ],
+  "exclusions": [],
+  "calibration": "Independent regrade of E14 witness on all eight orders. Include each condition irrespective of outcome."
+}

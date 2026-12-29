@@ -12,11 +12,13 @@ from ..runner import write
 from . import (
     bilateral,
     coupling,
+    cross,
     margin,
     midi,
     persistence,
     recall,
     recovery,
+    redirect,
     refine,
     restart,
     safeguard,
@@ -38,6 +40,7 @@ from .protocols import (
     PERSISTENCE,
     PROTOCOL,
     RECALL,
+    REDIRECT,
     REFINE,
     RESTART,
     SAFEGUARD,
@@ -59,8 +62,10 @@ EXTENDED = (
     THERMOSTAT,
     PERSISTENCE,
     FIXTURE_SIZES,
+    REDIRECT,
 )
 POLICIES = {
+    REDIRECT: ("persistence", "redirect"),
     FIXTURE_SIZES: ("bilateral", "persistence"),
     PERSISTENCE: ("bilateral", "persistence"),
     THERMOSTAT: ("translate", "bilateral"),
@@ -110,6 +115,7 @@ MODULES = {
     REFINE: (margin, restart, refine),
 }
 MODULES[FIXTURE_SIZES] = (*MODULES[PERSISTENCE], sizes)
+MODULES[REDIRECT] = (*MODULES[FIXTURE_SIZES], cross, redirect)
 
 
 def design(keys, protocol=PROTOCOL):
@@ -146,6 +152,8 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "redirect":
+        return redirect.turn(view, batch, history) or decision(view, batch, "persistence", history)
     if arm == "persistence":
         return persistence.escape(view, batch, history) or decision(
             view, batch, "bilateral", history
@@ -277,7 +285,7 @@ def pair_stats(key, i, view, rows):
         if at is None and len(a["attempts"]) != len(b["attempts"]):
             at = min(len(a["attempts"]), len(b["attempts"])) + 1
         divergence = dict(diverged_at=at)
-        if b["arm"] == "persistence":
+        if b["arm"] in ("persistence", "redirect"):
             history = []
             escapes = []
             for n, (trial, reply) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
@@ -292,6 +300,17 @@ def pair_stats(key, i, view, rows):
                     )
                 history.append((trial["proposal"], reply))
             divergence["escapes"] = escapes
+            if b["arm"] == "redirect":
+                turn = None
+                if len(history) == LIMIT and (p := redirect.turn(view, batch, history[:-1])):
+                    require(history[-1][0] == p, "equal-distance turn")
+                    turn = dict(
+                        submission=LIMIT,
+                        previous=history[-2][0]["a"],
+                        offset=p["a"],
+                        hits=history[-2][1]["problems"]["overlaps"],
+                    )
+                divergence["turn"] = turn
         if b["arm"] == "coupling":
             events = []
             history = []
@@ -435,6 +454,16 @@ def audit(data, *, jobs=1):
                     else ("original", "local")
                 )
             },
+            **(
+                dict(
+                    cohorts={
+                        name: summarize([g for g in groups if g["case"] in cases], arms)
+                        for name, cases in [("known", sizes.SIZES), ("new", cross.MIDPOINTS)]
+                    }
+                )
+                if protocol == REDIRECT
+                else {}
+            ),
             boards={k: summarize([p for p in groups if p["case"] == k], arms) for k in keys},
         )
     except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError, StopIteration) as exc:

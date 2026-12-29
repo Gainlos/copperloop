@@ -1,5 +1,6 @@
 """Versioned solver comparisons shared by the CLI and archive reader."""
 
+from .cross import CROSS
 from .midi import ALL_PAIRS as DEVELOPMENT
 from .midi import HOLDOUTS
 from .orders import PAIRS
@@ -7,7 +8,7 @@ from .sizes import SIZES
 from .thermo import UNSEEN
 
 PANEL = DEVELOPMENT | UNSEEN
-ALL_PAIRS = PANEL | SIZES
+ALL_PAIRS = PANEL | CROSS
 
 PROTOCOL = "eco-margin-0.7.9"
 RESTART = "eco-restart-0.7.10"
@@ -21,7 +22,9 @@ BILATERAL = "eco-bilateral-0.7.17"
 THERMOSTAT = "eco-thermo-0.7.22"
 PERSISTENCE = "eco-persistence-0.7.23"
 FIXTURE_SIZES = "eco-sizes-0.7.24"
+REDIRECT = "eco-redirect-0.7.25"
 ACTIONS = {
+    "redirect": REDIRECT,
     "sizes": FIXTURE_SIZES,
     "persistence": PERSISTENCE,
     "thermo": THERMOSTAT,
@@ -39,6 +42,8 @@ ACTIONS = {
 
 def registry(protocol):
     """Each comparison retains its original board set when a new order is added."""
+    if protocol == REDIRECT:
+        return CROSS
     if protocol == FIXTURE_SIZES:
         return SIZES
     if protocol == PERSISTENCE:
