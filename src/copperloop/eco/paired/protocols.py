@@ -17,7 +17,9 @@ HOLDOUT = "eco-holdout-0.7.15"
 TRANSLATE = "eco-translate-0.7.16"
 BILATERAL = "eco-bilateral-0.7.17"
 THERMOSTAT = "eco-thermo-0.7.22"
+PERSISTENCE = "eco-persistence-0.7.23"
 ACTIONS = {
+    "persistence": PERSISTENCE,
     "thermo": THERMOSTAT,
     "bilateral": BILATERAL,
     "translate": TRANSLATE,
@@ -33,6 +35,8 @@ ACTIONS = {
 
 def registry(protocol):
     """Each comparison retains its original board set when a new order is added."""
+    if protocol == PERSISTENCE:
+        return ALL_PAIRS
     if protocol == THERMOSTAT:
         return UNSEEN
     if protocol in (TRANSLATE, BILATERAL):

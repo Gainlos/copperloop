@@ -14,6 +14,7 @@ from . import (
     coupling,
     margin,
     midi,
+    persistence,
     recall,
     recovery,
     refine,
@@ -32,6 +33,7 @@ from .protocols import (
     BILATERAL,
     COUPLING,
     HOLDOUT,
+    PERSISTENCE,
     PROTOCOL,
     RECALL,
     REFINE,
@@ -45,8 +47,9 @@ from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
 ARMS = ("exact", "margin")
-EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL, THERMOSTAT)
+EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE, BILATERAL, THERMOSTAT, PERSISTENCE)
 POLICIES = {
+    PERSISTENCE: ("bilateral", "persistence"),
     THERMOSTAT: ("translate", "bilateral"),
     BILATERAL: ("translate", "bilateral"),
     TRANSLATE: ("coupling", "translate"),
@@ -59,6 +62,19 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    PERSISTENCE: (
+        margin,
+        restart,
+        refine,
+        safeguard,
+        recall,
+        coupling,
+        midi,
+        thermo,
+        translate,
+        bilateral,
+        persistence,
+    ),
     THERMOSTAT: (
         margin,
         restart,
@@ -116,6 +132,10 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "persistence":
+        return persistence.escape(view, batch, history) or decision(
+            view, batch, "bilateral", history
+        )
     if arm == "bilateral":
         return bilateral.move(view, batch, history) or decision(view, batch, "coupling", history)
     if arm == "translate":
@@ -243,6 +263,21 @@ def pair_stats(key, i, view, rows):
         if at is None and len(a["attempts"]) != len(b["attempts"]):
             at = min(len(a["attempts"]), len(b["attempts"])) + 1
         divergence = dict(diverged_at=at)
+        if b["arm"] == "persistence":
+            history = []
+            escapes = []
+            for n, (trial, reply) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
+                if move := persistence.escape(view, batch, history):
+                    require(trial["proposal"] == move, "escape proposal")
+                    escapes.append(
+                        dict(
+                            submission=n,
+                            offset=move["a"],
+                            contacts=persistence.evidence(view, history),
+                        )
+                    )
+                history.append((trial["proposal"], reply))
+            divergence["escapes"] = escapes
         if b["arm"] == "coupling":
             events = []
             history = []
