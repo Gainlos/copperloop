@@ -12,6 +12,20 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.8 · What if all six placements conflict?
+
+On three boards and three search preferences per board, the standalone solver
+went from **7/9 to 9/9** by trying an unprobed pair within the original four
+submissions. The seven clear starts replayed unchanged. Both recovered starts
+shared one path on ORBIT. Excluding additional component offsets reduced the
+search space but saved no submissions.
+
+```sh
+uv run copperloop eco report docs/eco/recovery/summary.json
+```
+
+[Offline comparison](docs/eco/recovery/README.md) · [Board views](docs/eco/recovery/report.png) · [Statistics](docs/eco/recovery/statistics.json)
+
 ## v0.7.7 · Does the E10 handoff transfer?
 
 The frozen E10 policy passed **8/8** new DeepSeek Flash sessions on FLIGHT and

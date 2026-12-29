@@ -39,9 +39,13 @@ def arguments(commands):
         "cooperate",
         "handoff",
         "transfer",
+        "recover",
     ):
         cmd = actions.add_parser(action)
-        if action == "transfer":
+        if action == "recover":
+            cmd.add_argument("--case", choices=PAIRS, dest="cases", action="append")
+            cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+        elif action == "transfer":
             cmd.add_argument("--case", choices=["E11", "E12"], dest="cases", action="append")
         elif action == "cooperate":
             cmd.add_argument("--case", choices=["E10"], default="E10")
@@ -165,6 +169,10 @@ def main(args):
             raise ValueError("Expected an ECO summary object")
     if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
         raise ValueError("Expected an E10 search archive")
+    if args.action == "recover" or (prior and prior.get("protocol") == "eco-recovery-0.7.8"):
+        from .paired.recovery import main as recover
+
+        return recover(args, prior)
     if args.action == "transfer" or (prior and prior.get("protocol") == "eco-transfer-0.7.7"):
         from .paired.transfer import main as transfer
 

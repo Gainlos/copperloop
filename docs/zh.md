@@ -8,6 +8,20 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.8 · 六对候选全部冲突时如何继续
+
+在 E10–E12 三块板上，每块板跑三种偏好。原策略通过 **7/9**，两种回退策略都通过 **9/9**。七组原本可解的任务逐步复现原轨迹。每轮仅一次六组位置探测，未探测位置的提交也计入四次预算。全程离线，无新增模型调用。
+
+ORBIT 上两组全冲突都走了同一条路径。额外排除会与固定物体冲突的元件位置，把需要重排的组合从 15,869 减到 15,393，但两种回退的首案仍然撞到 D2，第二次才通过。数据支持在候选耗尽后继续搜索，目前无法证明按元件排除会减少提交次数。
+
+```sh
+uv run copperloop eco report docs/eco/recovery/summary.json
+uv run copperloop eco replay docs/eco/recovery/summary.json
+uv run copperloop eco recover --jobs 3
+```
+
+[对照设计](eco/recovery/README.md) · [回放预览](eco/recovery/report.png) · [逐组统计](eco/recovery/statistics.json)
+
 ## v0.7.7 · 固定 E10 策略，跨板验证接手效果
 
 保持 v0.7.6 的求解器、模型提示、布线器、评分器和四次提交预算，分别在飞控板和 ORBIT 上运行四次全新模型会话。每次再用原始搜索偏好和首案做一次离线接手复验。

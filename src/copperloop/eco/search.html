@@ -397,8 +397,16 @@
         );
       __PAIR_PLOT__;
       const transfer = !!data.design.policy_files;
+      const recovery = !!data.groups;
+      if (recovery) {
+        document.querySelector("h1").textContent = "六组都冲突时，首案怎么选？";
+        $("up").textContent = "← 回退策略对照";
+      }
       $("edition").textContent =
-        "COPPERLOOP　/　" + (transfer ? "V0.7.7" : "V0.7.6") + "　·　" + o.board.toUpperCase();
+        "COPPERLOOP　/　" +
+        (recovery ? "V0.7.8" : transfer ? "V0.7.7" : "V0.7.6") +
+        "　·　" +
+        o.board.toUpperCase();
       document.title = "CopperLoop · " + o.id + " 协同搜索";
       $("context").textContent =
         o.id + " " + o.start.map((r) => r[0]).join(" + ") + "　 ·　四次提交　 ·　一次布局探测";
@@ -407,7 +415,9 @@
         cold: "独立规划",
         static: "初始候选",
         adaptive: "逐轮建议",
-        solver: "纯求解器",
+        solver: recovery ? "原策略" : "纯求解器",
+        blind: "排除组合",
+        rescue: "排除冲突位置",
         handoff: "首案后接手",
       };
       const notes = {
@@ -415,6 +425,10 @@
         static: "Agent 先选择搜索偏好。求解器给出六组候选和线长估计，后续调整由 Agent 独立完成。",
         adaptive:
           "Agent 选择搜索偏好，失败后求解器根据实测结果更新建议。每次位置和布线顺序都由 Agent 最终决定。",
+        blind:
+          "全冲突时只排除已探测的六对位置，根据估计线长选新组合。新组合未经探测，提交计入预算。",
+        rescue:
+          "额外排除与固定物体冲突的单元件位置。两种回退共用线长排序，余下提交仍按原策略修正。",
         solver: "离线对照。三种搜索偏好分别运行一次，选择首个无冲突候选，此后直接执行修正建议。",
         handoff:
           "离线配对。保留逐轮建议组的搜索偏好和首案，重新探测并执行首案。余下最多三次交给求解器。与原会话共享起点，不能计作新增模型成功。",
@@ -434,12 +448,15 @@
               '<tr class="' +
               cls +
               '">' +
-              values.map((x, i) => '<td data-title="' + heads[i] + '">' + esc(x) + "</td>").join("") +
+              values
+                .map((x, i) => '<td data-title="' + heads[i] + '">' + esc(x) + "</td>")
+                .join("") +
               "</tr>",
           )
           .join("") +
         "</tbody></table>";
-      const exact = (p, q) => p && q && ["a", "b", "order"].every((k) => p[k].join() === q[k].join());
+      const exact = (p, q) =>
+        p && q && ["a", "b", "order"].every((k) => p[k].join() === q[k].join());
       const coords = (p) =>
         "A [" + p.a.join(", ") + "]　B [" + p.b.join(", ") + "]　" + p.order.join(" → ");
       const button = (attr, value, label, on, cls = "") =>
@@ -456,7 +473,11 @@
         "</button>";
       const group = (a) => rows.filter((r) => r.arm === a);
       const won = (r) => passes(r.attempts.at(-1));
-      let row = group("adaptive")[0] || rows[0],
+      const requested = location.hash.slice(1).split("-");
+      let row =
+          (recovery && group(requested[0]).find((r) => r.repeat === +requested[1])) ||
+          group("adaptive")[0] ||
+          rows[0],
         step = Math.max(0, row.attempts.length - 1);
       function showPairs() {
         if (!data.handoff?.length) return;
@@ -510,7 +531,7 @@
         $("arms").innerHTML = active
           .map((k) => {
             const s = stats[k],
-              kind = k === "solver" || k === "handoff" ? "离线" : "模型";
+              kind = recovery || k === "solver" || k === "handoff" ? "离线" : "模型";
             return button(
               "arm",
               k,
@@ -532,14 +553,16 @@
           })
           .join("");
         $("note").textContent = notes[a];
-        $("label").textContent = a === "solver" ? "搜索偏好" : a === "handoff" ? "配对复验" : "模型会话";
+        $("label").textContent =
+          recovery || a === "solver" ? "搜索偏好" : a === "handoff" ? "配对复验" : "模型会话";
         $("rounds").innerHTML = g
           .map((r) =>
             button(
               "round",
               r.repeat,
-              (a === "solver" ? goal(r.probes[0].search.goal) : "第 " + r.repeat + " 轮") +
-                (won(r) ? " ✓" : " ×"),
+              (recovery || a === "solver"
+                ? goal(r.probes[0].search.goal)
+                : "第 " + r.repeat + " 轮") + (won(r) ? " ✓" : " ×"),
               row === r,
               won(r) ? "yes" : "no",
             ),
@@ -562,7 +585,7 @@
         $("title").textContent =
           labels[a] +
           "　/　" +
-          (a === "solver" ? goal(search.goal) : "第 " + row.repeat + " 轮") +
+          (recovery || a === "solver" ? goal(search.goal) : "第 " + row.repeat + " 轮") +
           "　/　" +
           (t ? "提案 " + (step + 1) : "未提交");
         $("state").textContent = passes(t)
@@ -687,6 +710,22 @@
             search.eligible.toLocaleString() +
             " 组。绿色底纹标记本次提交位置。探测只检查布局，线长由求解器估算。"
           : "探测只检查布局。绿色底纹标记本次提交位置。";
+        if (recovery) {
+          const d = data.groups[search.goal].outcomes[a];
+          if (d.reranked !== undefined) {
+            $("probeNote").textContent =
+              "六组均有冲突。排除 " +
+              d.excluded.length +
+              " 个单元件位置，重排 " +
+              d.reranked.toLocaleString() +
+              " 对位置。" +
+              (d.proposal ? "首案未经额外探测。" : "未找到可提交的组合。");
+            if (d.excluded.length)
+              $("probeNote").textContent +=
+                " 排除项　" +
+                d.excluded.map((x) => x.ref + " [" + x.offset.join(", ") + "]").join("　");
+          }
+        }
         $("extra").hidden = !b;
         $("probe").textContent = json(b || {});
       }
@@ -699,7 +738,9 @@
           step = +index;
         } else if ("step" in d) step = +d.step;
         else {
-          if (d.arm) row = group(d.arm)[0];
+          if (d.arm)
+            row =
+              (recovery && group(d.arm).find((r) => r.repeat === row.repeat)) || group(d.arm)[0];
           else if (d.twin) row = group(d.twin).find((r) => r.repeat === row.repeat);
           else if (d.round) row = group(row.arm).find((r) => r.repeat === +d.round);
           step = Math.max(0, row.attempts.length - 1);

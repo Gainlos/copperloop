@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.8**, compare [three first actions when the probe finds no clear pair](recovery/README.md).
+
 **For v0.7.7**, inspect the [same search policy on FLIGHT and ORBIT](transfer/README.md).
 
 **For v0.7.6**, compare [agent and geometric solver decisions on E10](search/README.md).

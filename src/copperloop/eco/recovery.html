@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · 六组候选全部冲突</title>
+    <style>
+      __STUDY_CSS__
+    </style>
+    <style>
+      __PAIRED_OVERVIEW__
+    </style>
+    <style>
+      #boards {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      }
+      #cards article:nth-child(3) {
+        background: #eef6f3;
+        border-color: var(--teal);
+      }
+      #cards article:first-child {
+        background: #faf1eb;
+        border-color: var(--rust);
+      }
+      .board table {
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+      }
+      .figure svg {
+        height: 188px;
+      }
+      #events {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      #events article {
+        flex: 1 1 320px;
+        border: 1px solid var(--line);
+        padding: 11px 14px;
+        border-radius: 6px;
+      }
+      #events p {
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>COPPERLOOP　 /　 V0.7.8</small>
+          <h1>六组位置都冲突，还能继续吗？</h1>
+          <p>一次布局探测　·　最多四次提交　·　所有策略共用相同的布线与验收规则</p>
+        </div>
+        <div id="meta" class="meta"></div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>三种首案策略</h2>
+        <div id="cards"></div>
+        <p class="intro" id="finding"></p>
+      </section>
+      <div id="boards"></div>
+      <section>
+        <h2>触发回退的轮次</h2>
+        <div id="events"></div>
+        <p class="intro">
+          新组合的布局未经额外探测，提交后才知道结果。每块板的三种偏好可能选中同一方案，通过数按偏好分别统计。
+        </p>
+      </section>
+      <footer>
+        图中展示排除冲突位置后首个通过的方案。点击回放可切换偏好，查看六组位置的碰撞记录与每次正式提交的反馈。
+      </footer>
+    </main>
+    <script id="report-data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("report-data").textContent),
+        { boards, totals, blocked } = data.stats,
+        esc = (s) =>
+          String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      __PAIR_PLOT__;
+      const labels = { solver: "原策略", blind: "排除组合", rescue: "排除冲突位置" },
+        goals = { A: "为 A 留余量", B: "为 B 留余量", neutral: "均衡" },
+        arms = Object.keys(labels),
+        rate = (r) => r.passed + " / " + r.n,
+        card = (name, number, note) =>
+          "<article><b>" +
+          name +
+          '</b><div class="big">' +
+          number +
+          "</div><small>" +
+          note +
+          "</small></article>";
+      $("meta").textContent = "离线求解器 · KiCad " + data.kicad;
+      $("cards").innerHTML =
+        arms
+          .map((k) =>
+            card(labels[k], rate(totals[k]), "通过　·　" + totals[k].attempts + " 次提交"),
+          )
+          .join("") +
+        card("全部冲突", blocked.solver.n + " / " + totals.solver.n, "板卡与搜索偏好组合");
+      $("finding").textContent =
+        "有可用候选的 " +
+        (totals.solver.n - blocked.solver.n) +
+        " 轮逐步复现了原策略。只有六个候选全部冲突时才更改首案，后续均采用同一修正逻辑。";
+      let events = [];
+      $("boards").innerHTML = Object.entries(boards)
+        .map(([k, x]) => {
+          const c = data.plots[k],
+            o = c.view.order;
+          for (const [i, goal] of Object.keys(goals).entries()) {
+            const g = x.groups[goal];
+            if (!g.blocked) continue;
+            const z = g.outcomes,
+              link = (arm) => k + "/index.html#" + arm + "-" + (i + 1);
+            events.push(
+              '<article><div class="spread"><b>' +
+                k +
+                "　·　" +
+                goals[goal] +
+                '</b><a href="' +
+                link("rescue") +
+                '">看首案与修正 ↗</a></div>' +
+                ["blind", "rescue"]
+                  .map(
+                    (a) =>
+                      '<p><a href="' +
+                      link(a) +
+                      '">' +
+                      labels[a] +
+                      "</a>　" +
+                      z[a].reranked.toLocaleString() +
+                      " 组　·　" +
+                      z[a].attempts +
+                      " 次提交" +
+                      (z[a].passed ? "通过" : "未通过") +
+                      "</p>",
+                  )
+                  .join("") +
+                '<div class="intro">排除 ' +
+                z.rescue.excluded.length +
+                " 个冲突位置。两种回退" +
+                (JSON.stringify(z.blind.proposal) === JSON.stringify(z.rescue.proposal)
+                  ? "选择相同首案。"
+                  : "选择不同首案。") +
+                "</div></article>",
+            );
+          }
+          return (
+            '<section><div class="board spread"><div><div class="tag">' +
+            k +
+            " · " +
+            esc(o.board.toUpperCase()) +
+            "</div><h2>" +
+            o.start.map((r) => esc(r[0])).join(" + ") +
+            '</h2></div><a href="' +
+            k +
+            '/index.html#rescue-1">逐步回放 ↗</a></div><div class="figure">' +
+            draw(c.view, c.trial || { proposal: { a: [0, 0], b: [0, 0] } }) +
+            '</div><div class="board"><table><thead><tr><th>策略</th><th>提交</th><th>出板</th><th>通过</th></tr></thead><tbody>' +
+            arms
+              .map((a) => {
+                const r = x.arms[a];
+                return (
+                  "<tr><td>" +
+                  labels[a] +
+                  "</td><td>" +
+                  r.attempts +
+                  "</td><td>" +
+                  r.graded +
+                  '</td><td class="' +
+                  (r.passed === r.n ? "good" : "warn") +
+                  '">' +
+                  rate(r) +
+                  "</td></tr>"
+                );
+              })
+              .join("") +
+            "</tbody></table></div></section>"
+          );
+        })
+        .join("");
+      $("events").innerHTML = events.join("") || "未触发。";
+    </script>
+  </body>
+</html>

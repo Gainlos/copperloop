@@ -1,0 +1,1002 @@
+{
+  "boards": {
+    "E10": {
+      "arms": {
+        "solver": {
+          "n": 3,
+          "first": 0,
+          "passed": 3,
+          "recovered": 3,
+          "attempts": 9,
+          "graded": 9,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "skew": 6
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 6,
+          "followed": 6,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "blind": {
+          "n": 3,
+          "first": 0,
+          "passed": 3,
+          "recovered": 3,
+          "attempts": 9,
+          "graded": 9,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "skew": 6
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 6,
+          "followed": 6,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "rescue": {
+          "n": 3,
+          "first": 0,
+          "passed": 3,
+          "recovered": 3,
+          "attempts": 9,
+          "graded": 9,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "skew": 6
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 6,
+          "followed": 6,
+          "retries": 0,
+          "site_checks": 18
+        }
+      },
+      "groups": {
+        "A": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  4
+                ],
+                "b": [
+                  1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  4
+                ],
+                "b": [
+                  1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  4
+                ],
+                "b": [
+                  1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            }
+          }
+        },
+        "B": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            }
+          }
+        },
+        "neutral": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  5
+                ],
+                "b": [
+                  -1,
+                  -2
+                ],
+                "order": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 3,
+              "placement_failures": 0
+            }
+          }
+        }
+      }
+    },
+    "E11": {
+      "arms": {
+        "solver": {
+          "n": 3,
+          "first": 2,
+          "passed": 3,
+          "recovered": 1,
+          "attempts": 4,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "routing": 1
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 1,
+          "followed": 1,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "blind": {
+          "n": 3,
+          "first": 2,
+          "passed": 3,
+          "recovered": 1,
+          "attempts": 4,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "routing": 1
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 1,
+          "followed": 1,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "rescue": {
+          "n": 3,
+          "first": 2,
+          "passed": 3,
+          "recovered": 1,
+          "attempts": 4,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "routing": 1
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 1,
+          "followed": 1,
+          "retries": 0,
+          "site_checks": 18
+        }
+      },
+      "groups": {
+        "A": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            }
+          }
+        },
+        "B": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  2,
+                  -2
+                ],
+                "b": [
+                  4,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            }
+          }
+        },
+        "neutral": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  -2
+                ],
+                "b": [
+                  3,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  -2
+                ],
+                "b": [
+                  3,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  0,
+                  -2
+                ],
+                "b": [
+                  3,
+                  -3
+                ],
+                "order": [
+                  4,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 0
+            }
+          }
+        }
+      }
+    },
+    "E12": {
+      "arms": {
+        "solver": {
+          "n": 3,
+          "first": 1,
+          "passed": 1,
+          "recovered": 0,
+          "attempts": 1,
+          "graded": 1,
+          "errors": 2,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {},
+          "first_probed": 1,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 0,
+          "followed": 0,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "blind": {
+          "n": 3,
+          "first": 1,
+          "passed": 3,
+          "recovered": 2,
+          "attempts": 5,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "placement": 2
+          },
+          "first_probed": 1,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 2,
+          "followed": 2,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "rescue": {
+          "n": 3,
+          "first": 1,
+          "passed": 3,
+          "recovered": 2,
+          "attempts": 5,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "placement": 2
+          },
+          "first_probed": 1,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 2,
+          "followed": 2,
+          "retries": 0,
+          "site_checks": 18
+        }
+      },
+      "groups": {
+        "A": {
+          "blocked": true,
+          "outcomes": {
+            "solver": {
+              "reason": "stop",
+              "proposal": null,
+              "passed": false,
+              "attempts": 0,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "extrapolate",
+              "proposal": {
+                "a": [
+                  -5,
+                  0
+                ],
+                "b": [
+                  -2,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "reranked": 15869,
+              "excluded": [],
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 1
+            },
+            "rescue": {
+              "reason": "extrapolate",
+              "proposal": {
+                "a": [
+                  -5,
+                  0
+                ],
+                "b": [
+                  -2,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "reranked": 15393,
+              "excluded": [
+                {
+                  "ref": "R5",
+                  "offset": [
+                    8,
+                    4
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -7
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -6
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -5
+                  ]
+                }
+              ],
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 1
+            }
+          }
+        },
+        "B": {
+          "blocked": true,
+          "outcomes": {
+            "solver": {
+              "reason": "stop",
+              "proposal": null,
+              "passed": false,
+              "attempts": 0,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "extrapolate",
+              "proposal": {
+                "a": [
+                  -5,
+                  0
+                ],
+                "b": [
+                  -2,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "reranked": 15869,
+              "excluded": [],
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 1
+            },
+            "rescue": {
+              "reason": "extrapolate",
+              "proposal": {
+                "a": [
+                  -5,
+                  0
+                ],
+                "b": [
+                  -2,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "reranked": 15393,
+              "excluded": [
+                {
+                  "ref": "R5",
+                  "offset": [
+                    8,
+                    4
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -7
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -6
+                  ]
+                },
+                {
+                  "ref": "R4",
+                  "offset": [
+                    -2,
+                    -5
+                  ]
+                }
+              ],
+              "passed": true,
+              "attempts": 2,
+              "placement_failures": 1
+            }
+          }
+        },
+        "neutral": {
+          "blocked": false,
+          "outcomes": {
+            "solver": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  -5,
+                  1
+                ],
+                "b": [
+                  -1,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "blind": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  -5,
+                  1
+                ],
+                "b": [
+                  -1,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            },
+            "rescue": {
+              "reason": "clear",
+              "proposal": {
+                "a": [
+                  -5,
+                  1
+                ],
+                "b": [
+                  -1,
+                  -8
+                ],
+                "order": [
+                  1,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "passed": true,
+              "attempts": 1,
+              "placement_failures": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "solver": {
+      "n": 9,
+      "first": 3,
+      "passed": 7,
+      "recovered": 4,
+      "attempts": 14,
+      "graded": 13,
+      "errors": 2,
+      "probed": 9,
+      "tokens": 0,
+      "failures": {
+        "skew": 6,
+        "routing": 1
+      },
+      "first_probed": 7,
+      "first_recommended": 7,
+      "advice_with_next_attempt": 7,
+      "followed": 7,
+      "retries": 0,
+      "site_checks": 54
+    },
+    "blind": {
+      "n": 9,
+      "first": 3,
+      "passed": 9,
+      "recovered": 6,
+      "attempts": 18,
+      "graded": 15,
+      "errors": 0,
+      "probed": 9,
+      "tokens": 0,
+      "failures": {
+        "skew": 6,
+        "routing": 1,
+        "placement": 2
+      },
+      "first_probed": 7,
+      "first_recommended": 7,
+      "advice_with_next_attempt": 9,
+      "followed": 9,
+      "retries": 0,
+      "site_checks": 54
+    },
+    "rescue": {
+      "n": 9,
+      "first": 3,
+      "passed": 9,
+      "recovered": 6,
+      "attempts": 18,
+      "graded": 15,
+      "errors": 0,
+      "probed": 9,
+      "tokens": 0,
+      "failures": {
+        "skew": 6,
+        "routing": 1,
+        "placement": 2
+      },
+      "first_probed": 7,
+      "first_recommended": 7,
+      "advice_with_next_attempt": 9,
+      "followed": 9,
+      "retries": 0,
+      "site_checks": 54
+    }
+  },
+  "blocked": {
+    "solver": {
+      "n": 2,
+      "first": 0,
+      "passed": 0,
+      "recovered": 0,
+      "attempts": 0,
+      "graded": 0,
+      "errors": 2,
+      "probed": 2,
+      "tokens": 0,
+      "failures": {},
+      "first_probed": 0,
+      "first_recommended": 0,
+      "advice_with_next_attempt": 0,
+      "followed": 0,
+      "retries": 0,
+      "site_checks": 12
+    },
+    "blind": {
+      "n": 2,
+      "first": 0,
+      "passed": 2,
+      "recovered": 2,
+      "attempts": 4,
+      "graded": 2,
+      "errors": 0,
+      "probed": 2,
+      "tokens": 0,
+      "failures": {
+        "placement": 2
+      },
+      "first_probed": 0,
+      "first_recommended": 0,
+      "advice_with_next_attempt": 2,
+      "followed": 2,
+      "retries": 0,
+      "site_checks": 12
+    },
+    "rescue": {
+      "n": 2,
+      "first": 0,
+      "passed": 2,
+      "recovered": 2,
+      "attempts": 4,
+      "graded": 2,
+      "errors": 0,
+      "probed": 2,
+      "tokens": 0,
+      "failures": {
+        "placement": 2
+      },
+      "first_probed": 0,
+      "first_recommended": 0,
+      "advice_with_next_attempt": 2,
+      "followed": 2,
+      "retries": 0,
+      "site_checks": 12
+    }
+  }
+}

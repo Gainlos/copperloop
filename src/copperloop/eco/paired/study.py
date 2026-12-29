@@ -45,12 +45,15 @@ def design(n):
     )
 
 
-def session(root, arm, repeat, goal, model, dsh, first=None):
+def session(root, arm, repeat, goal, model, dsh, first=None, *, controller=None):
     folder = root / arm / f"r{repeat:02}"
     folder.mkdir(parents=True)
     view = json.loads((root / "observation.json").read_bytes())
-    solver = arm in ("solver", "handoff")
-    active = team.control(goal, first) if solver else live_model(model, dsh=dsh)
+    solver = controller is not None or arm in ("solver", "handoff")
+    if controller is not None:
+        active = controller(goal, arm)
+    else:
+        active = team.control(goal, first) if solver else live_model(model, dsh=dsh)
     result = asyncio.run(
         execute(
             folder, root / "before.kicad_pcb", view, active, policy="adaptive" if solver else arm
@@ -120,8 +123,9 @@ def handoff(root, data, cache):
     return dict(data, handoff=rows)
 
 
-def validate_session(row, view, slot, batches, first=None):
+def validate_session(row, view, slot, batches, first=None, *, scripted=False):
     arm, repeat, goal = slot
+    controlled = scripted or arm in ("solver", "handoff")
     require((row["arm"], row["repeat"]) == (arm, repeat), "session order")
     attempts = row["attempts"]
     probes = row["probes"]
@@ -158,9 +162,7 @@ def validate_session(row, view, slot, batches, first=None):
         )
         return
     if not probes:
-        require(
-            row["error"] and not attempts and arm not in ("solver", "handoff"), "missing search"
-        )
+        require(row["error"] and not attempts and not controlled, "missing search")
         return
     batch = probes[0]
     search = batch["search"]
@@ -176,16 +178,16 @@ def validate_session(row, view, slot, batches, first=None):
         "probe fields",
     )
     pick = first or team.pick_first(dict(search=search, **batch["reply"]))
-    if arm in ("solver", "handoff"):
-        # The frozen solver stops if no probed pair is clear. Retain that failure.
-        expected_error = "NoSubmission" if arm == "solver" and pick is None else None
+    if controlled:
+        # Deterministic policies may stop without a proposal only if their search ran out.
+        expected_error = "NoSubmission" if arm != "handoff" and pick is None else None
         require(
             row["error"] == expected_error
             and row["usage"]["input_tokens"] == row["usage"]["output_tokens"] == 0,
             "control",
         )
     for i, t in enumerate(attempts):
-        if arm in ("solver", "handoff"):
+        if controlled:
             require(t["proposal"] == pick, "control action")
         reply = plain[i]
         if arm != "static" and reply["remaining"]:
@@ -194,7 +196,7 @@ def validate_session(row, view, slot, batches, first=None):
         else:
             pick = None
         require(row["replies"][i] == reply, "feedback or solver update")
-    if arm in ("solver", "handoff"):
+    if controlled:
         require(pick is None, "unfinished control")
 
 
