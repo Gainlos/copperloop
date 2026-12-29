@@ -1,0 +1,270 @@
+{
+  "boards": {
+    "E11": {
+      "arms": {
+        "adaptive": {
+          "n": 4,
+          "first": 1,
+          "passed": 4,
+          "recovered": 3,
+          "attempts": 7,
+          "graded": 4,
+          "errors": 0,
+          "probed": 4,
+          "tokens": 31716,
+          "failures": {
+            "routing": 3
+          },
+          "first_probed": 4,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 3,
+          "followed": 3,
+          "retries": 0,
+          "site_checks": 24
+        },
+        "solver": {
+          "n": 3,
+          "first": 2,
+          "passed": 3,
+          "recovered": 1,
+          "attempts": 4,
+          "graded": 3,
+          "errors": 0,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {
+            "routing": 1
+          },
+          "first_probed": 3,
+          "first_recommended": 3,
+          "advice_with_next_attempt": 1,
+          "followed": 1,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "handoff": {
+          "n": 4,
+          "first": 1,
+          "passed": 4,
+          "recovered": 3,
+          "attempts": 7,
+          "graded": 4,
+          "errors": 0,
+          "probed": 4,
+          "tokens": 0,
+          "failures": {
+            "routing": 3
+          },
+          "first_probed": 4,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 3,
+          "followed": 3,
+          "retries": 0,
+          "site_checks": 24
+        }
+      },
+      "paired": {
+        "pairs": [
+          {
+            "repeat": 1,
+            "goal": "A",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 2,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 3,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 4,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          }
+        ],
+        "distinct_starts": 2,
+        "unpaired": 0,
+        "both": 4,
+        "rescued": 0,
+        "lost": 0,
+        "neither": 0
+      }
+    },
+    "E12": {
+      "arms": {
+        "adaptive": {
+          "n": 4,
+          "first": 0,
+          "passed": 4,
+          "recovered": 4,
+          "attempts": 12,
+          "graded": 4,
+          "errors": 0,
+          "probed": 4,
+          "tokens": 48713,
+          "failures": {
+            "placement": 8
+          },
+          "first_probed": 3,
+          "first_recommended": 0,
+          "advice_with_next_attempt": 8,
+          "followed": 8,
+          "retries": 0,
+          "site_checks": 24
+        },
+        "solver": {
+          "n": 3,
+          "first": 1,
+          "passed": 1,
+          "recovered": 0,
+          "attempts": 1,
+          "graded": 1,
+          "errors": 2,
+          "probed": 3,
+          "tokens": 0,
+          "failures": {},
+          "first_probed": 1,
+          "first_recommended": 1,
+          "advice_with_next_attempt": 0,
+          "followed": 0,
+          "retries": 0,
+          "site_checks": 18
+        },
+        "handoff": {
+          "n": 4,
+          "first": 0,
+          "passed": 4,
+          "recovered": 4,
+          "attempts": 12,
+          "graded": 4,
+          "errors": 0,
+          "probed": 4,
+          "tokens": 0,
+          "failures": {
+            "placement": 8
+          },
+          "first_probed": 3,
+          "first_recommended": 0,
+          "advice_with_next_attempt": 8,
+          "followed": 8,
+          "retries": 0,
+          "site_checks": 24
+        }
+      },
+      "paired": {
+        "pairs": [
+          {
+            "repeat": 1,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 2,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 3,
+            "goal": "A",
+            "outcome": "both",
+            "diverged_at": null
+          },
+          {
+            "repeat": 4,
+            "goal": "B",
+            "outcome": "both",
+            "diverged_at": null
+          }
+        ],
+        "distinct_starts": 3,
+        "unpaired": 0,
+        "both": 4,
+        "rescued": 0,
+        "lost": 0,
+        "neither": 0
+      }
+    }
+  },
+  "totals": {
+    "adaptive": {
+      "n": 8,
+      "first": 1,
+      "passed": 8,
+      "recovered": 7,
+      "attempts": 19,
+      "graded": 8,
+      "errors": 0,
+      "probed": 8,
+      "tokens": 80429,
+      "failures": {
+        "routing": 3,
+        "placement": 8
+      },
+      "first_probed": 7,
+      "first_recommended": 1,
+      "advice_with_next_attempt": 11,
+      "followed": 11,
+      "retries": 0,
+      "site_checks": 48
+    },
+    "solver": {
+      "n": 6,
+      "first": 3,
+      "passed": 4,
+      "recovered": 1,
+      "attempts": 5,
+      "graded": 4,
+      "errors": 2,
+      "probed": 6,
+      "tokens": 0,
+      "failures": {
+        "routing": 1
+      },
+      "first_probed": 4,
+      "first_recommended": 4,
+      "advice_with_next_attempt": 1,
+      "followed": 1,
+      "retries": 0,
+      "site_checks": 36
+    },
+    "handoff": {
+      "n": 8,
+      "first": 1,
+      "passed": 8,
+      "recovered": 7,
+      "attempts": 19,
+      "graded": 8,
+      "errors": 0,
+      "probed": 8,
+      "tokens": 0,
+      "failures": {
+        "routing": 3,
+        "placement": 8
+      },
+      "first_probed": 7,
+      "first_recommended": 1,
+      "advice_with_next_attempt": 11,
+      "followed": 11,
+      "retries": 0,
+      "site_checks": 48
+    }
+  },
+  "paired": {
+    "both": 8,
+    "lost": 0,
+    "rescued": 0,
+    "neither": 0,
+    "unpaired": 0,
+    "distinct_starts": 5
+  }
+}

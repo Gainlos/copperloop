@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · 跨板协同</title>
+    <style>
+      __STUDY_CSS__
+    </style>
+    <style>
+      header > div,
+      main {
+        max-width: 1190px;
+      }
+      header small {
+        letter-spacing: 0.14em;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      .intro {
+        font-size: 13px;
+        color: var(--sub);
+        margin: 8px 0 0;
+      }
+      #boards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+        gap: 16px;
+        margin: 16px 0;
+      }
+      #boards section {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .board {
+        padding: 17px 19px;
+      }
+      a {
+        color: #0c6f5a;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 17px;
+        margin-top: 15px;
+      }
+      #cards article {
+        padding: 11px 14px;
+        border-left: 3px solid var(--teal);
+        background: #eef6f3;
+        border-radius: 4px;
+      }
+      #cards article:nth-child(3) {
+        border-color: var(--rust);
+        background: #faf1eb;
+      }
+      #cards small {
+        display: block;
+        color: var(--sub);
+      }
+      .figure {
+        background: #103632;
+        padding: 3px;
+        display: flex;
+        justify-content: center;
+      }
+      .figure svg {
+        height: 214px;
+        max-width: 100%;
+      }
+      .figure footer {
+        display: none;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--teal);
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .label {
+        font-size: 13px;
+      }
+      #totals {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      #totals b {
+        font-size: 25px;
+      }
+      .track {
+        height: 5px;
+      }
+      .track i {
+        background: var(--teal);
+      }
+      .warn {
+        color: #9d3d1b;
+      }
+      .good,
+      .warn {
+        font-weight: 650;
+      }
+      @media (max-width: 720px) {
+        #cards {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        #cards article {
+          padding: 9px;
+        }
+        .figure svg {
+          height: 180px;
+        }
+        .meta {
+          font-size: 12px;
+        }
+        .board {
+          padding: 13px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        td,
+        th {
+          padding: 7px 4px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>COPPERLOOP　 /　 V0.7.7</small>
+          <h1>换一块板，谁来继续搜索？</h1>
+          <p>固定 E10 策略　·　每轮最多提交四次　·　每块板独立运行</p>
+        </div>
+        <div id="meta" class="meta"></div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>跨板评测</h2>
+        <div id="cards"></div>
+        <p class="intro" id="finding"></p>
+      </section>
+      <div id="boards"></div>
+      <section id="matched">
+        <h2>同一首案的配对结果</h2>
+        <div id="totals"></div>
+        <p class="intro" id="explain"></p>
+      </section>
+      <footer>
+        图中展示该板首个通过方案的可编辑段，优先选择模型会话。长度包括锁定段。离线对照单独计数，所有会话均保留。
+      </footer>
+    </main>
+    <script id="report-data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("report-data").textContent);
+      const { boards, totals, paired } = data.stats;
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) =>
+        String(v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      __PAIR_PLOT__;
+      $("meta").textContent = (data.model || "离线对照") + " · KiCad " + data.kicad;
+      const ratio = (a, b) => (b ? a + " / " + b : "—");
+      const rate = (s) => ratio(s.passed, s.n);
+      const a = totals.adaptive,
+        h = totals.handoff,
+        s = totals.solver;
+      $("cards").innerHTML = [
+        ["Agent 逐轮决策", rate(a), "模型会话"],
+        ["首案后接手", rate(h), "配对复验"],
+        ["纯求解器", rate(s), "三种搜索偏好"],
+        ["建议采纳", ratio(a.followed, a.advice_with_next_attempt), "位置和顺序完全一致"],
+      ]
+        .map(
+          ([title, value, unit]) =>
+            "<article><b>" +
+            title +
+            '</b><div class="big">' +
+            value +
+            "</div><small>" +
+            unit +
+            "</small></article>",
+        )
+        .join("");
+      $("finding").textContent = a.n
+        ? "首案通过 " +
+          ratio(a.first, a.n) +
+          "，另有 " +
+          a.recovered +
+          " 轮在调整后通过。模型会话共消耗 " +
+          a.tokens.toLocaleString() +
+          " tokens。"
+        : "当前只运行确定性求解器，未调用模型。";
+      $("boards").innerHTML = Object.entries(boards)
+        .map(([k, x]) => {
+          const c = data.plots[k],
+            o = c.view.order,
+            ar = x.arms;
+          const body = [
+            ["Agent 逐轮决策", ar.adaptive],
+            ["首案后接手", ar.handoff],
+            ["纯求解器", ar.solver],
+          ]
+            .map(
+              ([name, m]) =>
+                "<tr><td>" +
+                name +
+                "</td><td>" +
+                m.attempts +
+                "</td><td>" +
+                m.graded +
+                '</td><td class="' +
+                (m.n && m.passed === m.n ? "good" : m.n ? "warn" : "") +
+                '">' +
+                rate(m) +
+                "</td></tr>",
+            )
+            .join("");
+          const counts = ar.adaptive.failures;
+          return (
+            '<section><div class="board spread"><div><div class="tag">' +
+            k +
+            " · " +
+            esc(o.board.toUpperCase()) +
+            "</div><h2>" +
+            o.start.map((v) => esc(v[0])).join(" + ") +
+            "　" +
+            (k === "E11" ? "USB" : "LED") +
+            '</h2></div><a href="' +
+            k +
+            '/index.html">逐步回放 ↗</a></div><div class="figure">' +
+            draw(c.view, c.trial || { proposal: { a: [0, 0], b: [0, 0] } }) +
+            '</div><div class="board"><div class="label">每路 ≤ ' +
+            o.length +
+            " mm　·　长度差 ≤ " +
+            o.skew +
+            " mm</div><table><thead><tr><th>方式</th><th>提交</th><th>出板</th><th>通过</th></tr></thead><tbody>" +
+            body +
+            '</tbody></table><p class="intro">' +
+            (ar.adaptive.n
+              ? "模型提案中，布局冲突 " +
+                (counts.placement || 0) +
+                " 次，寻路失败 " +
+                (counts.routing || 0) +
+                " 次。"
+              : "") +
+            (ar.solver.errors
+              ? '<span class="warn">求解器有 ' + ar.solver.errors + " 轮没有可提交方案，计为失败。</span>"
+              : "") +
+            "</p></div></section>"
+          );
+        })
+        .join("");
+      $("matched").hidden = !a.n;
+      $("totals").innerHTML = [
+        ["两者都通过", paired.both],
+        ["接手后通过", paired.rescued],
+        ["接手后未通过，仅原案成功", paired.lost],
+        ["两者都失败", paired.neither],
+        ["无可配对首案", paired.unpaired],
+      ]
+        .map(
+          ([name, v]) =>
+            "<div><b>" +
+            v +
+            '</b><div class="track"><i style="width:' +
+            (100 * v) / (a.n || 1) +
+            '%"></i></div><span class="label">' +
+            name +
+            "</span></div>",
+        )
+        .join("");
+      $("explain").textContent =
+        "按板卡、搜索偏好和首案去重后共 " +
+        paired.distinct_starts +
+        " 种起点。离线接手会重做首案并计入预算，之后由求解器继续。两侧属于同一组起点。";
+    </script>
+  </body>
+</html>

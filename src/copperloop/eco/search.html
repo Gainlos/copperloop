@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>CopperLoop · E10 协同搜索</title>
+    <title>CopperLoop · 协同搜索</title>
     <style>
       __STUDY_CSS__
     </style>
@@ -67,6 +67,11 @@
       }
       .meta {
         font-size: 13px;
+      }
+      #up:not([hidden]) {
+        display: inline-block;
+        color: var(--teal);
+        margin-bottom: 12px;
       }
       #arms {
         display: grid;
@@ -302,14 +307,15 @@
     <header>
       <div>
         <div>
-          <small>COPPERLOOP　/　V0.7.6　·　RP2040</small>
+          <small id="edition"></small>
           <h1>谁来决定下一步？</h1>
-          <p>E10 联合布局与布线　 ·　四次提交　 ·　一次布局探测</p>
+          <p id="context"></p>
         </div>
         <div class="meta" id="meta"></div>
       </div>
     </header>
     <main>
+      <a href="../index.html" id="up" hidden>← 跨板对照</a>
       <nav id="arms" aria-label="评测方式"></nav>
       <div id="note"></div>
       <div class="grid">
@@ -371,7 +377,7 @@
       </section>
       <footer>
         只绘制可编辑段，通道长度包含锁定段。虚线表示原始位置。校验包括
-        DRC、连通性、摆放、布线、对象保护和窗口外铺铜差异。几何指标不代表 USB 电气性能。
+        DRC、连通性、摆放、布线、对象保护和窗口外铺铜差异。几何指标不代表电气性能。
       </footer>
     </main>
     <script id="report-data" type="application/json">
@@ -390,6 +396,13 @@
           (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
         );
       __PAIR_PLOT__;
+      const transfer = !!data.design.policy_files;
+      $("edition").textContent =
+        "COPPERLOOP　/　" + (transfer ? "V0.7.7" : "V0.7.6") + "　·　" + o.board.toUpperCase();
+      document.title = "CopperLoop · " + o.id + " 协同搜索";
+      $("context").textContent =
+        o.id + " " + o.start.map((r) => r[0]).join(" + ") + "　 ·　四次提交　 ·　一次布局探测";
+      $("up").hidden = !transfer;
       const labels = {
         cold: "独立规划",
         static: "初始候选",
@@ -404,7 +417,7 @@
           "Agent 选择搜索偏好，失败后求解器根据实测结果更新建议。每次位置和布线顺序都由 Agent 最终决定。",
         solver: "离线对照。三种搜索偏好分别运行一次，选择首个无冲突候选，此后直接执行修正建议。",
         handoff:
-          "事后离线对照。保留逐轮建议组的搜索偏好和首案，重新探测并执行首案。余下最多三次交给求解器。与原会话共享起点，不能计作新增模型成功。",
+          "离线配对。保留逐轮建议组的搜索偏好和首案，重新探测并执行首案。余下最多三次交给求解器。与原会话共享起点，不能计作新增模型成功。",
       };
       const passes = (t) => Boolean(t?.grade?.passed),
         active = Object.keys(labels).filter((k) => stats[k]?.n);
@@ -446,7 +459,7 @@
       let row = group("adaptive")[0] || rows[0],
         step = Math.max(0, row.attempts.length - 1);
       function showPairs() {
-        if (!data.handoff) return;
+        if (!data.handoff?.length) return;
         $("contrast").hidden = false;
         const initial = new Set(),
           goals = new Set();
@@ -641,10 +654,18 @@
                 reply.remaining +
                 " 次。"
               : "本轮已结束。";
+        if (!t && row.error === "NoSubmission") {
+          $("alert").textContent =
+            a === "solver"
+              ? "所有候选均有冲突。冻结策略没有提交提案，本轮计为失败。"
+              : "本轮未提交，计为失败。";
+          $("plot").innerHTML = draw(v, { proposal: { a: [0, 0], b: [0, 0] } });
+          $("detail").textContent = "原始位置 · 尚未改板";
+        }
         $("target").textContent = search ? goal(search.goal) : "Agent 自选";
         $("batch").innerHTML = b
           ? table(
-              ["序号", "R1 步数", "R2 步数", "估计差 mm", "探测"],
+              ["序号", o.start[0][0] + " 步数", o.start[1][0] + " 步数", "估计差 mm", "探测"],
               b.sites.map((s, i) => {
                 const same = p && s.a.join() === p.a.join() && s.b.join() === p.b.join(),
                   l = search?.choices[i].estimate_mm;

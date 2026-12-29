@@ -8,6 +8,24 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.7 · 固定 E10 策略，跨板验证接手效果
+
+保持 v0.7.6 的求解器、模型提示、布线器、评分器和四次提交预算，分别在飞控板和 ORBIT 上运行四次全新模型会话。每次再用原始搜索偏好和首案做一次离线接手复验。
+
+| 板卡 | Agent 逐轮决策 | 相同首案后接手 | 纯求解器 |
+|---|---:|---:|---:|
+| E11 · FLIGHT | 4/4 | 4/4 | 3/3 |
+| E12 · ORBIT | 4/4 | 4/4 | 1/3 |
+
+8 个会话只有 5 种不同起点。模型在 11 次修正中都采纳了求解器的完整建议，两侧的实际提案相同。飞控板上调整布线顺序就能修复三次寻路失败。ORBIT 上，两个纯求解器对照的六组候选均有冲突，导致未提交即失败。模型组在首次碰撞后可以继续搜索，四次均在第三次提交通过。
+
+```sh
+uv run copperloop eco report docs/eco/transfer/summary.json
+uv run copperloop eco replay docs/eco/transfer/summary.json
+```
+
+[跨板结果和复现说明](eco/transfer/README.md) · [交互报告截图](eco/transfer/report.png) · [逐次反馈](eco/transfer/summary.json)
+
 ## v0.7.6 · E10 的下一次尝试由谁决定？
 
 在原有 [E10 工单](eco/paired/E10.md) 上，DeepSeek Flash 与几何求解器在第三次提交通过。两路长度差从 **1.997 mm → 1.731 mm → 0.911 mm**，最终得分 **87.228**。每路仍须 ≤ 14.5 mm，长度差 ≤ 1 mm。评分器、原板、禁入区、锁定段、A* 布线器和四次提交上限均保持不变。

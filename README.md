@@ -12,6 +12,20 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.7 · Does the E10 handoff transfer?
+
+The frozen E10 policy passed **8/8** new DeepSeek Flash sessions on FLIGHT and
+ORBIT. Replaying those starts with the solver taking over after the first proposal
+also passed 8/8. The agent followed all 11 updates, so the two paths were identical.
+The standalone solver passed **4/6** controls. Two ORBIT searches exhausted their
+one placement probe without finding a clear pair and submitted nothing.
+
+```sh
+uv run copperloop eco report docs/eco/transfer/summary.json
+```
+
+[Cross-board experiment](docs/eco/transfer/README.md) · [Board comparison](docs/eco/transfer/report.png) · [Statistics](docs/eco/transfer/statistics.json)
+
 ## v0.7.6 · Who should pick the next E10 move?
 
 DeepSeek Flash solved the [same E10 brief](docs/eco/paired/E10.md) in **three submissions**.

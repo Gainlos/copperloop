@@ -126,7 +126,7 @@ def validate_session(row, view, slot, batches, first=None):
     attempts = row["attempts"]
     probes = row["probes"]
     plain = [feedback(t, LIMIT - i) for i, t in enumerate(attempts, 1)]
-    validate_row(dict(row, replies=plain), view, ORDER)
+    validate_row(dict(row, replies=plain), view, PAIRS[view["order"]["id"]])
     require(len(row["replies"]) == len(attempts), "reply count")
     tools = [name for name, status in row["events"] if status == "success"]
     expected = (
@@ -177,8 +177,11 @@ def validate_session(row, view, slot, batches, first=None):
     )
     pick = first or team.pick_first(dict(search=search, **batch["reply"]))
     if arm in ("solver", "handoff"):
+        # The frozen solver stops if no probed pair is clear. Retain that failure.
+        expected_error = "NoSubmission" if arm == "solver" and pick is None else None
         require(
-            not row["error"] and row["usage"]["input_tokens"] == row["usage"]["output_tokens"] == 0,
+            row["error"] == expected_error
+            and row["usage"]["input_tokens"] == row["usage"]["output_tokens"] == 0,
             "control",
         )
     for i, t in enumerate(attempts):
