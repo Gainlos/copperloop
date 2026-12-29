@@ -1,0 +1,51 @@
+{
+  "input": "docs/eco/factorial/summary.json",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.4",
+  "seconds": {
+    "4": [
+      {
+        "real": 28.33,
+        "user": 63.36,
+        "sys": 0.53
+      },
+      {
+        "real": 29.17,
+        "user": 65.7,
+        "sys": 0.52
+      },
+      {
+        "real": 29.29,
+        "user": 66.61,
+        "sys": 0.52
+      }
+    ],
+    "1": [
+      {
+        "real": 53.02,
+        "user": 52.84,
+        "sys": 0.14
+      },
+      {
+        "real": 52.86,
+        "user": 52.69,
+        "sys": 0.14
+      },
+      {
+        "real": 53.77,
+        "user": 53.61,
+        "sys": 0.13
+      }
+    ]
+  },
+  "median_elapsed": {
+    "4": 29.17,
+    "1": 53.02
+  },
+  "speedup": 1.818,
+  "sha256": {
+    "statistics.json": "53644b23170a199db709ed0d8c6713b088a7b07726f81896328010d2ef07c9e4",
+    "index.html": "21f13697f92d7057e16bd096e7ec59e1f604677d74d9c49b0e511ce6e15c7822"
+  }
+}

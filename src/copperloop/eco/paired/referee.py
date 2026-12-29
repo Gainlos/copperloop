@@ -239,10 +239,10 @@ async def collect(model, cards, root):
     return answers
 
 
-def load_panel(path):
+def load_panel(path, *, jobs=1):
     panel = json.loads(path.read_bytes())
     require(digest(panel) == PANEL_HASH, "expected complete frozen v0.7.16 panel")
-    stats = stress.audit(panel)
+    stats = stress.audit(panel, jobs=jobs)
     cards, refs = cases(panel, stats)
     return panel, cards, refs, stats
 
@@ -267,7 +267,7 @@ def replay_panel(root, panel, cache):
 
 def main(args, prior):
     root = workspace(args.out)
-    panel, cards, refs, stats = load_panel(args.panel)
+    panel, cards, refs, stats = load_panel(args.panel, jobs=args.audit_jobs)
     data = prior
     if not data:
         data = dict(protocol=PROTOCOL, model=args.model, design=design(panel, cards))

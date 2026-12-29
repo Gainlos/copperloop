@@ -322,7 +322,25 @@ def summarize(pairs, arms=ARMS):
     )
 
 
-def audit(data):
+def audit_board(key, case, protocol):
+    """Recompute one board independently, without shared mutable or cached decisions."""
+    groups = []
+    arms = POLICIES[protocol]
+    view = case["view"]
+    audit_view(view, ALL_PAIRS[key])
+    records = iter(case["rows"])
+    for i, plan in enumerate(schedule(view, protocol), 1):
+        rows = []
+        for arm in arms:
+            r = next(records)
+            validate(r, view, plan, arm)
+            rows.append(r)
+        groups.append(pair_stats(key, i, view, rows))
+    require(not list(records), "unexpected session")
+    return groups
+
+
+def audit(data, *, jobs=1):
     try:
         keys = data["design"]["cases"]
         protocol = data["protocol"]
@@ -335,20 +353,19 @@ def audit(data):
             "paired solver design",
         )
         arms = POLICIES[protocol]
+        require(type(jobs) is int and 1 <= jobs <= 4, "audit worker count")
         groups = []
-        for key in keys:
-            case = data["cases"][key]
-            view = case["view"]
-            audit_view(view, ALL_PAIRS[key])
-            records = iter(case["rows"])
-            for i, plan in enumerate(schedule(view, protocol), 1):
-                rows = []
-                for arm in arms:
-                    r = next(records)
-                    validate(r, view, plan, arm)
-                    rows.append(r)
-                groups.append(pair_stats(key, i, view, rows))
-            require(not list(records), "unexpected session")
+        if jobs == 1 or len(keys) == 1:
+            for key in keys:
+                groups.extend(audit_board(key, data["cases"][key], protocol))
+        else:
+            with ProcessPoolExecutor(max_workers=min(jobs, len(keys))) as pool:
+                pending = [
+                    pool.submit(audit_board, key, data["cases"][key], protocol) for key in keys
+                ]
+                # Consume in manifest order even if a later board finishes first.
+                for job in pending:
+                    groups.extend(job.result())
         return dict(
             groups=groups,
             totals=summarize(groups, arms),
@@ -369,7 +386,7 @@ def audit(data):
 def main(args, prior):
     root = workspace(args.out)
     data = prior or run(root, args)
-    stats = audit(data)
+    stats = audit(data, jobs=args.jobs if args.action in ACTIONS else args.audit_jobs)
     if args.action == "replay":
         with ProcessPoolExecutor(max_workers=2) as pool:
             jobs = [

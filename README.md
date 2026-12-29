@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.21 · Check the four boards in parallel
+
+Offline report generation fell from 53.02 s to 29.17 s median on one machine.
+All six runs produced byte-identical HTML and statistics. The independent
+KiCad replay and the four-submission budget are unchanged.
+
+[Method and CPU cost](docs/eco/audit/README.md) · [Raw timings](docs/eco/audit/timings.json)
+
 ## v0.7.20 · Label or position?
 
 Reversing position alone changed 6/18 choices. Relabeling the same positions

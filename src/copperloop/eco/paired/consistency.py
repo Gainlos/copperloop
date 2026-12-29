@@ -118,7 +118,7 @@ def main(args, prior):
     root = workspace(args.out)
     first = json.loads(args.baseline.read_bytes())
     require(f.digest(first) == FIRST, "expected v0.7.18 first round")
-    panel, cards, refs, stats = f.load_panel(args.panel)
+    panel, cards, refs, stats = f.load_panel(args.panel, jobs=args.audit_jobs)
     f.audit(first, panel, cards, refs, stats)
     data = prior
     if not data:

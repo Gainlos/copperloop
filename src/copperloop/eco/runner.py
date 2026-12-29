@@ -63,6 +63,13 @@ def arguments(commands):
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action in ("factorial", "consistency", "referee", "report", "replay"):
             cmd.add_argument(
+                "--audit-jobs",
+                type=int,
+                choices=range(1, 5),
+                default=4,
+                help="Independent board workers for paired ECO archive checks (default 4)",
+            )
+            cmd.add_argument(
                 "--panel",
                 type=Path,
                 default=Path("docs/eco/translate/summary.json"),
