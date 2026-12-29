@@ -1,0 +1,109 @@
+{
+  "cold": {
+    "n": 4,
+    "first": 0,
+    "passed": 0,
+    "recovered": 0,
+    "attempts": 16,
+    "graded": 3,
+    "errors": 3,
+    "probed": 4,
+    "tokens": 69958,
+    "failures": {
+      "placement": 10,
+      "routing": 3,
+      "length": 2,
+      "skew": 3
+    },
+    "first_probed": 2,
+    "first_recommended": 0,
+    "advice_with_next_attempt": 0,
+    "followed": 0,
+    "retries": 3,
+    "site_checks": 24
+  },
+  "static": {
+    "n": 4,
+    "first": 0,
+    "passed": 2,
+    "recovered": 2,
+    "attempts": 14,
+    "graded": 12,
+    "errors": 0,
+    "probed": 4,
+    "tokens": 58376,
+    "failures": {
+      "placement": 2,
+      "length": 4,
+      "skew": 10
+    },
+    "first_probed": 3,
+    "first_recommended": 3,
+    "advice_with_next_attempt": 0,
+    "followed": 0,
+    "retries": 0,
+    "site_checks": 24
+  },
+  "adaptive": {
+    "n": 4,
+    "first": 0,
+    "passed": 1,
+    "recovered": 1,
+    "attempts": 15,
+    "graded": 14,
+    "errors": 1,
+    "probed": 4,
+    "tokens": 58234,
+    "failures": {
+      "skew": 13,
+      "placement": 1,
+      "length": 1
+    },
+    "first_probed": 4,
+    "first_recommended": 1,
+    "advice_with_next_attempt": 11,
+    "followed": 4,
+    "retries": 1,
+    "site_checks": 24
+  },
+  "solver": {
+    "n": 3,
+    "first": 0,
+    "passed": 3,
+    "recovered": 3,
+    "attempts": 9,
+    "graded": 9,
+    "errors": 0,
+    "probed": 3,
+    "tokens": 0,
+    "failures": {
+      "skew": 6
+    },
+    "first_probed": 3,
+    "first_recommended": 3,
+    "advice_with_next_attempt": 6,
+    "followed": 6,
+    "retries": 0,
+    "site_checks": 18
+  },
+  "handoff": {
+    "n": 4,
+    "first": 0,
+    "passed": 4,
+    "recovered": 4,
+    "attempts": 12,
+    "graded": 12,
+    "errors": 0,
+    "probed": 4,
+    "tokens": 0,
+    "failures": {
+      "skew": 8
+    },
+    "first_probed": 4,
+    "first_recommended": 1,
+    "advice_with_next_attempt": 8,
+    "followed": 8,
+    "retries": 0,
+    "site_checks": 24
+  }
+}

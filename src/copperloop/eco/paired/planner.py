@@ -9,6 +9,7 @@ from ...board import read_board
 from ...competition.controller import run_planner
 from ...real.sources import copy_rules
 from ..runner import write
+from . import team
 from .engine import prepare, route
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .verifier import grade
@@ -84,11 +85,13 @@ def won(t):
     return bool(t["grade"] and t["grade"]["passed"])
 
 
-async def execute(folder, before, view, model, example=None):
+async def execute(folder, before, view, model, example=None, *, policy="cold"):
+    joint = policy != "cold"
     order = PAIRS[view["order"]["id"]]
     write(folder / "observation.json", view)
     root = read_board(before)
     attempts = []
+    replies = []
     checks = []
     inspected = False
 
@@ -97,8 +100,10 @@ async def execute(folder, before, view, model, example=None):
             return False
         if not inspected:
             return name == "inspect_pair"
+        if joint and not checks:
+            return name == "search_pair"
         if name == "probe_sites":
-            return not checks and not attempts
+            return not joint and not checks and not attempts
         return name == "submit_pair"
 
     async def process(ctx, call_tool, name, args):
@@ -111,6 +116,16 @@ async def execute(folder, before, view, model, example=None):
                 raise RuntimeError("MCP observation mismatch")
             inspected = True
             return result
+        if name == "search_pair":
+            choices = result["choices"]
+            if result["goal"] != args["goal"] or not 1 <= len(choices) <= 6:
+                raise RuntimeError("MCP search mismatch")
+            sites = [Sites(a=c["a"], b=c["b"]) for c in choices]
+            response = probe(root, order, sites)
+            checks.append(
+                dict(search=result, sites=[s.model_dump() for s in sites], reply=response)
+            )
+            return dict(search=result, **response)
         if name == "probe_sites":
             sites = [Sites.model_validate(s) for s in args["sites"]]
             if result != {"sites": [s.model_dump() for s in sites]} or not 1 <= len(sites) <= 6:
@@ -125,16 +140,23 @@ async def execute(folder, before, view, model, example=None):
             raise ModelRetry("Change an offset or priority before resubmitting.")
         t = measure(root, before, order, folder / f"{len(attempts) + 1:02}", p)
         attempts.append(t)
-        return feedback(t, LIMIT - len(attempts))
+        replies.append(feedback(t, LIMIT - len(attempts)))
+        if policy == "adaptive" and replies[-1]["remaining"]:
+            replies[-1]["advice"] = team.advise(view, checks[0], attempts, replies)
+        return replies[-1]
 
     _, error, usage = await run_planner(
         folder,
         attempts,
         model,
         None,
-        instructions(example),
+        team.instructions(PROMPT, policy) if joint else instructions(example),
         view["order"]["prompt"],
-        ["copperloop.eco.paired.server", str(folder / "observation.json")],
+        [
+            "copperloop.eco.paired.server",
+            str(folder / "observation.json"),
+            *(["--joint"] if joint else []),
+        ],
         allowed,
         process,
         token_limit=32000,
@@ -142,13 +164,27 @@ async def execute(folder, before, view, model, example=None):
     events = [
         e for e in json.loads((folder / "trace.json").read_bytes()) if e.get("outcome") == "success"
     ]
-    replies = [
+    returned = [
         e["result"] for e in events if e["tool"] == "submit_pair" and "passed" in e["result"]
     ]
-    if replies != [feedback(t, LIMIT - i) for i, t in enumerate(attempts, 1)]:
+    if replies != returned:
         raise ValueError("Mismatched submission trace")
-    if checks and not any(
-        e["tool"] == "probe_sites" and e["result"] == checks[0]["reply"] for e in events
+    if (
+        joint
+        and checks
+        and not any(
+            e["tool"] == "search_pair"
+            and e["result"] == dict(search=checks[0]["search"], **checks[0]["reply"])
+            for e in events
+        )
+    ):
+        raise ValueError("Mismatched search response")
+    if (
+        not joint
+        and checks
+        and not any(
+            e["tool"] == "probe_sites" and e["result"] == checks[0]["reply"] for e in events
+        )
     ):
         raise ValueError("Mismatched placement probe")
     return dict(attempts=attempts, probes=checks, replies=replies, usage=usage, error=error)

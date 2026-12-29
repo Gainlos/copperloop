@@ -36,9 +36,13 @@ def arguments(commands):
         "guard",
         "challenge",
         "practice",
+        "cooperate",
+        "handoff",
     ):
         cmd = actions.add_parser(action)
-        if action == "practice":
+        if action == "cooperate":
+            cmd.add_argument("--case", choices=["E10"], default="E10")
+        elif action == "practice":
             cmd.add_argument("--case", choices=PAIRS, required=True)
         elif action in ("export", "grade"):
             cmd.add_argument("--case", choices=ORDERS | PAIRS, required=True)
@@ -53,14 +57,14 @@ def arguments(commands):
             cmd.add_argument("--case", dest="cases", choices=ORDERS, action="append")
         else:
             cmd.add_argument("summary", type=Path)
-        if action == "challenge":
+        if action in ("challenge", "cooperate"):
             cmd.add_argument(
                 "--live", action="store_true", help="Also run billable DeepSeek sessions"
             )
-        if action in ("study", "preflight", "guard", "challenge"):
+        if action in ("study", "preflight", "guard", "challenge", "cooperate"):
             cmd.add_argument("--repeats", type=int, choices=range(2, 9), default=4)
             cmd.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-        if action in ("run", "study", "preflight", "guard", "challenge"):
+        if action in ("run", "study", "preflight", "guard", "challenge", "cooperate"):
             cmd.add_argument("--model", default=DEFAULT_MODEL)
             cmd.add_argument("--dsh", action="store_true", help="Read local dsh credentials")
         if action == "guard":
@@ -152,10 +156,16 @@ def calibrate(key, root, cache):
 
 def main(args):
     prior = None
-    if args.action in ("report", "replay"):
+    if args.action in ("report", "replay", "handoff"):
         prior = json.loads(args.summary.read_bytes())
         if not isinstance(prior, dict) or not prior:
             raise ValueError("Expected an ECO summary object")
+    if args.action == "handoff" and prior.get("protocol") != "eco-search-0.7.6":
+        raise ValueError("Expected an E10 search archive")
+    if args.action == "cooperate" or (prior and prior.get("protocol") == "eco-search-0.7.6"):
+        from .paired.study import main as cooperate
+
+        return cooperate(args, prior)
     if (
         args.action == "challenge"
         or getattr(args, "case", None) in PAIRS

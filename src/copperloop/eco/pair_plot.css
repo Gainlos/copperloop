@@ -1,0 +1,37 @@
+      #plot {
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 12px;
+        background: #102e2c;
+      }
+      svg {
+        width: 100%;
+        display: block;
+        max-height: 445px;
+      }
+      #plot footer {
+        color: #c8ddd6;
+        padding: 10px 14px;
+        margin: 0;
+        border-top: 1px solid #38534d;
+      }
+      .a,
+      .b,
+      .slot {
+        display: inline-block;
+        vertical-align: middle;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin: 0 6px 0 10px;
+      }
+      .a {
+        background: #47e0c1;
+        margin-left: 0;
+      }
+      .b {
+        background: #ffbd69;
+      }
+      .slot {
+        background: #e37575;
+      }

@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · E10 协同搜索</title>
+    <style>
+      __STUDY_CSS__
+    </style>
+    <style>
+      __PAIR_STYLE__ #pairs {
+        display: grid;
+        grid-template-columns: 100px 1fr 1fr;
+        align-items: center;
+        gap: 9px;
+        margin: 14px 0;
+      }
+      #pairs button {
+        font-size: 13px;
+        color: #964527;
+        background: #fbefe6;
+        border: 1px solid transparent;
+      }
+      #pairs button.pass {
+        background: #dff2eb;
+        color: #09634e;
+      }
+      #pairs button[aria-pressed="true"],
+      #pairs button:hover {
+        border-color: var(--teal);
+      }
+      #pairs div {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      #pairs b {
+        font-size: 13px;
+      }
+      #pairs span {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      #seeds {
+        margin: 6px 0 0;
+      }
+      @media (max-width: 850px) {
+        #pairs {
+          grid-template-columns: 44px 1fr 1fr;
+          gap: 10px 5px;
+        }
+        #pairs button {
+          font-size: 11px;
+          padding: 4px 3px;
+        }
+        #pairs div {
+          gap: 3px;
+        }
+      }
+      header > div,
+      main {
+        max-width: 1290px;
+      }
+      header small {
+        letter-spacing: 0.13em;
+      }
+      .meta {
+        font-size: 13px;
+      }
+      #arms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+      }
+      #arms button {
+        background: white;
+        border-radius: 12px;
+        padding: 13px 16px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      #arms button:hover {
+        border-color: #087967;
+      }
+      #arms button[aria-pressed="true"] {
+        background: var(--foam);
+        border-color: var(--teal);
+        box-shadow: inset 0 0 0 1px var(--teal);
+        color: var(--ink);
+      }
+      #arms .line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #arms small {
+        color: var(--sub);
+      }
+      #arms strong {
+        font-size: 26px;
+      }
+      .ticks {
+        display: flex;
+        gap: 4px;
+      }
+      .ticks i {
+        height: 6px;
+        flex-grow: 1;
+        border-radius: 2px;
+        background: #edd9c9;
+      }
+      .ticks i.ok {
+        background: #078774;
+      }
+      .grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      }
+      #rounds,
+      #steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      #rounds button[aria-pressed="true"],
+      #steps button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      #rounds button {
+        padding: 6px 11px;
+        font-size: 13px;
+      }
+      #rounds button.yes {
+        border-color: var(--teal);
+      }
+      #rounds button.no {
+        border-color: #d4a592;
+      }
+      #rounds button[aria-pressed="true"] {
+        border-color: var(--ink);
+      }
+      #steps {
+        margin: 15px 0;
+      }
+      #steps button {
+        padding: 8px 5px;
+        flex: 1;
+        min-width: 59px;
+        font-size: 12px;
+        background: #f7f8f6;
+      }
+      #steps strong {
+        font-size: 16px;
+        display: block;
+      }
+      #steps button.yes {
+        color: #087967;
+        background: #e0f2eb;
+      }
+      #steps button.no {
+        color: #9b4523;
+        background: #fbefe6;
+      }
+      #steps button[aria-pressed="true"] {
+        box-shadow: 0 0 0 2px var(--teal);
+      }
+      #detail,
+      #probeNote,
+      #note,
+      #subtitle {
+        margin: 10px 0;
+        overflow-wrap: anywhere;
+      }
+      #state {
+        font-weight: 650;
+      }
+      .track span {
+        background: var(--teal);
+      }
+      .track .over {
+        background: #cc6143;
+      }
+      #lengths {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin: 15px 0;
+      }
+      .metric b {
+        display: block;
+        font-size: 22px;
+      }
+      .metric .track {
+        height: 6px;
+      }
+      #proposal {
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+      }
+      #alert {
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: #f8f0e6;
+        border-left: 3px solid #e7a564;
+        font-size: 13px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      #alert.good {
+        background: var(--foam);
+        border-left-color: var(--teal);
+      }
+      #stepLabel,
+      #tableTitle {
+        margin-top: 16px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+      }
+      #batch td,
+      #batch th {
+        padding: 6px;
+        font-size: 12px;
+      }
+      #batch .picked {
+        background: #e4f3ed;
+      }
+      #batch .picked td:first-child {
+        border-left: 3px solid var(--teal);
+      }
+      #batch td:first-child {
+        padding-left: 6px;
+      }
+      #switch {
+        color: var(--teal);
+        background: white;
+        font-weight: 600;
+      }
+      #budget {
+        margin-top: 8px;
+      }
+      h3 {
+        font-weight: 650;
+      }
+      #note {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #title {
+        font-size: 19px;
+      }
+      @media (max-width: 1000px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        #arms {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 630px) {
+        #arms {
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+        }
+        #arms button {
+          padding: 9px;
+          font-size: 13px;
+        }
+        #arms strong {
+          font-size: 20px;
+        }
+        .metric b {
+          font-size: 17px;
+        }
+        #lengths {
+          gap: 12px;
+        }
+        #batch td,
+        #batch th {
+          padding: 4px;
+          font-size: 11px;
+        }
+        #steps button {
+          padding: 7px 2px;
+        }
+        #steps strong {
+          font-size: 14px;
+        }
+        #rounds button {
+          padding: 5px 9px;
+        }
+        #proposal {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>COPPERLOOP　/　V0.7.6　·　RP2040</small>
+          <h1>谁来决定下一步？</h1>
+          <p>E10 联合布局与布线　 ·　四次提交　 ·　一次布局探测</p>
+        </div>
+        <div class="meta" id="meta"></div>
+      </div>
+    </header>
+    <main>
+      <nav id="arms" aria-label="评测方式"></nav>
+      <div id="note"></div>
+      <div class="grid">
+        <section>
+          <div class="spread">
+            <h2 id="title"></h2>
+            <span id="state"></span>
+          </div>
+          <div id="plot"></div>
+          <div id="lengths"></div>
+          <div id="proposal"></div>
+          <div id="detail" class="sub"></div>
+          <details>
+            <summary>本次实际返回的反馈</summary>
+            <pre id="reply"></pre>
+          </details>
+        </section>
+        <section>
+          <div class="spread">
+            <h2 id="label">会话</h2>
+            <button id="switch" hidden></button>
+          </div>
+          <div id="subtitle" class="sub"></div>
+          <div id="rounds"></div>
+          <div id="stepLabel" class="spread">
+            <h3>逐次提案</h3>
+            <span class="sub" id="measure"></span>
+          </div>
+          <div id="steps"></div>
+          <div id="alert"></div>
+          <div id="tableTitle" class="spread">
+            <h3>布局探测</h3>
+            <span class="sub" id="target"></span>
+          </div>
+          <div id="batch" style="overflow-x: auto"></div>
+          <div id="probeNote" class="sub"></div>
+          <details id="extra">
+            <summary>候选、冲突与搜索参数</summary>
+            <pre id="probe"></pre>
+          </details>
+        </section>
+      </div>
+      <section id="contrast" hidden>
+        <div class="spread">
+          <h2>同一首案，两种后续决策</h2>
+          <span class="sub">点击长度差查看对应提案 · 单位 mm</span>
+        </div>
+        <div id="pairs"></div>
+        <p class="sub" id="seeds"></p>
+      </section>
+      <section>
+        <h2>通过率与执行成本</h2>
+        <div id="stats" class="scroll"></div>
+        <div id="budget" class="sub"></div>
+        <details>
+          <summary>实验设计、模型指令与工具事件</summary>
+          <pre id="design"></pre>
+        </details>
+      </section>
+      <footer>
+        只绘制可编辑段，通道长度包含锁定段。虚线表示原始位置。校验包括
+        DRC、连通性、摆放、布线、对象保护和窗口外铺铜差异。几何指标不代表 USB 电气性能。
+      </footer>
+    </main>
+    <script id="report-data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("report-data").textContent),
+        v = data.view,
+        o = v.order,
+        stats = data.stats,
+        rows = [...data.rows, ...(data.handoff || [])];
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      __PAIR_PLOT__;
+      const labels = {
+        cold: "独立规划",
+        static: "初始候选",
+        adaptive: "逐轮建议",
+        solver: "纯求解器",
+        handoff: "首案后接手",
+      };
+      const notes = {
+        cold: "Agent 自选探测位置、元件位移与布线顺序。每次失败后只返回实测结果。",
+        static: "Agent 先选择搜索偏好。求解器给出六组候选和线长估计，后续调整由 Agent 独立完成。",
+        adaptive:
+          "Agent 选择搜索偏好，失败后求解器根据实测结果更新建议。每次位置和布线顺序都由 Agent 最终决定。",
+        solver: "离线对照。三种搜索偏好分别运行一次，选择首个无冲突候选，此后直接执行修正建议。",
+        handoff:
+          "事后离线对照。保留逐轮建议组的搜索偏好和首案，重新探测并执行首案。余下最多三次交给求解器。与原会话共享起点，不能计作新增模型成功。",
+      };
+      const passes = (t) => Boolean(t?.grade?.passed),
+        active = Object.keys(labels).filter((k) => stats[k]?.n);
+      const mm = (n) => n.toFixed(3),
+        json = (obj) => JSON.stringify(obj, null, 2),
+        goal = (g) => ({ A: "为 A 留余量", B: "为 B 留余量", neutral: "均衡" })[g];
+      const table = (heads, items) =>
+        "<table><thead><tr>" +
+        heads.map((h) => "<th>" + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        items
+          .map(
+            ([cls, values]) =>
+              '<tr class="' +
+              cls +
+              '">' +
+              values.map((x, i) => '<td data-title="' + heads[i] + '">' + esc(x) + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table>";
+      const exact = (p, q) => p && q && ["a", "b", "order"].every((k) => p[k].join() === q[k].join());
+      const coords = (p) =>
+        "A [" + p.a.join(", ") + "]　B [" + p.b.join(", ") + "]　" + p.order.join(" → ");
+      const button = (attr, value, label, on, cls = "") =>
+        "<button data-" +
+        attr +
+        '="' +
+        value +
+        '" aria-pressed="' +
+        on +
+        '" class="' +
+        cls +
+        '">' +
+        label +
+        "</button>";
+      const group = (a) => rows.filter((r) => r.arm === a);
+      const won = (r) => passes(r.attempts.at(-1));
+      let row = group("adaptive")[0] || rows[0],
+        step = Math.max(0, row.attempts.length - 1);
+      function showPairs() {
+        if (!data.handoff) return;
+        $("contrast").hidden = false;
+        const initial = new Set(),
+          goals = new Set();
+        function path(r) {
+          return (
+            "<div>" +
+            r.attempts
+              .map((t, j) =>
+                button(
+                  "jump",
+                  [r.arm, r.repeat, j].join("-"),
+                  t.grade ? mm(t.grade.skew_mm) : t.failure.stage === "placement" ? "冲突" : "断路",
+                  r === row && j === step,
+                  passes(t) ? "pass" : "",
+                ),
+              )
+              .join("") +
+            "</div>"
+          );
+        }
+        $("pairs").innerHTML =
+          "<span>轮次</span><b>Agent 逐轮决策</b><b>首案后求解器接手</b>" +
+          data.handoff
+            .map((r) => {
+              const source = group("adaptive").find((other) => other.repeat === r.repeat);
+              initial.add(coords(r.attempts[0].proposal));
+              goals.add([r.probes[0].search.goal, coords(r.attempts[0].proposal)].join(" "));
+              return "<span>" + r.repeat + "</span>" + path(source) + path(r);
+            })
+            .join("");
+        $("seeds").textContent =
+          "两侧首案均占一次预算。共 " +
+          initial.size +
+          " 种首案，结合搜索偏好形成 " +
+          goals.size +
+          " 种起点。右侧是离线复验，不计入模型通过率。";
+      }
+      function display() {
+        showPairs();
+        const a = row.arm,
+          g = group(a),
+          t = row.attempts[step],
+          grade = t?.grade,
+          p = t?.proposal,
+          reply = row.replies[step],
+          b = row.probes[0],
+          search = b?.search;
+        $("arms").innerHTML = active
+          .map((k) => {
+            const s = stats[k],
+              kind = k === "solver" || k === "handoff" ? "离线" : "模型";
+            return button(
+              "arm",
+              k,
+              '<div class="line"><b>' +
+                labels[k] +
+                "</b><small>" +
+                kind +
+                "</small></div><strong>" +
+                s.passed +
+                '<span class="count"> / ' +
+                s.n +
+                ' 通过</span></strong><div class="ticks">' +
+                group(k)
+                  .map((r) => '<i class="' + (won(r) ? "ok" : "") + '"></i>')
+                  .join("") +
+                "</div>",
+              a === k,
+            );
+          })
+          .join("");
+        $("note").textContent = notes[a];
+        $("label").textContent = a === "solver" ? "搜索偏好" : a === "handoff" ? "配对复验" : "模型会话";
+        $("rounds").innerHTML = g
+          .map((r) =>
+            button(
+              "round",
+              r.repeat,
+              (a === "solver" ? goal(r.probes[0].search.goal) : "第 " + r.repeat + " 轮") +
+                (won(r) ? " ✓" : " ×"),
+              row === r,
+              won(r) ? "yes" : "no",
+            ),
+          )
+          .join("");
+        const twin = rows.find(
+          (r) => r.arm === (a === "adaptive" ? "handoff" : "adaptive") && r.repeat === row.repeat,
+        );
+        $("switch").hidden = !(["adaptive", "handoff"].includes(a) && twin);
+        $("switch").dataset.twin = twin?.arm || "";
+        $("switch").textContent = a === "adaptive" ? "看同一首案接手结果 ↗" : "回到原会话 ↗";
+        $("subtitle").textContent =
+          row.attempts.length +
+          " / 4 次提交　·　" +
+          (row.usage.input_tokens + row.usage.output_tokens).toLocaleString() +
+          " 模型 tokens　·　" +
+          row.usage.elapsed_seconds +
+          " 秒" +
+          (row.error ? "　·　" + row.error : "");
+        $("title").textContent =
+          labels[a] +
+          "　/　" +
+          (a === "solver" ? goal(search.goal) : "第 " + row.repeat + " 轮") +
+          "　/　" +
+          (t ? "提案 " + (step + 1) : "未提交");
+        $("state").textContent = passes(t)
+          ? "通过 · " + grade.score + " 分"
+          : grade
+            ? "评分未通过"
+            : !t
+              ? "无提案"
+              : t.failure.stage === "placement"
+                ? "布局冲突"
+                : "寻路失败";
+        $("state").className = passes(t) ? "good" : "bad";
+        $("plot").innerHTML = t ? draw(v, t) : "";
+        $("lengths").innerHTML = grade
+          ? [...grade.lengths_mm, grade.skew_mm]
+              .map((n, i) => {
+                const limit = i === 2 ? o.skew : o.length;
+                return (
+                  '<div class="metric"><span class="sub">' +
+                  ["通道 A", "通道 B", "长度差"][i] +
+                  ' · mm</span><b class="' +
+                  (n > limit ? "bad" : "") +
+                  '">' +
+                  mm(n) +
+                  '</b><div class="track"><span class="' +
+                  (n > limit ? "over" : "") +
+                  '" style="width:' +
+                  Math.min(100, (n / limit) * 100) +
+                  '%"></span></div><span class="sub">上限 ' +
+                  limit +
+                  "</span></div>"
+                );
+              })
+              .join("")
+          : "";
+        $("proposal").textContent = p ? coords(p) + "　·　每步 0.25 mm" : "";
+        $("detail").textContent = grade
+          ? "DRC 错误 " +
+            grade.errors +
+            "　·　断网 " +
+            grade.opens +
+            "　·　窗外铺铜变化 " +
+            (grade.outside_mm2?.toPrecision(3) ?? "未知") +
+            " mm²" +
+            (passes(t) ? "" : "　·　未通过 " + reply.failed.join(", "))
+          : t
+            ? JSON.stringify(t.failure)
+            : "";
+        $("reply").textContent = json(reply || {});
+        $("measure").textContent = "两路长度差 · mm";
+        $("steps").innerHTML = row.attempts
+          .map((item, i) =>
+            button(
+              "step",
+              i,
+              "第 " +
+                (i + 1) +
+                " 次<strong>" +
+                (item.grade
+                  ? mm(item.grade.skew_mm)
+                  : item.failure.stage === "placement"
+                    ? "冲突"
+                    : "未布通") +
+                "</strong>",
+              step === i,
+              passes(item) ? "yes" : "no",
+            ),
+          )
+          .join("");
+        const advice = reply?.advice,
+          next = row.attempts[step + 1],
+          last = row.replies[step - 1]?.advice;
+        const adopted = exact(p, last?.proposal);
+        $("alert").className = passes(t) ? "good" : "";
+        $("alert").textContent = advice
+          ? "下次建议　" +
+            coords(advice.proposal) +
+            (advice.reranked ? "。重排 " + advice.reranked + " 组，" : "。优先处理受阻网络，") +
+            (next
+              ? exact(next.proposal, advice.proposal)
+                ? "下一次原样采纳。"
+                : "下一次另选了方案。"
+              : "没有后续提交。")
+          : passes(t)
+            ? (adopted ? "按上次建议提交，" : "本次提交") + "全部验收项通过，停止搜索。"
+            : reply?.remaining
+              ? (a === "static" ? "静态候选保持不变。" : "根据本次反馈继续规划。") +
+                "剩余 " +
+                reply.remaining +
+                " 次。"
+              : "本轮已结束。";
+        $("target").textContent = search ? goal(search.goal) : "Agent 自选";
+        $("batch").innerHTML = b
+          ? table(
+              ["序号", "R1 步数", "R2 步数", "估计差 mm", "探测"],
+              b.sites.map((s, i) => {
+                const same = p && s.a.join() === p.a.join() && s.b.join() === p.b.join(),
+                  l = search?.choices[i].estimate_mm;
+                return [
+                  same ? "picked" : "",
+                  [
+                    i + 1,
+                    s.a.join(", "),
+                    s.b.join(", "),
+                    l ? mm(Math.abs(l[0] - l[1])) : "—",
+                    Object.keys(b.reply.placement_problems[i]).length ? "冲突" : "可放",
+                  ],
+                ];
+              }),
+            )
+          : "";
+        $("probeNote").textContent = search
+          ? "几何筛选保留 " +
+            search.eligible.toLocaleString() +
+            " 组。绿色底纹标记本次提交位置。探测只检查布局，线长由求解器估算。"
+          : "探测只检查布局。绿色底纹标记本次提交位置。";
+        $("extra").hidden = !b;
+        $("probe").textContent = json(b || {});
+      }
+      document.addEventListener("click", (e) => {
+        const d = e.target.closest("button")?.dataset;
+        if (!d) return;
+        if (d.jump) {
+          const [key, repeat, index] = d.jump.split("-");
+          row = group(key).find((r) => r.repeat === +repeat);
+          step = +index;
+        } else if ("step" in d) step = +d.step;
+        else {
+          if (d.arm) row = group(d.arm)[0];
+          else if (d.twin) row = group(d.twin).find((r) => r.repeat === row.repeat);
+          else if (d.round) row = group(row.arm).find((r) => r.repeat === +d.round);
+          step = Math.max(0, row.attempts.length - 1);
+        }
+        display();
+        if (d.jump || innerWidth < 1001) $("title").scrollIntoView({ block: "start" });
+      });
+      $("meta").textContent = (data.model || "无模型校准") + "　·　KiCad " + data.kicad;
+      $("stats").innerHTML = table(
+        ["方式", "首案通过", "最终通过", "提交", "出板", "采纳修正", "异常会话", "模型 tokens"],
+        active.map((k) => {
+          const s = stats[k],
+            m = s.advice_with_next_attempt;
+          return [
+            "",
+            [
+              labels[k],
+              s.first + " / " + s.n,
+              s.passed + " / " + s.n,
+              s.attempts,
+              s.graded,
+              m ? s.followed + " / " + m : "—",
+              s.errors,
+              s.tokens.toLocaleString(),
+            ],
+          ];
+        }),
+      );
+      $("budget").textContent =
+        "出板数包括未通过验收的 PCB。采纳修正要求下一次提交的位置和顺序与建议完全一致。所有异常会话均保留在分母中。离线对照不产生新的模型调用。";
+      $("design").textContent = json({
+        design: data.design,
+        events: rows.map((r) => [r.arm, r.repeat, r.events]),
+      });
+      display();
+    </script>
+  </body>
+</html>

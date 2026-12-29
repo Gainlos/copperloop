@@ -11,7 +11,7 @@ from pydantic import Field
 from .orders import Proposal, Sites
 
 
-def build(path):
+def build(path, joint=False):
     server = FastMCP("CopperLoop paired ECO", log_level="ERROR")
 
     @server.tool()
@@ -19,10 +19,19 @@ def build(path):
         """Read the order, courtyards, net endpoints, locked lengths and fixture rectangles."""
         return json.loads(path.read_bytes())
 
-    @server.tool()
-    def probe_sites(sites: Annotated[list[Sites], Field(min_length=1, max_length=6)]) -> dict:
-        """Check up to six proposed pairs of grid offsets for placement conflicts only."""
-        return dict(sites=[s.model_dump() for s in sites])
+    if joint:
+        from .search import Goal, shortlist
+
+        @server.tool()
+        def search_pair(goal: Goal) -> dict:
+            """Use the only probe. Pick A or B for extra detour allowance, or neutral."""
+            return shortlist(json.loads(path.read_bytes()), goal)
+    else:
+
+        @server.tool()
+        def probe_sites(sites: Annotated[list[Sites], Field(min_length=1, max_length=6)]) -> dict:
+            """Check up to six proposed pairs of grid offsets for placement conflicts only."""
+            return dict(sites=[s.model_dump() for s in sites])
 
     @server.tool()
     def submit_pair(proposal: Proposal) -> dict:
@@ -33,4 +42,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1])).run(transport="stdio")
+    build(Path(sys.argv[1]), joint=sys.argv[2:] == ["--joint"]).run(transport="stdio")

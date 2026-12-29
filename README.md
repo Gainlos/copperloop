@@ -12,6 +12,27 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.6 · Who should pick the next E10 move?
+
+DeepSeek Flash solved the [same E10 brief](docs/eco/paired/E10.md) in **three submissions**.
+The winning run brought the channel length difference from 1.997 to 1.731 to **0.911 mm**
+against a 1 mm limit. The independent grader accepted the saved PCB at 87.228 points.
+
+In 12 new sessions the agent passed **0/4** on its own, **2/4** with an initial
+geometric shortlist and **1/4** with updated suggestions after failures. All arms
+kept the four-submission cap and one placement probe of at most six pairs. After
+the experiment we replayed the four adaptive starts with a deterministic solver
+taking over after submission one. All four passed on submission three. Those
+replays shared just two distinct first proposals and converged to one solution.
+
+```sh
+# Offline interactive comparison with both paths for each shared first proposal
+uv run copperloop eco report docs/eco/search/summary.json
+```
+
+[Experiment and limits](docs/eco/search/README.md) · [Dashboard](docs/eco/search/report.png) ·
+[Geometric search](src/copperloop/eco/paired/search.py) · [Results](docs/eco/search/statistics.json)
+
 ## v0.7.5 · Can an agent move two components and reroute four competing nets?
 
 [Try E10 without seeing the solution](docs/eco/paired/E10.md). Clear two fixture slots on a

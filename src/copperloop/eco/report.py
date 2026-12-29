@@ -110,9 +110,16 @@ def report(root, data, validate_only=False):
 def render(root, data, stats, filename):
     (root / "statistics.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
     template = Path(__file__).with_name(filename).read_text(encoding="utf-8")
-    if "__STUDY_CSS__" in template:
-        css = Path(__file__).with_name("study.css").read_text(encoding="utf-8")
-        template = template.replace("__STUDY_CSS__", css)
+    for marker, resource in (
+        ("__STUDY_CSS__", "study.css"),
+        ("__PAIR_STYLE__", "pair_plot.css"),
+        ("__PAIR_PLOT__", "pair_plot.js"),
+    ):
+        if marker in template:
+            contents = Path(__file__).with_name(resource).read_text(encoding="utf-8")
+            template = template.replace(
+                marker, contents.removesuffix("\n") if resource.startswith("pair_") else contents
+            )
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     (root / "index.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")
     print((root / "index.html").as_uri())

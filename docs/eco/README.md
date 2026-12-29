@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.6**, compare [agent and geometric solver decisions on E10](search/README.md).
+
 **For v0.7.5**, [try the paired ECO challenge](paired/E10.md) or explore the
 [cross-board study](paired/README.md). E10–E12 let the solver choose two placements
 and a four-net routing order. The rest of this page covers E01–E09 and their original
