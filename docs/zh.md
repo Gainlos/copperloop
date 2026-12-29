@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.9 · 连续碰撞后的下一格风险
+
+元件连续两格碰到同一个固定物体时，降低延长线上下一格的优先级。ORBIT 两组已知条件都从第二次通过变为首案通过。新增的 24 组局部探测中，首案与后续轨迹全部相同，两种策略均只通过 8/24。33 组条件来自三块板，共 210 次实际提交。
+
+```sh
+uv run copperloop eco report docs/eco/margin/summary.json
+uv run copperloop eco replay docs/eco/margin/summary.json
+uv run copperloop eco margin --jobs 3
+```
+
+[实验设计](eco/margin/README.md) · [逐组对照](eco/margin/report.png) · [统计](eco/margin/statistics.json)
+
 ## v0.7.8 · 六对候选全部冲突时如何继续
 
 在 E10–E12 三块板上，每块板跑三种偏好。原策略通过 **7/9**，两种回退策略都通过 **9/9**。七组原本可解的任务逐步复现原轨迹。每轮仅一次六组位置探测，未探测位置的提交也计入四次预算。全程离线，无新增模型调用。

@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.9 · Can the solver predict the next collision?
+
+A one-grid penalty saved two attempts on the known ORBIT cases. It changed
+**none of the 24 new local trajectories**. Both solvers passed 17/33 matched
+conditions, with all 16 failures on RP2040 and FLIGHT.
+
+[Probe stress test](docs/eco/margin/README.md) · [Paired replay preview](docs/eco/margin/report.png) · [Statistics](docs/eco/margin/statistics.json)
+
 ## v0.7.8 · What if all six placements conflict?
 
 On three boards and three search preferences per board, the standalone solver

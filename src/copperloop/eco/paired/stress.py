@@ -1,0 +1,243 @@
+"""Compare exact exclusions with one-grid extrapolation on matched, fixed placement probes."""
+
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+from pathlib import Path
+
+from ...benchmark.runner import workspace
+from ...board import read_board
+from ...trial import kicad_version
+from ..report import render
+from ..runner import write
+from . import margin, recovery, search, study
+from .orders import LIMIT, PAIRS, Proposal, Sites
+from .planner import feedback, measure, probe, won
+from .report import audit_trial, audit_view, passed, require
+from .runner import export, replay_case
+
+PROTOCOL = "eco-margin-0.7.9"
+ARMS = ("exact", "margin")
+
+
+def design(keys):
+    base = recovery.design(keys)
+    return dict(
+        cases=keys,
+        arms=list(ARMS),
+        goals=list(study.GOALS),
+        anchors=[list(p) for p in margin.CORNERS],
+        parts=["a", "b"],
+        limits=dict(probes=1, pairs=6, submissions=LIMIT),
+        policy_files=base["policy_files"],
+        fallback=base["fallback"],
+        margin=sha256(Path(margin.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+    )
+
+
+def schedule(view):
+    for goal in study.GOALS:
+        yield search.shortlist(view, goal)
+    yield from margin.locations(view)
+
+
+def sites(plan):
+    return [dict(a=c["a"], b=c["b"]) for c in plan["choices"]]
+
+
+def decision(view, batch, arm, history):
+    if not history:
+        return margin.choose(view, batch, arm)
+    hint = search.next_hint(view, batch, history)
+    return hint["proposal"] if hint else None
+
+
+def session(folder, key, view, plan, arm):
+    """Run both policies separately. Only public data crosses the decision boundary."""
+    folder.mkdir(parents=True)
+    order = PAIRS[key]
+    before = folder.parents[1] / "before.kicad_pcb"
+    board = read_board(before)
+    positions = sites(plan)
+    reply = probe(board, order, [Sites.model_validate(p) for p in positions])
+    batch = dict(sites=positions, reply=reply, search=plan)
+    write(folder / "probe.json", batch)
+    history = []
+    trials = []
+    for i in range(1, LIMIT + 1):
+        action = decision(view, batch, arm, history)
+        if action is None:
+            break
+        p = Proposal.model_validate(action)
+        trial = measure(board, before, order, folder / f"{i:02}", p)
+        trials.append(trial)
+        history.append((action, feedback(trial, LIMIT - i)))
+        if won(trial):
+            break
+    row = dict(arm=arm, probes=[batch], attempts=trials, replies=[r for _, r in history])
+    write(folder / "result.json", row)
+    print(key, folder.parent.name, arm, len(trials), passed(row), flush=True)
+    return row
+
+
+def run(root, args):
+    keys = list(dict.fromkeys(args.cases or PAIRS))
+    data = dict(protocol=PROTOCOL, kicad=kicad_version(), design=design(keys), cases={})
+    for k in keys:
+        _, view = export(root / k, PAIRS[k], args.cache)
+        data["cases"][k] = dict(view=view, rows=[])
+    write(root / "design.json", data)
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        jobs = [
+            (k, pool.submit(session, root / k / f"p{i:02}" / arm, k, c["view"], plan, arm))
+            for k, c in data["cases"].items()
+            for i, plan in enumerate(schedule(c["view"]), 1)
+            for arm in ARMS
+        ]
+        for key, job in jobs:
+            data["cases"][key]["rows"].append(job.result())
+    write(root / "summary.json", data)
+    return data
+
+
+def validate(row, view, plan, arm):
+    order = PAIRS[view["order"]["id"]]
+    require(row["arm"] == arm, "margin arm")
+    (batch,) = row["probes"]
+    require(batch["search"] == plan and batch["sites"] == sites(plan), "generated sites")
+    issues = batch["reply"]["placement_problems"]
+    require(
+        len(issues) == len(batch["sites"]) == 6 and all(isinstance(p, dict) for p in issues),
+        "one six-site probe",
+    )
+    history = []
+    seen = set()
+    for i, (t, r) in enumerate(zip(row["attempts"], row["replies"], strict=True), 1):
+        require(i <= LIMIT and (not history or history[-1][1]["remaining"]), "submission limit")
+        p = decision(view, batch, arm, history)
+        require(p and p == t["proposal"], "policy decision")
+        code = Proposal.model_validate(p).model_dump_json()
+        require(code not in seen, "duplicate")
+        seen.add(code)
+        audit_trial(t, view, order)
+        require(r == feedback(t, LIMIT - i), "measurement")
+        history.append((p, r))
+    if not history or history[-1][1]["remaining"]:
+        require(decision(view, batch, arm, history) is None, "early stop")
+
+
+def first(row):
+    return row["attempts"][0]["proposal"] if row["attempts"] else None
+
+
+def pair_stats(key, i, view, rows):
+    a, b = rows
+    require(a["probes"] == b["probes"], "paired inputs")
+    batch = a["probes"][0]
+    issues = batch["reply"]["placement_problems"]
+    risks = margin.edges(view, batch)
+    changed = first(a) != first(b)
+    if not changed:
+        require(a["attempts"] == b["attempts"], "same action changed downstream")
+
+    def result(row):
+        return dict(
+            passed=passed(row),
+            attempts=len(row["attempts"]),
+            graded=sum(t["grade"] is not None for t in row["attempts"]),
+            first=bool(row["attempts"] and won(row["attempts"][0])),
+            placements=sum(r["stage"] == "placement" for r in row["replies"]),
+        )
+
+    return dict(
+        case=key,
+        index=i,
+        split="original" if "goal" in batch["search"] else "local",
+        blocked=all(issues),
+        changed=changed,
+        edges=[dict(part="ab"[part], offset=list(pos)) for part, pos in sorted(risks)],
+        **{row["arm"]: result(row) for row in rows},
+    )
+
+
+def summarize(pairs):
+    shared = [p for p in pairs if p["exact"]["passed"] and p["margin"]["passed"]]
+
+    def counts(arm):
+        return {
+            k: sum(p[arm][k] for p in pairs)
+            for k in ("passed", "attempts", "graded", "first", "placements")
+        }
+
+    return dict(
+        n=len(pairs),
+        blocked=sum(p["blocked"] for p in pairs),
+        changed=sum(p["changed"] for p in pairs),
+        both=len(shared),
+        gained=sum(p["margin"]["passed"] and not p["exact"]["passed"] for p in pairs),
+        lost=sum(p["exact"]["passed"] and not p["margin"]["passed"] for p in pairs),
+        neither=sum(not (p["exact"]["passed"] or p["margin"]["passed"]) for p in pairs),
+        saved_on_shared=sum(p["exact"]["attempts"] - p["margin"]["attempts"] for p in shared),
+        **{arm: counts(arm) for arm in ARMS},
+    )
+
+
+def audit(data):
+    try:
+        keys = data["design"]["cases"]
+        require(
+            data["protocol"] == PROTOCOL
+            and keys
+            and len(keys) == len(set(keys))
+            and set(keys) == set(data["cases"]) <= set(PAIRS)
+            and data["design"] == design(keys),
+            "margin design",
+        )
+        groups = []
+        for key in keys:
+            case = data["cases"][key]
+            view = case["view"]
+            audit_view(view, PAIRS[key])
+            records = iter(case["rows"])
+            for i, plan in enumerate(schedule(view), 1):
+                rows = []
+                for arm in ARMS:
+                    r = next(records)
+                    validate(r, view, plan, arm)
+                    rows.append(r)
+                groups.append(pair_stats(key, i, view, rows))
+            require(not list(records), "unexpected session")
+        return dict(
+            groups=groups,
+            totals=summarize(groups),
+            splits={
+                s: summarize([p for p in groups if p["split"] == s]) for s in ("original", "local")
+            },
+            boards={k: summarize([p for p in groups if p["case"] == k]) for k in keys},
+        )
+    except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError, StopIteration) as exc:
+        raise ValueError("Malformed margin archive") from exc
+
+
+def main(args, prior):
+    root = workspace(args.out)
+    data = prior or run(root, args)
+    stats = audit(data)
+    if args.action == "replay":
+        with ProcessPoolExecutor(max_workers=2) as pool:
+            jobs = [
+                pool.submit(
+                    replay_case,
+                    root / k,
+                    k,
+                    c["view"],
+                    dict(sweep=[], copy=None),
+                    c["rows"],
+                    args.cache,
+                )
+                for k, c in data["cases"].items()
+            ]
+            for job in jobs:
+                job.result()
+        write(root / "summary.json", data)
+    render(root, dict(**data, stats=stats), stats, "stress.html")
+    return 0
