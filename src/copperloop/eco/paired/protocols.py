@@ -7,7 +7,9 @@ SAFEGUARD = "eco-safeguard-0.7.12"
 RECALL = "eco-recall-0.7.13"
 COUPLING = "eco-coupling-0.7.14"
 HOLDOUT = "eco-holdout-0.7.15"
+TRANSLATE = "eco-translate-0.7.16"
 ACTIONS = {
+    "translate": TRANSLATE,
     "holdout": HOLDOUT,
     "coupling": COUPLING,
     "recall": RECALL,

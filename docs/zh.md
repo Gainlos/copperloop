@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.16 · 重复碰撞后同步平移
+
+E13 的 19 组起点全部恢复，前三块板却丢了 15 组，其中 E11 丢了 10 组。总通过数从 57 增到 61，四块板都已参与开发。保留全部失败轨迹，探测、评分和四次提交上限不变。
+
+```sh
+uv run copperloop eco report docs/eco/translate/summary.json
+uv run copperloop eco replay docs/eco/translate/summary.json
+uv run copperloop eco translate --jobs 3
+```
+
+[实验设计](eco/translate/README.md) · [逐组对照](eco/translate/report.png) · [统计](eco/translate/statistics.json)
+
 ## v0.7.15 · 第四块板暴露布局盲区
 
 首次把双元件 ECO 迁移到 MIDI4MiSTer。两种冻结策略都是 **0/19**，共 152 次提交全部在布局时失败。独立构造的校准板在同一评分器下得到 87.659 分。工单 E13 新增指定通孔连接器端点，所有过孔和背面走线保持不变。

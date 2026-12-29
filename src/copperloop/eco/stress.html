@@ -309,6 +309,7 @@
           safeguard: "优先已验证位置",
           recall: "保留顺序与换位",
           coupling: "联动调整",
+          translate: "同步小幅移动",
         },
         esc = (s) =>
           String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -347,6 +348,12 @@
         $("matrix").nextElementSibling.textContent =
           "十九组探测都来自同一块新板。蓝线为轴向探测。× 表示四次提交均未通过。两侧共享初始决策。";
       }
+      if (arms.includes("translate")) {
+        $("edition").textContent = "COPPERLOOP　/　V0.7.16";
+        document.querySelector("h1").textContent = "重复碰撞后，同时移动两个元件有用吗？";
+        $("matrix").nextElementSibling.textContent =
+          "蓝线为轴向探测。黄色表示两种策略的结果不同。四块板均为开发阶段已见的样本，每格统计一个探测条件。";
+      }
       const tag = (g) => g.case + " / P" + String(g.index).padStart(2, "0"),
         pair = (g) => data.cases[g.case].rows.slice(2 * g.index - 2, 2 * g.index),
         result = (r) => (r.passed ? r.attempts : "×"),
@@ -367,7 +374,7 @@
             (k === "original"
               ? "原始探测"
               : k === "axial"
-                ? arms.includes("recall")
+                ? arms.includes("recall") || arms.includes("translate")
                   ? "已知轴向探测"
                   : "新增轴向探测"
                 : extended
@@ -598,6 +605,30 @@
               " mm。后续候选只允许原先静止的元件在已观测可放位置的凸包内换位，仍需正式提交验证。</span>",
           )
           .join("");
+        if (g.translations?.length) {
+          $("drift").hidden = false;
+          const unit = data.cases[g.case].view.order.grid_mm;
+          $("drift").innerHTML = g.translations
+            .map((t) => {
+              const prior = rows[1].attempts[t.submission - 2].proposal;
+              const pair = t.hits.map((p) => esc(p.join(" × "))).join("、");
+              const d = (x, y) => unit * (Math.hypot(...x) + Math.hypot(...y));
+              return (
+                "<b>第 " +
+                t.submission +
+                " 次　·　两元件同步移动 [" +
+                t.offset.join(", ") +
+                "] 格，保留相对位置</b><span>重复碰撞　" +
+                pair +
+                "。相对原位的总移动距离从 " +
+                d(prior.a, prior.b).toFixed(3) +
+                " mm 变为 " +
+                d(t.offset, t.offset).toFixed(3) +
+                " mm。</span>"
+              );
+            })
+            .join("");
+        }
         $("probe").innerHTML = table(
           ["序号", "A 步数", "B 步数", "冲突"],
           b.sites.map((p, i) => [

@@ -48,7 +48,11 @@ def arguments(commands):
         if action == "recover" or action in ACTIONS:
             cmd.add_argument(
                 "--case",
-                choices=HOLDOUTS if action == "holdout" else PAIRS,
+                choices=ALL_PAIRS
+                if action == "translate"
+                else HOLDOUTS
+                if action == "holdout"
+                else PAIRS,
                 dest="cases",
                 action="append",
             )

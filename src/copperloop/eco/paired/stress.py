@@ -9,17 +9,40 @@ from ...board import read_board
 from ...trial import kicad_version
 from ..report import render
 from ..runner import write
-from . import coupling, margin, midi, recall, recovery, refine, restart, safeguard, search, study
+from . import (
+    coupling,
+    margin,
+    midi,
+    recall,
+    recovery,
+    refine,
+    restart,
+    safeguard,
+    search,
+    study,
+    translate,
+)
 from .midi import ALL_PAIRS, HOLDOUTS
 from .orders import LIMIT, PAIRS, Proposal, Sites
 from .planner import feedback, measure, probe, won
-from .protocols import ACTIONS, COUPLING, HOLDOUT, PROTOCOL, RECALL, REFINE, RESTART, SAFEGUARD
+from .protocols import (
+    ACTIONS,
+    COUPLING,
+    HOLDOUT,
+    PROTOCOL,
+    RECALL,
+    REFINE,
+    RESTART,
+    SAFEGUARD,
+    TRANSLATE,
+)
 from .report import audit_trial, audit_view, passed, require
 from .runner import export, replay_case
 
 ARMS = ("exact", "margin")
-EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT)
+EXTENDED = (SAFEGUARD, RECALL, COUPLING, HOLDOUT, TRANSLATE)
 POLICIES = {
+    TRANSLATE: ("coupling", "translate"),
     HOLDOUT: ("margin", "coupling"),
     COUPLING: ("recall", "coupling"),
     RECALL: ("safeguard", "recall"),
@@ -29,6 +52,7 @@ POLICIES = {
     REFINE: ("restart", "refine"),
 }
 MODULES = {
+    TRANSLATE: (margin, restart, refine, safeguard, recall, coupling, midi, translate),
     HOLDOUT: (margin, restart, refine, safeguard, recall, coupling, midi),
     COUPLING: (margin, restart, refine, safeguard, recall, coupling),
     RECALL: (margin, restart, refine, safeguard, recall),
@@ -37,6 +61,12 @@ MODULES = {
     RESTART: (margin, restart),
     REFINE: (margin, restart, refine),
 }
+
+
+def registry(protocol):
+    if protocol == TRANSLATE:
+        return ALL_PAIRS
+    return HOLDOUTS if protocol == HOLDOUT else PAIRS
 
 
 def design(keys, protocol=PROTOCOL):
@@ -73,6 +103,8 @@ def sites(plan):
 
 
 def decision(view, batch, arm, history):
+    if arm == "translate":
+        return translate.compact(view, batch, history) or decision(view, batch, "coupling", history)
     if arm == "coupling":
         return coupling.joint(view, batch, history) or decision(view, batch, "recall", history)
     if arm == "recall":
@@ -126,7 +158,7 @@ def session(folder, key, view, plan, arm):
 
 def run(root, args):
     protocol = ACTIONS[args.action]
-    keys = list(dict.fromkeys(args.cases or (HOLDOUTS if protocol == HOLDOUT else PAIRS)))
+    keys = list(dict.fromkeys(args.cases or registry(protocol)))
     data = dict(protocol=protocol, kicad=kicad_version(), design=design(keys, protocol), cases={})
     for k in keys:
         _, view = export(root / k, ALL_PAIRS[k], args.cache)
@@ -204,6 +236,23 @@ def pair_stats(key, i, view, rows):
                 if event := coupling.response(history):
                     events.append(dict(after=n, **event))
             divergence["responses"] = events
+        if b["arm"] == "translate":
+            history = []
+            steps = []
+            for n, (t, r) in enumerate(zip(b["attempts"], b["replies"], strict=True), 1):
+                moved = translate.compact(view, batch, history)
+                if moved:
+                    steps.append(
+                        dict(
+                            submission=n,
+                            offset=moved["a"],
+                            hits=[
+                                list(p) for p in sorted(translate.repeated(view, batch, history))
+                            ],
+                        )
+                    )
+                history.append((t["proposal"], r))
+            divergence["translations"] = steps
         prefix = (at - 1) if at else len(a["attempts"])
         require(a["attempts"][:prefix] == b["attempts"][:prefix], "common prefix")
     elif not changed:
@@ -270,7 +319,7 @@ def audit(data):
             protocol in POLICIES
             and keys
             and len(keys) == len(set(keys))
-            and set(keys) == set(data["cases"]) <= set(HOLDOUTS if protocol == HOLDOUT else PAIRS)
+            and set(keys) == set(data["cases"]) <= set(registry(protocol))
             and data["design"] == design(keys, protocol),
             "paired solver design",
         )

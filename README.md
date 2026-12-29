@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.16 · Rigid translations under collision pressure
+
+Moving both parts together after repeated collisions rescues all 19 MIDI starts
+and loses 15 starts on the earlier boards. The total rises from 57 to 61 of 76.
+All four boards are now development data.
+
+[Experiment](docs/eco/translate/README.md) · [Paired replay](docs/eco/translate/report.png) · [Statistics](docs/eco/translate/statistics.json)
+
 ## v0.7.15 · A fourth board exposes a placement failure
 
 On MIDI4MiSTer the frozen v0.7.14 policy and an earlier solver both scored
