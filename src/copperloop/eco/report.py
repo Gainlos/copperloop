@@ -123,16 +123,20 @@ def render(root, data, stats, filename):
                 marker, contents.removesuffix("\n") if resource.startswith("pair_") else contents
             )
     if filename == "stress.html":
-        from .paired.protocols import FIXTURE_SIZES, PERSISTENCE, THERMOSTAT
+        from .paired.protocols import FIXTURE_SIZES, PERSISTENCE, REDIRECT, THERMOSTAT
 
         # The illustration is report-only. Never add fixed neighbours to solver inputs.
         setup, frame = "", ""
-        if data["protocol"] in (THERMOSTAT, PERSISTENCE, FIXTURE_SIZES):
+        if data["protocol"] in (THERMOSTAT, PERSISTENCE, FIXTURE_SIZES, REDIRECT):
             setup = Path(__file__).with_name("fixture.js").read_text(encoding="utf-8")
             frame = "focusSites();"
             path = Path(__file__).with_name("fixture_geometry.json")
             shapes = json.loads(path.read_bytes())
-            if data["protocol"] == FIXTURE_SIZES:
+            if data["protocol"] in (FIXTURE_SIZES, REDIRECT):
+                if data["protocol"] == REDIRECT:
+                    from .paired.cross import MIDPOINTS
+
+                    data = dict(data, fresh=[k for k in data["cases"] if k in MIDPOINTS])
                 setup += Path(__file__).with_name("sizes.js").read_text(encoding="utf-8")
                 frame += "showSizes();"
                 shapes = {k: shapes["E14"] for k in data["cases"]}

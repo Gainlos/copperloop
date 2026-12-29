@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.25 · Change direction on the last submission
+
+When a joint move transfers a collision to the other component, try a
+perpendicular move of the same distance. This recovers 13 known failures.
+On four new fixture combinations both policies pass 76/76 without using
+the new branch. The added rule has yet to show a gain on unseen geometry.
+
+[Experiment](docs/eco/redirect/README.md) · [Paired replay](docs/eco/redirect/report.png) · [Statistics](docs/eco/redirect/statistics.json)
+
 ## v0.7.24 · Vary both fixture sizes independently
 
 The frozen fallback passes 63/76 starts against 4/76 for the bilateral rule.

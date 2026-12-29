@@ -8,6 +8,20 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.25 · 碰撞转移后，用最后一次提交等距转向
+
+同步平移把碰撞转移到另一元件时，最后一次尝试垂直方向的等距移动，前三次提交保持一致。
+已测组合从 63/76 提升至 76/76，13 组恢复复用同一方案。
+新增组合两种策略均通过 76/76，转向触发 0 次，暂时无法确认迁移收益。
+
+```sh
+uv run copperloop eco report docs/eco/redirect/summary.json
+uv run copperloop eco replay docs/eco/redirect/summary.json
+uv run copperloop eco redirect --jobs 3
+```
+
+[实验设计](eco/redirect/README.md) · [逐组对照](eco/redirect/report.png) · [统计](eco/redirect/statistics.json)
+
 ## v0.7.24 · 独立改变两个夹具的尺寸
 
 冻结上版策略，在同一块温控板上分别组合 0.4 和 0.8 mm 方形夹具。

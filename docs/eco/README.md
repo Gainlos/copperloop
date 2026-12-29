@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.25**, examine [the last-turn experiment and its untouched size combinations](redirect/README.md).
+
 **For v0.7.24**, examine [the four fixture size combinations](sizes/README.md).
 
 **For v0.7.23**, examine [the cost of waiting for a repeated one-sided failure](persistence/README.md).
