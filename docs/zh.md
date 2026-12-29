@@ -8,6 +8,20 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.24 · 独立改变两个夹具的尺寸
+
+冻结上版策略，在同一块温控板上分别组合 0.4 和 0.8 mm 方形夹具。
+双侧规则通过 4/76，连续碰撞恢复通过 63/76。剩余 13 组失败全部集中于 R1 小、R6 大的组合，
+反向组合通过 19/19。报告可切换尺寸，保留探测编号，查看为何第三次向左平移后撞上 D2。
+
+```sh
+uv run copperloop eco report docs/eco/sizes/summary.json
+uv run copperloop eco replay docs/eco/sizes/summary.json
+uv run copperloop eco sizes --jobs 3
+```
+
+[实验设计](eco/sizes/README.md) · [逐组对照](eco/sizes/report.png) · [统计](eco/sizes/statistics.json)
+
 ## v0.7.23 · 单侧碰撞重复出现时，何时允许同步平移
 
 同一元件换位后仍撞上同一邻件，且再次触发同类型、同网络的焊盘间距冲突时，

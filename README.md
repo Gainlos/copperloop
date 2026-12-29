@@ -12,6 +12,14 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.24 · Vary both fixture sizes independently
+
+The frozen fallback passes 63/76 starts against 4/76 for the bilateral rule.
+All 13 remaining failures occur with the smaller R1 fixture and the larger R6
+fixture. Swapping the sizes recovers all 19 starts on this same thermostat PCB.
+
+[Experiment](docs/eco/sizes/README.md) · [Paired replay](docs/eco/sizes/report.png) · [Statistics](docs/eco/sizes/statistics.json)
+
 ## v0.7.23 · Try a joint move after two one-sided failures
 
 When a mover changes position but hits the same neighbour and clearance
