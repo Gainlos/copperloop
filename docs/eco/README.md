@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Decision guards and recovery](guard/README.md) · [Geometry preflight experiment](preflight/README.md) · [Skill and feedback experiment](study/README.md) · [Live DeepSeek trial](agent/README.md) · [Public orders](orders/) · [Measured trials](summary.json) · [Statistics](statistics.json)
 
+**For v0.7.22**, examine [the fifth board's transfer failure and independent feasibility evidence](thermo/README.md).
+
 **For v0.7.21**, compare [parallel board checks with serial validation](audit/README.md).
 
 **For v0.7.20**, examine [separate effects of option labels and positions](factorial/README.md).

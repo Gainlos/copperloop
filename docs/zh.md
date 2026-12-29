@@ -8,6 +8,18 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.7.22 · 双侧碰撞规则在新板上失效
+
+在未参与双元件 ECO 调参的温控板上，重复碰撞后允许同步平移通过 19/19，要求两个元件同时受阻仅通过 1/19。其余 18 组都只有 R1 撞到固定邻件 U1。112 次提交仅含 7 个不同方案，其中 2 个通过。每轮仍只探测一次、检查六对位置，最多提交四次。
+
+```sh
+uv run copperloop eco report docs/eco/thermo/summary.json
+uv run copperloop eco replay docs/eco/thermo/summary.json
+uv run copperloop eco thermo --jobs 3
+```
+
+[实验设计](eco/thermo/README.md) · [逐组对照](eco/thermo/report.png) · [统计](eco/thermo/statistics.json)
+
 ## v0.7.21 · 多板并行校验
 
 按板独立校验，再按工单顺序合并。四块板的离线报告在本机从串行中位数 53.02 秒降至四进程 29.17 秒。六次运行的 HTML 和统计文件逐字节相同。并行占用更多 CPU，可用 `--audit-jobs 1` 保持串行。计时不含模型和 KiCad 实测。

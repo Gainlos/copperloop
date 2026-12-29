@@ -12,6 +12,15 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.7.22 · The collision guard fails on a held-out thermostat PCB
+
+A fifth board reverses the earlier result. Repeated-contact translation passes
+19/19 starts. Requiring both movers to collide passes only 1/19. The 112
+submissions reduce to seven distinct proposals, including two successful ones.
+Both policies and the four-submission limit were frozen before measuring.
+
+[Experiment](docs/eco/thermo/README.md) · [Paired replay](docs/eco/thermo/report.png) · [Statistics](docs/eco/thermo/statistics.json)
+
 ## v0.7.21 · Check the four boards in parallel
 
 Offline report generation fell from 53.02 s to 29.17 s median on one machine.

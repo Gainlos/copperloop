@@ -122,6 +122,17 @@ def render(root, data, stats, filename):
             template = template.replace(
                 marker, contents.removesuffix("\n") if resource.startswith("pair_") else contents
             )
+    if filename == "stress.html":
+        from .paired.protocols import THERMOSTAT
+
+        # The illustration is report-only. Never add fixed neighbours to solver inputs.
+        setup, frame = "", ""
+        if data["protocol"] == THERMOSTAT:
+            setup = Path(__file__).with_name("thermo.js").read_text(encoding="utf-8")
+            frame = "focusSites();"
+            bounds = Path(__file__).with_name("thermo_courtyards.json")
+            data = dict(data, courtyards=json.loads(bounds.read_bytes()))
+        template = template.replace("/*__SETUP__*/", setup).replace("/*__FRAME__*/", frame)
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     (root / "index.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")
     print((root / "index.html").as_uri())
