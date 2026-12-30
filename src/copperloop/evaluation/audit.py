@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from ..trial import kicad_version
 from .board import Route, submit
-from .matrix import design, render_board, schedule
+from .matrix import CALIBRATED_PROTOCOL, calibrated, design, render_board, schedule
 from .metrics import summarize
 from .registry import prepare, registry
 from .session import LIMITS, compact, feedback, parse_action
@@ -113,7 +113,13 @@ def check_row(row, view, spec, suggestion):
 def validate(data):
     plan = data["plan"]
     tasks = list(plan["tasks"])
-    require(plan == design(tasks, bool(plan["models"])) and data["k"] == plan["k"], "protocol")
+    live = bool(plan["models"])
+    expected = (
+        calibrated(tasks)
+        if live and plan.get("protocol") == CALIBRATED_PROTOCOL
+        else design(tasks, live)
+    )
+    require(plan == expected and data["k"] == plan["k"], "protocol")
     require(set(data["views"]) == set(data["boards"]) == set(tasks), "task coverage")
     require(data["statistics"] == summarize(data["rows"], data["k"]), "statistics")
     specs = registry()

@@ -2,6 +2,10 @@
 
 **A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [v0.9 protocol](docs/evaluation/README.md) · [Five-model results](docs/evaluation/RESULTS.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
 
+## v0.9.1 · Check model access before starting a study
+
+**Four of five models completed the E14 MCP preflight.** RedAtlas returned HTTP 502, so the host blocked the formal study after nine preflight requests. Each model must inspect the board window and request a solver proposal. A circuit breaker stops admitted runs on provider failures or repeated empty sessions. [Preflight evidence and operating limits](docs/evaluation/PREFLIGHT.md)
+
 ## v0.9.0 · Real-board reference-plane repair
 
 A route on a thermostat, a clock and a vibration monitor passes DRC on each project while failing a geometric ground-support limit. Each task includes a verified repair. A solver handles two projects. It misses the third even with direct access to both local maps.

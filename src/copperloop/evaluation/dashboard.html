@@ -79,7 +79,7 @@
     <header>
       <div class="wrap head">
         <div class="head-copy">
-          <p class="kicker">COPPERLOOP　/　V0.9.0　/　评估报告</p>
+          <p class="kicker">COPPERLOOP　/　<span id="protocol-label">V0.9.0</span>　/　评估报告</p>
           <h1>真实板卡回流路径基准</h1>
           <p class="dek" id="evidence-line"></p>
         </div>
@@ -129,7 +129,7 @@
         <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。Token 只汇总成功解析的响应，失败请求可能产生额外费用，零值不表示免费。</p>
         <p><b>解释边界</b>　几何指标只描述参考铜皮、端点焊盘与提交路径之间的覆盖关系，不包含信号完整性仿真。结论仅针对本报告列出的板卡、模型与试验条件，不能外推到未测板卡、其他模型或普遍能力。</p>
       </section>
-      <footer><p><b>CopperLoop v0.9.0</b>　真实板卡回流路径基准　·　静态单文件报告　·　数据与图形均在本地渲染</p></footer>
+      <footer><p><b id="protocol-footer">CopperLoop v0.9.0</b>　真实板卡回流路径基准　·　静态单文件报告　·　数据与图形均在本地渲染</p></footer>
     </main>
     <script>
       const data = __EVAL_DATA__;
@@ -429,6 +429,9 @@
           $("health").textContent = "模型会话 " + modelRuns.length + " 次　·　通过 " + n + "　·　预算耗尽 " + exhausted + "　·　运行错误 " + failures +
             (failures > modelRuns.length/2 ? "。多数会话因运行错误中断，本次结果不足以比较模型的布线能力。" : "。");
         }
+        const protocolVersion = clean(ROOT.plan?.protocol).replace("copperloop-eval-", "");
+        $("protocol-label").textContent = "V" + protocolVersion;
+        $("protocol-footer").textContent = "CopperLoop v" + protocolVersion;
         const evidence = clean(ROOT.evidence) || "证据未注明", kicad = clean(ROOT.kicad) || "未记录";
         $("evidence-line").textContent = evidence + "　·　仅评测二维参考平面覆盖";
         $("scope-evidence").textContent = evidence; $("scope-kicad").textContent = kicad;

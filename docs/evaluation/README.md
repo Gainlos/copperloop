@@ -49,12 +49,14 @@ Each independent session has four actions, two submissions, a 100-second request
 
 ## Run management
 
+**v0.9.1 requires a fresh [five-model preflight](PREFLIGHT.md) for all paid execution.** The commands below preserve the historical v0.9.0 plan and run local controls. Add `--calibrated` to plan a v0.9.1 study.
+
 ```sh
 uv run copperloop eval plan --live --out runs/planned
 uv run copperloop eval run --case H2 --out runs/h2
 ```
 
-Planning never calls a provider. The default run executes only local controls. For an explicitly funded replication, `eval run --live` selects the pinned five-model configuration, with `--limit N` stopping at an absolute session index including controls. Inspect the [known transport failures](RESULTS.md) before authorizing any replication. For three tasks the first 12 indices are local controls. `--resume` reuses completed records, including failures, only for the same plan. An incomplete session directory blocks new calls. Preserve it and investigate the interruption before starting another run. No automatic paid retry is performed.
+Planning never calls a provider. The default run executes only local controls. For an explicitly funded study, `eval run --live --preflight DIR` selects the calibrated five-model configuration, with `--limit N` stopping at an absolute session index including controls. Inspect the [known transport failures](RESULTS.md) before authorizing any replication. For three tasks the first 12 indices are local controls. `--resume` reuses completed records, including failures, only for the same plan. An incomplete session directory blocks new calls. Preserve it and investigate the interruption before starting another run. No automatic paid retry is performed.
 
 The adapter reads the web profile under `DSH_HOME` or `~/.dsh` and resolves the RedEDA credential at runtime. It sends Messages requests with a fixed endpoint, no redirects and no transport retries. No secrets, raw reasoning, free-form model replies or server error bodies belong in the archive. New runs also write sanitized per-session `transport.jsonl` files so a truncated response with usage can be counted even if no text block survived.
 

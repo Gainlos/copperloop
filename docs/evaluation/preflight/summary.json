@@ -1,0 +1,185 @@
+{
+  "protocol": "copperloop-eval-0.9.1",
+  "task": "E14",
+  "completed": 1798630517.2253141,
+  "required": 5,
+  "passed": 4,
+  "eligible": false,
+  "limits": {
+    "submissions": 2,
+    "actions": 4,
+    "output_per_request": 6000,
+    "reported_tokens": 24000,
+    "timeout_s": 100
+  },
+  "results": [
+    {
+      "provider": "rededa",
+      "model": "deepseek-flash",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": true,
+      "error": null,
+      "steps": [
+        {
+          "tool": "inspect_window",
+          "args": {
+            "area": "both"
+          }
+        },
+        {
+          "tool": "propose_route",
+          "args": {}
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            239,
+            47
+          ]
+        },
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            788,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "rededa",
+      "model": "qwen4-max",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": true,
+      "error": null,
+      "steps": [
+        {
+          "tool": "inspect_window",
+          "args": {
+            "area": "both"
+          }
+        },
+        {
+          "tool": "propose_route",
+          "args": {}
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            347,
+            29
+          ]
+        },
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            1376,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "rededa",
+      "model": "glm-5.4",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": true,
+      "error": null,
+      "steps": [
+        {
+          "tool": "inspect_window",
+          "args": {
+            "area": "both"
+          }
+        },
+        {
+          "tool": "propose_route",
+          "args": {}
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            229,
+            121
+          ]
+        },
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            1043,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "rededa",
+      "model": "MiniMax/MiniMax-M4",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": true,
+      "error": null,
+      "steps": [
+        {
+          "tool": "inspect_window",
+          "args": {
+            "area": "both"
+          }
+        },
+        {
+          "tool": "propose_route",
+          "args": {}
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            401,
+            51
+          ]
+        },
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            1080,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "rededa",
+      "model": "RedAtlas1.2-27B-Instruct",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": false,
+      "error": "http_502",
+      "steps": [],
+      "responses": [
+        {
+          "http": 502,
+          "stop": "-",
+          "reported": []
+        }
+      ]
+    }
+  ]
+}

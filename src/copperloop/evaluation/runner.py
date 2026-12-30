@@ -9,7 +9,7 @@ from ..eco.runner import write
 from ..real.sources import read_source
 from .audit import read_archive, replay, report, require, validate
 from .board import Route, evaluate, submit
-from .matrix import design, execute, install, schedule
+from .matrix import calibrated, design, execute, install, schedule
 from .registry import prepare, registry, source_files
 from .spatial import public
 
@@ -23,6 +23,7 @@ def arguments(cmd):
         ("fetch", "Download and verify pinned project files"),
         ("verify", "Check archived start and witness against KiCad"),
         ("plan", "Write an execution manifest without connecting to a provider"),
+        ("preflight", "Run live model calibration preflight before paid evaluation"),
         ("run", "Run deterministic controls, optionally the full paid matrix"),
         ("report", "Validate records offline and render an interactive dashboard"),
         ("replay", "Rebuild every unique submitted route in KiCad"),
@@ -35,7 +36,7 @@ def arguments(cmd):
             p.add_argument("--cache", type=Path, default=Path("runs/upstream"))
         if name in ("grade", "export", "harbor"):
             p.add_argument("task", choices=registry())
-        elif name not in ("report", "replay", "list"):
+        elif name not in ("report", "replay", "list", "preflight"):
             p.add_argument("--case", choices=registry(), action="append")
         if name in ("report", "replay"):
             p.add_argument("summary", type=Path)
@@ -43,13 +44,24 @@ def arguments(cmd):
             p.add_argument("submission", type=Path)
         if name == "verify":
             p.add_argument("--evidence", type=Path, default=Path("docs/evaluation"))
-        if name in ("run", "plan"):
+        if name in ("run", "plan", "preflight"):
             p.add_argument(
                 "--live",
                 action="store_true",
-                help="Select five models, three repeats; paid only with run",
+                help="Select live models; paid only with preflight or run",
+            )
+        if name == "plan":
+            p.add_argument(
+                "--calibrated",
+                action="store_true",
+                help="Emit calibrated v0.9.1 live plan (requires --live)",
             )
         if name == "run":
+            p.add_argument(
+                "--preflight",
+                type=Path,
+                help="Verified preflight directory required for --live runs",
+            )
             p.add_argument("--jobs", type=int, default=3)
             p.add_argument(
                 "--limit",
@@ -128,16 +140,45 @@ def main(args):
             raise ValueError("Refusing to overwrite source summary")
         report(data, dest, physical=physical)
         print(len(data["rows"]), "sessions verified.", dest)
+    elif action == "preflight":
+        if not args.live:
+            raise ValueError("Preflight requires --live")
+        from . import calibration
+
+        return 0 if asyncio.run(calibration.run(args.out, args.cache)) else 1
     elif action in ("run", "plan"):
-        plan = design(tasks, args.live)
         if action == "plan":
+            if args.calibrated and not args.live:
+                raise ValueError("--calibrated requires --live")
+            plan = calibrated(tasks) if args.calibrated else design(tasks, args.live)
             install(args.out, plan)
             print(len(list(schedule(plan))), "scheduled sessions")
         else:
+            if args.live:
+                if args.preflight is None:
+                    raise ValueError("Live run requires --preflight")
+                plan = calibrated(tasks)
+            else:
+                plan = design(tasks, False)
             data = asyncio.run(
-                execute(args.out, args.cache, plan, args.jobs, resume=args.resume, limit=args.limit)
+                execute(
+                    args.out,
+                    args.cache,
+                    plan,
+                    args.jobs,
+                    resume=args.resume,
+                    limit=args.limit,
+                    preflight=args.preflight,
+                )
             )
             if data is None:
+                if (args.out / "breaker.json").exists():
+                    tripped = json.loads((args.out / "breaker.json").read_bytes())
+                    print(
+                        f"Circuit breaker tripped at session {tripped.get('session')}: "
+                        f"{tripped.get('reason')}"
+                    )
+                    return 1
                 print("Partial plan saved. Inspect session records before any paid continuation.")
                 return 0
             validate(data)

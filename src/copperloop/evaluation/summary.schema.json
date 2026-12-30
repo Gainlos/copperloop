@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Copperloop Evaluation Summary (copperloop-eval-0.9.0)",
+  "title": "Copperloop Evaluation Summary (copperloop-eval-0.9.x)",
   "description": "Portable schema for summary.json emitted by copperloop.evaluation.matrix.execute.",
   "type": "object",
   "required": [
@@ -345,7 +345,7 @@
       ],
       "properties": {
         "protocol": {
-          "const": "copperloop-eval-0.9.0"
+          "enum": ["copperloop-eval-0.9.0", "copperloop-eval-0.9.1"]
         },
         "tasks": {
           "type": "object",

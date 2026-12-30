@@ -261,8 +261,9 @@ class RedEDA:
             "model": self._model,
             "max_tokens": max_tokens,
             "messages": validated_messages,
-            "output_config": {"effort": self._reasoning_effort},
         }
+        if self._reasoning_effort != "provider_default":
+            payload["output_config"] = {"effort": self._reasoning_effort}
         headers = {
             "x-api-key": api_key,
             "anthropic-version": ANTHROPIC_VERSION,

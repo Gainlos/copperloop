@@ -1,6 +1,10 @@
 # Changelog
 
-Version history for CopperLoop through v0.9.0. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop through v0.9.1. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v0.9.1 · Model calibration and circuit breaker
+
+A two-turn [MCP preflight](docs/evaluation/PREFLIGHT.md) gates paid evaluation. The host checks the five models on E14, verifies local evidence on resume, and serializes paid sessions so a breaker can stop dispatch immediately. The first preflight reached 4/5 and blocked the study. Historical summaries remain replayable.
 
 ## v0.9.0 · Unified real-board evaluation
 
