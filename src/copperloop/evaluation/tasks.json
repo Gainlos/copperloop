@@ -1,0 +1,218 @@
+{
+  "E14": {
+    "spec": {
+      "task": "E14",
+      "project": "thermo",
+      "split": "development",
+      "signal": "/OPTO_A",
+      "ground": "/GND",
+      "anchors": [
+        [
+          107.1,
+          124.5
+        ],
+        [
+          139,
+          134.5
+        ]
+      ],
+      "ends": [
+        [
+          108.24,
+          125.425
+        ],
+        [
+          108.235,
+          128.73
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        106.5,
+        124.5,
+        110,
+        130
+      ],
+      "gap_limit_mm": 1.0,
+      "length_limit_mm": 5.5,
+      "fixtures": [
+        [
+          108.57,
+          126.68,
+          108.97,
+          127.08
+        ]
+      ]
+    },
+    "source": {
+      "repo": "The-BlackJack/vaillant-789-thermostat",
+      "commit": "0a238078bbd2c32b7ad64ea541808fe56f7a8fc9",
+      "license": "MIT",
+      "files": {
+        "pcb/vaillant-789.kicad_pcb": "9c8732b4218e74bfb66373a02176b83ba20903c8accadcd0eb2e0288cd632a6f",
+        "pcb/vaillant-789.kicad_pro": "b507b76113539c7bc69533fa358669273231fefd00d3e0024c6a6770335c47de",
+        "LICENSE": "5b824e0ab730b439e044a704f775b06b0f8fbff6953d7105ecba4c1158080f26"
+      }
+    }
+  },
+  "H1": {
+    "spec": {
+      "task": "H1",
+      "project": "nixie-2db3777a",
+      "split": "holdout",
+      "signal": "Net-(R22-Pad2)",
+      "ground": "GND",
+      "anchors": [
+        [
+          84.5011,
+          90.0036
+        ],
+        [
+          210.5011,
+          102.0036
+        ]
+      ],
+      "ends": [
+        [
+          163.9011,
+          99.8636
+        ],
+        [
+          166.8011,
+          100.8936
+        ]
+      ],
+      "width_mm": 0.3,
+      "window": [
+        161.6511,
+        97.6136,
+        169.0511,
+        103.1436
+      ],
+      "gap_limit_mm": 0.1,
+      "length_limit_mm": 7.9,
+      "fixtures": []
+    },
+    "source": {
+      "repo": "navoff/nixie",
+      "commit": "7160764c7d431814ee690964101013c6735b3e89",
+      "license": "MIT",
+      "files": {
+        "sch/retro_clock_rev_002/retro_clock_rev_002.kicad_pcb": "c10d968ea85b0b1cf5830fbe3d825213a0a7e0b266781c838b624c782e605ed4",
+        "sch/retro_clock_rev_002/retro_clock_rev_002.kicad_pro": "6f29f4e12a6ff5029ca3bf4b33c342648a80d87ada805e88a117936f3eee76f4",
+        "LICENSE": "def853df33b6fd7adbb32f4a6fe0e406914348dcb1086606f00ecca06bde769e"
+      }
+    },
+    "start": [
+      [
+        163.9011,
+        99.8636
+      ],
+      [
+        163.9011,
+        100.8636
+      ],
+      [
+        163.9311,
+        100.8936
+      ],
+      [
+        164.9311,
+        100.8936
+      ],
+      [
+        166.8011,
+        100.8936
+      ]
+    ]
+  },
+  "H2": {
+    "spec": {
+      "task": "H2",
+      "project": "vibrationmonitor-mpu-a4de5046",
+      "split": "holdout",
+      "signal": "/BOOT0",
+      "ground": "GND",
+      "anchors": [
+        [
+          121.17,
+          80.76
+        ],
+        [
+          161.89,
+          90.62
+        ]
+      ],
+      "ends": [
+        [
+          139.25,
+          79.5875
+        ],
+        [
+          133.2,
+          72.675
+        ]
+      ],
+      "width_mm": 0.3,
+      "window": [
+        130.95,
+        70.425,
+        141.5,
+        81.8375
+      ],
+      "gap_limit_mm": 0.1,
+      "length_limit_mm": 16.1,
+      "fixtures": []
+    },
+    "source": {
+      "repo": "AnooshZ/VibrationMonitor-MPU6050",
+      "commit": "0edf33bf9471e0d2fac4fc01c4155b11b4801392",
+      "license": "MIT",
+      "files": {
+        "KiCad/STM32_Vibrations_Monitor.kicad_pcb": "69603336ff84580ee623e2fdea481b76ef7eaead317414e9dfa37aaf7291bef2",
+        "KiCad/STM32_Vibrations_Monitor.kicad_pro": "25b2756a20d7009078011ad02fc441358e240861b76a94795449adf92b3fe5dc",
+        "LICENSE": "0637891f9b9af0d65e5884351f2cf17976d62d13651c7792c320291381f68673"
+      }
+    },
+    "start": [
+      [
+        139.25,
+        79.5875
+      ],
+      [
+        139.25,
+        76.801472
+      ],
+      [
+        138.6,
+        76.151472
+      ],
+      [
+        139.1,
+        75.651472
+      ],
+      [
+        139.1,
+        75.0
+      ],
+      [
+        138.6,
+        74.5
+      ],
+      [
+        135.025,
+        74.5
+      ],
+      [
+        133.2,
+        72.675
+      ]
+    ],
+    "opening": [
+      138.86,
+      75.085736,
+      139.34,
+      75.565736
+    ]
+  }
+}

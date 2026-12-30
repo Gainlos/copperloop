@@ -1,0 +1,202 @@
+{
+  "H1": {
+    "failed_start": {
+      "passed": false,
+      "outcome": "projection",
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "locked": true,
+        "reference": true,
+        "chain": true,
+        "spec": true,
+        "window": true,
+        "angles": true,
+        "route_length": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "points": [
+        [
+          163.9011,
+          99.8636
+        ],
+        [
+          163.9011,
+          100.8636
+        ],
+        [
+          163.9311,
+          100.8936
+        ],
+        [
+          164.9311,
+          100.8936
+        ],
+        [
+          166.8011,
+          100.8936
+        ]
+      ],
+      "metrics": {
+        "length_mm": 3.912426,
+        "bends": 2,
+        "gap_mm": 0.878975,
+        "exposed_mm": 2.912426,
+        "supported_pct": 69.8198
+      }
+    },
+    "passing_witness": {
+      "passed": true,
+      "outcome": "passed",
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "locked": true,
+        "reference": true,
+        "chain": true,
+        "spec": true,
+        "window": true,
+        "angles": true,
+        "route_length": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "points": [
+        [
+          163.9011,
+          99.8636
+        ],
+        [
+          164.9311,
+          100.8936
+        ],
+        [
+          166.8011,
+          100.8936
+        ]
+      ],
+      "metrics": {
+        "length_mm": 3.32664,
+        "bends": 1,
+        "gap_mm": 0.0,
+        "exposed_mm": 2.573087,
+        "supported_pct": 100.0
+      }
+    }
+  },
+  "H2": {
+    "failed_start": {
+      "passed": false,
+      "outcome": "projection",
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "locked": true,
+        "reference": true,
+        "chain": true,
+        "spec": true,
+        "window": true,
+        "angles": true,
+        "route_length": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "points": [
+        [
+          139.25,
+          79.5875
+        ],
+        [
+          139.25,
+          76.801472
+        ],
+        [
+          138.6,
+          76.151472
+        ],
+        [
+          139.1,
+          75.651472
+        ],
+        [
+          139.1,
+          75.0
+        ],
+        [
+          138.6,
+          74.5
+        ],
+        [
+          135.025,
+          74.5
+        ],
+        [
+          133.2,
+          72.675
+        ]
+      ],
+      "metrics": {
+        "length_mm": 11.926892,
+        "bends": 6,
+        "gap_mm": 0.48,
+        "exposed_mm": 10.623707,
+        "supported_pct": 95.4818
+      }
+    },
+    "passing_witness": {
+      "passed": true,
+      "outcome": "passed",
+      "checks": {
+        "drc": true,
+        "connected": true,
+        "no_dangling": true,
+        "locked": true,
+        "reference": true,
+        "chain": true,
+        "spec": true,
+        "window": true,
+        "angles": true,
+        "route_length": true
+      },
+      "errors": 0,
+      "opens": 0,
+      "points": [
+        [
+          139.25,
+          79.5875
+        ],
+        [
+          139.25,
+          76.801472
+        ],
+        [
+          138.6,
+          76.151472
+        ],
+        [
+          138.6,
+          74.5
+        ],
+        [
+          135.025,
+          74.5
+        ],
+        [
+          133.2,
+          72.675
+        ]
+      ],
+      "metrics": {
+        "length_mm": 11.512679,
+        "bends": 4,
+        "gap_mm": 0.0,
+        "exposed_mm": 10.209493,
+        "supported_pct": 100.0
+      }
+    }
+  }
+}
