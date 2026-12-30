@@ -501,3 +501,30 @@ providers:
         == "safe"
     )
     assert urls == ["https://ai-router.rededa.com/v1/messages"]
+
+
+def test_collect_usage_without_retaining_thought_or_error_body(tmp_path):
+    import json
+
+    from copperloop.rededa import RedEDA
+
+    path = tmp_path / "transport.jsonl"
+
+    def respond(request):
+        return httpx.Response(
+            200,
+            json={
+                "stop_reason": "max_tokens",
+                "content": [{"type": "thinking", "thinking": "never store private text"}],
+                "usage": {"input_tokens": 51, "output_tokens": 1900, "extra": "untrusted"},
+            },
+        )
+
+    provider = RedEDA(
+        "test", "medium", api_key="fake", transport=httpx.MockTransport(respond), audit_log=path
+    )
+    with pytest.raises(RuntimeError, match="missing text"):
+        provider.complete([{"role": "user", "content": "order"}], max_tokens=1900, timeout=2)
+    assert json.loads(path.read_text()) == dict(
+        model="test", http=200, stop="max_tokens", reported=[51, 1900]
+    )

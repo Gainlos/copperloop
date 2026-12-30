@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · 真实板卡回流路径基准报告</title>
+    <style>
+      :root{color-scheme:light;--paper:#f5efe4;--card:#fffdf8;--ink:#122f34;--mute:#5b6d6c;--line:#ddd1bf;--orange:#d9772e;--orange-deep:#9a4d18;--gold:#e4a168;--green:#0b6b5d;--rust:#ad4129}
+      *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+      body{margin:0;color:var(--ink);background:radial-gradient(1100px 460px at 8% -8%,#fff9ef 0,transparent 62%),var(--paper);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+      h1,h2,.board-signal,.meta dd{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif}
+      .wrap{width:min(1280px,92vw);margin:0 auto}
+      header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(128deg,#0c2d32 0%,#10363b 56%,#17474c 100%);border-bottom:4px solid var(--gold)}
+      header::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 260px at 88% 0,rgba(228,161,104,.2),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 88px)}
+      .head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:26px 40px;padding:34px 0 30px}
+      .head-copy{min-width:0}.kicker{margin:0 0 10px;color:#f6c28d;font-size:11.5px;font-weight:700;letter-spacing:.2em}
+      h1{margin:0 0 12px;font-size:clamp(30px,4.4vw,48px);line-height:1.16;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
+      .dek{margin:0;color:#c9e2df;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+      .meta{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 0;margin:0;flex:0 0 auto}
+      .meta div{min-width:100px;padding:2px 20px;border-left:1px solid rgba(201,226,223,.28)}.meta div:first-child{border-left:0}
+      .meta dt{font-size:10.5px;font-weight:600;letter-spacing:.1em;color:#a9cbc6}.meta dd{margin:3px 0 0;font-size:23px;font-weight:700;line-height:1.25;color:#fff;white-space:nowrap}
+      main{padding:22px 0 34px}
+      .controls{display:grid;grid-template-columns:minmax(150px,1.05fr) minmax(110px,.72fr) minmax(140px,.9fr) minmax(110px,.72fr) minmax(220px,1.6fr);gap:12px 14px;align-items:end;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 34px -30px rgba(18,47,52,.45)}
+      .field{display:flex;flex-direction:column;gap:5px;min-width:0}.field>span{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
+      select{width:100%;min-width:0;appearance:none;-webkit-appearance:none;padding:8px 30px 8px 11px;color:var(--ink);background-color:#fffdf9;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;line-height:1.45;text-overflow:ellipsis;cursor:pointer}
+      select:hover{border-color:#b99f80}select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}select:disabled{opacity:.55;cursor:not-allowed}
+      .paper{min-width:0;margin-top:18px;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 38px -34px rgba(18,47,52,.4)}
+      .sec-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-bottom:14px}
+      h2{display:flex;align-items:center;gap:10px;margin:0;font-size:23px;line-height:1.3;font-weight:700;letter-spacing:.01em}h2::before{content:"";flex:0 0 auto;width:17px;height:3px;background:var(--orange);border-radius:2px}
+      .sub{color:var(--mute);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+      .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fffdf9;-webkit-overflow-scrolling:touch}
+      table{width:100%;min-width:890px;border-collapse:collapse;font-size:13px;text-align:right}
+      th,td{padding:10px 12px;border-bottom:1px solid #eee4d6;vertical-align:middle}th{padding-top:9px;padding-bottom:9px;color:var(--mute);background:#f8f1e6;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+      th small,td small{display:block;font-size:10.5px;font-weight:500;line-height:1.5;color:var(--mute);white-space:nowrap}
+      th:first-child,td:first-child{position:sticky;left:0;z-index:1;min-width:215px;max-width:260px;text-align:left;background:#fffdf8;box-shadow:1px 0 0 var(--line)}th:first-child{background:#f8f1e6}
+      tbody tr:last-child td{border-bottom:0}tbody tr.selected td{background:#fff3e3}tbody tr.selected td:first-child{background:#fff0dd;box-shadow:inset 3px 0 0 var(--orange),1px 0 0 var(--line)}
+      .pick{display:block;width:100%;padding:0;color:inherit;text-align:left;background:none;border:0;font:inherit;cursor:pointer}.pick b{display:block;font-size:13.5px;font-weight:700;line-height:1.45}
+      .pick span{display:block;font-size:11px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}.pick .plan-regime{margin-top:2px;color:var(--orange-deep);font-weight:650}.pick:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+      td b{font-weight:650}.pass{color:var(--green)}.fail{color:var(--rust)}
+      .bar{display:block;width:92px;height:5px;margin:5px 0 0 auto;overflow:hidden;background:#eee3d3;border-radius:99px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:inherit}
+      .empty{padding:26px 18px;color:var(--mute);text-align:center;font-size:13px;line-height:1.7;background:#fffdf9;border:1px dashed var(--line);border-radius:10px}.note{margin:11px 2px 0;color:var(--mute);font-size:12px;line-height:1.75}
+      .board-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:11px}.board-title{min-width:0}.board-meta{font-size:11.5px;line-height:1.6;color:var(--mute);overflow-wrap:anywhere}
+      .board-signal{display:block;margin-top:2px;font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+      .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}.badge::before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor}
+      .badge.pass{color:#0a5b50;background:#def1e7}.badge.fail{color:#93311b;background:#ffe2d6}.badge.off{color:#53635f;background:#ebefed}
+      .board-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(300px,.82fr);gap:26px;align-items:start}.board-col,.side{min-width:0}
+      .pcb{padding:8px;background:#0c252c;border:1px solid #174046;border-radius:10px;overflow:hidden}.pcb svg{display:block;width:100%;height:auto;max-height:580px}
+      .pcb-empty{display:grid;place-items:center;aspect-ratio:16/9;padding:18px;color:#b3cfca;text-align:center;font-size:13px;background:repeating-linear-gradient(135deg,#0f2d34 0 8px,#0c252c 8px 16px);border-radius:6px}
+      .legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin:11px 2px 0;color:var(--mute);font-size:11.5px;line-height:1.5}.legend span::before{content:"";display:inline-block;width:12px;height:8px;margin-right:6px;vertical-align:-1px;background:var(--c);border-radius:2px}
+      .legend .outline::before{background:transparent;border:1.5px solid var(--c)}.legend .dash::before{width:14px;height:0;vertical-align:3px;background:none;border-top:2px dashed var(--c);border-radius:0}.legend .line::before{height:3px;vertical-align:2px;border-radius:2px;background:var(--c)}
+      .outcome{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:14px 0 11px;padding:10px 13px;color:#2e4c4e;background:#f7f1e7;border-left:3px solid #c8b79f;border-radius:4px 8px 8px 4px;font-size:12.5px;line-height:1.65;overflow-wrap:anywhere}.outcome b{font-size:13.5px;font-weight:700}
+      .outcome.pass{color:#0a584d;background:#edf7f2;border-left-color:var(--green)}.outcome.fail{color:#8d2f1b;background:#fff0e9;border-left-color:var(--rust)}
+      .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;overflow:hidden;background:var(--line);border:1px solid var(--line);border-radius:10px}.metric{min-width:0;padding:11px 13px;background:#fffdf9}
+      .metric small{display:block;color:var(--mute);font-size:10.5px;font-weight:650;line-height:1.5;letter-spacing:.04em}.metric b{display:block;margin-top:2px;font-size:17px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.metric em{display:block;min-height:1em;color:var(--mute);font-size:10.5px;font-style:normal;line-height:1.5}
+      .metrics-note{margin:8px 2px 0;color:var(--mute);font-size:12px;line-height:1.65}.metrics-note:empty{display:none}
+      .side{padding-left:26px;border-left:1px solid var(--line)}.side h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.4}.side h3 small{color:var(--mute);font-size:11px;font-weight:500;white-space:nowrap}
+      .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.attempt{display:flex;flex-direction:column;gap:1px;padding:6px 10px;color:var(--ink);background:#fffdf9;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px;line-height:1.4;text-align:left;cursor:pointer}.attempt:hover{border-color:#b99f80}.attempt[aria-pressed="true"]{background:#fff0dd;border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}.attempt small{display:block;font-size:10.5px;line-height:1.4}
+      .stack-empty{margin:0;padding:12px 13px;color:var(--mute);background:#fbf7ef;border:1px dashed var(--line);border-radius:8px;font-size:12.5px;line-height:1.7}
+      .event{margin-top:7px;overflow:hidden;background:#fffdf9;border:1px solid var(--line);border-radius:8px}.event summary{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;cursor:pointer;list-style:none;overflow-wrap:anywhere}.event summary::-webkit-details-marker{display:none}
+      .event summary::before{content:"+";display:grid;place-items:center;flex:0 0 auto;width:16px;height:16px;color:var(--orange-deep);background:#f8ead8;border-radius:4px;font:700 13px/1 ui-monospace,monospace}.event[open] summary::before{content:"−"}.event summary b{min-width:0;font-weight:650;overflow-wrap:anywhere}
+      .ev-no{flex:0 0 auto;color:var(--mute);font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}.ev-hint{flex:0 0 auto;margin-left:auto;color:var(--mute);font-size:10.5px;white-space:nowrap}
+      .event pre{margin:0;padding:10px 12px;max-height:320px;overflow:auto;color:#213e42;background:#f8f2e8;border-top:1px solid var(--line);font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+      .scope p{max-width:86ch;margin:10px 0 0;color:#29464a;font-size:13.5px;line-height:1.9}.scope p:first-child{margin-top:0}.scope p b{display:inline;color:var(--ink);font-weight:700}
+      footer{padding:16px 3px 2px;color:var(--mute);font-size:12px;line-height:1.8;text-align:center}footer b{color:var(--ink);font-weight:700}
+      @media(max-width:1020px){
+        .head{flex-direction:column;align-items:flex-start;gap:20px}.meta{justify-content:flex-start;width:100%}.meta div:first-child{padding-left:0;border-left:0}
+        .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.field.wide{grid-column:1/-1}.board-grid{grid-template-columns:1fr;gap:20px}.side{padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
+      }
+      @media(max-width:680px){
+        body{font-size:14px}.head{padding:24px 0 22px}.kicker{font-size:10.5px;letter-spacing:.15em}h1{font-size:clamp(28px,8.6vw,36px)}.dek{font-size:12.5px}
+        .meta{display:grid;grid-template-columns:1fr 1fr;gap:11px 0}.meta div{min-width:0;padding:1px 0 1px 14px}.meta div:nth-child(odd){padding-left:0;border-left:0}.meta dd{font-size:20px;white-space:normal;overflow-wrap:anywhere}
+        main{padding:14px 0 26px}.controls{padding:13px 12px;gap:10px;border-radius:10px}select{padding-left:9px;font-size:12.5px}.paper{padding:17px 14px;margin-top:13px;border-radius:10px}h2{font-size:20px}.sub{font-size:11.5px}
+        table{min-width:820px}th:first-child,td:first-child{min-width:172px;max-width:190px}.pcb{padding:5px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px 12px}.outcome{padding:9px 11px}.board-signal{font-size:16px}.scope p{font-size:13px;line-height:1.85}footer{padding-top:13px}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div class="head-copy">
+          <p class="kicker">COPPERLOOP　/　V0.9.0　/　评估报告</p>
+          <h1>真实板卡回流路径基准</h1>
+          <p class="dek" id="evidence-line"></p>
+        </div>
+        <dl class="meta" id="meta" aria-label="报告概览"></dl>
+      </div>
+    </header>
+    <main class="wrap">
+      <p hidden id="health" style="line-height:1.6;color:#693906;background:#fff1dc;padding:12px 18px;border-left:4px solid #bf5d24;border-radius:5px;margin:0 0 14px;font-size:14px"></p>
+      <div class="controls" role="group" aria-label="试验筛选">
+        <label class="field wide"><span>项目</span><select id="sel-project"></select></label>
+        <label class="field"><span>方法</span><select id="sel-arm"></select></label>
+        <label class="field"><span>模型</span><select id="sel-model"></select></label>
+        <label class="field"><span>输入方式</span><select id="sel-regime"></select></label>
+        <label class="field wide"><span>试验</span><select id="sel-trial"></select></label>
+      </div>
+      <section class="paper" aria-labelledby="board-title">
+        <div class="sec-head"><h2 id="board-title">走线与评测结果</h2><span class="sub">参考铜皮、端点焊盘与走线叠加显示</span></div>
+        <div class="board-grid">
+          <div class="board-col">
+            <div class="board-head">
+              <div class="board-title"><div class="board-meta" id="board-meta"></div><b class="board-signal" id="board-signal"></b></div>
+              <span class="badge off" id="trial-badge">未选择试验</span>
+            </div>
+            <div id="board"></div>
+            <div class="legend" aria-label="板图图例">
+              <span style="--c:#1f6b5c">参考铜皮</span><span class="outline" style="--c:#e4a168">端点焊盘</span><span class="dash" style="--c:#ffe1a1">初始走线</span><span class="line" style="--c:#ffb15c">选中走线</span><span class="line" style="--c:#ff6b50">失败走线</span>
+            </div>
+            <div class="outcome" id="outcome" aria-live="polite"></div>
+            <div class="metrics" id="metrics" aria-label="选中尝试的几何指标"></div>
+            <p class="metrics-note" id="metrics-note"></p>
+          </div>
+          <aside class="side" aria-label="尝试与工具轨迹">
+            <h3><span>选择提交</span><small id="attempt-count"></small></h3><div class="chips" id="attempts"></div>
+            <h3><span>会话工具轨迹</span><small id="event-count"></small></h3><p class="note" id="session-detail"></p><div id="trajectory"></div>
+          </aside>
+        </div>
+      </section>
+      <section class="paper" aria-labelledby="compare-title">
+        <div class="sec-head"><h2 id="compare-title">当前项目比较</h2><span class="sub" id="compare-sub"></span></div>
+        <div id="table-host"></div>
+        <p class="note">当前表格只比较一个项目。模型会话按 3 次独立运行统计，确定性方法各运行 1 次。均值包含失败会话。接口未返回有效文本时，用量可能缺失。</p>
+      </section>
+      <section class="paper scope" aria-labelledby="scope-title">
+        <div class="sec-head"><h2 id="scope-title">口径与边界</h2><span class="sub">可复核范围与解释限制</span></div>
+        <p><b>数据口径</b>　本报告汇总所选真实板卡项目的归档试验，指标来自数据文件中的逐次尝试记录。证据口径为 <span id="scope-evidence"></span>，KiCad 版本为 <span id="scope-kicad"></span>。</p>
+        <p><b>通过率</b>　pass@1 是每个独立会话最终通过的均值，pass@k(any) 表示 k 次独立会话至少一次通过，pass^k(all) 表示 k 次独立会话全部通过。确定性方法按 k=1 计，样本不足时保留空缺。</p>
+        <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。Token 只汇总成功解析的响应，失败请求可能产生额外费用，零值不表示免费。</p>
+        <p><b>解释边界</b>　几何指标只描述参考铜皮、端点焊盘与提交路径之间的覆盖关系，不包含信号完整性仿真。结论仅针对本报告列出的板卡、模型与试验条件，不能外推到未测板卡、其他模型或普遍能力。</p>
+      </section>
+      <footer><p><b>CopperLoop v0.9.0</b>　真实板卡回流路径基准　·　静态单文件报告　·　数据与图形均在本地渲染</p></footer>
+    </main>
+    <script>
+      const data = __EVAL_DATA__;
+      (() => {
+        "use strict";
+        const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+        const ROOT = data && typeof data === "object" ? data : {};
+        const clean = (v) => v == null ? "" : String(v).trim();
+        const finite = (v) => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+        const num = (v, d = 2) => finite(v) ? Number(v).toFixed(d) : "—";
+        const uniq = (a) => [...new Set(a)];
+        const order = (a, seq) => uniq(a).slice().sort((x, y) => { const ix = seq.indexOf(x), iy = seq.indexOf(y); return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy); });
+        const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+        const svg = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v); return n; };
+        const DET = new Set(["naive", "solver"]), ARM_ORDER = ["naive", "solver", "agent", "hybrid"], REGIME_ORDER = ["direct", "mcp"];
+        const ARM_LABEL = { naive: "naive 基线", solver: "solver 求解器", agent: "agent 智能体", hybrid: "hybrid 混合" }, REGIME_LABEL = { direct: "直接提供几何图", mcp: "MCP 自主查询" };
+        const STATUS_LABEL = { passed: "通过", budget_exhausted: "预算耗尽", runtime_error: "运行错误" }, NO_MODEL = "\u0000";
+        const armOf = (r) => clean(r.arm) || "未标注方法", regimeOf = (r) => clean(r.regime) || "未标注输入方式";
+        const modelKey = (v) => clean(v) || NO_MODEL, isDet = (r) => DET.has(clean(r && r.arm).toLowerCase());
+        const armLabel = (v) => ARM_LABEL[v] || v, regimeLabel = (v) => REGIME_LABEL[v] || v;
+        const modelLabel = (r) => clean(r.model) || (isDet(r) ? "确定性流程" : "模型未记录");
+        const rows = (Array.isArray(ROOT.rows) ? ROOT.rows : []).filter((r) => r && typeof r === "object").map((r, i) => Object.assign({}, r, { _i: i, _project: clean(r.project) || "未命名项目" }));
+        const boards = ROOT.boards && typeof ROOT.boards === "object" && !Array.isArray(ROOT.boards) ? ROOT.boards : {};
+        const projects = uniq(rows.map((r) => r._project));
+        const K = (() => { const n = Number(ROOT.k); if (Number.isFinite(n) && n >= 1) return Math.floor(n); let m = 0; for (const r of rows) { const x = Number(r.repeat); if (Number.isFinite(x) && x > m) m = Math.floor(x); } return Math.max(1, m); })();
+        const attemptsOf = (r) => r && Array.isArray(r.attempts) ? r.attempts : [];
+        const attemptAt = (r, i) => { const a = attemptsOf(r)[i]; return a && typeof a === "object" ? a : null; };
+        const lastAttempt = (r) => { const a = attemptsOf(r); const x = a[a.length - 1]; return x && typeof x === "object" ? x : null; };
+        const statusCode = (r) => clean(r && r.status).toLowerCase();
+        function finalPassed(r) { const s = statusCode(r); if (s === "passed") return true; if (s) return false; const a = lastAttempt(r); return Boolean(a && a.passed); }
+        function statusText(r) { const s = statusCode(r); if (!s) return lastAttempt(r) ? (finalPassed(r) ? "通过" : "未通过") : "状态未记录"; return STATUS_LABEL[s] || clean(r.status); }
+        function finalBadgeText(r) { const s = statusCode(r); if (s === "runtime_error") return "最终运行错误"; if (s === "budget_exhausted") return "最终预算耗尽"; return finalPassed(r) ? "最终通过" : "最终未通过"; }
+        const tokensOf = (r) => { const i = finite(r.input_tokens) ? Number(r.input_tokens) : null, o = finite(r.output_tokens) ? Number(r.output_tokens) : null; return i == null && o == null ? null : (i || 0) + (o || 0); };
+        const meanOf = (v) => { const a = v.filter(finite).map(Number); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };
+        const fmtTokens = (v) => !finite(v) ? "—" : Number(v) >= 1e6 ? (Number(v) / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : Number(v) >= 1e3 ? (Number(v) / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(Math.round(Number(v)));
+        const fmtSec = (v) => !finite(v) ? "—" : Number(v) >= 60 ? Math.floor(Number(v) / 60) + "m " + String(Math.round(Number(v) % 60)).padStart(2, "0") + "s" : Number(v).toFixed(1) + " s";
+        const fmtPct = (p) => p == null || !Number.isFinite(Number(p)) ? "—" : Math.round(Number(p) * 100) + "%";
+        const rateClass = (p) => p == null ? "" : p >= 1 ? "pass" : p <= 0 ? "fail" : "";
+        const mm = (v, d = 3) => finite(v) ? num(v, d) + " mm" : "—";
+        const sortTrials = (a) => a.slice().sort((x, y) => (finite(x.repeat) ? Number(x.repeat) : 1e9) - (finite(y.repeat) ? Number(y.repeat) : 1e9) || x._i - y._i);
+        const repeatNo = (r, fb) => { const n = Number(r.repeat); return Number.isFinite(n) && n >= 1 ? Math.floor(n) : fb; };
+        const configText = (r) => { const p = [clean(r.model), clean(r.provider), clean(r.api_protocol), clean(r.reasoning_effort)].filter(Boolean); return p.length ? p.join("　·　") : (isDet(r) ? "确定性流程" : "配置未记录"); };
+        const trialLabel = (r, fb) => { const cfg = [clean(r.provider), clean(r.model), clean(r.api_protocol), clean(r.reasoning_effort)].filter(Boolean).join(" / "); return "第 " + repeatNo(r, fb) + " 次　·　" + statusText(r) + (cfg ? "　·　" + cfg : ""); };
+        const condKey = (r) => JSON.stringify([armOf(r), regimeOf(r), clean(r.provider), clean(r.model), clean(r.api_protocol), clean(r.reasoning_effort)]);
+
+        function summarizeGroup(g) {
+          const det = g.det, targetK = det ? 1 : K, all = g.sessions;
+          const base = det ? all : all.slice(0, Math.min(all.length, targetK)), n = base.length, passed = base.filter(finalPassed).length;
+          const p1 = n ? passed / n : null, enough = n >= targetK, counts = { budget_exhausted: 0, runtime_error: 0, other: 0 };
+          for (const r of base) {
+            if (finalPassed(r)) continue;
+            const s = statusCode(r);
+            if (s === "budget_exhausted" || s === "runtime_error") counts[s]++; else counts.other++;
+          }
+          return { targetK, base, n, passed, fail: n - passed, enough, counts, available: all.length, p1,
+            any: det ? p1 : (enough ? (passed > 0 ? 1 : 0) : null), all: det ? p1 : (enough ? (passed === targetK ? 1 : 0) : null),
+            meanTokens: meanOf(base.map(tokensOf)), meanLatency: meanOf(base.map((r) => r.elapsed_s)) };
+        }
+        function buildGroups(projectRows) {
+          const map = new Map();
+          for (const r of projectRows) {
+            const key = condKey(r);
+            if (!map.has(key)) map.set(key, { key, arm: armOf(r), regime: regimeOf(r), provider: clean(r.provider), model: clean(r.model), api_protocol: clean(r.api_protocol), reasoning_effort: clean(r.reasoning_effort), det: isDet(r), sessions: [], first: r._i });
+            map.get(key).sessions.push(r);
+          }
+          return [...map.values()].map((g) => { g.sessions = sortTrials(g.sessions); return Object.assign(g, summarizeGroup(g)); }).sort((a, b) => {
+            const ai = ARM_ORDER.indexOf(a.arm), bi = ARM_ORDER.indexOf(b.arm), ar = REGIME_ORDER.indexOf(a.regime), br = REGIME_ORDER.indexOf(b.regime);
+            return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || (ar < 0 ? 99 : ar) - (br < 0 ? 99 : br) || a.first - b.first;
+          });
+        }
+
+        const state = { project: projects[0] || "", arm: "solver", modelKey: "", regime: "", trialId: null, attempt: -1 };
+        let current = null;
+        function resolve() {
+          state.project = projects.includes(state.project) ? state.project : (projects[0] || "");
+          const pr = rows.filter((r) => r._project === state.project), taskRow = pr.find((r) => clean(r.task)), task = taskRow ? clean(taskRow.task) : "";
+          const arms = order(pr.map(armOf), ARM_ORDER);
+          if (!arms.includes(state.arm)) state.arm = arms[0] || "";
+          const armRows = pr.filter((r) => armOf(r) === state.arm), modelMap = new Map();
+          for (const r of armRows) { const k = modelKey(r.model); if (!modelMap.has(k)) modelMap.set(k, modelLabel(r)); }
+          const models = [...modelMap.keys()];
+          if (!models.includes(state.modelKey)) state.modelKey = models[0] || "";
+          const modelRows = armRows.filter((r) => modelKey(r.model) === state.modelKey), regimes = order(modelRows.map(regimeOf), REGIME_ORDER);
+          if (!regimes.includes(state.regime)) state.regime = regimes[0] || "";
+          const trials = sortTrials(modelRows.filter((r) => regimeOf(r) === state.regime));
+          if (!trials.some((r) => r._i === state.trialId)) { state.trialId = trials.length ? trials[0]._i : null; state.attempt = -1; }
+          const selected = trials.find((r) => r._i === state.trialId) || null, atts = attemptsOf(selected);
+          if (!atts.length) state.attempt = -1;
+          else if (!Number.isInteger(state.attempt) || state.attempt < 0 || state.attempt >= atts.length) state.attempt = atts.length - 1;
+          return { project: state.project, pr, task, arms, armLabels: arms.map(armLabel), models, modelLabels: models.map((k) => modelMap.get(k) || "模型未记录"), regimes, regimeLabels: regimes.map(regimeLabel), trials,
+            trialLabels: trials.map((r, i) => trialLabel(r, i + 1)), selected, atts, groups: buildGroups(pr), selectedKey: selected ? condKey(selected) : null };
+        }
+        function setOptions(sel, labels, selected) {
+          sel.replaceChildren();
+          if (!labels.length) { const o = el("option", "", "暂无数据"); o.value = ""; sel.append(o); sel.disabled = true; return; }
+          labels.forEach((label, i) => { const o = el("option"); o.value = String(i); o.textContent = label; sel.append(o); });
+          sel.disabled = false;
+          const idx = Math.max(0, Math.min(labels.length - 1, selected));
+          sel.selectedIndex = idx;
+          sel.value = String(idx);
+        }
+        function renderControls(v) {
+          setOptions($("sel-project"), projects, projects.indexOf(v.project));
+          setOptions($("sel-arm"), v.armLabels, v.arms.indexOf(state.arm));
+          setOptions($("sel-model"), v.modelLabels, v.models.indexOf(state.modelKey));
+          setOptions($("sel-regime"), v.regimeLabels, v.regimes.indexOf(state.regime));
+          setOptions($("sel-trial"), v.trialLabels, v.trials.findIndex((r) => r._i === state.trialId));
+        }
+
+        function rateCell(value, small, det) {
+          const td = el("td", "num");
+          td.append(el("b", rateClass(value), fmtPct(value)), el("small", "", small));
+          if (det) td.title = "确定性方法按 k=1 计，三项通过率相同";
+          else if (value == null) td.title = "独立会话不足，未计算该指标";
+          return td;
+        }
+        function barCell(value, text, max, unit) {
+          const td = el("td", "num"), bar = el("span", "bar"), fill = el("i");
+          td.append(el("b", "", text));
+          fill.style.width = (finite(value) && max > 0 ? Math.max(4, Math.round((Number(value) / max) * 100)) : 0) + "%";
+          bar.append(fill); td.append(bar);
+          if (finite(value)) td.title = text + "　原始值 " + Number(value).toLocaleString("zh-CN", { maximumFractionDigits: 2 }) + " " + unit;
+          return td;
+        }
+        function renderCompare(v) {
+          const host = $("table-host");
+          host.replaceChildren();
+          $("compare-sub").textContent = v.pr.length ? "项目 " + v.project + (v.task ? "　·　任务 " + v.task : "") + "　·　" + v.pr.length + " 条归档试验" : "当前项目暂无归档试验";
+          if (!v.groups.length) { host.append(el("div", "empty", "当前项目暂无可比较的会话记录")); return; }
+          const maxTokens = Math.max(0, ...v.groups.map((g) => g.meanTokens).filter(finite).map(Number));
+          const maxLatency = Math.max(0, ...v.groups.map((g) => g.meanLatency).filter(finite).map(Number));
+          const wrap = el("div", "table-wrap"), table = el("table");
+          table.setAttribute("aria-label", "当前项目方案比较");
+          const hr = el("tr"), tbody = el("tbody");
+          [["方案", ""], ["会话", ""], ["pass@1", "会话均值"], ["pass@k(any)", "k 次任一"], ["pass^k(all)", "k 次全部"], ["失败", ""], ["平均 tokens", ""], ["平均耗时", ""]].forEach(([label, sub]) => {
+            const th = el("th"); th.append(el("span", "", label)); if (sub) th.append(el("small", "", sub)); hr.append(th);
+          });
+          const thead = el("thead"); thead.append(hr);
+          v.groups.forEach((g) => {
+            const selected = g.key === v.selectedKey, tr = el("tr", selected ? "selected" : ""), tdPlan = el("td");
+            const pick = el("button", "pick"); pick.type = "button"; pick.setAttribute("aria-pressed", String(selected));
+            pick.append(el("b", "", armLabel(g.arm)), el("span", "", configText(g)), el("span", "plan-regime", regimeLabel(g.regime)));
+            pick.addEventListener("click", () => { state.arm = g.arm; state.modelKey = modelKey(g.model); state.regime = g.regime; state.trialId = g.sessions[0]._i; state.attempt = -1; render(); });
+            tdPlan.append(pick); tr.append(tdPlan);
+            const tdSessions = el("td", "num");
+            tdSessions.append(el("b", "", String(g.n)), el("small", "", g.det ? "k = 1" : (g.enough ? "k = " + g.targetK : "仅 " + g.available + " / " + g.targetK + " 次")));
+            tr.append(tdSessions, rateCell(g.p1, g.passed + " / " + g.n, g.det), rateCell(g.any, g.any == null ? "样本不足" : "k = " + g.targetK, g.det), rateCell(g.all, g.all == null ? "样本不足" : "k = " + g.targetK, g.det));
+            const tdFail = el("td", "num"), parts = [];
+            if (g.counts.runtime_error) parts.push("运行错误 " + g.counts.runtime_error);
+            if (g.counts.budget_exhausted) parts.push("预算耗尽 " + g.counts.budget_exhausted);
+            if (g.counts.other) parts.push("其他 " + g.counts.other);
+            tdFail.append(el("b", g.fail ? "fail" : "pass", String(g.fail)), el("small", parts.length ? "fail" : "", parts.length ? parts.join("　·　") : "无失败"));
+            tr.append(tdFail, barCell(g.meanTokens, fmtTokens(g.meanTokens), maxTokens, "tokens"), barCell(g.meanLatency, fmtSec(g.meanLatency), maxLatency, "秒"));
+            tbody.append(tr);
+          });
+          table.append(thead, tbody); wrap.append(table); host.append(wrap);
+        }
+
+        const validPoints = (a) => Array.isArray(a) ? a.filter((p) => Array.isArray(p) && p.length >= 2 && finite(p[0]) && finite(p[1])).map((p) => [Number(p[0]), Number(p[1])]) : [];
+        function shapeD(shapes) {
+          if (!Array.isArray(shapes)) return "";
+          const out = [];
+          for (const poly of shapes) {
+            if (!Array.isArray(poly) || !poly.length) continue;
+            const rings = Array.isArray(poly[0] && poly[0][0]) ? poly : [poly];
+            for (const ring of rings) {
+              if (!Array.isArray(ring)) continue;
+              const pts = ring.filter((p) => Array.isArray(p) && p.length >= 2 && finite(p[0]) && finite(p[1]));
+              if (pts.length >= 2) out.push("M" + pts.map((p) => Number(p[0]) + "," + Number(p[1])).join(" L") + " Z");
+            }
+          }
+          return out.join(" ");
+        }
+        function scanPoints(v, b) {
+          if (!Array.isArray(v)) return;
+          if (v.length >= 2 && !Array.isArray(v[0]) && !Array.isArray(v[1]) && finite(v[0]) && finite(v[1])) { const x = Number(v[0]), y = Number(v[1]); b.minX = Math.min(b.minX, x); b.maxX = Math.max(b.maxX, x); b.minY = Math.min(b.minY, y); b.maxY = Math.max(b.maxY, y); return; }
+          for (const x of v) scanPoints(x, b);
+        }
+        function viewWindow(win, sources) {
+          if (Array.isArray(win) && win.length >= 4 && finite(win[0]) && finite(win[1]) && finite(win[2]) && finite(win[3])) { const x0 = Number(win[0]), y0 = Number(win[1]), x1 = Number(win[2]), y1 = Number(win[3]); if (x1 > x0 && y1 > y0) return [x0, y0, x1 - x0, y1 - y0]; }
+          const b = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+          for (const s of sources) scanPoints(s, b);
+          if (!Number.isFinite(b.minX) || b.maxX <= b.minX || b.maxY <= b.minY) return [0, 0, 100, 60];
+          const pad = Math.max(b.maxX - b.minX, b.maxY - b.minY) * 0.04 || 1;
+          return [b.minX - pad, b.minY - pad, b.maxX - b.minX + pad * 2, b.maxY - b.minY + pad * 2];
+        }
+        let boardSeq = 0;
+        function polyline(pts, attrs) {
+          const n = svg("polyline", Object.assign({ fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, attrs));
+          n.setAttribute("points", pts.map((p) => p[0] + "," + p[1]).join(" "));
+          return n;
+        }
+        function boardSvg(board, start, pts, trialPassed, label) {
+          const uid = ++boardSeq, v = viewWindow(board.window, [board.reference, board.pads, start, pts]), [vx, vy, vw, vh] = v;
+          const s = svg("svg", { viewBox: vx + " " + vy + " " + vw + " " + vh, role: "img", "aria-label": label, preserveAspectRatio: "xMidYMid meet" });
+          const defs = svg("defs"), step = Math.max(vw, vh) / 36, grid = svg("pattern", { id: "grid-" + uid, patternUnits: "userSpaceOnUse", width: step, height: step });
+          grid.append(svg("path", { d: "M" + step + " 0H0V" + step, fill: "none", stroke: "#b7ddd7", "stroke-width": 1, "vector-effect": "non-scaling-stroke", opacity: ".14" }));
+          defs.append(grid);
+          const refD = shapeD(board.reference), padD = shapeD(board.pads);
+          s.append(svg("rect", { x: vx, y: vy, width: vw, height: vh, fill: "#0c252c" }));
+          if (refD) {
+            const maskId = "cut-" + uid, mask = svg("mask", { id: maskId, maskUnits: "userSpaceOnUse", x: vx, y: vy, width: vw, height: vh });
+            mask.append(svg("rect", { x: vx, y: vy, width: vw, height: vh, fill: "#000" }), svg("path", { d: refD, fill: "#fff", "fill-rule": "evenodd", "data-role": "reference" }));
+            if (padD) mask.append(svg("path", { d: padD, fill: "#000", "fill-rule": "evenodd", "data-role": "pad-cutout" }));
+            defs.append(mask); s.append(defs);
+            s.append(svg("rect", { x: vx, y: vy, width: vw, height: vh, fill: "#1f6b5c", mask: "url(#" + maskId + ")", "data-role": "copper" }));
+          } else { s.append(defs); }
+          s.append(svg("rect", { x: vx, y: vy, width: vw, height: vh, fill: "url(#grid-" + uid + ")" }));
+          if (padD) s.append(svg("path", { d: padD, fill: "none", "fill-rule": "evenodd", stroke: "#e4a168", "stroke-width": 1, "vector-effect": "non-scaling-stroke", opacity: ".9", "data-role": "pad-outline" }));
+          const r = Math.hypot(vw, vh) * 0.013;
+          if (start.length >= 2) s.append(polyline(start, { stroke: "#ffe1a1", "stroke-width": 2, "stroke-dasharray": "5 4", opacity: ".95", "data-role": "start" }));
+          for (const p of [start[0], start[start.length - 1]]) if (p) s.append(svg("circle", { cx: p[0], cy: p[1], r: r * 0.72, fill: "#ffe1a1", stroke: "#0c252c", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+          if (pts.length) {
+            const color = trialPassed ? "#ffb15c" : "#ff6b50";
+            if (pts.length >= 2) {
+              s.append(polyline(pts, { stroke: color, "stroke-width": 9, opacity: ".24" }));
+              s.append(polyline(pts, { stroke: color, "stroke-width": 3.2, "data-role": "trial" }));
+            }
+            const last = pts[pts.length - 1];
+            s.append(svg("circle", { cx: last[0], cy: last[1], r, fill: color, stroke: "#0c252c", "stroke-width": 1.2, "vector-effect": "non-scaling-stroke" }));
+          }
+          return s;
+        }
+
+        const addMetric = (host, label, value, note) => { const d = el("div", "metric"); d.append(el("small", "", label), el("b", "", value)); if (note) d.append(el("em", "", note)); host.append(d); };
+        function safeJson(v) { if (v == null) return "无记录"; try { const s = JSON.stringify(v, null, 2); return s === undefined ? String(v) : s; } catch (_) { return String(v); } }
+        function renderBoard(v) {
+          const sel = v.selected, att = sel ? attemptAt(sel, state.attempt) : null, task = clean(sel && sel.task) || v.task;
+          const board = task && boards[task] && typeof boards[task] === "object" ? boards[task] : null, meta = [task ? "任务 " + task : "任务未记录"];
+          meta.push(task === "E14" ? "开发板" : task === "H2" ? "留出板 · 人工开口" : "留出板 · 原有平面");
+          meta.push(board && finite(board.gap_limit_mm) ? "缺口阈值 " + num(board.gap_limit_mm, 2) + " mm" : "缺口阈值未记录");
+          if (sel) meta.push("选中第 " + repeatNo(sel, v.trials.indexOf(sel) + 1) + " 次会话");
+          $("board-meta").textContent = meta.join("　·　");
+          $("board-signal").textContent = board && clean(board.signal) ? "信号 " + clean(board.signal) : "信号未记录";
+          const badge = $("trial-badge");
+          badge.className = "badge " + (!sel ? "off" : finalPassed(sel) ? "pass" : "fail");
+          badge.textContent = !sel ? "未选择试验" : finalBadgeText(sel);
+          const boardHost = $("board"), start = validPoints(board && board.start), pts = validPoints(att && att.points);
+          boardHost.replaceChildren();
+          if (!board) { const pcb = el("div", "pcb"); pcb.append(el("div", "pcb-empty", "该任务没有可用板图数据")); boardHost.append(pcb); }
+          else {
+            const pcb = el("div", "pcb");
+            pcb.append(boardSvg(board, start, pts, Boolean(att && att.passed), [task || "未命名任务", clean(board.signal) || "信号未记录", "板图", start.length ? "含起点" : "无起点", pts.length ? (att && att.passed ? "选中走线通过" : "选中走线未通过") : "无选中走线"].join("，")));
+            boardHost.append(pcb);
+          }
+          const outcome = $("outcome");
+          outcome.replaceChildren(); outcome.className = "outcome";
+          if (!sel) outcome.append(el("span", "", "当前项目没有可展示的试验记录"));
+          else if (!att) { outcome.classList.add(finalPassed(sel) ? "pass" : "fail"); outcome.append(el("b", "", "最终" + statusText(sel)), el("span", "", "本次会话未提交走线")); }
+          else {
+            const ok = Boolean(att.passed), parts = ["第 " + (state.attempt + 1) + " 次尝试"];
+            if (clean(att.outcome)) parts.push(clean(att.outcome));
+            if (att.checks) {const failed = Object.keys(att.checks).filter(k=>!att.checks[k]); if(failed.length)parts.push("未通过 " + failed.join(", "));}
+            if (finite(att.errors)) parts.push("DRC 错误 " + att.errors + " / 断连 " + att.opens);
+            outcome.classList.add(ok ? "pass" : "fail");
+            outcome.append(el("b", "", ok ? "尝试通过" : "尝试未通过"), el("span", "", parts.join("　·　")));
+          }
+          const metricsHost = $("metrics"), m = att && att.metrics && typeof att.metrics === "object" ? att.metrics : null;
+          const hasMetrics = m && [m.length_mm, m.bends, m.gap_mm, m.supported_pct].some(finite);
+          metricsHost.replaceChildren();
+          addMetric(metricsHost, "走线长度", mm(m && m.length_mm), m && finite(m.length_mm) ? "选中尝试" : "");
+          addMetric(metricsHost, "折弯数", m && finite(m.bends) ? (Number.isInteger(Number(m.bends)) ? String(Number(m.bends)) : num(m.bends, 1)) : "—", m && finite(m.bends) ? "选中尝试" : "");
+          addMetric(metricsHost, "缺口", mm(m && m.gap_mm), board && finite(board.gap_limit_mm) ? "阈值 " + num(board.gap_limit_mm, 2) + " mm" : "无阈值记录");
+          addMetric(metricsHost, "支撑比例", m && finite(m.supported_pct) ? num(m.supported_pct, 1) + "%" : "—", m && finite(m.supported_pct) ? "铜皮覆盖" : "");
+          $("metrics-note").textContent = !sel ? "" : !att ? "当前没有可读取的尝试记录，几何指标留空。" : !hasMetrics ? "该尝试未提供几何指标，数值留空。" : "";
+          $("session-detail").textContent = sel ? [fmtSec(sel.elapsed_s), "已记录 " + fmtTokens(tokensOf(sel)) + " tokens", clean(sel.runtime)].filter(Boolean).join(" · ") : "";
+          const attHost = $("attempts");
+          attHost.replaceChildren(); $("attempt-count").textContent = sel ? "共 " + v.atts.length + " 次" : "无记录";
+          if (!sel || !v.atts.length) attHost.append(el("p", "stack-empty", sel ? "本次试验没有尝试记录。" : "请选择试验。"));
+          else v.atts.forEach((raw, i) => {
+            const a = raw && typeof raw === "object" ? raw : null, ok = Boolean(a && a.passed), b = el("button", "attempt");
+            b.type = "button"; b.setAttribute("aria-pressed", String(i === state.attempt));
+            b.append(el("span", "", "尝试 " + (i + 1)), el("small", a ? (ok ? "pass" : "fail") : "fail", a ? (ok ? "通过" : "未通过") : "记录缺失"));
+            b.addEventListener("click", () => { state.attempt = i; renderBoard(current); });
+            attHost.append(b);
+          });
+          const events = sel && Array.isArray(sel.events) ? sel.events : [], trajHost = $("trajectory");
+          trajHost.replaceChildren(); $("event-count").textContent = events.length ? events.length + " 步" : "无记录";
+          if (!events.length) { trajHost.append(el("p", "stack-empty", att ? "该会话未产生工具调用。" : "本次会话没有记录工具调用。")); return; }
+          events.forEach((raw, i) => {
+            const ev = raw && typeof raw === "object" ? raw : {}, d = el("details", "event"), sum = el("summary"), pre = el("pre", "json");
+            sum.append(el("span", "ev-no", String(i + 1).padStart(2, "0")), el("b", "", clean(ev.tool) || "未命名工具"), el("span", "ev-hint", "参数与返回"));
+            pre.textContent = "参数\n" + safeJson(ev.args) + "\n\n返回\n" + safeJson(ev.reply);
+            d.append(sum, pre); trajHost.append(d);
+          });
+        }
+
+        function bindSelect(id, apply) { $(id).addEventListener("change", (e) => { const i = e.target.selectedIndex; if (!current || i < 0 || e.target.disabled) return; apply(i); render(); }); }
+        function render() { current = resolve(); renderControls(current); renderCompare(current); renderBoard(current); }
+
+        const modelRuns = rows.filter(r => !isDet(r));
+        if (modelRuns.length) {
+          const failures = modelRuns.filter(r => r.status==="runtime_error").length;
+          const exhausted = modelRuns.filter(r => r.status==="budget_exhausted").length;
+          const n = modelRuns.filter(finalPassed).length;
+          $("health").hidden=false;
+          $("health").textContent = "模型会话 " + modelRuns.length + " 次　·　通过 " + n + "　·　预算耗尽 " + exhausted + "　·　运行错误 " + failures +
+            (failures > modelRuns.length/2 ? "。多数会话因运行错误中断，本次结果不足以比较模型的布线能力。" : "。");
+        }
+        const evidence = clean(ROOT.evidence) || "证据未注明", kicad = clean(ROOT.kicad) || "未记录";
+        $("evidence-line").textContent = evidence + "　·　仅评测二维参考平面覆盖";
+        $("scope-evidence").textContent = evidence; $("scope-kicad").textContent = kicad;
+        [["KiCad 版本", kicad], ["每组重复", rows.some(r => !isDet(r)) ? String(K) : "1"], ["评估项目", String(projects.length)], ["归档试验", String(rows.length)]].forEach(([label, value]) => {
+          const d = el("div"); d.append(el("dt", "", label), el("dd", "", value)); $("meta").append(d);
+        });
+        bindSelect("sel-project", (i) => { state.project = projects[i] || ""; state.arm = ""; state.modelKey = ""; state.regime = ""; state.trialId = null; state.attempt = -1; });
+        bindSelect("sel-arm", (i) => { state.arm = current.arms[i] || ""; state.modelKey = ""; state.regime = ""; state.trialId = null; state.attempt = -1; });
+        bindSelect("sel-model", (i) => { state.modelKey = current.models[i] || ""; state.regime = ""; state.trialId = null; state.attempt = -1; });
+        bindSelect("sel-regime", (i) => { state.regime = current.regimes[i] || ""; state.trialId = null; state.attempt = -1; });
+        bindSelect("sel-trial", (i) => { const row = current.trials[i]; state.trialId = row ? row._i : null; state.attempt = -1; });
+        render();
+      })();
+    </script>
+  </body>
+</html>

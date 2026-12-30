@@ -111,15 +111,37 @@ def render_board(b, view):
 
 
 async def execute(root, cache, plan, jobs, *, resume=False, limit=None):
-    install(root, plan)
+    if plan != design(list(plan["tasks"]), bool(plan["models"])):
+        raise ValueError("Incorrect or stale plan")
     if not (1 <= jobs <= 8):
         raise ValueError("Expected 1 to 8 jobs")
+    items = list(schedule(plan))
+    if limit is not None and not 1 <= limit <= len(items):
+        raise ValueError("Invalid scheduled session limit")
+    # Never let other workers spend requests before detecting an interrupted shard.
+    if root.exists() and not (root / "plan.json").exists() and any(root.iterdir()):
+        raise ValueError("A nonempty run needs its original plan")
+    install(root, plan)
+    for i, item in enumerate(items, 1):
+        path = root / f"session-{i:04d}"
+        if path.exists():
+            file = path / "result.json"
+            if not (resume and file.is_file()):
+                raise ValueError(f"{path.name} already exists or is incomplete")
+            prior = json.loads(file.read_bytes())
+            if any(prior.get(k) != v for k, v in item.items()):
+                raise ValueError("Different scheduled run")
     if plan["models"]:
         available = catalog()
         for m in plan["models"]:
             if m["reasoning_effort"] not in available.get(m["model"], []):
                 raise ValueError("Model or effort not in configured web profile")
     version = kicad_version()
+    engine = root / "engine.json"
+    if engine.exists() and json.loads(engine.read_bytes()) != {"kicad": version}:
+        raise ValueError("KiCad version drift on resume")
+    if not engine.exists():
+        write(engine, {"kicad": version})
     # Prepare from trusted inputs even on resume.
     from tempfile import TemporaryDirectory
 
@@ -128,7 +150,6 @@ async def execute(root, cache, plan, jobs, *, resume=False, limit=None):
         if any(b.spec != registry()[k]["spec"] for k, b in boards.items()):
             raise ValueError("Task drift")
         views = {k: public(b) for k, b in boards.items()}
-        items = list(schedule(plan))
         slots = asyncio.Semaphore(jobs)
 
         async def run_one(i, item):
@@ -136,14 +157,13 @@ async def execute(root, cache, plan, jobs, *, resume=False, limit=None):
                 path = root / f"session-{i:04d}"
                 file = path / "result.json"
                 if resume and file.is_file():
-                    prior = json.loads(file.read_bytes())
-                    if any(prior.get(k) != v for k, v in item.items()):
-                        raise ValueError("Different scheduled run")
-                    return prior
+                    return json.loads(file.read_bytes())
                 path.mkdir()
                 provider = None
                 if item["provider"] != "local":
-                    provider = RedEDA(item["model"], item["reasoning_effort"])
+                    provider = RedEDA(
+                        item["model"], item["reasoning_effort"], audit_log=path / "transport.jsonl"
+                    )
                     if any(item[k] != v for k, v in provider.manifest().items()):
                         raise ValueError("Provider settings changed")
                 key = item["task"]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
 from pathlib import Path
@@ -143,6 +144,7 @@ class RedEDA:
         *,
         api_key: str | None = None,
         transport: httpx.BaseTransport | None = None,
+        audit_log: Path | None = None,
     ) -> None:
         if not isinstance(model, str) or not model.strip() or model != model.strip():
             raise ValueError("model must be a non-empty string without surrounding whitespace")
@@ -161,6 +163,7 @@ class RedEDA:
         self._reasoning_effort = reasoning_effort
         self._api_key = api_key.strip() if api_key is not None else None
         self._transport = transport
+        self._audit_log = audit_log
 
     @property
     def model(self) -> str:
@@ -212,6 +215,29 @@ class RedEDA:
             normalized.append({"role": role, "content": content})
         return normalized
 
+    def _record(self, status: int, payload=None) -> None:
+        """Whitelist metadata, including any charged generation without a text block."""
+        if self._audit_log is None:
+            return
+        data = payload if isinstance(payload, dict) else {}
+        usage = data.get("usage")
+        stop = data.get("stop_reason")
+        counts = []
+        if isinstance(usage, dict):
+            pair = [usage.get(key) for key in ("input_tokens", "output_tokens")]
+            if all(type(n) is int and n >= 0 for n in pair):
+                counts = pair
+        row = dict(
+            model=self.model,
+            http=status,
+            stop=stop
+            if stop in ("end_turn", "max_tokens", "stop_sequence", "tool_use", "refusal")
+            else "-",
+            reported=counts,
+        )
+        with self._audit_log.open("a", encoding="utf-8") as log:
+            log.write(json.dumps(row) + "\n")
+
     def complete(
         self,
         messages: list[dict[str, Any]],
@@ -260,13 +286,16 @@ class RedEDA:
             raise RuntimeError("RedEDA request failed due to transport error") from None
 
         if response.status_code != 200:
+            self._record(response.status_code)
             raise RuntimeError(f"RedEDA request failed with HTTP {response.status_code}")
 
         try:
             data = response.json()
         except ValueError:
+            self._record(200)
             raise RuntimeError("RedEDA returned invalid JSON (HTTP 200)") from None
 
+        self._record(200, data)
         if not isinstance(data, dict):
             raise RuntimeError("RedEDA returned unexpected payload (HTTP 200)")
 
