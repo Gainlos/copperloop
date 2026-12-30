@@ -1,0 +1,475 @@
+{
+  "protocol": "return-path-0.8.0",
+  "model": "deepseek:deepseek-flash",
+  "prompt": "Route the signal on F.Cu between the two given pad centres, in order.\nCall submit_route with intermediate waypoints only, not the two terminals. No candidate\nroutes are provided. Units are mm. Positive y goes down. Each segment must be horizontal,\nvertical or 45 degrees. Do not branch or self-intersect. Respect the length and window.\nThe adjacent ground plane must support the full centreline plus the specified radius.\nWindows and voids are [left,top,right,bottom]. Avoid all voids including floating copper\ninside them. The reference is the single filled component reaching both ground pins.\nOn a failed grade, change your plan using the measured feedback. No explanations.",
+  "cases": {
+    "R01": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          121,
+          88,
+          127,
+          96
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R02": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          121,
+          94,
+          127,
+          102
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R03": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          117,
+          89,
+          118,
+          96
+        ],
+        [
+          129,
+          89,
+          130.5,
+          96
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R04": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          120,
+          95,
+          128,
+          98.75
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R05": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          118,
+          88,
+          130,
+          96
+        ]
+      ],
+      "floating_copper": [
+        119,
+        89,
+        129,
+        93
+      ],
+      "required_radius_mm": 0.5
+    },
+    "R06": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R07": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          112,
+          90,
+          116,
+          96
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    },
+    "R08": {
+      "signal": "CLK",
+      "pads": [
+        [
+          104,
+          95
+        ],
+        [
+          144,
+          95
+        ]
+      ],
+      "width_mm": 0.25,
+      "window": [
+        103,
+        85,
+        145,
+        101
+      ],
+      "limit_mm": 46.0,
+      "reference_layer": "B.Cu",
+      "net": "GND",
+      "ground_pins": [
+        [
+          104,
+          104
+        ],
+        [
+          144,
+          104
+        ]
+      ],
+      "reference_bounds": [
+        101,
+        81,
+        147,
+        109
+      ],
+      "voids": [
+        [
+          111,
+          82,
+          115,
+          96.5
+        ],
+        [
+          130,
+          93.5,
+          134,
+          108
+        ]
+      ],
+      "floating_copper": null,
+      "required_radius_mm": 0.5
+    }
+  },
+  "controls": {
+    "north": [
+      [
+        104,
+        95
+      ],
+      [
+        110,
+        95
+      ],
+      [
+        114,
+        91
+      ],
+      [
+        134,
+        91
+      ],
+      [
+        138,
+        95
+      ],
+      [
+        144,
+        95
+      ]
+    ],
+    "south": [
+      [
+        104,
+        95
+      ],
+      [
+        110,
+        95
+      ],
+      [
+        114,
+        99
+      ],
+      [
+        134,
+        99
+      ],
+      [
+        138,
+        95
+      ],
+      [
+        144,
+        95
+      ]
+    ]
+  },
+  "max_submissions": 4,
+  "repetitions": 1,
+  "primary": "First submission vs final passes across all eight fixtures, including failures",
+  "pilot": "R08 connectivity pilot excluded. No control routes or pilot results supplied to the model.",
+  "source": {
+    "__init__.py": "374b54b54c259f518ceb7979a34dbb03e7dd4fdf9e4652b19c1319580a28c2f1",
+    "agent.py": "259e1d16136508f2ae418c728d5050abdacc51dff579de9bc3b81da601ca9b9e",
+    "fixtures.py": "eef3754076c5fd4258ea11ac3d0998eb7f232386d72110b794d9d63e66aa9406",
+    "geometry.py": "fe0bfaccf20fa0a0a00ee4076f9f89f02bd03adf1d0d2531290faff798377dd7",
+    "study.py": "f4f3d7bca4924e2a9017993388b7f03c9852511b89375b7b7799f3a1b5b4b4b1",
+    "verifier.py": "06e423f40ecc1ae460d48d4dd8cae58c24a9fdbca95bb51b2b827aa4590b4144"
+  }
+}
