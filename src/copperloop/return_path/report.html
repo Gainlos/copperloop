@@ -871,6 +871,11 @@
           " 次提交　·　" +
           (a.input_tokens + a.output_tokens).toLocaleString() +
           " tokens";
+        if (a.task_failures !== undefined)
+          $("usage").textContent +=
+            "　·　任务未通过 " + a.task_failures +
+            "（预算耗尽 " + a.budget_exhausted + "，异常停止 " + a.runtime_failures +
+            "）　·　无法测量的提交 " + a.submissions.unmeasurable;
       }
       choose(key, arm);
     </script>

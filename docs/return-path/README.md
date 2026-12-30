@@ -2,6 +2,8 @@
 
 [中文说明](../zh.md) · [Frozen design](plan.json) · [Measured paths](summary.json) · [Counts](statistics.json) · [E14 measurements](transfer.json)
 
+[v0.8.1 baseline calibration and corrected statistics](calibration/README.md) · [Physical CI](ci.md)
+
 **16/16 fixed routes passed KiCad DRC and connectivity. Only 8/16 met the
 reference-plane rule.** Seven crossed a gap in the connected ground pour.
 One ran over ground copper but came within 0.25 mm of its boundary.

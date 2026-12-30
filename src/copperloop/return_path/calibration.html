@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · 回流路径基线校准</title>
+    <style>
+      :root{color-scheme:light;--ink:#122f34;--mute:#4c696b;--line:#cfddda;--green:#00695b;--rust:#ad4129;--blue:#335e82}
+      *{box-sizing:border-box}
+      body{margin:0;background:#f2f6f4;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+      header{background:#10363b;color:#fff;border-bottom:3px solid #e4a168}
+      main,.wrap{width:min(1280px,94%);margin:auto}
+      .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:22px 0 20px}
+      header small{color:#fac28a;font-weight:700;letter-spacing:.14em}
+      h1{font-size:clamp(24px,3vw,32px);margin:4px 0;line-height:1.35}
+      header p{color:#c5e0dd;margin:0;font-size:13px}
+      #meta{display:flex;gap:22px;flex-wrap:wrap}
+      #meta div{padding-left:18px;border-left:1px solid #608080;color:#d1e7e4;font-size:12px}
+      #meta b{display:block;color:#fff;font-size:23px;line-height:1.3}
+      main{padding:18px 0 30px}
+      h2{font-size:19px;margin:0}
+      section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+      .flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+      .sub,small,footer{font-size:13px;color:var(--mute)}
+      button{font:inherit;font-weight:550;color:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
+      button:hover{border-color:#328777}button:focus-visible{outline:3px solid #dd842b;outline-offset:2px}
+      button[aria-pressed="true"]{color:#fff;background:#0b5b55;border-color:transparent}
+      #cases{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+      #cases button{text-align:left;padding:8px 11px;line-height:1.5}
+      #cases .code{display:block;font-size:13px;font-weight:700;letter-spacing:.06em}
+      #cases .name{display:block;font-size:12px;opacity:.82}
+      #cases button[aria-pressed="true"] .name{color:#bcf1df}
+      #table{overflow:auto;margin-top:12px}
+      table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+      td,th{padding:9px 11px;border-bottom:1px solid #e3ebe8}
+      th{font-size:12px;color:var(--mute);font-weight:600}
+      td:first-child,th:first-child{text-align:left;padding-left:0}
+      td:last-child,th:last-child{padding-right:0}
+      td b{font-weight:650}td small{display:block;font-size:11px}
+      .method{font-weight:650;color:var(--green)}
+      .pass{color:var(--green)}.fail{color:var(--rust)}
+      .boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+      .board{min-width:0;border:1px solid var(--line);border-radius:12px;background:#fbfdfc;overflow:hidden}
+      .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line)}
+      .bhead b{font-size:15px}
+      .badge{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap}
+      .badge.pass{color:#0b5b55;background:#def1e7}.badge.fail{color:#9c351d;background:#ffe7dd}.badge.off{color:#52625d;background:#ebefed}
+      .pcb{background:#0c252c;padding:7px 8px 5px}
+      svg{display:block;width:100%;height:auto}
+      .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:0;padding:12px 13px 4px}
+      .stats dt{font-size:11px;color:var(--mute)}.stats dd{margin:1px 0 0;font-size:14px;font-weight:650}
+      .gapline{margin:0;padding:4px 13px 12px;font-size:11px;color:var(--mute)}
+      .legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:10px;font-size:12px;color:var(--mute)}
+      .legend span::before{content:"";display:inline-block;width:11px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+      #tradeoff{margin-top:14px;background:#f0f7f4;border-left:3px solid var(--green);border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.7}
+      #tradeoff strong{display:block;font-size:15px;color:var(--ink)}
+      #tradeoff .delta{display:block;color:#0b5b55;font-weight:600}
+      footer{padding:16px 3px;line-height:1.75}footer b{color:var(--ink)}
+      @media(max-width:900px){
+        #cases{grid-template-columns:repeat(4,1fr)}.boards{grid-template-columns:1fr}
+        #meta div:first-child{border:0;padding-left:0}
+      }
+      @media(max-width:600px){
+        body{font-size:14px}.wrap{padding:16px 0}main{padding:12px 0}section{padding:13px;margin-top:12px}h2{font-size:17px}
+        #cases{gap:5px}#cases button{padding:6px 7px}#cases .code{font-size:12px}#cases .name{font-size:10px}
+        #meta{gap:12px}#meta div{padding-left:12px;font-size:10px}#meta b{font-size:19px}
+        th,td{padding:8px 6px;font-size:12px}.pcb{padding:5px 5px 3px}
+        .stats{padding:10px 11px 3px}.gapline{padding:3px 11px 10px}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div>
+          <small>COPPERLOOP　 /　 V0.8.1</small>
+          <h1>回流路径基线校准</h1>
+          <p id="caption"></p>
+        </div>
+        <div id="meta"></div>
+      </div>
+    </header>
+    <main>
+      <nav id="cases" aria-label="选择已知题"></nav>
+      <section>
+        <div class="flex"><h2>三策略概览</h2><span class="sub">跨 8 道已知题汇总 · 数值由归档结果直接计算</span></div>
+        <div id="table">
+          <table>
+            <thead><tr><th>策略</th><th>DRC 零错误且连通</th><th>通过数</th><th>平均线长</th><th>折弯数</th></tr></thead>
+            <tbody id="overview-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <div class="flex">
+          <h2 id="title"></h2>
+          <span class="sub">CLK · F.Cu　→　GND · B.Cu　/　线宽 0.25 mm　/　0.50 mm 实验阈值</span>
+        </div>
+        <div id="boards" class="boards"></div>
+        <div class="legend" aria-label="图例">
+          <span style="--c:#1f6b5c">连通地铜</span><span style="--c:#88a5bf">孤岛</span>
+          <span style="--c:#ffda89">走线</span><span style="--c:#ff6b50">缺口</span>
+          <span style="--c:#f0a04b">余量不足</span><span style="--c:#ffe1a1">信号端点</span>
+        </div>
+        <div id="tradeoff" aria-live="polite"></div>
+      </section>
+      <footer>
+        <p>
+          <b>测量范围</b>　八道题均为已知回归样本。0.50 mm 是本实验的地铜边缘余量要求。几何覆盖无法推断阻抗、实际回流分布或 EMI。
+          模型组只重放每题的一次归档首答，未重新调用模型。
+        </p>
+      </footer>
+    </main>
+    <script>
+      const data = __CALIBRATION__;
+      const $ = (id) => document.getElementById(id);
+      const cases = data.cases || {}, keys = Object.keys(cases).sort();
+      const methods = [["straight", "端点直连"], ["grid", "网格规划"], ["archived_model", "模型首答"]];
+      let key = cases.R08 ? "R08" : keys[0];
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+      const svg = (tag, attrs) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+        return n;
+      };
+      const trial = (c, id) => (c && c.trials ? c.trials[id] : null) || null;
+      const num = (v, d = 3) => (v == null || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(d));
+      const mm = (v) => (v == null || !Number.isFinite(Number(v)) ? "—" : num(v) + " mm");
+      const pct = (v) => (v == null || !Number.isFinite(Number(v)) ? "—" : num(v, 2) + " 分");
+      const passed = (t) => Boolean(t && t.passed);
+      const verdict = (t) => (!t ? "未完成" : passed(t) ? "通过" : "未通过");
+      const clean = (t) => Boolean(t && t.checks && t.checks.drc && t.checks.connected);
+      function summary(id) {
+        const s = { drc: 0, pass: 0, lengths: [], bends: [] };
+        for (const k of keys) {
+          const t = trial(cases[k], id);
+          if (!t) continue;
+          if (clean(t)) s.drc++;
+          if (passed(t)) s.pass++;
+          if (t.metrics && Number.isFinite(Number(t.metrics.length_mm))) s.lengths.push(Number(t.metrics.length_mm));
+          if (Number.isFinite(Number(t.bends))) s.bends.push(Number(t.bends));
+        }
+        s.avg = s.lengths.length ? s.lengths.reduce((a, b) => a + b, 0) / s.lengths.length : null;
+        s.bendTotal = s.bends.reduce((a, b) => a + b, 0);
+        s.bendAvg = s.bends.length ? s.bendTotal / s.bends.length : null;
+        return s;
+      }
+      function renderOverview() {
+        const body = $("overview-body");
+        body.replaceChildren();
+        for (const [id, name] of methods) {
+          const s = summary(id), tr = el("tr");
+          tr.append(el("td", "method", name));
+          tr.append(el("td", s.drc === keys.length ? "pass" : "fail", s.drc + " / " + keys.length));
+          tr.append(el("td", s.pass === keys.length ? "pass" : s.pass ? "" : "fail", s.pass + " / " + keys.length));
+          tr.append(el("td", "", s.avg == null ? "—" : mm(s.avg)));
+          const bend = el("td");
+          bend.append(el("b", "", s.bendTotal + " 次"), el("small", "", "题均 " + num(s.bendAvg, 2)));
+          tr.append(bend);
+          body.append(tr);
+        }
+      }
+      function renderCases() {
+        const nav = $("cases");
+        nav.replaceChildren();
+        for (const k of keys) {
+          const b = el("button");
+          b.type = "button";
+          b.setAttribute("aria-pressed", String(k === key));
+          b.append(el("span", "code", k), el("span", "name", cases[k].title));
+          b.onclick = () => { key = k; render(); };
+          nav.append(b);
+        }
+      }
+      function shapeD(shapes) {
+        if (!Array.isArray(shapes)) return "";
+        return shapes.map((poly) => {
+          if (!Array.isArray(poly) || !poly.length) return "";
+          const rings = Array.isArray(poly[0] && poly[0][0]) ? poly : [poly];
+          return rings.map((ring) => "M" + ring.map((p) => p[0] + "," + p[1]).join(" L") + " Z").join(" ");
+        }).join(" ");
+      }
+      function polyline(points, attrs) {
+        const n = svg("polyline", Object.assign({ fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, attrs));
+        n.setAttribute("points", (points || []).map((p) => p[0] + "," + p[1]).join(" "));
+        return n;
+      }
+      function boardSvg(c, t, id, label) {
+        const s = svg("svg", { viewBox: "98 79 52 32", role: "img", "aria-label": label });
+        const defs = svg("defs");
+        const hatch = svg("pattern", { id: "hatch-" + id, patternUnits: "userSpaceOnUse", width: ".75", height: ".75", patternTransform: "rotate(35)" });
+        hatch.append(svg("path", { d: "M0 0V.75", fill: "none", stroke: "#638991", "stroke-width": ".13", opacity: ".48" }));
+        const grid = svg("pattern", { id: "grid-" + id, patternUnits: "userSpaceOnUse", width: "2", height: "2" });
+        grid.append(svg("path", { d: "M2 0H0V2", fill: "none", stroke: "#d2f7dc", "stroke-width": ".04", opacity: ".13" }));
+        defs.append(hatch, grid);
+        s.append(defs);
+        s.append(svg("rect", { x: 100, y: 80, width: 48, height: 30, rx: ".15", fill: "url(#hatch-" + id + ")", stroke: "#74958f", "stroke-width": ".08" }));
+        s.append(svg("path", { d: shapeD(c.reference), fill: "#195d53", "fill-rule": "evenodd", stroke: "#64a997", "stroke-width": ".07" }));
+        s.append(svg("path", { d: shapeD(c.islands), fill: "#88a5bf", "fill-rule": "evenodd", stroke: "#dae9f7", "stroke-width": ".08" }));
+        s.append(svg("rect", { x: 100, y: 80, width: 48, height: 30, fill: "url(#grid-" + id + ")" }));
+        if (t) {
+          const line = (t.points && t.points.length ? t.points : t.proposed) || [];
+          if (line.length) {
+            s.append(polyline(line, { stroke: "#f7da8c", "stroke-width": "1", opacity: ".22" }));
+            s.append(polyline(line, { stroke: "#ffda89", "stroke-width": ".25" }));
+          }
+          for (const g of (t.metrics && t.metrics.corridor && t.metrics.corridor.gaps) || [])
+            if (g.points) s.append(polyline(g.points, { stroke: "#f0a04b", "stroke-width": ".62", opacity: ".5" }));
+          for (const g of (t.metrics && t.metrics.projection && t.metrics.projection.gaps) || [])
+            if (g.points) s.append(polyline(g.points, { stroke: "#ff6b50", "stroke-width": ".32" }));
+        }
+        for (const x of [104, 144]) {
+          s.append(svg("rect", { x: x - 0.5, y: 94.5, width: 1, height: 1, rx: ".1", fill: "#ffe1a1" }));
+          s.append(svg("circle", { cx: x, cy: 104, r: ".9", fill: "#dec488" }));
+          s.append(svg("circle", { cx: x, cy: 104, r: ".45", fill: "#0d2830" }));
+          for (const [y, text] of [[93.3, x === 104 ? "J1 · CLK" : "J2 · CLK"], [106.5, "GND"]]) {
+            const node = svg("text", { x, y, fill: "#ecfaf2", "text-anchor": "middle", "font-size": ".83", "font-weight": "600" });
+            node.textContent = text;
+            s.append(node);
+          }
+        }
+        return s;
+      }
+      function renderTradeoff(c) {
+        const box = $("tradeoff");
+        box.replaceChildren();
+        const a = trial(c, "grid").metrics, b = trial(c, "archived_model").metrics;
+        const delta = (d, plus, minus) => Math.abs(d)<0.0005 ? "相同" : (d>0 ? plus : minus) + mm(Math.abs(d));
+        box.append(el("strong", "", key + "　两条合格走线的取舍"));
+        box.append(el("span", "", "与网格规划相比，模型首答的线长" + delta(b.length_mm-a.length_mm,"增加 ","减少 ") +
+          "，最小余量" + delta(b.edge_distance_mm-a.edge_distance_mm,"增加 ","减少 ") + "。"));
+      }
+      function renderBoards() {
+        const c = cases[key];
+        $("title").textContent = key + "　" + c.title;
+        const host = $("boards");
+        host.replaceChildren();
+        for (const [id, name] of methods) {
+          const t = trial(c, id), m = (t && t.metrics) || {}, card = el("article", "board");
+          const head = el("div", "bhead");
+          head.append(el("b", "", name));
+          head.append(el("span", "badge " + (t ? (passed(t) ? "pass" : "fail") : "off"), verdict(t)));
+          card.append(head);
+          const pcb = el("div", "pcb");
+          pcb.append(boardSvg(c, t, key + "-" + id, key + " " + c.title + " · " + name));
+          card.append(pcb);
+          const stats = el("dl", "stats");
+          for (const [label, value] of [
+            ["实测线长", t ? mm(m.length_mm) : "—"],
+            ["折弯数", t && Number.isFinite(Number(t.bends)) ? String(t.bends) : "—"],
+            ["最小余量", t ? mm(m.edge_distance_mm) : "—"],
+            ["通过 / 分数", t ? verdict(t) + " · " + pct(t.score) : "未完成"],
+          ]) {
+            const d = el("div");
+            d.append(el("dt", "", label), el("dd", "", value));
+            stats.append(d);
+          }
+          card.append(stats);
+          card.append(el("p", "gapline", t
+            ? "缺口 " + num(m.projection && m.projection.missing_mm) + " mm　·　余量不足 " +
+              num(m.corridor && m.corridor.missing_mm) + " mm"
+            : "无有效首答"));
+          host.append(card);
+        }
+        renderTradeoff(c);
+      }
+      function render() {
+        renderCases();
+        renderBoards();
+      }
+      $("caption").textContent = "KiCad " + (data.kicad || "—") + "　·　" + (data.model || "—") + (data.offline ? "　·　离线复核归档" : "　·　KiCad 实测重放");
+      for (const [label, value] of [["已知题回归", String(keys.length)], ["对照策略", "3"], ["实验阈值", "0.50 mm"]]) {
+        const d = el("div");
+        d.append(el("small", "", label), el("b", "", value));
+        $("meta").append(d);
+      }
+      renderOverview();
+      render();
+    </script>
+  </body>
+</html>

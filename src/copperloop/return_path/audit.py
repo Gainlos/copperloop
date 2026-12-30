@@ -77,9 +77,65 @@ def totals(trials):
         n=len(trials),
         passed=sum(t["passed"] for t in trials),
         drc_clean=sum(t["errors"] == t["opens"] == 0 for t in trials),
-        unreferenced=sum(not t["checks"]["projection"] for t in trials),
+        unreferenced=sum(
+            t["metrics"] is not None and bool(t["metrics"]["projection"]["gaps"]) for t in trials
+        ),
         margin_only=sum(t["checks"]["projection"] and not t["checks"]["corridor"] for t in trials),
     )
+
+
+BASE_CHECKS = ("drc", "connected", "no_dangling", "preserved", "layer_width", "geometry", "length")
+OUTCOMES = ("topology", "base_failed", "no_ground", "projection", "margin_only", "passed")
+
+
+def outcome(trial):
+    checks = trial["checks"]
+    if trial["metrics"] is None or not checks["topology"]:
+        return "topology"
+    if any(not checks[k] for k in BASE_CHECKS):
+        return "base_failed"
+    if not checks["ground"] or not trial["metrics"]["common_reference"]:
+        return "no_ground"
+    if not checks["projection"]:
+        return "projection"
+    if not checks["corridor"]:
+        return "margin_only"
+    return "passed"
+
+
+def _enrich(trials, legacy):
+    counts = dict.fromkeys(OUTCOMES, 0)
+    for trial in trials:
+        counts[outcome(trial)] += 1
+    result = dict(legacy)
+    result.update(
+        unmeasurable=sum(t["metrics"] is None for t in trials),
+        **counts,
+    )
+    return result
+
+
+def statistics(data):
+    """Audit the archive and add unambiguous submission outcomes for reporting."""
+    result = audit(data)
+    cases = data["cases"]
+    baseline = [t for c in cases.values() for t in c["controls"].values()]
+    result["controls"] = _enrich(baseline, result["controls"])
+    if result["agent"] is not None:
+        proposals = [t for c in cases.values() for t in c["attempts"]]
+        agent = dict(result["agent"])
+        agent.pop("failures")
+        runtime = sum(c["failure"] is not None for c in cases.values())
+        task = agent["cases"] - agent["final"]
+        agent["task_failures"] = task
+        agent["runtime_failures"] = runtime
+        agent["budget_exhausted"] = sum(
+            c["failure"] is None and not (c["attempts"] and c["attempts"][-1]["passed"])
+            for c in cases.values()
+        )
+        agent["submissions"] = _enrich(proposals, agent["submissions"])
+        result["agent"] = agent
+    return result
 
 
 def audit(data):

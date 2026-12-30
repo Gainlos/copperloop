@@ -12,6 +12,22 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.8.1 · Can a simple grid match the agent?
+
+On eight known layouts, a 1 mm grid planner and the recorded DeepSeek first
+answers both passed 8/8. Straight traces passed just 1/8 despite zero DRC
+errors and opens. The full-credit routes still differ in length, turns and
+edge clearance. These are replayed regression cases with no new model calls.
+
+[Calibration and results](docs/return-path/calibration/README.md) · [Compare routes](docs/return-path/calibration/panel.png) · [KiCad CI](docs/return-path/ci.md)
+
+```sh
+# Offline comparison, no KiCad or model required
+uv run copperloop return-path calibrate docs/return-path/summary.json --check docs/return-path/calibration/result.json
+# Rebuild all 24 submissions with KiCad 10.0.8
+uv run copperloop return-path calibrate docs/return-path/summary.json
+```
+
 ## v0.8.0 · Is there a continuous ground plane under the trace?
 
 All 16 equal-length controls passed KiCad DRC and connectivity. Only eight

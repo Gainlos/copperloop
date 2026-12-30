@@ -1,0 +1,60 @@
+# Official headless KiCad 10.0.8 (linux/amd64) image from KiCad's GHCR package.
+# Pinned by exact version tag and immutable SHA-256 manifest digest.
+FROM ghcr.io/kicad/kicad:10.0.8-amd64@sha256:05f6ac957e351bbbd9e1f9c996be997f61948ed9f94e0c3cab336bfcaf60161c
+
+ARG KICAD_EXPECTED_VERSION=10.0.8
+
+# Switch to root for build-time installation; drop back to non-root user kicad below.
+USER root
+
+# Verify the exact KiCad 10 CLI version at build time and fail closed on mismatch.
+RUN set -eu; \
+    command -v kicad-cli >/dev/null 2>&1 || { echo "ERROR: kicad-cli missing in base image" >&2; exit 1; }; \
+    actual="$(kicad-cli version | tr -d '\r\n')"; \
+    echo "Verified base kicad-cli version: ${actual}"; \
+    case "${actual}" in \
+        "${KICAD_EXPECTED_VERSION}"|"${KICAD_EXPECTED_VERSION}"[-+.]*) ;; \
+        *) echo "ERROR: expected KiCad ${KICAD_EXPECTED_VERSION}, got ${actual}" >&2; exit 1 ;; \
+    esac
+
+# Copy pinned uv binary from Astral's official distroless GHCR image.
+COPY --from=ghcr.io/astral-sh/uv:0.11.6 /uv /uvx /usr/local/bin/
+
+# Keep Python and virtualenv outside /app so bind-mounting the repo at /app works cleanly.
+ENV KICAD_EXPECTED_VERSION="${KICAD_EXPECTED_VERSION}" \
+    UV_PYTHON_INSTALL_DIR=/opt/uv/python \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_PREFERENCE=only-managed \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    XDG_CONFIG_HOME=/tmp/.config \
+    XDG_CACHE_HOME=/tmp/.cache \
+    PATH="/opt/venv/bin:/usr/local/bin:${PATH}"
+
+WORKDIR /app
+
+# Install managed Python 3.12 matching .github/workflows/test.yml.
+RUN uv python install 3.12
+
+# Install locked third-party dependencies first for better Docker layer caching.
+COPY pyproject.toml uv.lock README.md LICENSE ./
+RUN uv sync --frozen --no-install-project --python 3.12
+
+# Copy repository sources, tests, archived docs fixtures, and CI entrypoint.
+COPY src ./src
+COPY tests ./tests
+COPY docs ./docs
+COPY ci ./ci
+
+# Install the copperloop package into /opt/venv using the exact lockfile.
+RUN uv sync --frozen --python 3.12 \
+    && chmod +x /app/ci/run_kicad_smoke.sh \
+    && chmod -R a+rX /opt/venv /opt/uv /app \
+    && chown -R kicad:kicad /app
+
+# Run as non-root user kicad (matches official kicad/kicad image default).
+USER kicad
+
+ENTRYPOINT ["/app/ci/run_kicad_smoke.sh"]

@@ -19,3 +19,26 @@ jobs:
       - run: uv run --frozen ruff format --check
       - run: uv run --frozen pytest -q -rs
       - run: uv build --wheel
+
+  kicad-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build KiCad 10 smoke container (linux/amd64)
+        run: |
+          docker build \
+            --platform linux/amd64 \
+            -f Dockerfile.kicad \
+            -t copperloop-kicad-smoke:ci \
+            .
+      - name: Run offline KiCad 10 physical return-path smoke gate
+        run: |
+          docker run --rm \
+            --platform linux/amd64 \
+            --network none \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            copperloop-kicad-smoke:ci

@@ -8,6 +8,19 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.8.1 · 回流路径基线校准
+
+用 KiCad 10.0.8 在原来的八道题上重新验证 24 份提交。端点直连、1 mm 网格规划、DeepSeek 归档首答均通过基础 DRC 和连通性检查。计入参考面要求后，三组各通过 1、8、8 题。网格规划只使用公开几何。R08 的模型走线比网格方案长 0.828 mm，多两个折弯，最小余量多 0.207 mm。已知题的通过率不能说明真实板卡上的泛化能力。
+
+评分门槛保持不变。新版统计把任务未通过分为预算耗尽和异常停止。无法测量的自交路径计为拓扑失败，只有实际测到的缺口计入缺少参考面。离线复核使用已记录的 DRC 结果，无需 KiCad 或模型凭据。
+
+```sh
+uv run copperloop return-path calibrate docs/return-path/summary.json
+uv run copperloop return-path calibrate docs/return-path/summary.json --check docs/return-path/calibration/result.json
+```
+
+[设计与复现说明](return-path/calibration/README.md)
+
 ## v0.8.0 · 回流路径完整性
 
 16 条等长对照走线全部通过 KiCad DRC 和连通性检查。其中 7 条跨过参考面缺口，

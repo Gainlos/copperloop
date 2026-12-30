@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
 
@@ -13,7 +14,7 @@ from ..eco.runner import write
 from ..models import DEFAULT_MODEL, live_model
 from ..trial import kicad_version
 from .agent import Plan, observation
-from .audit import audit
+from .audit import statistics
 from .fixtures import CASES, export, submit
 from .report import render
 from .study import replay, run
@@ -24,6 +25,15 @@ def arguments(cmd):
     root = cmd.add_parser("return-path", help="Reference-plane support under an F.Cu signal")
     actions = root.add_subparsers(dest="action", required=True)
     actions.add_parser("list")
+    panel = actions.add_parser(
+        "calibrate",
+        help="Compare two deterministic controls with the frozen v0.8.0 first submissions",
+    )
+    panel.add_argument("summary", type=Path, help="Original docs/return-path/summary.json")
+    panel.add_argument(
+        "--check", type=Path, help="Verify saved calibration offline instead of running KiCad"
+    )
+    panel.add_argument("--out", type=Path, default=Path("runs"))
     from ..real.sources import DEFAULT_CACHE
 
     real = actions.add_parser(
@@ -111,12 +121,33 @@ def single(args, root):
     return 0 if result["passed"] else 1
 
 
+def calibration_command(args, root):
+    from .calibration import calibrate, check_calibration
+    from .report import render_calibration
+
+    # A replay of a particular public model panel, not a fresh model run.
+    raw = args.summary.read_bytes().replace(b"\r\n", b"\n")
+    if (
+        sha256(raw).hexdigest()
+        != "e820ecbe09be2218d848c3a5b5666ddac395d2a33d13976ece44e1accb788c6d"
+    ):
+        raise ValueError("Expected the frozen v0.8.0 return-path summary.json")
+    data = json.loads(raw)
+    result = calibrate(root, data) if args.check is None else json.loads(args.check.read_bytes())
+    check_calibration(result, data)
+    write(root / "calibration.json", result)
+    render_calibration(root, data, result, offline=args.check is not None)
+    return 0
+
+
 def main(args):
     if args.action == "list":
         for key, case in CASES.items():
             print(key, case.title)
         return 0
     root = workspace(args.out)
+    if args.action == "calibrate":
+        return calibration_command(args, root)
     if args.action == "transfer":
         from .transfer import transfer
 
@@ -131,7 +162,7 @@ def main(args):
         data = asyncio.run(run(root, keys, model, identifier))
     else:
         data = json.loads(args.summary.read_bytes())
-    stats = audit(data)
+    stats = statistics(data)
     if args.action == "replay":
         replay(root, data)
     print(json.dumps(stats, indent=2))
