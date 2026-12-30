@@ -1,0 +1,26 @@
+{
+  "controls": {
+    "n": 16,
+    "passed": 8,
+    "drc_clean": 16,
+    "unreferenced": 7,
+    "margin_only": 1
+  },
+  "agent": {
+    "cases": 8,
+    "first": 8,
+    "final": 8,
+    "failures": 0,
+    "submissions": {
+      "n": 8,
+      "passed": 8,
+      "drc_clean": 8,
+      "unreferenced": 0,
+      "margin_only": 0
+    },
+    "input_tokens": 5567,
+    "output_tokens": 17825,
+    "requests": 8,
+    "elapsed_s": 97.875
+  }
+}

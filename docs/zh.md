@@ -8,6 +8,52 @@ DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实�
 
 ![原板、首次未达标的正面布铜和通过五项检查的背面布铜](report.png)
 
+## v0.8.0 · 回流路径完整性
+
+16 条等长对照走线全部通过 KiCad DRC 和连通性检查。其中 7 条跨过参考面缺口，
+1 条距离铜边只有 0.25 mm，最终 8 条满足本组测试要求。
+
+![交错开窗板的走线与参考面投影](return-path/report.png)
+
+评分器从重新铺铜后的 PCB 读取 B.Cu 上的 GND 铜区，只保留同时覆盖两端地脚的连通块。
+它沿 F.Cu 信号中心线计算缺口的起止位置、总长和最长连续长度，再将参考面向内收缩
+0.50 mm 测量两侧余量。该距离是实验阈值。实际回流电流分布、阻抗和 EMI 需要进一步分析。
+
+通过所有基础检查后，按满足余量要求的线长比例给分。只有全程通过才得 100 分。
+同名孤岛不计入有效参考铜面。上方与下方两条对照线的长度和折弯数相同。
+
+- **模型实测**　通过 dsh 配置连接 DeepSeek Flash。每题只提供端点、开窗、孤岛和约束，
+  模型自主提交中间折点。最多四次提交，本次八题均在第一次通过。每题只跑一轮，
+  没有观察到失败后的纠错，也无法据此推断真实板卡的布线成功率。
+- **真实 PCB 复核**　按工单去重后，重建了 E14 温控板上的 8 个已通过方案。
+  扣除焊盘覆盖段后，/OPTO_A 下方的铺铜缺口从 0.0005 mm 增至 0.9009–1.1277 mm，
+  /K7R 仍为 0。该结果用于定位复核区域，保留原有 ECO 评分。
+
+![E14 修改前后的参考铜面](return-path/thermo.png)
+
+```sh
+# 离线生成交互报告，无需模型或 KiCad
+uv run copperloop return-path report docs/return-path/summary.json
+
+# 以下使用 KiCad 10.x。重放 24 条走线不会重新调用模型
+uv run copperloop return-path replay docs/return-path/summary.json
+uv run copperloop return-path run
+uv run copperloop return-path grade --case R01 --waypoints docs/return-path/example.json
+
+# 也可以在导出的 before.kicad_pcb 副本上只改 CLK 线段，另存为 edited.kicad_pcb
+uv run copperloop return-path export --case R01
+uv run copperloop return-path grade --case R01 --board edited.kicad_pcb
+
+# 首次获取校验过的上游板卡后，重放真实 ECO 工单
+uv run copperloop bench fetch
+uv run copperloop return-path transfer docs/eco/transverse/summary.json
+
+# 可选，读取 dsh 凭据并调用模型，会产生 API 用量
+uv run copperloop return-path run --case R08 --dsh
+```
+
+[实验设计](return-path/README.md) · [冻结配置](return-path/plan.json) · [试验记录](return-path/summary.json) · [真实板卡数据](return-path/transfer.json)
+
 ## v0.7.27 · 根据夹具尺寸调整最后一次移动的步数
 
 在四组已测长方形夹具上，两种策略各提交 251 次，通过数从 58/76 增至 76/76。

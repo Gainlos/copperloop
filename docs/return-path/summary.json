@@ -1,0 +1,3937 @@
+{
+  "protocol": "return-path-0.8.0",
+  "kicad": "10.0.8",
+  "model": "deepseek:deepseek-flash",
+  "cases": {
+    "R01": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            121,
+            88,
+            127,
+            96
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 83.839,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 86.147573,
+              "missing_mm": 6.0,
+              "longest_mm": 6.0,
+              "gaps": [
+                {
+                  "start_mm": 18.656854,
+                  "end_mm": 24.656854,
+                  "length_mm": 6.0,
+                  "points": [
+                    [
+                      121.0,
+                      91.0
+                    ],
+                    [
+                      127.0,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 83.838835,
+              "missing_mm": 7.0,
+              "longest_mm": 7.0,
+              "gaps": [
+                {
+                  "start_mm": 18.156854,
+                  "end_mm": 25.156854,
+                  "length_mm": 7.0,
+                  "points": [
+                    [
+                      120.5,
+                      91.0
+                    ],
+                    [
+                      127.5,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              105.6,
+              96.6
+            ],
+            [
+              127.4,
+              96.6
+            ],
+            [
+              129.0,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              105.6,
+              96.6
+            ],
+            [
+              127.4,
+              96.6
+            ],
+            [
+              129.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 41.325483,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.6,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 692,
+            "output_tokens": 2353,
+            "elapsed_s": 11.122
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              96.0
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              96.0
+            ]
+          ],
+          [
+            [
+              121.0,
+              96.0
+            ],
+            [
+              121.0,
+              88.0
+            ],
+            [
+              121.000001,
+              88.0
+            ],
+            [
+              126.999999,
+              88.0
+            ],
+            [
+              127.0,
+              88.0
+            ],
+            [
+              127.0,
+              96.0
+            ],
+            [
+              126.999999,
+              96.0
+            ],
+            [
+              121.0,
+              96.0
+            ]
+          ]
+        ]
+      ]
+    },
+    "R02": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            121,
+            94,
+            127,
+            102
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 83.839,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 86.147573,
+              "missing_mm": 6.0,
+              "longest_mm": 6.0,
+              "gaps": [
+                {
+                  "start_mm": 18.656854,
+                  "end_mm": 24.656854,
+                  "length_mm": 6.0,
+                  "points": [
+                    [
+                      121.0,
+                      99.0
+                    ],
+                    [
+                      127.0,
+                      99.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 83.838835,
+              "missing_mm": 7.0,
+              "longest_mm": 7.0,
+              "gaps": [
+                {
+                  "start_mm": 18.156854,
+                  "end_mm": 25.156854,
+                  "length_mm": 7.0,
+                  "points": [
+                    [
+                      120.5,
+                      99.0
+                    ],
+                    [
+                      127.5,
+                      99.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              106.0,
+              93.0
+            ],
+            [
+              128.0,
+              93.0
+            ],
+            [
+              130.0,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              106.0,
+              93.0
+            ],
+            [
+              128.0,
+              93.0
+            ],
+            [
+              130.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 41.656854,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 1.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 692,
+            "output_tokens": 2088,
+            "elapsed_s": 14.832
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              102.0
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              102.0
+            ]
+          ],
+          [
+            [
+              121.0,
+              102.0
+            ],
+            [
+              121.0,
+              94.0
+            ],
+            [
+              121.000001,
+              94.0
+            ],
+            [
+              126.999999,
+              94.0
+            ],
+            [
+              127.0,
+              94.0
+            ],
+            [
+              127.0,
+              102.0
+            ],
+            [
+              126.999999,
+              102.0
+            ],
+            [
+              121.0,
+              102.0
+            ]
+          ]
+        ]
+      ]
+    },
+    "R03": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            117,
+            89,
+            118,
+            96
+          ],
+          [
+            129,
+            89,
+            130.5,
+            96
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 89.611,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 94.228155,
+              "missing_mm": 2.5,
+              "longest_mm": 1.5,
+              "gaps": [
+                {
+                  "start_mm": 14.656854,
+                  "end_mm": 15.656854,
+                  "length_mm": 1.0,
+                  "points": [
+                    [
+                      117.0,
+                      91.0
+                    ],
+                    [
+                      118.0,
+                      91.0
+                    ]
+                  ]
+                },
+                {
+                  "start_mm": 26.656854,
+                  "end_mm": 28.156854,
+                  "length_mm": 1.5,
+                  "points": [
+                    [
+                      129.0,
+                      91.0
+                    ],
+                    [
+                      130.5,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 89.610679,
+              "missing_mm": 4.5,
+              "longest_mm": 2.5,
+              "gaps": [
+                {
+                  "start_mm": 14.156854,
+                  "end_mm": 16.156854,
+                  "length_mm": 2.0,
+                  "points": [
+                    [
+                      116.5,
+                      91.0
+                    ],
+                    [
+                      118.5,
+                      91.0
+                    ]
+                  ]
+                },
+                {
+                  "start_mm": 26.156854,
+                  "end_mm": 28.656854,
+                  "length_mm": 2.5,
+                  "points": [
+                    [
+                      128.5,
+                      91.0
+                    ],
+                    [
+                      131.0,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110.6,
+              88.4
+            ],
+            [
+              135.0,
+              88.4
+            ],
+            [
+              141.6,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.6,
+              88.4
+            ],
+            [
+              135.0,
+              88.4
+            ],
+            [
+              141.6,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 45.467619,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.6,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 706,
+            "output_tokens": 2404,
+            "elapsed_s": 14.128
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              96.0
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              96.0
+            ]
+          ],
+          [
+            [
+              117.0,
+              96.0
+            ],
+            [
+              117.0,
+              89.0
+            ],
+            [
+              117.000001,
+              89.0
+            ],
+            [
+              117.999999,
+              89.0
+            ],
+            [
+              118.0,
+              89.0
+            ],
+            [
+              118.0,
+              96.0
+            ],
+            [
+              117.999999,
+              96.0
+            ],
+            [
+              117.0,
+              96.0
+            ]
+          ],
+          [
+            [
+              129.0,
+              96.0
+            ],
+            [
+              129.0,
+              89.0
+            ],
+            [
+              129.000001,
+              89.0
+            ],
+            [
+              130.499999,
+              89.0
+            ],
+            [
+              130.5,
+              89.0
+            ],
+            [
+              130.5,
+              96.0
+            ],
+            [
+              130.499999,
+              96.0
+            ],
+            [
+              129.0,
+              96.0
+            ]
+          ]
+        ]
+      ]
+    },
+    "R04": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            120,
+            95,
+            128,
+            98.75
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 79.531,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.25,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 79.53085,
+              "missing_mm": 8.865948,
+              "longest_mm": 8.865948,
+              "gaps": [
+                {
+                  "start_mm": 17.22388,
+                  "end_mm": 26.089828,
+                  "length_mm": 8.865948,
+                  "points": [
+                    [
+                      119.567026,
+                      99.0
+                    ],
+                    [
+                      128.432974,
+                      99.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              118.0,
+              95.0
+            ],
+            [
+              119.0,
+              94.0
+            ],
+            [
+              129.0,
+              94.0
+            ],
+            [
+              130.0,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              118.0,
+              95.0
+            ],
+            [
+              119.0,
+              94.0
+            ],
+            [
+              129.0,
+              94.0
+            ],
+            [
+              130.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 40.828427,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 1.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 694,
+            "output_tokens": 1870,
+            "elapsed_s": 9.877
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              98.75
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              98.75
+            ]
+          ],
+          [
+            [
+              120.0,
+              98.75
+            ],
+            [
+              120.0,
+              95.0
+            ],
+            [
+              120.000001,
+              95.0
+            ],
+            [
+              127.999999,
+              95.0
+            ],
+            [
+              128.0,
+              95.0
+            ],
+            [
+              128.0,
+              98.75
+            ],
+            [
+              127.999999,
+              98.75
+            ],
+            [
+              120.0,
+              98.75
+            ]
+          ]
+        ]
+      ]
+    },
+    "R05": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            118,
+            88,
+            130,
+            96
+          ]
+        ],
+        "floating_copper": [
+          119,
+          89,
+          129,
+          93
+        ],
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {
+            "isolated_copper": 1
+          },
+          "passed": false,
+          "score": 69.986,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 10.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 72.295145,
+              "missing_mm": 12.0,
+              "longest_mm": 12.0,
+              "gaps": [
+                {
+                  "start_mm": 15.656854,
+                  "end_mm": 27.656854,
+                  "length_mm": 12.0,
+                  "points": [
+                    [
+                      118.0,
+                      91.0
+                    ],
+                    [
+                      130.0,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 69.986407,
+              "missing_mm": 13.0,
+              "longest_mm": 13.0,
+              "gaps": [
+                {
+                  "start_mm": 15.156854,
+                  "end_mm": 28.156854,
+                  "length_mm": 13.0,
+                  "points": [
+                    [
+                      117.5,
+                      91.0
+                    ],
+                    [
+                      130.5,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {
+            "isolated_copper": 1
+          },
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              105.6,
+              96.6
+            ],
+            [
+              142.4,
+              96.6
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              105.6,
+              96.6
+            ],
+            [
+              142.4,
+              96.6
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {
+            "isolated_copper": 1
+          },
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 41.325483,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.6,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 702,
+            "output_tokens": 1427,
+            "elapsed_s": 7.958
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              128.901,
+              89.0
+            ],
+            [
+              119.099,
+              89.0
+            ],
+            [
+              119.068407,
+              89.004845
+            ],
+            [
+              119.018907,
+              89.040809
+            ],
+            [
+              119.0,
+              89.099
+            ],
+            [
+              119.0,
+              92.901
+            ],
+            [
+              119.004845,
+              92.931593
+            ],
+            [
+              119.040809,
+              92.981093
+            ],
+            [
+              119.099,
+              93.0
+            ],
+            [
+              128.901,
+              93.0
+            ],
+            [
+              128.931593,
+              92.995155
+            ],
+            [
+              128.981093,
+              92.959191
+            ],
+            [
+              129.0,
+              92.901
+            ],
+            [
+              129.0,
+              89.099
+            ],
+            [
+              128.995155,
+              89.068407
+            ],
+            [
+              128.959191,
+              89.018907
+            ],
+            [
+              128.901,
+              89.0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              96.0
+            ],
+            [
+              101.0,
+              108.901
+            ]
+          ],
+          [
+            [
+              118.0,
+              88.0
+            ],
+            [
+              118.000001,
+              88.0
+            ],
+            [
+              129.999999,
+              88.0
+            ],
+            [
+              130.0,
+              88.0
+            ],
+            [
+              130.0,
+              96.0
+            ],
+            [
+              129.999999,
+              96.0
+            ],
+            [
+              118.0,
+              96.0
+            ],
+            [
+              118.0,
+              88.0
+            ]
+          ]
+        ]
+      ]
+    },
+    "R06": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 40.0,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 3.0,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 681,
+            "output_tokens": 805,
+            "elapsed_s": 4.063
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ]
+          ]
+        ]
+      ]
+    },
+    "R07": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            112,
+            90,
+            116,
+            96
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 86.066,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 88.852427,
+              "missing_mm": 4.828427,
+              "longest_mm": 4.828427,
+              "gaps": [
+                {
+                  "start_mm": 8.828427,
+                  "end_mm": 13.656854,
+                  "length_mm": 4.828427,
+                  "points": [
+                    [
+                      112.0,
+                      93.0
+                    ],
+                    [
+                      114.0,
+                      91.0
+                    ],
+                    [
+                      116.0,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 86.065534,
+              "missing_mm": 6.035534,
+              "longest_mm": 6.035534,
+              "gaps": [
+                {
+                  "start_mm": 8.12132,
+                  "end_mm": 14.156854,
+                  "length_mm": 6.035534,
+                  "points": [
+                    [
+                      111.5,
+                      93.5
+                    ],
+                    [
+                      114.0,
+                      91.0
+                    ],
+                    [
+                      116.5,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.707107,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              109.6,
+              89.4
+            ],
+            [
+              116.6,
+              89.4
+            ],
+            [
+              122.2,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              109.6,
+              89.4
+            ],
+            [
+              116.6,
+              89.4
+            ],
+            [
+              122.2,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 44.639192,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.6,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 692,
+            "output_tokens": 1639,
+            "elapsed_s": 8.331
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              96.0
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              96.0
+            ]
+          ],
+          [
+            [
+              112.0,
+              96.0
+            ],
+            [
+              112.0,
+              90.0
+            ],
+            [
+              112.000001,
+              90.0
+            ],
+            [
+              115.999999,
+              90.0
+            ],
+            [
+              116.0,
+              90.0
+            ],
+            [
+              116.0,
+              96.0
+            ],
+            [
+              115.999999,
+              96.0
+            ],
+            [
+              112.0,
+              96.0
+            ]
+          ]
+        ]
+      ]
+    },
+    "R08": {
+      "observation": {
+        "signal": "CLK",
+        "pads": [
+          [
+            104,
+            95
+          ],
+          [
+            144,
+            95
+          ]
+        ],
+        "width_mm": 0.25,
+        "window": [
+          103,
+          85,
+          145,
+          101
+        ],
+        "limit_mm": 46.0,
+        "reference_layer": "B.Cu",
+        "net": "GND",
+        "ground_pins": [
+          [
+            104,
+            104
+          ],
+          [
+            144,
+            104
+          ]
+        ],
+        "reference_bounds": [
+          101,
+          81,
+          147,
+          109
+        ],
+        "voids": [
+          [
+            111,
+            82,
+            115,
+            96.5
+          ],
+          [
+            130,
+            93.5,
+            134,
+            108
+          ]
+        ],
+        "floating_copper": null,
+        "required_radius_mm": 0.5
+      },
+      "controls": {
+        "north": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              91
+            ],
+            [
+              134,
+              91
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              91.0
+            ],
+            [
+              134.0,
+              91.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 85.109,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 87.896117,
+              "missing_mm": 5.242641,
+              "longest_mm": 5.242641,
+              "gaps": [
+                {
+                  "start_mm": 7.414214,
+                  "end_mm": 12.656854,
+                  "length_mm": 5.242641,
+                  "points": [
+                    [
+                      111.0,
+                      94.0
+                    ],
+                    [
+                      114.0,
+                      91.0
+                    ],
+                    [
+                      115.0,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 85.109224,
+              "missing_mm": 6.449747,
+              "longest_mm": 6.449747,
+              "gaps": [
+                {
+                  "start_mm": 6.707107,
+                  "end_mm": 13.156854,
+                  "length_mm": 6.449747,
+                  "points": [
+                    [
+                      110.5,
+                      94.5
+                    ],
+                    [
+                      114.0,
+                      91.0
+                    ],
+                    [
+                      115.5,
+                      91.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "south": {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              110,
+              95
+            ],
+            [
+              114,
+              99
+            ],
+            [
+              134,
+              99
+            ],
+            [
+              138,
+              95
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              110.0,
+              95.0
+            ],
+            [
+              114.0,
+              99.0
+            ],
+            [
+              134.0,
+              99.0
+            ],
+            [
+              138.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": false,
+          "score": 83.081,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": false,
+            "corridor": false
+          },
+          "metrics": {
+            "length_mm": 43.313708,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.0,
+            "projection": {
+              "covered_pct": 89.132524,
+              "missing_mm": 4.707107,
+              "longest_mm": 4.0,
+              "gaps": [
+                {
+                  "start_mm": 7.414214,
+                  "end_mm": 8.12132,
+                  "length_mm": 0.707107,
+                  "points": [
+                    [
+                      111.0,
+                      96.0
+                    ],
+                    [
+                      111.5,
+                      96.5
+                    ]
+                  ]
+                },
+                {
+                  "start_mm": 27.656854,
+                  "end_mm": 31.656854,
+                  "length_mm": 4.0,
+                  "points": [
+                    [
+                      130.0,
+                      99.0
+                    ],
+                    [
+                      134.0,
+                      99.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "corridor": {
+              "covered_pct": 83.080583,
+              "missing_mm": 7.328427,
+              "longest_mm": 5.207107,
+              "gaps": [
+                {
+                  "start_mm": 6.707107,
+                  "end_mm": 8.828427,
+                  "length_mm": 2.12132,
+                  "points": [
+                    [
+                      110.5,
+                      95.5
+                    ],
+                    [
+                      112.0,
+                      97.0
+                    ]
+                  ]
+                },
+                {
+                  "start_mm": 27.156854,
+                  "end_mm": 32.363961,
+                  "length_mm": 5.207107,
+                  "points": [
+                    [
+                      129.5,
+                      99.0
+                    ],
+                    [
+                      134.0,
+                      99.0
+                    ],
+                    [
+                      134.5,
+                      98.5
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "proposed": [
+            [
+              104,
+              95
+            ],
+            [
+              108.5,
+              95.0
+            ],
+            [
+              111.0,
+              97.5
+            ],
+            [
+              116.5,
+              97.5
+            ],
+            [
+              121.5,
+              92.5
+            ],
+            [
+              134.5,
+              92.5
+            ],
+            [
+              137.0,
+              95.0
+            ],
+            [
+              144,
+              95
+            ]
+          ],
+          "points": [
+            [
+              104.0,
+              95.0
+            ],
+            [
+              108.5,
+              95.0
+            ],
+            [
+              111.0,
+              97.5
+            ],
+            [
+              116.5,
+              97.5
+            ],
+            [
+              121.5,
+              92.5
+            ],
+            [
+              134.5,
+              92.5
+            ],
+            [
+              137.0,
+              95.0
+            ],
+            [
+              144.0,
+              95.0
+            ]
+          ],
+          "errors": 0,
+          "opens": 0,
+          "warnings": {},
+          "passed": true,
+          "score": 100,
+          "checks": {
+            "drc": true,
+            "connected": true,
+            "no_dangling": true,
+            "preserved": true,
+            "layer_width": true,
+            "topology": true,
+            "geometry": true,
+            "length": true,
+            "ground": true,
+            "projection": true,
+            "corridor": true
+          },
+          "metrics": {
+            "length_mm": 44.142136,
+            "common_reference": true,
+            "isolated_mm": 0.0,
+            "edge_distance_mm": 0.707107,
+            "projection": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            },
+            "corridor": {
+              "covered_pct": 100.0,
+              "missing_mm": 0,
+              "longest_mm": 0,
+              "gaps": []
+            }
+          },
+          "usage": {
+            "requests": 1,
+            "input_tokens": 708,
+            "output_tokens": 5239,
+            "elapsed_s": 27.564
+          }
+        }
+      ],
+      "failure": null,
+      "plane": [
+        [
+          [
+            [
+              101.0,
+              96.5
+            ],
+            [
+              101.0,
+              108.0
+            ],
+            [
+              101.0,
+              108.901
+            ],
+            [
+              101.004845,
+              108.931593
+            ],
+            [
+              101.040809,
+              108.981093
+            ],
+            [
+              101.099,
+              109.0
+            ],
+            [
+              146.901,
+              109.0
+            ],
+            [
+              146.931593,
+              108.995155
+            ],
+            [
+              146.981093,
+              108.959191
+            ],
+            [
+              147.0,
+              108.901
+            ],
+            [
+              147.0,
+              81.099
+            ],
+            [
+              146.995155,
+              81.068407
+            ],
+            [
+              146.959191,
+              81.018907
+            ],
+            [
+              146.901,
+              81.0
+            ],
+            [
+              101.099,
+              81.0
+            ],
+            [
+              101.068407,
+              81.004845
+            ],
+            [
+              101.018907,
+              81.040809
+            ],
+            [
+              101.0,
+              81.099
+            ],
+            [
+              101.0,
+              96.5
+            ]
+          ],
+          [
+            [
+              130.0,
+              108.0
+            ],
+            [
+              130.0,
+              93.5
+            ],
+            [
+              130.000001,
+              93.5
+            ],
+            [
+              133.999999,
+              93.5
+            ],
+            [
+              134.0,
+              93.5
+            ],
+            [
+              134.0,
+              108.0
+            ],
+            [
+              133.999999,
+              108.0
+            ],
+            [
+              130.0,
+              108.0
+            ]
+          ],
+          [
+            [
+              111.0,
+              96.5
+            ],
+            [
+              111.0,
+              82.0
+            ],
+            [
+              111.000001,
+              82.0
+            ],
+            [
+              114.999999,
+              82.0
+            ],
+            [
+              115.0,
+              82.0
+            ],
+            [
+              115.0,
+              96.5
+            ],
+            [
+              114.999999,
+              96.5
+            ],
+            [
+              111.0,
+              96.5
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · E14 回流参考面复核</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: #11363b;
+        background: #f2f6f4;
+        margin: 0;
+        font:
+          15px/1.6 system-ui,
+          "PingFang SC",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #10363b;
+        color: #fff;
+        border-bottom: 3px solid #e9a269;
+      }
+      header div,
+      main {
+        width: min(1120px, 94%);
+        margin: auto;
+        padding: 22px 0;
+      }
+      header b {
+        letter-spacing: 0.1em;
+        color: #ffbe90;
+        font-size: 13px;
+      }
+      h1 {
+        margin: 5px 0;
+        font-size: clamp(22px, 3vw, 30px);
+      }
+      p {
+        margin: 6px 0;
+      }
+      header p {
+        color: #d2e8e6;
+      }
+      section {
+        background: white;
+        border-radius: 14px;
+        border: 1px solid #cddcd8;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      select,
+      button {
+        padding: 8px 13px;
+        background: white;
+        font: inherit;
+        border: 1px solid #b6cecb;
+        color: inherit;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #0d645b;
+      }
+      small,
+      footer {
+        font-size: 13px;
+        color: #526c6c;
+      }
+      #panels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 12px 0;
+      }
+      article {
+        min-width: 0;
+      }
+      svg {
+        width: 100%;
+        display: block;
+        height: clamp(220px, 36vw, 370px);
+        background: #0d292d;
+        border-radius: 9px;
+        margin: 6px 0;
+      }
+      strong {
+        display: block;
+        font-size: 20px;
+      }
+      #message {
+        padding: 12px 15px;
+        border-left: 3px solid #ba5628;
+        background: #fff6ee;
+        margin: 10px 0;
+      }
+      #table {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 8px 5px;
+        border-bottom: 1px solid #deebe7;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        font-size: 14px;
+        padding: 3px 7px;
+      }
+      @media (max-width: 600px) {
+        #panels {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        section {
+          padding: 12px;
+        }
+        select {
+          max-width: 100%;
+        }
+        body {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>COPPERLOOP　/　E14　·　V0.8.0</b>
+        <h1>同一块温控板，移动元件后还有多少走线位于地铜上方？</h1>
+        <p>复核 v0.7.27 的通过方案。只比较两端均为表贴焊盘的正面网络，原有 ECO 得分保持不变。</p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <nav>
+          <select id="case" aria-label="选择方案"></select
+          ><button>/OPTO_A</button><button>/K7R</button>
+        </nav>
+        <small id="meta"></small>
+        <div id="panels"></div>
+        <small
+          >绿色为连续的背面接地铺铜，浅黄为正面焊盘与走线，红色为焊盘外缺少参考面的线段。两图共享同一坐标范围。</small
+        >
+        <div id="message"></div>
+      </section>
+      <section>
+        <h2>按工单和最终方案去重</h2>
+        <p>每行对应一项工单中的一个最终方案。表内列出焊盘外缺少参考铜的走线长度，单位为 mm。</p>
+        <div id="table"></div>
+      </section>
+      <footer>
+        只测 B.Cu 上同时覆盖指定两个接地过孔的 /GND
+        铺铜连通块。未计入独立走线、其他层绕行和电流分布。缺口用于定位复核区域，不代表电气性能失效。图中只画出两个目标网络及其参考铜面。
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __TRANSFER__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("data").textContent);
+      const choices = Object.entries(data.cases).flatMap(([key, rows]) =>
+        rows.map((r) => ({ key, ...r })),
+      );
+      const tag = (c) => c.key + " / P" + String(c.indices[0]).padStart(2, "0");
+      choices.forEach((c, i) => $("case").add(new Option(tag(c), i)));
+      let idx = Math.max(
+          0,
+          choices.findIndex((c) => c.key.endsWith("BX") && c.indices.includes(4)),
+        ),
+        net = "/OPTO_A";
+      const buttons = [...document.querySelectorAll("nav button")];
+      buttons.forEach(
+        (b) =>
+          (b.onclick = () => {
+            net = b.textContent;
+            show();
+          }),
+      );
+      $("case").onchange = (e) => {
+        idx = Number(e.target.value);
+        show();
+      };
+      function polygons(geo, color) {
+        return geo
+          .map(
+            (poly) =>
+              '<path fill="' +
+              color +
+              '" fill-rule="evenodd" d="' +
+              poly.map((r) => "M" + r.map((p) => p.join(",")).join(" L") + " Z").join(" ") +
+              '"/>',
+          )
+          .join("");
+      }
+      function line(pts, color, w) {
+        return (
+          '<polyline fill="none" stroke="' +
+          color +
+          '" stroke-width="' +
+          w +
+          '" stroke-linecap="round" points="' +
+          pts.map((p) => p.join(",")).join(" ") +
+          '"/>'
+        );
+      }
+      function panel(s, title) {
+        const [a, b, u, v] = data.windows[net];
+        return (
+          "<article><b>" +
+          title +
+          '</b><svg role="img" aria-label="' +
+          title +
+          '" viewBox="' +
+          [a, b, u - a, v - b].join(" ") +
+          '">' +
+          polygons(data.reference[net], "#227062") +
+          polygons(s.pads, "#d8b26f") +
+          line(s.path, "#ffeaad", 0.09) +
+          s.gaps.map((g) => line(g, "#ff6854", 0.14)).join("") +
+          "</svg><strong>缺口 " +
+          s.gap_mm.toFixed(4) +
+          " mm</strong>焊盘外线长 " +
+          s.exposed_mm.toFixed(4) +
+          " mm　·　覆盖 " +
+          s.supported_pct.toFixed(2) +
+          "%</article>"
+        );
+      }
+      function show() {
+        const c = choices[idx],
+          a = data.before[net],
+          b = c.signals[net];
+        $("case").value = idx;
+        buttons.forEach((q) => q.setAttribute("aria-pressed", String(q.textContent === net)));
+        $("meta").textContent =
+          "KiCad " +
+          data.kicad +
+          "　·　" +
+          c.indices.length +
+          " 组起点收敛到该方案　·　原 ECO " +
+          c.score.toFixed(3) +
+          " 分　·　DRC 错误 0，断网 0";
+        $("panels").innerHTML = panel(a, "原始设计") + panel(b, "ECO 后");
+        const diff = b.gap_mm - a.gap_mm;
+        $("message").textContent =
+          net +
+          "　扣除两端焊盘覆盖段后，缺口总长" +
+          (Math.abs(diff) < 1e-6
+            ? "没有变化。"
+            : (diff > 0 ? "增加 " : "减少 ") + Math.abs(diff).toFixed(4) + " mm。");
+        $("table").innerHTML =
+          "<table><thead><tr><th>工单 / 首个起点</th><th>起点数</th><th>/OPTO_A</th><th>/K7R</th></tr></thead><tbody>" +
+          choices
+            .map(
+              (r, i) =>
+                '<tr><td><button aria-pressed="' +
+                (idx === i) +
+                '" data-index="' +
+                i +
+                '">' +
+                tag(r) +
+                "</button></td><td>" +
+                r.indices.length +
+                "</td><td>" +
+                r.signals["/OPTO_A"].gap_mm.toFixed(4) +
+                "</td><td>" +
+                r.signals["/K7R"].gap_mm.toFixed(4) +
+                "</td></tr>",
+            )
+            .join("") +
+          "</tbody></table>";
+        $("table")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                idx = Number(b.dataset.index);
+                show();
+                $("case").scrollIntoView({ block: "center" });
+              }),
+          );
+      }
+      show();
+    </script>
+  </body>
+</html>

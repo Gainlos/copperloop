@@ -12,6 +12,21 @@ routing stayed intact.
 
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
+## v0.8.0 · Is there a continuous ground plane under the trace?
+
+All 16 equal-length controls passed KiCad DRC and connectivity. Only eight
+met the geometric return-path rule. DeepSeek Flash routed all eight
+two-layer coupons on its first submission in a single run. On a separate
+thermostat PCB, a previously passing ECO increased the unsupported length
+of /OPTO_A outside the pads from 0.0005 to 1.1277 mm.
+
+[Method and limitations](docs/return-path/README.md) · [Paired controls](docs/return-path/report.png) · [Thermostat comparison](docs/return-path/thermo.png) · [Measurements](docs/return-path/summary.json)
+
+```sh
+uv run copperloop return-path report docs/return-path/summary.json
+uv run copperloop return-path replay docs/return-path/summary.json
+```
+
 ## v0.7.27 · Size the last move from fixture geometry
 
 On the four known rectangles the adaptive move passes 76/76 starts,

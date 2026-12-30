@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>CopperLoop · 回流路径完整性</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #122f34;
+        --mute: #4c696b;
+        --line: #cfddda;
+        --green: #00695b;
+        --rust: #ad4129;
+        --blue: #335e82;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f6f4;
+        color: var(--ink);
+        font:
+          15px/1.55 system-ui,
+          "PingFang SC",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #10363b;
+        color: white;
+        border-bottom: 3px solid #e4a168;
+      }
+      main,
+      .wrap {
+        width: min(1280px, 94%);
+        margin: auto;
+      }
+      .wrap,
+      .flex {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wrap {
+        padding: 24px 0;
+      }
+      header small {
+        color: #fac28a;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 32px);
+        margin: 4px 0;
+        line-height: 1.38;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0;
+      }
+      header p {
+        color: #c5e0dd;
+        margin: 0;
+        font-size: 13px;
+      }
+      #totals {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      #totals div {
+        padding-left: 20px;
+        border-left: 1px solid #608080;
+        color: #d1e7e4;
+        font-size: 13px;
+      }
+      #totals b {
+        display: block;
+        color: white;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+      main {
+        padding: 20px 0 30px;
+      }
+      button {
+        border: 1px solid var(--line);
+        color: inherit;
+        background: white;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 550;
+        border-radius: 9px;
+        padding: 7px 13px;
+      }
+      button:hover {
+        border-color: #328777;
+      }
+      button:focus-visible {
+        outline: 3px solid #dd842b;
+        outline-offset: 2px;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #0b5b55;
+        border-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      #cases,
+      #arms {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(8, 1fr);
+      }
+      #cases button {
+        text-align: left;
+        line-height: 1.6;
+        padding: 9px 12px;
+        font-size: 14px;
+      }
+      #cases span {
+        display: block;
+        font-size: 12px;
+        opacity: 0.83;
+        letter-spacing: 0.08em;
+      }
+      #cases button[aria-pressed="true"] span {
+        color: #bcf1df;
+      }
+      section {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 16px;
+      }
+      small,
+      .sub,
+      footer {
+        font-size: 13px;
+        color: var(--mute);
+      }
+      #arms {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+        margin: 15px 0;
+      }
+      #arms button {
+        text-align: left;
+        padding: 11px 14px;
+        line-height: 1.7;
+      }
+      #arms button[aria-pressed="true"] {
+        background: #eef8f5;
+        color: var(--ink);
+        border-color: #188977;
+        box-shadow: inset 0 2px #188977;
+      }
+      #arms b {
+        float: right;
+        font-size: 13px;
+      }
+      #arms small {
+        display: block;
+        font-weight: 400;
+      }
+      .pass {
+        color: var(--green);
+      }
+      .fail {
+        color: var(--rust);
+      }
+      #work {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .pcb {
+        background: #0c252c;
+        color: #d4eeec;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .pcb .flex {
+        padding: 11px 15px 0;
+        font-size: 13px;
+      }
+      .pcb button {
+        background: #193a42;
+        color: #b4d6d4;
+        font-size: 12px;
+        border-color: transparent;
+        border-radius: 5px;
+        padding: 5px 10px;
+      }
+      .pcb button[aria-pressed="true"] {
+        color: #10363b;
+        background: #c0eee2;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 448px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 12px;
+        color: #c7dad9;
+        padding: 5px 16px 14px;
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        background: var(--c);
+        width: 12px;
+        height: 8px;
+        border-radius: 2px;
+        margin-right: 6px;
+      }
+      aside {
+        min-width: 0;
+      }
+      .rule {
+        margin: 12px 0 6px;
+        height: 10px;
+        border-radius: 4px;
+        position: relative;
+        background: #218d78;
+        overflow: hidden;
+      }
+      .rule i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: #b42e1b;
+      }
+      .metric {
+        margin-top: 16px;
+      }
+      .metric b {
+        font-size: 21px;
+      }
+      .metric small {
+        font-size: 12px;
+      }
+      #decision {
+        background: #f0f7f4;
+        border-left: 3px solid var(--green);
+        padding: 13px 14px;
+        border-radius: 6px;
+        line-height: 1.7;
+      }
+      #decision.bad {
+        background: #fff3ea;
+        border-color: #d26837;
+      }
+      #decision strong {
+        display: block;
+        font-size: 17px;
+      }
+      #checks {
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        padding-top: 13px;
+      }
+      #checks b {
+        display: block;
+        font-size: 18px;
+      }
+      #attempts {
+        display: flex;
+        gap: 6px;
+      }
+      #attempts:empty {
+        display: none;
+      }
+      #details {
+        margin: 12px 0 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      pre {
+        overflow: auto;
+        font-size: 12px;
+        max-height: 320px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #rows {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 9px 11px;
+        border-bottom: 1px solid #e3ebe8;
+      }
+      th {
+        font-size: 12px;
+        color: var(--mute);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      tr.active td {
+        background: #f0f8f4;
+      }
+      td button {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--green);
+      }
+      td button:hover {
+        text-decoration: underline;
+      }
+      footer {
+        padding: 15px 3px;
+      }
+      @media (max-width: 995px) {
+        #cases {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #work {
+          grid-template-columns: 1fr;
+        }
+        #checks {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #totals div:first-child {
+          border: none;
+          padding-left: 0;
+        }
+        #arms {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #arms button {
+          padding: 8px;
+          font-size: 13px;
+        }
+        #arms small {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 660px) {
+        #rows table,
+        #rows tbody {
+          display: block;
+        }
+        #rows thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        #rows tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        #rows td {
+          display: block;
+          text-align: left;
+          padding: 6px;
+          border: 0;
+          white-space: normal;
+          font-size: 13px;
+        }
+        #rows td:first-child {
+          grid-column: 1/-1;
+        }
+        #rows td[data-label]::before {
+          display: block;
+          content: attr(data-label);
+          font-size: 11px;
+          color: var(--mute);
+        }
+        #rows td:last-child:nth-child(5) {
+          grid-row: 1;
+          grid-column: 2;
+          text-align: right;
+          color: var(--mute);
+        }
+        #rows td:last-child:nth-child(5)::after {
+          content: " 次提交";
+        }
+        #rows td:first-child:has(~ td:nth-child(5)) {
+          grid-column: 1;
+        }
+        #rows tr:has(td:nth-child(5)) {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #rows tr:has(td:nth-child(5)) td:first-child {
+          grid-column: 1/3;
+        }
+        #rows td:last-child:nth-child(5) {
+          grid-column: 3;
+        }
+        #rows td button {
+          font-size: 13px;
+        }
+
+        body {
+          font-size: 14px;
+        }
+        .wrap {
+          padding: 16px 0;
+        }
+        #totals {
+          gap: 12px;
+        }
+        #totals div {
+          font-size: 11px;
+          padding-left: 12px;
+        }
+        #totals b {
+          font-size: 21px;
+        }
+        section {
+          padding: 12px;
+          margin-top: 12px;
+        }
+        main {
+          padding: 14px 0;
+        }
+        #cases {
+          gap: 5px;
+        }
+        #cases button {
+          padding: 6px;
+          font-size: 12px;
+        }
+        #cases span {
+          font-size: 10px;
+        }
+        #arms {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+        #arms small {
+          display: inline;
+          margin-left: 10px;
+        }
+        #arms b {
+          font-size: 12px;
+        }
+        #checks {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .pcb .flex {
+          padding: 10px 10px 0;
+          gap: 6px;
+        }
+        .legend {
+          gap: 5px 11px;
+          padding: 5px 10px 10px;
+        }
+        h2 {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div>
+          <small>COPPERLOOP　 /　 V0.8.0</small>
+          <h1>回流路径完整性</h1>
+          <p id="caption"></p>
+        </div>
+        <div id="totals"></div>
+      </div>
+    </header>
+    <main>
+      <nav id="cases" aria-label="测试板"></nav>
+      <section>
+        <div class="flex">
+          <h2 id="title"></h2>
+          <div class="sub">CLK · F.Cu　→　GND · B.Cu　 /　线宽 0.25 mm</div>
+        </div>
+        <div id="arms" aria-label="选择布线方案"></div>
+        <div id="work">
+          <figure>
+            <div class="pcb">
+              <div class="flex">
+                <b>参考面投影</b>
+                <div>
+                  <button id="centre">中心线</button> <button id="margin">含两侧余量</button>
+                </div>
+              </div>
+              <svg
+                id="board"
+                viewBox="98 78.9 52 32.2"
+                role="img"
+                aria-label="走线在实际接地铜面上的投影和不满足条件的区间"
+              ></svg>
+              <div class="legend">
+                <span style="--c: #277565">有效地铜</span><span style="--c: #ffda89">CLK</span
+                ><span style="--c: #ff6b50">不满足区间</span><span style="--c: #91aec4">孤岛</span>
+              </div>
+            </div>
+            <figcaption class="sub" id="intervals"></figcaption>
+          </figure>
+          <aside aria-live="polite">
+            <div class="flex" id="attempts"></div>
+            <div id="decision"></div>
+            <div id="coverage"></div>
+            <div id="checks"></div>
+            <details id="details">
+              <summary>逐项检查与折点坐标</summary>
+              <pre id="raw"></pre>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <section>
+        <div class="flex">
+          <h2>逐板对照</h2>
+          <small id="usage"></small>
+        </div>
+        <p class="sub">
+          点击板名切换回放。上、下两条对照走线的长度和折弯数相同。数值为中心线缺口总长（mm）。仅余量不合格时单独标注。
+        </p>
+        <div id="rows"></div>
+      </section>
+      <footer>
+        几何判据仅适用于本组双层测试板。计入同时连接两端地脚的 B.Cu 接地铺铜。0.50 mm
+        为中心线到铜边的测试阈值，无法据此推断回流电流分布、阻抗或 EMI。所有宽度、长度均以 mm
+        为单位。
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __REPORT_DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("data").textContent),
+        { cases, diagrams, stats } = data;
+      const keys = Object.keys(cases),
+        live = Boolean(stats.agent);
+      let key = keys.includes("R08") ? "R08" : keys[0],
+        arm = "north",
+        step = 0,
+        margin = true;
+      const names = { north: "上方绕线", south: "下方绕线", agent: "Agent" };
+      const arms = live ? Object.keys(names) : ["north", "south"];
+      const pct = (n) => n.toFixed(2) + "%",
+        mm = (v) => (v == null ? "—" : v.toFixed(3));
+      const cls = (t) => (t?.passed ? "pass" : "fail"),
+        verdict = (t) => (t?.passed ? "通过" : t ? "未通过" : "未完成");
+      function button(parent, label, active, fn) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.setAttribute("aria-pressed", String(active));
+        b.onclick = fn;
+        parent.appendChild(b);
+        return b;
+      }
+      const count = (name, n, d) => "<div>" + name + "<b>" + n + " / " + d + "</b></div>";
+      $("caption").textContent =
+        "KiCad " +
+        data.kicad +
+        "　·　" +
+        keys.length +
+        " 块双层测试板　·　" +
+        (data.model || "固定对照");
+      $("totals").innerHTML =
+        count("对照 DRC 通过", stats.controls.drc_clean, stats.controls.n) +
+        count("对照完整性通过", stats.controls.passed, stats.controls.n) +
+        (live ? count("Agent 最终通过", stats.agent.final, stats.agent.cases) : "");
+      const last = (k, a) => (a === "agent" ? cases[k].attempts.at(-1) : cases[k].controls[a]);
+      function choose(k, a) {
+        key = k;
+        arm = a;
+        step = Math.max(0, cases[k].attempts.length - 1);
+        show();
+      }
+      function path(rings) {
+        return rings.map((r) => "M" + r.map((p) => p.join(",")).join(" L") + " Z").join(" ");
+      }
+      function paint(t) {
+        const d = diagrams[key],
+          m = t?.metrics,
+          mode = margin ? "corridor" : "projection",
+          gaps = m?.[mode].gaps || [];
+        let svg =
+          '<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="2" height="2"><path d="M2 0H0V2" stroke="#d2f7dc" opacity=".13" stroke-width=".04" fill="none"/></pattern><pattern id="hatch" patternUnits="userSpaceOnUse" width=".75" height=".75" patternTransform="rotate(35)"><path d="M0 0V.75" stroke="#638991" opacity=".48" stroke-width=".13"/></pattern></defs>';
+        svg +=
+          '<rect x="100" y="80" width="48" height="30" rx=".15" stroke="#74958f" stroke-width=".08" fill="url(#hatch)"/>';
+        for (const poly of d.reference)
+          svg +=
+            '<path d="' +
+            path(poly) +
+            '" fill="#195d53" fill-rule="evenodd" stroke="#64a997" stroke-width=".07"/>';
+        for (const poly of d.islands)
+          svg +=
+            '<path d="' +
+            path(poly) +
+            '" fill="#88a5bf" stroke="#dae9f7" stroke-width=".08" fill-rule="evenodd"/>';
+        svg += '<rect x="100" y="80" width="48" height="30" fill="url(#grid)"/>';
+        for (let x = 104; x <= 144; x += 8)
+          svg +=
+            '<text x="' +
+            x +
+            '" y="83" fill="#c1e0d5" font-size=".82" text-anchor="middle">' +
+            x +
+            "</text>";
+        const trace = (pts, color, width, opacity = 1) =>
+          '<polyline points="' +
+          pts.map((p) => p.join(",")).join(" ") +
+          '" fill="none" stroke="' +
+          color +
+          '" stroke-width="' +
+          width +
+          '" opacity="' +
+          opacity +
+          '" stroke-linecap="round" stroke-linejoin="round"/>';
+        if (t) {
+          const line = t.points.length ? t.points : t.proposed;
+          if (margin) svg += trace(line, "#f7da8c", 1, 0.22);
+          svg += trace(line, "#ffda89", 0.25);
+          gaps.forEach((g) => {
+            svg += trace(g.points, "#ff684c", 0.47);
+            for (const p of [g.points[0], g.points.at(-1)])
+              svg +=
+                '<circle cx="' +
+                p[0] +
+                '" cy="' +
+                p[1] +
+                '" r=".28" fill="#fff" stroke="#e84930" stroke-width=".16"/>';
+          });
+        }
+        for (const x of [104, 144]) {
+          svg +=
+            '<rect x="' +
+            (x - 0.5) +
+            '" y="94.5" width="1" height="1" rx=".1" fill="#ffe1a1"/><circle cx="' +
+            x +
+            '" cy="104" r=".9" fill="#dec488"/><circle cx="' +
+            x +
+            '" cy="104" r=".45" fill="#0d2830"/>';
+          for (const [y, text] of [
+            [93.6, x === 104 ? "J1 · CLK" : "J2 · CLK"],
+            [106.4, "GND"],
+          ])
+            svg +=
+              '<text x="' +
+              x +
+              '" y="' +
+              y +
+              '" fill="#ecfaf2" text-anchor="middle" font-size=".83" font-weight="600">' +
+              text +
+              "</text>";
+        }
+        $("board").innerHTML = svg;
+        $("centre").setAttribute("aria-pressed", String(!margin));
+        $("margin").setAttribute("aria-pressed", String(margin));
+        $("intervals").textContent = !m
+          ? ""
+          : (margin ? "含余量" : "中心线") +
+            "　·　" +
+            (gaps.length
+              ? "距 J1 的弧长区间　" +
+                gaps.map((g) => mm(g.start_mm) + " – " + mm(g.end_mm)).join("　/　") +
+                " mm"
+              : "全程满足当前判据");
+      }
+      function details(t) {
+        const m = t?.metrics;
+        const status = $("decision");
+        status.className = t?.passed ? "" : "bad";
+        const reason = !t
+          ? "模型未返回可评分的提交"
+          : !m
+            ? "未构成完整单路径"
+            : !t.checks.drc || !t.checks.connected
+              ? "存在 DRC 错误或断网"
+              : !t.checks.projection
+                ? "中心线跨过参考面缺口"
+                : !t.checks.corridor
+                  ? "中心线有参考，但铜边余量不足"
+                  : t.passed
+                    ? "全程有连续参考面，余量达标"
+                    : "存在其他未满足的工单要求";
+        status.innerHTML =
+          "<strong>" +
+          verdict(t) +
+          (t ? "　" + t.score.toFixed(2) + " 分" : "") +
+          "</strong>" +
+          reason;
+        if (m?.isolated_mm) status.append("。其中 " + mm(m.isolated_mm) + " mm 位于同名孤岛上");
+        $("coverage").innerHTML = m
+          ? [
+              ["projection", "中心线覆盖"],
+              ["corridor", "含 0.50 mm 余量"],
+            ]
+              .map(([k, title]) => {
+                const r = m[k];
+                return (
+                  '<div class="metric"><div class="flex"><b>' +
+                  pct(r.covered_pct) +
+                  "</b><span>" +
+                  title +
+                  '</span></div><div class="rule">' +
+                  r.gaps
+                    .map(
+                      (g) =>
+                        '<i style="left:' +
+                        (100 * g.start_mm) / m.length_mm +
+                        "%;width:" +
+                        (100 * g.length_mm) / m.length_mm +
+                        '%"></i>',
+                    )
+                    .join("") +
+                  "</div><small>不足 " +
+                  mm(r.missing_mm) +
+                  " mm　·　最长连续不足 " +
+                  mm(r.longest_mm) +
+                  " mm</small></div>"
+                );
+              })
+              .join("")
+          : "";
+        $("checks").innerHTML = t
+          ? [
+              ["走线长度", mm(m?.length_mm) + " mm"],
+              ["最小余量", mm(m?.edge_distance_mm) + " mm"],
+              ["DRC 错误 / 断网", t.errors + " / " + t.opens],
+              ["DRC 警告", Object.values(t.warnings).reduce((a, b) => a + b, 0)],
+            ]
+              .map(([s, v]) => "<div><small>" + s + "</small><b>" + v + "</b></div>")
+              .join("")
+          : "";
+        $("raw").textContent = JSON.stringify(t || { failure: cases[key].failure }, null, 2);
+      }
+      function show() {
+        const c = cases[key];
+        $("title").textContent = key + "　" + diagrams[key].title;
+        $("cases").replaceChildren();
+        $("arms").replaceChildren();
+        $("attempts").replaceChildren();
+        for (const k of keys) {
+          const b = button($("cases"), diagrams[k].title, k === key, () => choose(k, arm));
+          const s = document.createElement("span");
+          s.textContent = k;
+          b.prepend(s);
+        }
+        for (const a of arms) {
+          const t = last(key, a),
+            b = button($("arms"), names[a], arm === a, () => choose(key, a));
+          b.innerHTML =
+            '<b class="' +
+            cls(t) +
+            '">' +
+            verdict(t) +
+            "</b>" +
+            names[a] +
+            "<small>" +
+            (t?.metrics
+              ? mm(t.metrics.length_mm) + " mm　·　" + t.score.toFixed(2) + " 分"
+              : "无有效路径") +
+            "</small>";
+        }
+        if (arm === "agent" && c.attempts.length > 1)
+          c.attempts.forEach((t, i) =>
+            button($("attempts"), "第 " + (i + 1) + " 次", step === i, () => {
+              step = i;
+              show();
+            }),
+          );
+        const t = arm === "agent" ? c.attempts[step] : last(key, arm);
+        paint(t);
+        details(t);
+        $("rows").innerHTML =
+          "<table><thead><tr><th>测试板</th>" +
+          arms.map((a) => "<th>" + names[a] + "</th>").join("") +
+          (live ? "<th>提交次数</th>" : "") +
+          "</tr></thead><tbody>" +
+          keys
+            .map(
+              (k) =>
+                '<tr class="' +
+                (k === key ? "active" : "") +
+                '"><td><button data-key="' +
+                k +
+                '">' +
+                k +
+                "　" +
+                diagrams[k].title +
+                "</button></td>" +
+                arms
+                  .map((a) => {
+                    const v = last(k, a);
+                    return (
+                      '<td data-label="' +
+                      names[a] +
+                      '" class="' +
+                      cls(v) +
+                      '">' +
+                      mm(v?.metrics?.projection.missing_mm) +
+                      "　" +
+                      (v?.checks.projection && !v.checks.corridor ? "余量不足" : verdict(v)) +
+                      "</td>"
+                    );
+                  })
+                  .join("") +
+                (live ? "<td>" + cases[k].attempts.length + "</td>" : "") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table>";
+        $("rows")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                choose(b.dataset.key, arm);
+                $("title").scrollIntoView({ block: "start" });
+              }),
+          );
+      }
+      $("centre").onclick = () => {
+        margin = false;
+        show();
+      };
+      $("margin").onclick = () => {
+        margin = true;
+        show();
+      };
+      if (live) {
+        const a = stats.agent;
+        $("usage").textContent =
+          "Agent 首次通过 " +
+          a.first +
+          "/" +
+          a.cases +
+          "　·　" +
+          a.submissions.n +
+          " 次提交　·　" +
+          (a.input_tokens + a.output_tokens).toLocaleString() +
+          " tokens";
+      }
+      choose(key, arm);
+    </script>
+  </body>
+</html>
