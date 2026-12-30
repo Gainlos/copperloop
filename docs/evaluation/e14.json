@@ -1,0 +1,150 @@
+{
+  "spec": {
+    "task": "E14",
+    "project": "thermo",
+    "split": "development",
+    "signal": "/OPTO_A",
+    "ground": "/GND",
+    "anchors": [
+      [
+        107.1,
+        124.5
+      ],
+      [
+        139,
+        134.5
+      ]
+    ],
+    "ends": [
+      [
+        108.24,
+        125.425
+      ],
+      [
+        108.235,
+        128.73
+      ]
+    ],
+    "width_mm": 0.25,
+    "window": [
+      106.5,
+      124.5,
+      110,
+      130
+    ],
+    "gap_limit_mm": 1.0,
+    "length_limit_mm": 5.5,
+    "fixtures": [
+      [
+        108.57,
+        126.68,
+        108.97,
+        127.08
+      ]
+    ]
+  },
+  "failed_start": {
+    "passed": false,
+    "outcome": "projection",
+    "checks": {
+      "eco": true,
+      "drc": true,
+      "connected": true,
+      "no_dangling": true,
+      "preserved": true,
+      "movement": true,
+      "placement": true,
+      "geometry": true,
+      "topology": true,
+      "length": true,
+      "skew": true,
+      "locality": true,
+      "locked": true,
+      "reference": true,
+      "chain": true,
+      "spec": true,
+      "window": true,
+      "angles": true,
+      "route_length": true,
+      "other_signal": true,
+      "agreement": true
+    },
+    "errors": 0,
+    "opens": 0,
+    "points": [
+      [
+        108.24,
+        125.425
+      ],
+      [
+        108.235,
+        125.425
+      ],
+      [
+        108.235,
+        128.73
+      ]
+    ],
+    "metrics": {
+      "length_mm": 3.31,
+      "bends": 1,
+      "gap_mm": 1.127748,
+      "exposed_mm": 2.015,
+      "supported_pct": 44.0323
+    }
+  },
+  "passing_witness": {
+    "passed": true,
+    "outcome": "passed",
+    "checks": {
+      "eco": true,
+      "drc": true,
+      "connected": true,
+      "no_dangling": true,
+      "preserved": true,
+      "movement": true,
+      "placement": true,
+      "geometry": true,
+      "topology": true,
+      "length": true,
+      "skew": true,
+      "locality": true,
+      "locked": true,
+      "reference": true,
+      "chain": true,
+      "spec": true,
+      "window": true,
+      "angles": true,
+      "route_length": true,
+      "other_signal": true,
+      "agreement": true
+    },
+    "errors": 0,
+    "opens": 0,
+    "points": [
+      [
+        108.24,
+        125.425
+      ],
+      [
+        108.0,
+        125.425
+      ],
+      [
+        108.0,
+        128.73
+      ],
+      [
+        108.235,
+        128.73
+      ]
+    ],
+    "metrics": {
+      "length_mm": 3.78,
+      "bends": 2,
+      "gap_mm": 0.900856,
+      "exposed_mm": 2.015,
+      "supported_pct": 55.2925
+    }
+  }
+}

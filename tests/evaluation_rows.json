@@ -1,0 +1,500 @@
+{
+  "description": "Synthetic contract example for copperloop.evaluation.metrics.summarize. Controls use repeat 1; agent sessions use repeats 1..k; paired deltas are mcp minus direct.",
+  "input": {
+    "k": 2,
+    "rows": [
+      {
+        "task": "P1-A",
+        "project": "P1",
+        "split": "development",
+        "arm": "agent",
+        "regime": "direct",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 1,
+        "status": "passed",
+        "input_tokens": 100,
+        "output_tokens": 20,
+        "elapsed_s": 1.0,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P1-A",
+        "project": "P1",
+        "split": "development",
+        "arm": "agent",
+        "regime": "direct",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 2,
+        "status": "passed",
+        "input_tokens": 110,
+        "output_tokens": 25,
+        "elapsed_s": 1.5,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P2-B",
+        "project": "P2",
+        "split": "development",
+        "arm": "agent",
+        "regime": "direct",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 1,
+        "status": "runtime_error",
+        "input_tokens": 50,
+        "output_tokens": 10,
+        "elapsed_s": 0.5,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": false,
+            "outcome": "topology"
+          }
+        ]
+      },
+      {
+        "task": "P2-B",
+        "project": "P2",
+        "split": "development",
+        "arm": "agent",
+        "regime": "direct",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 2,
+        "status": "passed",
+        "input_tokens": 120,
+        "output_tokens": 30,
+        "elapsed_s": 2.0,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P1-A",
+        "project": "P1",
+        "split": "development",
+        "arm": "agent",
+        "regime": "mcp",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 1,
+        "status": "passed",
+        "input_tokens": 90,
+        "output_tokens": 18,
+        "elapsed_s": 0.8,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P1-A",
+        "project": "P1",
+        "split": "development",
+        "arm": "agent",
+        "regime": "mcp",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 2,
+        "status": "passed",
+        "input_tokens": 95,
+        "output_tokens": 19,
+        "elapsed_s": 0.9,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P2-B",
+        "project": "P2",
+        "split": "development",
+        "arm": "agent",
+        "regime": "mcp",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 1,
+        "status": "passed",
+        "input_tokens": 80,
+        "output_tokens": 15,
+        "elapsed_s": 0.7,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P2-B",
+        "project": "P2",
+        "split": "development",
+        "arm": "agent",
+        "regime": "mcp",
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "repeat": 2,
+        "status": "passed",
+        "input_tokens": 85,
+        "output_tokens": 16,
+        "elapsed_s": 0.8,
+        "submissions": 1,
+        "attempts": [
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "task": "P1-A",
+        "project": "P1",
+        "split": "development",
+        "arm": "naive",
+        "regime": "direct",
+        "provider": "local",
+        "model": "grid",
+        "api_protocol": "local",
+        "reasoning_effort": "none",
+        "repeat": 1,
+        "status": "passed",
+        "input_tokens": 5,
+        "output_tokens": 2,
+        "elapsed_s": 0.1,
+        "submissions": 2,
+        "attempts": [
+          {
+            "passed": false,
+            "outcome": "no_ground"
+          },
+          {
+            "passed": true,
+            "outcome": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "output": {
+    "groups": [
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "arm": "agent",
+        "regime": "direct",
+        "split": "development",
+        "sessions": 4,
+        "tasks": 2,
+        "passed": 3,
+        "failed_tasks": 0,
+        "runtime_errors": 1,
+        "budget_exhausted": 0,
+        "input_tokens": 380,
+        "output_tokens": 85,
+        "total_tokens": 465,
+        "elapsed_s": 5.0,
+        "outcomes": {
+          "passed": 3,
+          "topology": 1,
+          "base_failed": 0,
+          "no_ground": 0,
+          "projection": 0,
+          "unmeasurable": 0,
+          "invalid": 0
+        },
+        "pass@1": 0.75,
+        "pass@k": 1.0,
+        "pass^k": 0.5,
+        "tokens_per_session": 116.25,
+        "latency_s_per_session": 1.25,
+        "mean_tokens_per_session": 116.25,
+        "mean_latency_s_per_session": 1.25,
+        "boards": [
+          {
+            "project": "P1",
+            "split": "development",
+            "tasks": 1,
+            "sessions": 2,
+            "passed": 2,
+            "failed_tasks": 0,
+            "runtime_errors": 0,
+            "budget_exhausted": 0,
+            "input_tokens": 210,
+            "output_tokens": 45,
+            "total_tokens": 255,
+            "elapsed_s": 2.5,
+            "outcomes": {
+              "passed": 2,
+              "topology": 0,
+              "base_failed": 0,
+              "no_ground": 0,
+              "projection": 0,
+              "unmeasurable": 0,
+              "invalid": 0
+            },
+            "pass@1": 1.0,
+            "pass@k": 1.0,
+            "pass^k": 1.0
+          },
+          {
+            "project": "P2",
+            "split": "development",
+            "tasks": 1,
+            "sessions": 2,
+            "passed": 1,
+            "failed_tasks": 0,
+            "runtime_errors": 1,
+            "budget_exhausted": 0,
+            "input_tokens": 170,
+            "output_tokens": 40,
+            "total_tokens": 210,
+            "elapsed_s": 2.5,
+            "outcomes": {
+              "passed": 1,
+              "topology": 1,
+              "base_failed": 0,
+              "no_ground": 0,
+              "projection": 0,
+              "unmeasurable": 0,
+              "invalid": 0
+            },
+            "pass@1": 0.5,
+            "pass@k": 1.0,
+            "pass^k": 0.0
+          }
+        ]
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "arm": "agent",
+        "regime": "mcp",
+        "split": "development",
+        "sessions": 4,
+        "tasks": 2,
+        "passed": 4,
+        "failed_tasks": 0,
+        "runtime_errors": 0,
+        "budget_exhausted": 0,
+        "input_tokens": 350,
+        "output_tokens": 68,
+        "total_tokens": 418,
+        "elapsed_s": 3.2,
+        "outcomes": {
+          "passed": 4,
+          "topology": 0,
+          "base_failed": 0,
+          "no_ground": 0,
+          "projection": 0,
+          "unmeasurable": 0,
+          "invalid": 0
+        },
+        "pass@1": 1.0,
+        "pass@k": 1.0,
+        "pass^k": 1.0,
+        "tokens_per_session": 104.5,
+        "latency_s_per_session": 0.8,
+        "mean_tokens_per_session": 104.5,
+        "mean_latency_s_per_session": 0.8,
+        "boards": [
+          {
+            "project": "P1",
+            "split": "development",
+            "tasks": 1,
+            "sessions": 2,
+            "passed": 2,
+            "failed_tasks": 0,
+            "runtime_errors": 0,
+            "budget_exhausted": 0,
+            "input_tokens": 185,
+            "output_tokens": 37,
+            "total_tokens": 222,
+            "elapsed_s": 1.7000000000000002,
+            "outcomes": {
+              "passed": 2,
+              "topology": 0,
+              "base_failed": 0,
+              "no_ground": 0,
+              "projection": 0,
+              "unmeasurable": 0,
+              "invalid": 0
+            },
+            "pass@1": 1.0,
+            "pass@k": 1.0,
+            "pass^k": 1.0
+          },
+          {
+            "project": "P2",
+            "split": "development",
+            "tasks": 1,
+            "sessions": 2,
+            "passed": 2,
+            "failed_tasks": 0,
+            "runtime_errors": 0,
+            "budget_exhausted": 0,
+            "input_tokens": 165,
+            "output_tokens": 31,
+            "total_tokens": 196,
+            "elapsed_s": 1.5,
+            "outcomes": {
+              "passed": 2,
+              "topology": 0,
+              "base_failed": 0,
+              "no_ground": 0,
+              "projection": 0,
+              "unmeasurable": 0,
+              "invalid": 0
+            },
+            "pass@1": 1.0,
+            "pass@k": 1.0,
+            "pass^k": 1.0
+          }
+        ]
+      },
+      {
+        "provider": "local",
+        "model": "grid",
+        "api_protocol": "local",
+        "reasoning_effort": "none",
+        "arm": "naive",
+        "regime": "direct",
+        "split": "development",
+        "sessions": 1,
+        "tasks": 1,
+        "passed": 1,
+        "failed_tasks": 0,
+        "runtime_errors": 0,
+        "budget_exhausted": 0,
+        "input_tokens": 5,
+        "output_tokens": 2,
+        "total_tokens": 7,
+        "elapsed_s": 0.1,
+        "outcomes": {
+          "passed": 1,
+          "topology": 0,
+          "base_failed": 0,
+          "no_ground": 1,
+          "projection": 0,
+          "unmeasurable": 0,
+          "invalid": 0
+        },
+        "pass@1": 1.0,
+        "pass@k": 1.0,
+        "pass^k": 1.0,
+        "tokens_per_session": 7.0,
+        "latency_s_per_session": 0.1,
+        "mean_tokens_per_session": 7.0,
+        "mean_latency_s_per_session": 0.1,
+        "boards": [
+          {
+            "project": "P1",
+            "split": "development",
+            "tasks": 1,
+            "sessions": 1,
+            "passed": 1,
+            "failed_tasks": 0,
+            "runtime_errors": 0,
+            "budget_exhausted": 0,
+            "input_tokens": 5,
+            "output_tokens": 2,
+            "total_tokens": 7,
+            "elapsed_s": 0.1,
+            "outcomes": {
+              "passed": 1,
+              "topology": 0,
+              "base_failed": 0,
+              "no_ground": 1,
+              "projection": 0,
+              "unmeasurable": 0,
+              "invalid": 0
+            },
+            "pass@1": 1.0,
+            "pass@k": 1.0,
+            "pass^k": 1.0
+          }
+        ]
+      }
+    ],
+    "paired": [
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4",
+        "api_protocol": "responses",
+        "reasoning_effort": "none",
+        "arm": "agent",
+        "split": "development",
+        "complete": true,
+        "reason": null,
+        "direct_pass@1": 0.75,
+        "mcp_pass@1": 1.0,
+        "delta_pass@1": 0.25,
+        "delta": 0.25,
+        "boards": [
+          {
+            "project": "P1",
+            "tasks": 1,
+            "sessions": 2,
+            "direct_pass@1": 1.0,
+            "mcp_pass@1": 1.0,
+            "delta_pass@1": 0.0,
+            "delta": 0.0
+          },
+          {
+            "project": "P2",
+            "tasks": 1,
+            "sessions": 2,
+            "direct_pass@1": 0.5,
+            "mcp_pass@1": 1.0,
+            "delta_pass@1": 0.5,
+            "delta": 0.5
+          }
+        ]
+      }
+    ]
+  }
+}
