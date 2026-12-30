@@ -1,0 +1,31 @@
+{
+  "protocol": "return-path-calibration-0.8.1",
+  "design": "Post-hoc regression on known v0.8.0 inputs. Reviewed previously, not a blind study.",
+  "source_commit": "16a2103e97aad1485c1fbebb1236edb2db5fb044",
+  "archive_sha256": "e820ecbe09be2218d848c3a5b5666ddac395d2a33d13976ece44e1accb788c6d",
+  "cases": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08"
+  ],
+  "methods": {
+    "straight": "Connect pad centres directly.",
+    "grid": "Public observation only. Forward 1 mm steps with dy -1, 0 or 1 mm. Reject edges violating void distance or outer margin. Minimize diagonals, then bends, then lexicographic points.",
+    "archived_model": "Reconstruct the single recorded first submission per case. No new model calls."
+  },
+  "submissions_per_method_per_case": 1,
+  "primary": "Count passing boards under frozen 0.8.0 checks with 0.50 mm margin and 46 mm length cap.",
+  "secondary": [
+    "DRC clean and connected",
+    "mean length in mm",
+    "mean turns",
+    "minimum edge distance per trace"
+  ],
+  "counting": "Each trace is one observation. No ranking among passing routes. Separate runtime failures from exhausted sessions. Count projection gaps only on measured paths.",
+  "verification": "Regenerate 24 physical submissions. Check archived decisions against KiCad. Compare geometry, checks and grades against the prior local review. Preserve original records."
+}
