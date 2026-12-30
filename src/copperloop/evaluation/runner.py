@@ -1,0 +1,156 @@
+"""Unified operator CLI. Only explicit live execution can reach a provider."""
+
+import asyncio
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ..eco.runner import write
+from ..real.sources import read_source
+from .audit import read_archive, replay, report, require, validate
+from .board import Route, evaluate, submit
+from .matrix import design, execute, install, schedule
+from .registry import prepare, registry, source_files
+from .spatial import public
+
+
+def arguments(cmd):
+    actions = cmd.add_parser("eval", help="Real-board reference-plane benchmark").add_subparsers(
+        dest="action", required=True
+    )
+    for name, help_text in (
+        ("list", "List frozen tasks"),
+        ("fetch", "Download and verify pinned project files"),
+        ("verify", "Check archived start and witness against KiCad"),
+        ("plan", "Write an execution manifest without connecting to a provider"),
+        ("run", "Run deterministic controls, optionally the full paid matrix"),
+        ("report", "Validate records offline and render an interactive dashboard"),
+        ("replay", "Rebuild every unique submitted route in KiCad"),
+        ("export", "Write the public task data"),
+        ("grade", "Grade a waypoint JSON or a submitted board against trusted sources"),
+        ("harbor", "Export a task with an isolated Harbor verifier"),
+    ):
+        p = actions.add_parser(name, help=help_text)
+        if name not in ("list", "plan", "report"):
+            p.add_argument("--cache", type=Path, default=Path("runs/upstream"))
+        if name in ("grade", "export", "harbor"):
+            p.add_argument("task", choices=registry())
+        elif name not in ("report", "replay", "list"):
+            p.add_argument("--case", choices=registry(), action="append")
+        if name in ("report", "replay"):
+            p.add_argument("summary", type=Path)
+        if name == "grade":
+            p.add_argument("submission", type=Path)
+        if name == "verify":
+            p.add_argument("--evidence", type=Path, default=Path("docs/evaluation"))
+        if name in ("run", "plan"):
+            p.add_argument(
+                "--live",
+                action="store_true",
+                help="Select five models, three repeats; paid only with run",
+            )
+        if name == "run":
+            p.add_argument("--jobs", type=int, default=3)
+            p.add_argument(
+                "--limit",
+                type=int,
+                help="Stop at this schedule index, including controls. Resume only after inspecting each transport log.",
+            )
+            p.add_argument(
+                "--resume", action="store_true", help="Reuse completed sessions in this exact plan"
+            )
+        if name not in ("list", "fetch", "verify"):
+            p.add_argument("--out", type=Path, required=name not in ("report", "replay"))
+
+
+def verify(tasks, cache, folder):
+    proof = {
+        "E14": json.loads((folder / "e14.json").read_bytes()),
+        **json.loads((folder / "holdout.json").read_bytes()),
+    }
+    with TemporaryDirectory() as tmp:
+        for k in tasks:
+            dest = Path(tmp) / k
+            b = prepare(k, dest, cache)
+            entry = proof[k]
+            require(b.spec == registry()[k]["spec"], "spec")
+            fail = evaluate(b, b.start, dest / "negative")
+            ok = submit(b, entry["passing_witness"]["points"][1:-1], dest / "positive")
+            require(fail == entry["failed_start"] and fail["outcome"] == "projection", f"{k} start")
+            require(ok == entry["passing_witness"] and ok["passed"], f"{k} witness")
+            print(
+                f"{k} gap (mm) {fail['metrics']['gap_mm']} -> {ok['metrics']['gap_mm']}", flush=True
+            )
+
+
+def grade(task, submission, out, cache):
+    out.mkdir(parents=True)
+    b = prepare(task, out / "order", cache)
+    if submission.suffix == ".kicad_pcb":
+        result = evaluate(b, submission, out / "verified")
+    else:
+        if submission.suffix != ".json" or submission.stat().st_size > 8192:
+            raise ValueError("Expected small waypoint JSON or .kicad_pcb")
+        route = Route.model_validate_json(submission.read_bytes())
+        result = submit(b, route.waypoints, out / "verified")
+    write(out / "result.json", result)
+    print(result["outcome"])
+    return 0 if result["passed"] else 1
+
+
+def main(args):
+    records = registry()
+    action = args.action
+    tasks = getattr(args, "case", None) or list(records)
+    if action == "list":
+        for k, rec in records.items():
+            print(k, rec["spec"]["split"], rec["source"]["repo"], rec["spec"]["signal"])
+    elif action == "fetch":
+        for k in tasks:
+            rec = records[k]
+            project = rec["spec"]["project"]
+            if k == "E14":
+                read_source(project, args.cache, fetch=True)
+            else:
+                source_files(project, rec["source"], args.cache, fetch=True)
+            print(k, "verified", rec["source"]["commit"])
+    elif action == "verify":
+        verify(tasks, args.cache, args.evidence)
+    elif action in ("report", "replay"):
+        data = read_archive(args.summary)
+        physical = action == "replay"
+        if physical:
+            print("Unique routes replayed:", replay(data, args.cache))
+        else:
+            print("Offline audit only; recorded KiCad results trusted")
+        dest = args.out or args.summary.with_suffix(f".{action}.html")
+        if dest.resolve() == args.summary.resolve():
+            raise ValueError("Refusing to overwrite source summary")
+        report(data, dest, physical=physical)
+        print(len(data["rows"]), "sessions verified.", dest)
+    elif action in ("run", "plan"):
+        plan = design(tasks, args.live)
+        if action == "plan":
+            install(args.out, plan)
+            print(len(list(schedule(plan))), "scheduled sessions")
+        else:
+            data = asyncio.run(
+                execute(args.out, args.cache, plan, args.jobs, resume=args.resume, limit=args.limit)
+            )
+            if data is None:
+                print("Partial plan saved. Inspect session records before any paid continuation.")
+                return 0
+            validate(data)
+            report(data, args.out / "report.html")
+    elif action == "grade":
+        return grade(args.task, args.submission, args.out, args.cache)
+    elif action == "export":
+        with TemporaryDirectory() as tmp:
+            view = public(prepare(args.task, Path(tmp), args.cache))
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            write(args.out, view)
+    elif action == "harbor":
+        from .harbor import bundle
+
+        bundle(args.task, args.out, args.cache)
+    return 0

@@ -118,11 +118,13 @@ def arguments(argv):
             )
     from .competition.runner import arguments as competition_arguments
     from .eco.runner import arguments as eco_arguments
+    from .evaluation.runner import arguments as eval_arguments
     from .intent.runner import arguments as intent_arguments
     from .placement.runner import arguments as placement_arguments
     from .return_path.runner import arguments as return_arguments
     from .routing.runner import arguments as route_arguments
 
+    eval_arguments(cmd)
     return_arguments(cmd)
     eco_arguments(cmd)
     route_arguments(cmd)
@@ -209,6 +211,10 @@ def trial(args) -> int:
 def main(argv=None) -> int:
     args = arguments(argv)
     try:
+        if args.command == "eval":
+            from .evaluation.runner import main as evaluate
+
+            return evaluate(args)
         if args.command == "return-path":
             from .return_path.runner import main as return_path
 

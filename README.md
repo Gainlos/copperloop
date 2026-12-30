@@ -1,6 +1,20 @@
 # CopperLoop
 
-**A PCB agent that can change its plan after KiCad grades its work.** DeepSeek calls tools over MCP against a fresh copy of the board. KiCad refills and checks that copy. An independent Python verifier measures the result and returns the measurements to the same agent. [中文说明](docs/zh.md) · [Architecture](#architecture) · [Signature findings](#signature-findings) · [Quickstart](#quickstart) · [Version history](CHANGELOG.md) · [License](LICENSE)
+**A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [v0.9 protocol](docs/evaluation/README.md) · [Five-model results](docs/evaluation/RESULTS.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
+
+## v0.9.0 · Real-board reference-plane repair
+
+A route on a thermostat, a clock and a vibration monitor passes DRC on each project while failing a geometric ground-support limit. Each task includes a verified repair. A solver handles two projects. It misses the third even with direct access to both local maps.
+
+**The five-model run exposed a transport problem.** Of 180 scheduled sessions, 178 ended in runtime errors, one exhausted its action budget and one accepted the solver's suggestion. Both deterministic controls already found that same route. The evidence is insufficient to rank the models. [Read the failure breakdown](docs/evaluation/RESULTS.md).
+
+[![H1 route, initial path, verification result and tool timeline](docs/evaluation/dashboard.png)](docs/evaluation/README.md)
+
+Explore all 192 archived sessions without KiCad or provider access after installing dependencies.
+
+```sh
+uv run copperloop eval report docs/evaluation/summary.json --out runs/study.html
+```
 
 ## Problem
 
@@ -11,6 +25,8 @@ On the example board both sides passed DRC. The front reached **81.67%** and fai
 ![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
 
 ## Architecture
+
+The [evaluation package](src/copperloop/evaluation) owns the v0.9 task registry, controlled direct versus MCP inputs, execution schedule and artifact replay. The original copper-pour demo below illustrates the edit and verification loop.
 
 1. The host copies the source board into a fresh workspace. `inspect_pcb` returns the outline, nets and allowed parameter combinations. Only `--layer auto` permits both sides, and each extra clearance needs explicit permission.
 2. The agent chooses MCP tools and arguments. `preview_zone` rejects proposals outside the allowed set and repeats of measured plans. Pydantic AI pauses for approval before `apply_zone`. The MCP worker consumes one approval and builds a fresh candidate from the normalized input.

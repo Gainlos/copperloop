@@ -6,7 +6,7 @@ permissions:
 jobs:
   agent-and-verifier:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,3 +42,16 @@ jobs:
             --cap-drop ALL \
             --security-opt no-new-privileges:true \
             copperloop-kicad-smoke:ci
+      - name: Verify pinned sources and replay archived decisions without model access
+        run: |
+          cache="$(mktemp -d)"
+          opts=(--rm --platform linux/amd64 --cap-drop ALL
+                --security-opt no-new-privileges:true
+                --user "$(id -u):$(id -g)"
+                --entrypoint /opt/venv/bin/copperloop)
+          docker run "${opts[@]}" -v "$cache:/cache" copperloop-kicad-smoke:ci \
+            eval fetch --cache /cache
+          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
+            eval verify --cache /cache
+          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
+            eval replay docs/evaluation/summary.json --cache /cache --out /tmp/report.html

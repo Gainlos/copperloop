@@ -1,6 +1,26 @@
 # Changelog
 
-Version history for CopperLoop through v0.8.1. Add newer releases at the top. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop through v0.9.0. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v0.9.0 · Unified real-board evaluation
+
+The [eval CLI](docs/evaluation/README.md) separates offline record validation from native KiCad verification. It includes a frozen task registry, JSON Schema, interactive trajectory report, Docker replay and a single-submission Harbor export with a separate verifier.
+
+## v0.8.5 · Five-model study
+
+[All 180 model sessions](docs/evaluation/RESULTS.md) and 12 controls are archived. Interface failures dominated the run, preventing any credible model ranking.
+
+## v0.8.4 · Cross-project admission
+
+Two unseen PCB projects were admitted after policy freeze. Each has a DRC-clean negative start and a passing witness. H2 uses a controlled opening on a real project.
+
+## v0.8.3 · Spatial input ablation
+
+Direct input and autonomous MCP queries expose the same geometry under matched upper bounds on actions and submissions. The hybrid arm can request a solver proposal.
+
+## v0.8.2 · Scored E14 repair
+
+One thermostat ECO became a development task with a pad-excluded unsupported-length gate added to its existing checks.
 
 ## v0.8.1 · Can a simple grid match the agent?
 
