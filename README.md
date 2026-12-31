@@ -4,6 +4,8 @@
 
 ## v0.9.1 · Check model access before starting a study
 
+**Four-model follow-up.** All four models passed the revised MCP check. The live study then stopped when DeepSeek hit the 6,000-token output cap twice. No model submitted a trace. [See the interrupted study and accounting](docs/evaluation/core4/README.md).
+
 **Four of five models completed the E14 MCP preflight.** RedAtlas returned HTTP 502, so the host blocked the formal study after nine preflight requests. Each model must inspect the board window and request a solver proposal. A circuit breaker stops admitted runs on provider failures or repeated empty sessions. [Preflight evidence and operating limits](docs/evaluation/PREFLIGHT.md)
 
 ## v0.9.0 · Real-board reference-plane repair
