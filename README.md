@@ -2,6 +2,14 @@
 
 **A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [v0.9 protocol](docs/evaluation/README.md) · [Five-model results](docs/evaluation/RESULTS.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
 
+## v0.9.3 · Geometry and grader audit
+
+The merged H2 obstacle map covered a legal 0.7375 mm pad exit. The new map preserves boundary contact and still catches a 0.10 mm clearance violation inside that same pad. Five false warnings were removed across 17 labeled paths. All 19 verifier fixtures matched their expected outcomes. [Evidence, limitations and commands](docs/evaluation/v093/README.md)
+
+```sh
+uv run copperloop eval report docs/evaluation/v093/controls.json --out runs/open-report.html
+```
+
 ## v0.9.2 · Four models at 20,000 output tokens
 
 **26 of 36 observed model sessions passed.** All four models reached the difficult H2 board. Ten requests exhausted the new output limit without a text action. Per-model breakers left 108 sessions unrun, so this study cannot rank models. MiniMax solved H2 twice with the same four-bend route where the solver left a 0.48 mm gap. [Results, token use and replay](docs/evaluation/v092/README.md)

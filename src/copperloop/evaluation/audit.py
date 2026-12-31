@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..trial import kicad_version
+from . import open_map, open_study
 from .board import Route, submit
 from .matrix import CALIBRATED_PROTOCOL, calibrated, design, render_board, schedule
 from .metrics import summarize
@@ -49,6 +50,7 @@ def verify_grade(trial, spec):
         require(metrics["length_mm"] <= spec["length_limit_mm"] + EPS + 1e-6, "length")
         outcome = "projection" if metrics["gap_mm"] > spec["gap_limit_mm"] + EPS else "passed"
     require(trial["outcome"] == outcome, "gate attribution")
+    require(trial["passed"] is (outcome == "passed"), "gate verdict")
 
 
 def check_row(row, view, spec, suggestion):
@@ -117,7 +119,18 @@ def validate(data):
 
     require(data["k"] == plan["k"], "repeats")
     require(set(data["views"]) == set(data["boards"]) == set(tasks), "task coverage")
-    if plan.get("protocol") == ISOLATED:
+    current = plan.get("protocol") == open_study.PROTOCOL
+    if current:
+        require(data["input_sha256"] == open_study.input_hashes(data["views"]), "map digest")
+        require(plan == open_study.design(tasks, bool(plan["models"])), "open-map protocol")
+        if plan["models"]:
+            from .lane_audit import validate_lanes
+
+            observed = validate_lanes(data)
+        else:
+            require(data["statistics"] == summarize(data["rows"], data["k"]), "statistics")
+            observed = schedule(plan)
+    elif plan.get("protocol") == ISOLATED:
         from .lane_audit import validate_lanes
 
         observed = validate_lanes(data)
@@ -155,7 +168,9 @@ def validate(data):
             ),
             "brief",
         )
-        suggestions[k] = solve(view)
+        if current:
+            require(view["brief"].get("blocked_rule") == open_map.RULE, "open obstacle semantics")
+        suggestions[k] = open_map.solve(view) if current else solve(view)
     for row, expected in zip(data["rows"], observed, strict=True):
         require(all(row[k] == v for k, v in expected.items()), "scheduled identity")
         k = row["task"]
@@ -169,7 +184,9 @@ def replay(data, cache):
         folder = Path(tmp)
         boards = {k: prepare(k, folder / k, cache) for k in data["plan"]["tasks"]}
         for k, b in boards.items():
-            view = public(b)
+            view = (
+                open_map.public(b) if data["plan"]["protocol"] == open_study.PROTOCOL else public(b)
+            )
             require(
                 view == data["views"][k] and render_board(b, view) == data["boards"][k],
                 "native geometry",

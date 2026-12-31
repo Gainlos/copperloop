@@ -361,7 +361,8 @@
         function renderBoard(v) {
           const sel = v.selected, att = sel ? attemptAt(sel, state.attempt) : null, task = clean(sel && sel.task) || v.task;
           const board = task && boards[task] && typeof boards[task] === "object" ? boards[task] : null, meta = [task ? "任务 " + task : "任务未记录"];
-          meta.push(task === "E14" ? "开发板" : task === "H2" ? "留出板 · 人工开口" : "留出板 · 原有平面");
+          const split = ROOT.plan?.tasks?.[task]?.split === "development" ? "开发板" : "留出板";
+          meta.push(split + (task === "H2" ? " · 人工开口" : task === "H1" ? " · 原有平面" : ""));
           meta.push(board && finite(board.gap_limit_mm) ? "缺口阈值 " + num(board.gap_limit_mm, 2) + " mm" : "缺口阈值未记录");
           if (sel) meta.push("选中第 " + repeatNo(sel, v.trials.indexOf(sel) + 1) + " 次会话");
           $("board-meta").textContent = meta.join("　·　");

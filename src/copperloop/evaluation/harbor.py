@@ -4,8 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..eco.runner import write
+from . import spatial
+from .open_map import RULE, public
 from .registry import prepare, registry, source_files
-from .spatial import public
 
 ORDER = """Repair the F.Cu signal described by /app/window.json. Use its 'brief' endpoints in
 the given order. Write /app/submission.json with one field, for example
@@ -22,13 +23,14 @@ KiCad design rules, connectivity, preservation and exact reference support gates
 """
 
 
-def bundle(task, dest, cache):
+def bundle(task, dest, cache, *, legacy=False):
     rec = registry()[task]
     project = rec["spec"]["project"]
     source = rec["source"]
     source_files(project, source, cache)
     with TemporaryDirectory() as tmp:
-        view = public(prepare(task, Path(tmp), cache))
+        mapper = spatial.public if legacy else public
+        view = mapper(prepare(task, Path(tmp), cache))
     dest.mkdir(parents=True)
     env = dest / "environment"
     env.mkdir()
@@ -38,7 +40,15 @@ def bundle(task, dest, cache):
     for key in source["files"]:
         name = Path(key).name
         (files / name).write_bytes((cache / project / source["commit"] / name).read_bytes())
-    (dest / "instruction.md").write_text(ORDER, encoding="utf-8")
+    order = (
+        ORDER
+        if legacy
+        else ORDER.replace("Maps are simplified", "Reference polygons are simplified")
+        + "\n"
+        + RULE
+        + "\n"
+    )
+    (dest / "instruction.md").write_text(order, encoding="utf-8")
     (dest / "task.toml").write_text(
         f"""schema_version = "1.4"
 artifacts = ["/app/submission.json"]
@@ -48,7 +58,7 @@ name = "copperloop/{task.lower()}"
 
 [metadata]
 category = "eda"
-protocol = "one-shot-direct"
+protocol = "one-shot-direct{"" if legacy else "-open-0.9.3"}"
 
 [agent]
 timeout_sec = 300.0

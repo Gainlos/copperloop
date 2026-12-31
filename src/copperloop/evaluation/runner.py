@@ -7,11 +7,11 @@ from tempfile import TemporaryDirectory
 
 from ..eco.runner import write
 from ..real.sources import read_source
+from . import open_map, spatial
 from .audit import read_archive, replay, report, require, validate
 from .board import Route, evaluate, submit
 from .matrix import calibrated, design, execute, install, schedule
 from .registry import prepare, registry, source_files
-from .spatial import public
 
 
 def arguments(cmd):
@@ -21,6 +21,7 @@ def arguments(cmd):
     for name, help_text in (
         ("list", "List frozen tasks"),
         ("fetch", "Download and verify pinned project files"),
+        ("audit", "Rebuild the v0.9.3 false-acceptance and false-rejection fixtures in KiCad"),
         ("verify", "Check archived start and witness against KiCad"),
         ("plan", "Write an execution manifest without connecting to a provider"),
         ("preflight", "Run live model calibration preflight before paid evaluation"),
@@ -36,10 +37,20 @@ def arguments(cmd):
             p.add_argument("--cache", type=Path, default=Path("runs/upstream"))
         if name in ("grade", "export", "harbor"):
             p.add_argument("task", choices=registry())
-        elif name not in ("report", "replay", "list", "preflight"):
+        elif name not in ("report", "replay", "list", "preflight", "audit"):
             p.add_argument("--case", choices=registry(), action="append")
         if name in ("report", "replay"):
             p.add_argument("summary", type=Path)
+        if name in ("export", "harbor"):
+            p.add_argument(
+                "--legacy-map", action="store_true", help="Use pre-v0.9.3 merged obstacles"
+            )
+        if name == "audit":
+            p.add_argument(
+                "--check",
+                type=Path,
+                help="Compare the new results to an existing native audit archive",
+            )
         if name == "grade":
             p.add_argument("submission", type=Path)
         if name == "verify":
@@ -47,8 +58,8 @@ def arguments(cmd):
         if name in ("run", "plan", "preflight"):
             p.add_argument(
                 "--profile",
-                choices=["20k"],
-                help="v0.9.2 isolated core4 lanes, 20k output per call",
+                choices=["20k", "open"],
+                help="open: v0.9.3 separate interiors (local or live), 20k: frozen v0.9.2 live",
             )
             p.add_argument(
                 "--cohort",
@@ -126,6 +137,38 @@ def main(args):
     if getattr(args, "cohort", None) and not args.live:
         raise ValueError("--cohort requires --live")
     tasks = getattr(args, "case", None) or list(records)
+    if action == "audit":
+        from .grader_audit import run
+
+        return run(args.out, args.cache, args.check)
+    if getattr(args, "profile", None) == "open":
+        from . import open_study
+
+        if getattr(args, "calibrated", False):
+            raise ValueError("--calibrated and --profile are mutually exclusive")
+        if action == "preflight":
+            from . import isolated
+
+            return isolated.main(args, tasks)
+        plan = open_study.design(tasks, args.live)
+        if action == "plan":
+            install(args.out, plan)
+            print(len(list(schedule(plan))), "scheduled sessions")
+            return 0
+        if args.limit is not None or args.resume or (args.preflight and not args.live):
+            raise ValueError(
+                "Open-map run requires a fresh directory, no --limit/--resume, and --preflight only for --live"
+            )
+        data = asyncio.run(
+            open_study.execute(args.out, args.cache, plan, args.jobs, args.preflight)
+        )
+        validate(data)
+        report(data, args.out / "report.html")
+        if args.live:
+            counts = data["coverage"]["overview"]
+            print(counts["observed"], "observed,", counts["remaining"], "unrun")
+            return 0 if counts["complete"] else 1
+        return 0
     if getattr(args, "profile", None):
         from . import isolated
 
@@ -208,11 +251,12 @@ def main(args):
         return grade(args.task, args.submission, args.out, args.cache)
     elif action == "export":
         with TemporaryDirectory() as tmp:
-            view = public(prepare(args.task, Path(tmp), args.cache))
+            geometry = spatial if args.legacy_map else open_map
+            view = geometry.public(prepare(args.task, Path(tmp), args.cache))
             args.out.parent.mkdir(parents=True, exist_ok=True)
             write(args.out, view)
     elif action == "harbor":
         from .harbor import bundle
 
-        bundle(args.task, args.out, args.cache)
+        bundle(args.task, args.out, args.cache, legacy=args.legacy_map)
     return 0

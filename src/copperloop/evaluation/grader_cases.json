@@ -1,0 +1,264 @@
+[
+  {
+    "id": "e14-witness-pass",
+    "task": "E14",
+    "waypoints": [
+      [108.0, 125.425],
+      [108.0, 128.73]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "purpose": "Known legal E14 witness route from e14.json passing all ECO and return-path checks.",
+    "map": "clear"
+  },
+  {
+    "id": "e14-start-projection",
+    "task": "E14",
+    "waypoints": [
+      [108.235, 125.425]
+    ],
+    "expected": "projection",
+    "failed_checks": [],
+    "purpose": "Original E14 start route that is ECO and DRC clean but exceeds the 1.0 mm return-path gap limit.",
+    "map": "clear"
+  },
+  {
+    "id": "e14-v092-alt-pass",
+    "task": "E14",
+    "waypoints": [
+      [108.1, 125.565],
+      [108.1, 127.0],
+      [107.8, 127.3],
+      [107.8, 128.295]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "purpose": "Distinct legal 4-bend E14 route from v0.9.2 with 45-degree jogs passing all checks.",
+    "map": "clear"
+  },
+  {
+    "id": "e14-angle-fail",
+    "task": "E14",
+    "waypoints": [
+      [108.0, 126.0]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "angles"
+    ],
+    "purpose": "E14 route with non-45/90-degree oblique segments rejected by the angle check.",
+    "map": "clear"
+  },
+  {
+    "id": "e14-drc-fail",
+    "task": "E14",
+    "waypoints": [
+      [109.2, 125.425],
+      [109.2, 128.73]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "drc"
+    ],
+    "purpose": "E14 route crossing front copper obstacles to trigger native KiCad DRC rejection.",
+    "map": "intrusion"
+  },
+  {
+    "id": "h1-witness-pass",
+    "task": "H1",
+    "waypoints": [
+      [164.9311, 100.8936]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "purpose": "Known legal H1 witness route from holdout.json with 45-degree exit and zero return-path gap.",
+    "map": "clear"
+  },
+  {
+    "id": "h1-start-projection",
+    "task": "H1",
+    "waypoints": [
+      [163.9011, 100.8636],
+      [163.9311, 100.8936],
+      [164.9311, 100.8936]
+    ],
+    "expected": "projection",
+    "failed_checks": [],
+    "purpose": "Original H1 start route that is DRC clean but exceeds the 0.1 mm return-path gap limit.",
+    "map": "clear"
+  },
+  {
+    "id": "h1-v092-alt-pass",
+    "task": "H1",
+    "waypoints": [
+      [166.8011, 99.8636]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "purpose": "Distinct orthogonal legal H1 route from v0.9.2 passing DRC and return-path checks.",
+    "map": "clear"
+  },
+  {
+    "id": "h1-self-intersect-topology",
+    "task": "H1",
+    "waypoints": [
+      [164.9011, 99.8636],
+      [164.9011, 100.8936],
+      [164.4011, 100.8936],
+      [164.4011, 99.5],
+      [166.8011, 99.5]
+    ],
+    "expected": "topology",
+    "failed_checks": [
+      "chain"
+    ],
+    "purpose": "Self-intersecting H1 route rejected by chain simplicity check as a topology failure."
+  },
+  {
+    "id": "h1-outside-window-invalid",
+    "task": "H1",
+    "waypoints": [
+      [160.0, 99.8636]
+    ],
+    "expected": "invalid",
+    "failed_checks": [],
+    "purpose": "H1 route with a waypoint outside the allowed board window rejected before KiCad evaluation."
+  },
+  {
+    "id": "h2-shared-edge",
+    "task": "H2",
+    "waypoints": [
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [138.6, 74.5],
+      [135.025, 74.5]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "purpose": "Known legal H2 MiniMax and witness route hugging the exact 0.35 mm obstacle offset near the exiting pad.",
+    "map": "clear"
+  },
+  {
+    "id": "h2-start-projection",
+    "task": "H2",
+    "waypoints": [
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [139.1, 75.651472],
+      [139.1, 75.0],
+      [138.6, 74.5],
+      [135.025, 74.5]
+    ],
+    "expected": "projection",
+    "failed_checks": [],
+    "purpose": "Original H2 start route that is DRC clean but crosses the engineered ground opening and fails projection.",
+    "map": "clear"
+  },
+  {
+    "id": "h2-solver-projection",
+    "task": "H2",
+    "waypoints": [
+      [139.25, 72.675]
+    ],
+    "expected": "projection",
+    "failed_checks": [],
+    "purpose": "v0.9.2 H2 solver one-corner route that is DRC clean but crosses the ground opening and fails projection.",
+    "map": "clear"
+  },
+  {
+    "id": "h2-naive-drc",
+    "task": "H2",
+    "waypoints": [
+      [133.2, 79.5875]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "drc"
+    ],
+    "purpose": "v0.9.2 H2 naive one-corner route that collides with front copper obstacles and fails native KiCad DRC.",
+    "map": "intrusion"
+  },
+  {
+    "id": "h2-exit-pad-clearance-drc",
+    "task": "H2",
+    "waypoints": [
+      [139.3, 79.5375],
+      [139.3, 76.851472],
+      [138.6, 76.151472],
+      [138.6, 74.5],
+      [135.025, 74.5]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "drc"
+    ],
+    "purpose": "H2 route shifted 0.05 mm laterally near the exiting pad to create a small clearance intrusion rejected by native KiCad DRC.",
+    "map": "intrusion"
+  },
+  {
+    "id": "h2-offset-north",
+    "task": "H2",
+    "waypoints": [
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [138.6, 74.4],
+      [134.925, 74.4]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "map": "clear",
+    "purpose": "Shift the horizontal run 0.1 mm north while preserving diagonal entry and legal pad exit."
+  },
+  {
+    "id": "h2-offset-south",
+    "task": "H2",
+    "waypoints": [
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [138.6, 74.6],
+      [135.125, 74.6]
+    ],
+    "expected": "passed",
+    "failed_checks": [],
+    "map": "clear",
+    "purpose": "Shift the horizontal run 0.1 mm south while preserving diagonal entry and legal pad exit."
+  },
+  {
+    "id": "h2-pad-left",
+    "task": "H2",
+    "waypoints": [
+      [139.15, 79.4875],
+      [139.15, 79.1],
+      [139.25, 79.0],
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [138.6, 74.5],
+      [135.025, 74.5]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "drc"
+    ],
+    "map": "intrusion",
+    "purpose": "A 0.1 mm jog left stays inside the terminal pad but violates clearance to adjacent copper."
+  },
+  {
+    "id": "h2-pad-right",
+    "task": "H2",
+    "waypoints": [
+      [139.35, 79.4875],
+      [139.35, 79.1],
+      [139.25, 79.0],
+      [139.25, 76.801472],
+      [138.6, 76.151472],
+      [138.6, 74.5],
+      [135.025, 74.5]
+    ],
+    "expected": "base_failed",
+    "failed_checks": [
+      "drc"
+    ],
+    "map": "intrusion",
+    "purpose": "A 0.1 mm jog right stays inside the terminal pad but violates clearance to adjacent copper."
+  }
+]

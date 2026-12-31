@@ -1,0 +1,1172 @@
+{
+  "protocol": "copperloop-grader-audit-0.9.3",
+  "kicad": "10.0.8",
+  "cases_sha256": "dbb8e361911bcfe9acdb7aa97b0bc74a894a83db8394848f7e3d07a129841221",
+  "boards": {
+    "E14": {
+      "project": "thermo",
+      "split": "development",
+      "merged_ends_inside": [
+        false,
+        false
+      ],
+      "open_ends_inside": [
+        false,
+        false
+      ],
+      "blocked_polygons": 2
+    },
+    "H1": {
+      "project": "nixie-2db3777a",
+      "split": "development",
+      "merged_ends_inside": [
+        false,
+        false
+      ],
+      "open_ends_inside": [
+        false,
+        false
+      ],
+      "blocked_polygons": 6
+    },
+    "H2": {
+      "project": "vibrationmonitor-mpu-a4de5046",
+      "split": "development",
+      "merged_ends_inside": [
+        true,
+        false
+      ],
+      "open_ends_inside": [
+        false,
+        false
+      ],
+      "blocked_polygons": 6
+    }
+  },
+  "counts": {
+    "cases": 19,
+    "positives": 7,
+    "negatives": 12,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "wrong_reasons": 0,
+    "map_labels": 17,
+    "merged_false_blocks": 5,
+    "merged_missed_intrusions": 0,
+    "open_false_blocks": 0,
+    "open_missed_intrusions": 0,
+    "map_errors": 0
+  },
+  "rows": [
+    {
+      "id": "e14-witness-pass",
+      "task": "E14",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "eco": true,
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": true,
+          "locality": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true,
+          "other_signal": true,
+          "agreement": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            108.24,
+            125.425
+          ],
+          [
+            108.0,
+            125.425
+          ],
+          [
+            108.0,
+            128.73
+          ],
+          [
+            108.235,
+            128.73
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.78,
+          "bends": 2,
+          "gap_mm": 0.900856,
+          "exposed_mm": 2.015,
+          "supported_pct": 55.2925
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "e14-start-projection",
+      "task": "E14",
+      "expected": "projection",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "projection",
+        "checks": {
+          "eco": true,
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": true,
+          "locality": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true,
+          "other_signal": true,
+          "agreement": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            108.24,
+            125.425
+          ],
+          [
+            108.235,
+            125.425
+          ],
+          [
+            108.235,
+            128.73
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.31,
+          "bends": 1,
+          "gap_mm": 1.127748,
+          "exposed_mm": 2.015,
+          "supported_pct": 44.0323
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "e14-v092-alt-pass",
+      "task": "E14",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "eco": true,
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": true,
+          "locality": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true,
+          "other_signal": true,
+          "agreement": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            108.24,
+            125.425
+          ],
+          [
+            108.1,
+            125.565
+          ],
+          [
+            108.1,
+            127.0
+          ],
+          [
+            107.8,
+            127.3
+          ],
+          [
+            107.8,
+            128.295
+          ],
+          [
+            108.235,
+            128.73
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.667437,
+          "bends": 4,
+          "gap_mm": 0.851,
+          "exposed_mm": 2.139264,
+          "supported_pct": 60.22
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "e14-angle-fail",
+      "task": "E14",
+      "expected": "base_failed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "eco": true,
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": true,
+          "topology": true,
+          "length": true,
+          "skew": true,
+          "locality": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": false,
+          "route_length": true,
+          "other_signal": true,
+          "agreement": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            108.24,
+            125.425
+          ],
+          [
+            108.0,
+            126.0
+          ],
+          [
+            108.235,
+            128.73
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.363173,
+          "bends": 1,
+          "gap_mm": 1.04595,
+          "exposed_mm": 2.036437,
+          "supported_pct": 48.6382
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "e14-drc-fail",
+      "task": "E14",
+      "expected": "base_failed",
+      "map": "intrusion",
+      "geometry": {
+        "merged_overlap_mm": 2.831143,
+        "open_intrusion_mm": 2.843755
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "eco": false,
+          "drc": false,
+          "connected": true,
+          "no_dangling": true,
+          "preserved": true,
+          "movement": true,
+          "placement": true,
+          "geometry": false,
+          "topology": true,
+          "length": true,
+          "skew": true,
+          "locality": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true,
+          "other_signal": true,
+          "agreement": true
+        },
+        "errors": 2,
+        "opens": 0,
+        "points": [
+          [
+            108.24,
+            125.425
+          ],
+          [
+            109.2,
+            125.425
+          ],
+          [
+            109.2,
+            128.73
+          ],
+          [
+            108.235,
+            128.73
+          ]
+        ],
+        "metrics": {
+          "length_mm": 5.23,
+          "bends": 2,
+          "gap_mm": 1.843169,
+          "exposed_mm": 2.9,
+          "supported_pct": 36.4425
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h1-witness-pass",
+      "task": "H1",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            163.9011,
+            99.8636
+          ],
+          [
+            164.9311,
+            100.8936
+          ],
+          [
+            166.8011,
+            100.8936
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.32664,
+          "bends": 1,
+          "gap_mm": 0.0,
+          "exposed_mm": 2.573087,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h1-start-projection",
+      "task": "H1",
+      "expected": "projection",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "projection",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            163.9011,
+            99.8636
+          ],
+          [
+            163.9011,
+            100.8636
+          ],
+          [
+            163.9311,
+            100.8936
+          ],
+          [
+            164.9311,
+            100.8936
+          ],
+          [
+            166.8011,
+            100.8936
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.912426,
+          "bends": 2,
+          "gap_mm": 0.878975,
+          "exposed_mm": 2.912426,
+          "supported_pct": 69.8198
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h1-v092-alt-pass",
+      "task": "H1",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.0,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            163.9011,
+            99.8636
+          ],
+          [
+            166.8011,
+            99.8636
+          ],
+          [
+            166.8011,
+            100.8936
+          ]
+        ],
+        "metrics": {
+          "length_mm": 3.93,
+          "bends": 1,
+          "gap_mm": 0.0,
+          "exposed_mm": 3.03,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h1-self-intersect-topology",
+      "task": "H1",
+      "expected": "topology",
+      "map": null,
+      "geometry": null,
+      "grade": {
+        "passed": false,
+        "outcome": "topology",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": false
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [],
+        "metrics": null
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h1-outside-window-invalid",
+      "task": "H1",
+      "expected": "invalid",
+      "map": null,
+      "geometry": null,
+      "grade": {
+        "passed": false,
+        "outcome": "invalid",
+        "points": [],
+        "metrics": null
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-shared-edge",
+      "task": "H2",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.7375,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.5
+          ],
+          [
+            135.025,
+            74.5
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.512679,
+          "bends": 4,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.209493,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-start-projection",
+      "task": "H2",
+      "expected": "projection",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.7375,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "projection",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            139.1,
+            75.651472
+          ],
+          [
+            139.1,
+            75.0
+          ],
+          [
+            138.6,
+            74.5
+          ],
+          [
+            135.025,
+            74.5
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.926892,
+          "bends": 6,
+          "gap_mm": 0.48,
+          "exposed_mm": 10.623707,
+          "supported_pct": 95.4818
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-solver-projection",
+      "task": "H2",
+      "expected": "projection",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.7375,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "projection",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.25,
+            72.675
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 12.9625,
+          "bends": 1,
+          "gap_mm": 0.48,
+          "exposed_mm": 11.75,
+          "supported_pct": 95.9149
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-naive-drc",
+      "task": "H2",
+      "expected": "base_failed",
+      "map": "intrusion",
+      "geometry": {
+        "merged_overlap_mm": 8.132537,
+        "open_intrusion_mm": 8.163267
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "drc": false,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 12,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            133.2,
+            79.5875
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 12.9625,
+          "bends": 1,
+          "gap_mm": 2.635916,
+          "exposed_mm": 12.4125,
+          "supported_pct": 78.764
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-exit-pad-clearance-drc",
+      "task": "H2",
+      "expected": "base_failed",
+      "map": "intrusion",
+      "geometry": {
+        "merged_overlap_mm": 2.818136,
+        "open_intrusion_mm": 2.827449
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "drc": false,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 3,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.3,
+            79.5375
+          ],
+          [
+            139.3,
+            76.851472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.5
+          ],
+          [
+            135.025,
+            74.5
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.5541,
+          "bends": 5,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.230204,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-offset-north",
+      "task": "H2",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.7375,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.4
+          ],
+          [
+            134.925,
+            74.4
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.571257,
+          "bends": 4,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.268072,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-offset-south",
+      "task": "H2",
+      "expected": "passed",
+      "map": "clear",
+      "geometry": {
+        "merged_overlap_mm": 0.7375,
+        "open_intrusion_mm": 0.0
+      },
+      "grade": {
+        "passed": true,
+        "outcome": "passed",
+        "checks": {
+          "drc": true,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 0,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.6
+          ],
+          [
+            135.125,
+            74.6
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.4541,
+          "bends": 4,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.150914,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-pad-left",
+      "task": "H2",
+      "expected": "base_failed",
+      "map": "intrusion",
+      "geometry": {
+        "merged_overlap_mm": 0.820343,
+        "open_intrusion_mm": 0.670343
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "drc": false,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 3,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.15,
+            79.4875
+          ],
+          [
+            139.15,
+            79.1
+          ],
+          [
+            139.25,
+            79.0
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.5
+          ],
+          [
+            135.025,
+            74.5
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.595521,
+          "bends": 7,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.209493,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    },
+    {
+      "id": "h2-pad-right",
+      "task": "H2",
+      "expected": "base_failed",
+      "map": "intrusion",
+      "geometry": {
+        "merged_overlap_mm": 0.820343,
+        "open_intrusion_mm": 0.670343
+      },
+      "grade": {
+        "passed": false,
+        "outcome": "base_failed",
+        "checks": {
+          "drc": false,
+          "connected": true,
+          "no_dangling": true,
+          "locked": true,
+          "reference": true,
+          "chain": true,
+          "spec": true,
+          "window": true,
+          "angles": true,
+          "route_length": true
+        },
+        "errors": 4,
+        "opens": 0,
+        "points": [
+          [
+            139.25,
+            79.5875
+          ],
+          [
+            139.35,
+            79.4875
+          ],
+          [
+            139.35,
+            79.1
+          ],
+          [
+            139.25,
+            79.0
+          ],
+          [
+            139.25,
+            76.801472
+          ],
+          [
+            138.6,
+            76.151472
+          ],
+          [
+            138.6,
+            74.5
+          ],
+          [
+            135.025,
+            74.5
+          ],
+          [
+            133.2,
+            72.675
+          ]
+        ],
+        "metrics": {
+          "length_mm": 11.595521,
+          "bends": 7,
+          "gap_mm": 0.0,
+          "exposed_mm": 10.209493,
+          "supported_pct": 100.0
+        }
+      },
+      "verdict": "match",
+      "map_error": null
+    }
+  ]
+}

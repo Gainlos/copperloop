@@ -1,6 +1,10 @@
 # Changelog
 
-Version history for CopperLoop through v0.9.2. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop through v0.9.3. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v0.9.3 · Boundary contact and native grading regressions
+
+The [geometry audit](docs/evaluation/v093/README.md) compares merged and open-interior maps and reruns 19 labeled fixtures in KiCad or the input validator. Use `--profile open` for new map studies. Export and Harbor use this representation by default, with `--legacy-map` for historical inputs. The archived v0.9.0–v0.9.2 studies remain unchanged.
 
 ## v0.9.2 · Independent model queues and 20k output
 

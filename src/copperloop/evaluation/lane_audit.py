@@ -89,7 +89,13 @@ def check_transport(row):
 def validate_lanes(data):
     """Replay starts (+index) and finishes (-index), then recover canonical rows."""
     plan = data["plan"]
-    require(plan == design(list(plan["tasks"])), "20k protocol")
+    from . import open_study
+
+    tasks = list(plan["tasks"])
+    expected = (
+        open_study.design(tasks, True) if plan["protocol"] == open_study.PROTOCOL else design(tasks)
+    )
+    require(plan == expected, "20k protocol")
     admitted = check_receipt(plan, data["admission"])
     require(data["coverage"] == coverage(plan, data["rows"]), "coverage")
     items = dict(enumerate(schedule(plan), 1))
