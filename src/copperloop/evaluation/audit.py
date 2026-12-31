@@ -113,15 +113,24 @@ def check_row(row, view, spec, suggestion):
 def validate(data):
     plan = data["plan"]
     tasks = list(plan["tasks"])
-    live = bool(plan["models"])
-    expected = (
-        calibrated(tasks, cohort=plan.get("cohort"))
-        if live and plan.get("protocol") == CALIBRATED_PROTOCOL
-        else design(tasks, live)
-    )
-    require(plan == expected and data["k"] == plan["k"], "protocol")
+    from .gate20 import PROTOCOL as ISOLATED
+
+    require(data["k"] == plan["k"], "repeats")
     require(set(data["views"]) == set(data["boards"]) == set(tasks), "task coverage")
-    require(data["statistics"] == summarize(data["rows"], data["k"]), "statistics")
+    if plan.get("protocol") == ISOLATED:
+        from .lane_audit import validate_lanes
+
+        observed = validate_lanes(data)
+    else:
+        live = bool(plan["models"])
+        expected = (
+            calibrated(tasks, cohort=plan.get("cohort"))
+            if live and plan.get("protocol") == CALIBRATED_PROTOCOL
+            else design(tasks, live)
+        )
+        require(plan == expected, "protocol")
+        require(data["statistics"] == summarize(data["rows"], data["k"]), "statistics")
+        observed = schedule(plan)
     specs = registry()
     suggestions = {}
     for k, view in data["views"].items():
@@ -147,7 +156,7 @@ def validate(data):
             "brief",
         )
         suggestions[k] = solve(view)
-    for row, expected in zip(data["rows"], schedule(plan), strict=True):
+    for row, expected in zip(data["rows"], observed, strict=True):
         require(all(row[k] == v for k, v in expected.items()), "scheduled identity")
         k = row["task"]
         check_row(row, data["views"][k], specs[k]["spec"], suggestions[k])

@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperloop Isolated Evaluation Summary (copperloop-eval-0.9.2)",
+  "description": "Portable schema for summary.json emitted by copperloop.evaluation.isolated.execute.",
+  "type": "object",
+  "required": ["plan", "kicad", "k", "admission", "boards", "views", "rows", "journal", "stopped", "global_reason", "coverage"],
+  "properties": {
+    "plan": {"$ref": "#/$defs/isolatedPlan"},
+    "kicad": {"$ref": "summary.schema.json#/$defs/nonEmptyString"},
+    "k": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+    "admission": {"$ref": "#/$defs/admissionReceipt"},
+    "boards": {
+      "type": "object", "minProperties": 1, "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "summary.schema.json#/$defs/renderedBoard"}
+    },
+    "views": {
+      "type": "object", "minProperties": 1, "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "summary.schema.json#/$defs/publicView"}
+    },
+    "rows": {"type": "array", "items": {"$ref": "#/$defs/isolatedRow"}},
+    "journal": {"type": "array", "items": {"type": "integer", "not": {"const": 0}}, "uniqueItems": true},
+    "stopped": {
+      "type": "object", "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/breakerReason"}
+    },
+    "global_reason": {"enum": ["auth_failure", "http_error", null]},
+    "coverage": {"$ref": "#/$defs/coverageSummary"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringList": {"type": "array", "items": {"$ref": "summary.schema.json#/$defs/nonEmptyString"}, "uniqueItems": true},
+    "breakerReason": {"enum": ["auth_failure", "http_error", "malformed_transport", "consecutive_model_failure", "failure_cluster"]},
+    "isolatedPlan": {
+      "type": "object",
+      "required": ["cohort", "protocol", "tasks", "k", "models", "limits", "source", "regimes", "controls", "arms"],
+      "properties": {
+        "cohort": {"const": "core4"},
+        "protocol": {"const": "copperloop-eval-0.9.2"},
+        "tasks": {
+          "type": "object", "minProperties": 1, "propertyNames": {"minLength": 1},
+          "additionalProperties": {"$ref": "summary.schema.json#/$defs/taskCard"}
+        },
+        "k": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+        "models": {"type": "array", "minItems": 1, "items": {"$ref": "summary.schema.json#/$defs/modelManifest"}},
+        "limits": {"$ref": "summary.schema.json#/$defs/limits"},
+        "source": {
+          "type": "object",
+          "required": ["spatial.py", "board.py", "session.py", "metrics.py", "gate20.py", "probe.py", "calibration.py", "circuits.py", "breaker.py", "turns.py", "isolated.py", "../rededa.py"],
+          "propertyNames": {"enum": ["spatial.py", "board.py", "session.py", "metrics.py", "gate20.py", "probe.py", "calibration.py", "circuits.py", "breaker.py", "turns.py", "isolated.py", "../rededa.py"]},
+          "additionalProperties": {"$ref": "summary.schema.json#/$defs/sha256"}
+        },
+        "regimes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "summary.schema.json#/$defs/regime"}},
+        "controls": {"type": "array", "uniqueItems": true, "items": {"$ref": "summary.schema.json#/$defs/controlArm"}},
+        "arms": {"type": "array", "uniqueItems": true, "items": {"$ref": "summary.schema.json#/$defs/trialArm"}}
+      },
+      "additionalProperties": false
+    },
+    "transportMeta": {
+      "type": "object",
+      "required": ["http", "stop", "reported"],
+      "properties": {
+        "http": {"type": "integer", "minimum": 100, "maximum": 599},
+        "stop": {"enum": ["end_turn", "max_tokens", "stop_sequence", "tool_use", "refusal", "-"]},
+        "reported": {
+          "type": "array", "items": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+          "anyOf": [{"maxItems": 0}, {"minItems": 2, "maxItems": 2}]
+        }
+      }
+    },
+    "transportRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/transportMeta"},
+        {"type": "object", "required": ["model"], "properties": {"model": {"$ref": "summary.schema.json#/$defs/nonEmptyString"}}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "admissionResult": {
+      "allOf": [
+        {"$ref": "summary.schema.json#/$defs/modelIdentityProps"},
+        {
+          "type": "object",
+          "required": ["passed", "error", "steps", "responses"],
+          "properties": {
+            "passed": {"type": "boolean"},
+            "error": {"oneOf": [{"$ref": "summary.schema.json#/$defs/nonEmptyString"}, {"type": "null"}]},
+            "steps": {
+              "type": "array", "maxItems": 2,
+              "items": {
+                "type": "object", "required": ["tool", "args"],
+                "properties": {"tool": {"enum": ["inspect_window", "propose_route"]}, "args": {"type": "object"}},
+                "additionalProperties": false
+              }
+            },
+            "responses": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/transportMeta"}], "unevaluatedProperties": false}}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "admissionReceipt": {
+      "type": "object",
+      "required": ["cohort", "probe_format", "protocol", "task", "completed", "required", "passed", "eligible", "admitted", "limits", "results"],
+      "properties": {
+        "cohort": {"const": "core4"},
+        "probe_format": {"const": "maps_then_instruction"},
+        "protocol": {"const": "copperloop-eval-0.9.2"},
+        "task": {"const": "E14"},
+        "completed": {"$ref": "summary.schema.json#/$defs/positiveNumber"},
+        "required": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+        "passed": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+        "eligible": {"const": true},
+        "admitted": {"$ref": "#/$defs/stringList", "minItems": 1},
+        "limits": {"$ref": "summary.schema.json#/$defs/limits"},
+        "results": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/admissionResult"}}
+      },
+      "additionalProperties": false
+    },
+    "isolatedRow": {
+      "oneOf": [
+        {"allOf": [{"$ref": "summary.schema.json#/$defs/sessionRow"}, {"properties": {"arm": {"$ref": "summary.schema.json#/$defs/controlArm"}}}]},
+        {
+          "allOf": [
+            {"$ref": "summary.schema.json#/$defs/modelIdentityProps"},
+            {"$ref": "summary.schema.json#/$defs/tokenUsageProps"},
+            {
+              "type": "object",
+              "required": ["task", "project", "split", "arm", "regime", "repeat", "status", "runtime", "attempts", "submissions", "events", "elapsed_s", "transport"],
+              "properties": {
+                "task": {"$ref": "summary.schema.json#/$defs/nonEmptyString"},
+                "project": {"$ref": "summary.schema.json#/$defs/nonEmptyString"},
+                "split": {"$ref": "summary.schema.json#/$defs/split"},
+                "arm": {"$ref": "summary.schema.json#/$defs/trialArm"},
+                "regime": {"$ref": "summary.schema.json#/$defs/regime"},
+                "repeat": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+                "status": {"$ref": "summary.schema.json#/$defs/status"},
+                "runtime": {"oneOf": [{"$ref": "summary.schema.json#/$defs/nonEmptyString"}, {"type": "null"}]},
+                "attempts": {"type": "array", "maxItems": 4, "items": {"$ref": "summary.schema.json#/$defs/attempt"}},
+                "submissions": {"type": "integer", "minimum": 0, "maximum": 4},
+                "events": {"type": "array", "items": {"$ref": "summary.schema.json#/$defs/sessionEvent"}},
+                "elapsed_s": {"$ref": "summary.schema.json#/$defs/nonNegativeNumber"},
+                "transport": {"type": "array", "items": {"$ref": "#/$defs/transportRecord"}}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "progressProps": {
+      "type": "object",
+      "required": ["planned", "observed", "remaining", "complete"],
+      "properties": {
+        "planned": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+        "observed": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+        "remaining": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+        "complete": {"type": "boolean"}
+      }
+    },
+    "coverageCounts": {
+      "allOf": [
+        {"$ref": "#/$defs/progressProps"},
+        {"$ref": "summary.schema.json#/$defs/tokenUsageProps"},
+        {
+          "type": "object",
+          "required": ["passed", "runtime_errors", "budget_exhausted", "budget_exhausted_no_submissions", "submissions", "submitted_sessions", "total_tokens", "elapsed_s"],
+          "properties": {
+            "passed": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "runtime_errors": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "budget_exhausted": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "budget_exhausted_no_submissions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "submissions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "submitted_sessions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "total_tokens": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "elapsed_s": {"$ref": "summary.schema.json#/$defs/nonNegativeNumber"}
+          }
+        }
+      ]
+    },
+    "coverageUnitProps": {
+      "allOf": [
+        {"$ref": "#/$defs/coverageCounts"},
+        {
+          "type": "object",
+          "required": ["eligible_sessions", "complete_tasks", "incomplete_tasks", "splits", "tasks"],
+          "properties": {
+            "eligible_sessions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"},
+            "complete_tasks": {"$ref": "#/$defs/stringList"},
+            "incomplete_tasks": {"$ref": "#/$defs/stringList"},
+            "splits": {
+              "type": "object", "minProperties": 1, "propertyNames": {"$ref": "summary.schema.json#/$defs/split"},
+              "additionalProperties": {
+                "allOf": [
+                  {"$ref": "#/$defs/progressProps"},
+                  {"type": "object", "required": ["planned_tasks", "complete_tasks", "incomplete_tasks"], "properties": {"planned_tasks": {"$ref": "#/$defs/stringList"}, "complete_tasks": {"$ref": "#/$defs/stringList"}, "incomplete_tasks": {"$ref": "#/$defs/stringList"}}}
+                ],
+                "unevaluatedProperties": false
+              }
+            },
+            "tasks": {
+              "type": "object", "minProperties": 1, "propertyNames": {"minLength": 1},
+              "additionalProperties": {
+                "allOf": [
+                  {"$ref": "#/$defs/progressProps"},
+                  {"type": "object", "required": ["task", "project", "split"], "properties": {"task": {"$ref": "summary.schema.json#/$defs/nonEmptyString"}, "project": {"$ref": "summary.schema.json#/$defs/nonEmptyString"}, "split": {"$ref": "summary.schema.json#/$defs/split"}}}
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverageSummary": {
+      "type": "object",
+      "required": ["protocol", "k", "overview", "controls", "models", "splits", "statistics"],
+      "properties": {
+        "protocol": {"const": "copperloop-eval-0.9.2"},
+        "k": {"$ref": "summary.schema.json#/$defs/positiveInt"},
+        "overview": {
+          "allOf": [
+            {"$ref": "#/$defs/coverageCounts"},
+            {"type": "object", "required": ["eligible_sessions", "excluded_sessions", "matched"], "properties": {"eligible_sessions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"}, "excluded_sessions": {"$ref": "summary.schema.json#/$defs/nonNegativeInt"}, "matched": {"type": "boolean"}}}
+          ],
+          "unevaluatedProperties": false
+        },
+        "controls": {"allOf": [{"$ref": "#/$defs/coverageUnitProps"}], "unevaluatedProperties": false},
+        "models": {"type": "array", "items": {"allOf": [{"$ref": "summary.schema.json#/$defs/modelIdentityProps"}, {"$ref": "#/$defs/coverageUnitProps"}], "unevaluatedProperties": false}},
+        "splits": {
+          "type": "object", "minProperties": 1, "propertyNames": {"$ref": "summary.schema.json#/$defs/split"},
+          "additionalProperties": {
+            "allOf": [
+              {"$ref": "#/$defs/progressProps"},
+              {"type": "object", "required": ["tasks", "matched", "incomplete_models"], "properties": {"tasks": {"$ref": "#/$defs/stringList"}, "matched": {"type": "boolean"}, "incomplete_models": {"$ref": "#/$defs/stringList"}}}
+            ],
+            "unevaluatedProperties": false
+          }
+        },
+        "statistics": {"$ref": "summary.schema.json#/$defs/statistics"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

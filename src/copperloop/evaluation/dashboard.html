@@ -126,7 +126,7 @@
         <div class="sec-head"><h2 id="scope-title">口径与边界</h2><span class="sub">可复核范围与解释限制</span></div>
         <p><b>数据口径</b>　本报告汇总所选真实板卡项目的归档试验，指标来自数据文件中的逐次尝试记录。证据口径为 <span id="scope-evidence"></span>，KiCad 版本为 <span id="scope-kicad"></span>。</p>
         <p><b>通过率</b>　pass@1 是每个独立会话最终通过的均值，pass@k(any) 表示 k 次独立会话至少一次通过，pass^k(all) 表示 k 次独立会话全部通过。确定性方法按 k=1 计，样本不足时保留空缺。</p>
-        <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。Token 只汇总成功解析的响应，失败请求可能产生额外费用，零值不表示免费。</p>
+        <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。表中 Token 均值只汇总已解析的动作。若有接口用量记录，单次会话会另列含失败请求的已知用量。未返回用量的请求仍可能产生费用。</p>
         <p><b>解释边界</b>　几何指标只描述参考铜皮、端点焊盘与提交路径之间的覆盖关系，不包含信号完整性仿真。结论仅针对本报告列出的板卡、模型与试验条件，不能外推到未测板卡、其他模型或普遍能力。</p>
       </section>
       <footer><p><b id="protocol-footer">CopperLoop v0.9.0</b>　真实板卡回流路径基准　·　静态单文件报告　·　数据与图形均在本地渲染</p></footer>
@@ -178,7 +178,9 @@
         function summarizeGroup(g) {
           const det = g.det, targetK = det ? 1 : K, all = g.sessions;
           const base = det ? all : all.slice(0, Math.min(all.length, targetK)), n = base.length, passed = base.filter(finalPassed).length;
-          const p1 = n ? passed / n : null, enough = n >= targetK, counts = { budget_exhausted: 0, runtime_error: 0, other: 0 };
+          const lane = ROOT.coverage?.models.find(m => m.model === g.model);
+          const enough = n >= targetK && (!lane || lane.complete_tasks.includes(base[0].task));
+          const p1 = n && enough ? passed / n : null, counts = { budget_exhausted: 0, runtime_error: 0, other: 0 };
           for (const r of base) {
             if (finalPassed(r)) continue;
             const s = statusCode(r);
@@ -275,7 +277,7 @@
             pick.addEventListener("click", () => { state.arm = g.arm; state.modelKey = modelKey(g.model); state.regime = g.regime; state.trialId = g.sessions[0]._i; state.attempt = -1; render(); });
             tdPlan.append(pick); tr.append(tdPlan);
             const tdSessions = el("td", "num");
-            tdSessions.append(el("b", "", String(g.n)), el("small", "", g.det ? "k = 1" : (g.enough ? "k = " + g.targetK : "仅 " + g.available + " / " + g.targetK + " 次")));
+            tdSessions.append(el("b", "", String(g.n)), el("small", "", g.det ? "k = 1" : (g.enough ? "k = " + g.targetK : "该板未跑完")));
             tr.append(tdSessions, rateCell(g.p1, g.passed + " / " + g.n, g.det), rateCell(g.any, g.any == null ? "样本不足" : "k = " + g.targetK, g.det), rateCell(g.all, g.all == null ? "样本不足" : "k = " + g.targetK, g.det));
             const tdFail = el("td", "num"), parts = [];
             if (g.counts.runtime_error) parts.push("运行错误 " + g.counts.runtime_error);
@@ -396,6 +398,13 @@
           addMetric(metricsHost, "支撑比例", m && finite(m.supported_pct) ? num(m.supported_pct, 1) + "%" : "—", m && finite(m.supported_pct) ? "铜皮覆盖" : "");
           $("metrics-note").textContent = !sel ? "" : !att ? "当前没有可读取的尝试记录，几何指标留空。" : !hasMetrics ? "该尝试未提供几何指标，数值留空。" : "";
           $("session-detail").textContent = sel ? [fmtSec(sel.elapsed_s), "已记录 " + fmtTokens(tokensOf(sel)) + " tokens", clean(sel.runtime)].filter(Boolean).join(" · ") : "";
+          if (sel?.transport?.length) {
+            const records = sel.transport.filter(t => t.reported.length === 2);
+            const total = records.reduce((n, t) => n + t.reported[0] + t.reported[1], 0);
+            const stops = sel.transport.filter(t => t.stop === "max_tokens").length;
+            const usage = records.length ? "接口报告 " + fmtTokens(total) + " tokens" : "接口未报告用量";
+            $("session-detail").append(el("div", "", usage + (stops ? " · 触及输出上限 " + stops + " 次" : "")));
+          }
           const attHost = $("attempts");
           attHost.replaceChildren(); $("attempt-count").textContent = sel ? "共 " + v.atts.length + " 次" : "无记录";
           if (!sel || !v.atts.length) attHost.append(el("p", "stack-empty", sel ? "本次试验没有尝试记录。" : "请选择试验。"));
@@ -429,13 +438,26 @@
           $("health").textContent = "模型会话 " + modelRuns.length + " 次　·　通过 " + n + "　·　预算耗尽 " + exhausted + "　·　运行错误 " + failures +
             (failures > modelRuns.length/2 ? "。多数会话因运行错误中断，本次结果不足以比较模型的布线能力。" : "。");
         }
+        if (ROOT.coverage) {
+          const missing = ROOT.coverage.overview.remaining;
+          const stops = modelRuns.flatMap(r => r.transport).filter(t => t.stop === "max_tokens").length;
+          $("health").append(el("div", "", "单次输出上限 " + fmtTokens(ROOT.plan.limits.output_per_request) + " tokens　·　接口报告触及上限 " + stops + " 次"));
+          const lanes = ROOT.coverage.models.map(m => {
+            const reason = ROOT.stopped[m.model] || (!ROOT.admission.admitted.includes(m.model) ? "预检未通过" : "");
+            return m.model + " " + m.observed + "/" + m.planned + (reason ? " (" + reason + ")" : "");
+          });
+          $("health").hidden = false;
+          $("health").append(el("div", "", "各模型已执行 / 计划　" + lanes.join("　·　")));
+          if (missing) $("health").append(el("div", "", "未执行 " + missing + " 次，未计入失败。单个模型在该板的四组试验全部完成后才显示通过率。"));
+          if (ROOT.global_reason) $("health").append(el("div", "", "全局暂停　" + ROOT.global_reason));
+        }
         const protocolVersion = clean(ROOT.plan?.protocol).replace("copperloop-eval-", "");
         $("protocol-label").textContent = "V" + protocolVersion;
         $("protocol-footer").textContent = "CopperLoop v" + protocolVersion;
         const evidence = clean(ROOT.evidence) || "证据未注明", kicad = clean(ROOT.kicad) || "未记录";
         $("evidence-line").textContent = evidence + "　·　仅评测二维参考平面覆盖";
         $("scope-evidence").textContent = evidence; $("scope-kicad").textContent = kicad;
-        [["KiCad 版本", kicad], ["每组重复", rows.some(r => !isDet(r)) ? String(K) : "1"], ["评估项目", String(projects.length)], ["归档试验", String(rows.length)]].forEach(([label, value]) => {
+        [["KiCad 版本", kicad], ["计划重复", ROOT.coverage || rows.some(r => !isDet(r)) ? String(K) : "1"], ["评估项目", String(projects.length)], ["归档试验", String(rows.length)]].forEach(([label, value]) => {
           const d = el("div"); d.append(el("dt", "", label), el("dd", "", value)); $("meta").append(d);
         });
         bindSelect("sel-project", (i) => { state.project = projects[i] || ""; state.arm = ""; state.modelKey = ""; state.regime = ""; state.trialId = null; state.attempt = -1; });
