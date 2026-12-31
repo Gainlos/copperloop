@@ -86,16 +86,18 @@ def _extract_answer(answer: Any) -> tuple[str, int, int] | None:
     return text, input_tokens, output_tokens
 
 
-async def _call_model(model: Any, history: list[dict[str, str]]) -> tuple[str, int, int] | str:
+async def _call_model(
+    model: Any, history: list[dict[str, str]], *, max_tokens=MAX_TOKENS, timeout=TIMEOUT_S
+) -> tuple[str, int, int] | str:
     try:
         answer = await asyncio.wait_for(
             asyncio.to_thread(
                 model.complete,
                 [dict(m) for m in history],
-                max_tokens=MAX_TOKENS,
-                timeout=TIMEOUT_S,
+                max_tokens=max_tokens,
+                timeout=timeout,
             ),
-            timeout=TIMEOUT_S + 1,
+            timeout=timeout + 1,
         )
     except Exception as exc:
         return _classify_error(exc)
@@ -116,7 +118,9 @@ async def _call_mcp(client: Any, tool: str, args: dict[str, Any]) -> dict[str, A
     return reply if isinstance(reply, dict) else None
 
 
-async def probe(model, view, *, instruction_last=False) -> dict:
+async def probe(
+    model, view, *, instruction_last=False, max_tokens=MAX_TOKENS, timeout=TIMEOUT_S
+) -> dict:
     """Run a two-turn in-memory MCP probe against an explicit provider."""
     manifest = dict(model.manifest())
     events: list[dict[str, Any]] = []
@@ -129,7 +133,7 @@ async def probe(model, view, *, instruction_last=False) -> dict:
     ]
 
     async with create_connected_server_and_client_session(server(view, True)) as client:
-        step1 = await _call_model(model, history)
+        step1 = await _call_model(model, history, max_tokens=max_tokens, timeout=timeout)
         if isinstance(step1, str):
             return finish(False, step1)
         text1, in1, out1 = step1
@@ -163,7 +167,7 @@ async def probe(model, view, *, instruction_last=False) -> dict:
             ]
         )
 
-        step2 = await _call_model(model, history)
+        step2 = await _call_model(model, history, max_tokens=max_tokens, timeout=timeout)
         if isinstance(step2, str):
             return finish(False, step2)
         text2, in2, out2 = step2

@@ -46,6 +46,11 @@ def arguments(cmd):
             p.add_argument("--evidence", type=Path, default=Path("docs/evaluation"))
         if name in ("run", "plan", "preflight"):
             p.add_argument(
+                "--profile",
+                choices=["20k"],
+                help="v0.9.2 isolated core4 lanes, 20k output per call",
+            )
+            p.add_argument(
                 "--cohort",
                 choices=["core4"],
                 help="Calibrated study without RedAtlas. Omit for the full five-model study.",
@@ -121,6 +126,10 @@ def main(args):
     if getattr(args, "cohort", None) and not args.live:
         raise ValueError("--cohort requires --live")
     tasks = getattr(args, "case", None) or list(records)
+    if getattr(args, "profile", None):
+        from . import isolated
+
+        return isolated.main(args, tasks)
     if action == "list":
         for k, rec in records.items():
             print(k, rec["spec"]["split"], rec["source"]["repo"], rec["spec"]["signal"])

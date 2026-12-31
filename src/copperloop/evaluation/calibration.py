@@ -53,7 +53,7 @@ def _logs(root, i):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-def _matches(cfg, row, logs, view):
+def _matches(cfg, row, logs, view, *, max_tokens=MAX_TOKENS):
     if row["passed"] is not True or row["error"] is not None:
         return False
     if any(row[key] != value for key, value in cfg.items()):
@@ -68,7 +68,7 @@ def _matches(cfg, row, logs, view):
         if (event["tool"], event["args"], event["reply"]) != actual:
             return False
         counts = [event["input_tokens"], event["output_tokens"]]
-        if not all(type(n) is int and n >= 0 for n in counts) or counts[1] > MAX_TOKENS:
+        if not all(type(n) is int and n >= 0 for n in counts) or counts[1] > max_tokens:
             return False
         if (
             log["model"] != cfg["model"]
