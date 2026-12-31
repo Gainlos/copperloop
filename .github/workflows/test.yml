@@ -55,3 +55,5 @@ jobs:
             eval verify --cache /cache
           docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
             eval replay docs/evaluation/summary.json --cache /cache --out /tmp/report.html
+          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
+            eval replay docs/evaluation/v092/summary.json --cache /cache --out /tmp/report-20k.html

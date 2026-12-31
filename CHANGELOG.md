@@ -1,6 +1,10 @@
 # Changelog
 
-Version history for CopperLoop through v0.9.1. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop through v0.9.2. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v0.9.2 · Independent model queues and 20k output
+
+The [20k profile](docs/evaluation/v092/PROTOCOL.md) verifies two E14 tools per model, runs admitted models concurrently and isolates repeated provider failures. Offline audit now checks the dispatch journal, provider usage and coverage. The [four-model study](docs/evaluation/v092/README.md) recorded 12 controls and 36 model sessions before all four model queues stopped. KiCad reproduced 21 distinct routes.
 
 ## v0.9.1 · Model calibration and circuit breaker
 

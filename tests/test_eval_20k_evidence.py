@@ -134,3 +134,34 @@ def test_partial_archive_consistency(preflight, monkeypatch):
             bad["stopped"] = {}
         with pytest.raises(ValueError):
             audit.validate(bad)
+
+
+def test_archived_20k_cost_and_coverage(monkeypatch, tmp_path):
+    monkeypatch.setattr(matrix, "catalog", lambda: pytest.fail("unexpected web profile lookup"))
+    monkeypatch.setattr(httpx.Client, "post", lambda *a, **k: pytest.fail("paid request"))
+    data = audit.read_archive(Path("docs/evaluation/v092/summary.json"))
+    check_schema(data)
+    assert data["admission"]["admitted"] == list(matrix.CORE4)
+    assert data["global_reason"] is None
+    assert set(data["stopped"]) == set(matrix.CORE4)
+    assert data["coverage"]["overview"]["eligible_sessions"] == 12
+    assert data["coverage"]["overview"]["remaining"] == 108
+    assert all(not lane["complete_tasks"] for lane in data["coverage"]["models"])
+    live = [r for r in data["rows"] if r["provider"] != "local"]
+    assert len(live) == 36
+    assert sum(r["status"] == "passed" for r in live) == 26
+    logs = [log for r in live for log in r["transport"]]
+    assert len(logs) == 75
+    assert sum(log["reported"][1] for log in logs) == 481181
+    assert sum(r["output_tokens"] for r in live) == 281181
+    for r in live:
+        if r["status"] == "runtime_error":
+            assert r["task"] == "H2" and not r["attempts"]
+            assert r["transport"][-1]["stop"] == "max_tokens"
+            assert r["transport"][-1]["reported"][1] == 20000
+    h2 = [r for r in live if r["task"] == "H2" and r["attempts"]]
+    assert len(h2) == 2 and h2[0]["attempts"] == h2[1]["attempts"]
+    assert {r["arm"] for r in h2} == {"agent", "hybrid"}
+    dest = tmp_path / "report.html"
+    audit.report(data, dest)
+    assert "未计入失败" in dest.read_text(encoding="utf-8")

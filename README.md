@@ -2,6 +2,14 @@
 
 **A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [v0.9 protocol](docs/evaluation/README.md) · [Five-model results](docs/evaluation/RESULTS.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
 
+## v0.9.2 · Four models at 20,000 output tokens
+
+**26 of 36 observed model sessions passed.** All four models reached the difficult H2 board. Ten requests exhausted the new output limit without a text action. Per-model breakers left 108 sessions unrun, so this study cannot rank models. MiniMax solved H2 twice with the same four-bend route where the solver left a 0.48 mm gap. [Results, token use and replay](docs/evaluation/v092/README.md)
+
+```sh
+uv run copperloop eval report docs/evaluation/v092/summary.json --out runs/20k-report.html
+```
+
 ## v0.9.1 · Check model access before starting a study
 
 **Four-model follow-up.** All four models passed the revised MCP check. The live study then stopped when DeepSeek hit the 6,000-token output cap twice. No model submitted a trace. [See the interrupted study and accounting](docs/evaluation/core4/README.md).
