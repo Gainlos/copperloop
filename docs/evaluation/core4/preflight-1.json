@@ -1,0 +1,52 @@
+{
+  "cohort": "core4",
+  "protocol": "copperloop-eval-0.9.1",
+  "task": "E14",
+  "completed": 1798693767.545942,
+  "required": 4,
+  "passed": 0,
+  "eligible": false,
+  "limits": {
+    "submissions": 2,
+    "actions": 4,
+    "output_per_request": 6000,
+    "reported_tokens": 24000,
+    "timeout_s": 100
+  },
+  "results": [
+    {
+      "provider": "rededa",
+      "model": "deepseek-flash",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default",
+      "passed": false,
+      "error": "missing_text_http_200",
+      "steps": [
+        {
+          "tool": "inspect_window",
+          "args": {
+            "area": "both"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            239,
+            57
+          ]
+        },
+        {
+          "http": 200,
+          "stop": "end_turn",
+          "reported": [
+            148,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

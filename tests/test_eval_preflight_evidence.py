@@ -192,3 +192,58 @@ def test_real_breaker_survives_deleted_marker_and_parallel_job_request(preflight
         asyncio.run(matrix.execute(out, cache, plan, 8, preflight=root, resume=True))
     assert (out / "breaker.json").is_file()
     assert len(calls) == 11
+
+
+def test_core4_preflight_runs_and_verifies_without_redatlas(preflight):
+    root, cache, calls = preflight
+    assert asyncio.run(calibration.run(root, cache, cohort="core4")) is True
+
+    models = [m["model"] for m in matrix.calibrated(["E14"], cohort="core4")["models"]]
+    assert len(calls) == 8
+    assert [p["model"] for p in calls] == [m for m in models for _ in range(2)]
+    assert all(p["model"] != "RedAtlas1.2-27B-Instruct" for p in calls)
+    for call in calls[1::2]:
+        maps, instruction = call["messages"][-1]["content"].split("\n", 1)
+        assert set(json.loads(maps)) == {"reference", "blocked"}
+        assert "propose_route" in instruction
+    assert all(p["max_tokens"] == 6000 and "output_config" not in p for p in calls)
+    assert sorted(p.name for p in root.glob("*.jsonl")) == [
+        "1.jsonl",
+        "2.jsonl",
+        "3.jsonl",
+        "4.jsonl",
+    ]
+    assert all((root / f"{i}.json").is_file() for i in range(1, 5))
+    assert not (root / "5.json").exists() and not (root / "5.jsonl").exists()
+
+    plan = json.loads((root / "plan.json").read_bytes())
+    assert plan["plan"] == matrix.calibrated(["E14"], cohort="core4")
+    assert plan["plan"]["cohort"] == "core4"
+    assert json.loads((root / "gate.json").read_bytes())["passed"] is True
+    summary = json.loads((root / "summary.json").read_bytes())
+    assert summary["cohort"] == "core4"
+    assert summary["protocol"] == "copperloop-eval-0.9.1"
+    assert summary["required"] == summary["passed"] == 4
+    assert summary["eligible"] is True
+    assert [r["model"] for r in summary["results"]] == models
+    assert calibration.verify(root, cache, cohort="core4") is None
+    assert len(calls) == 8
+
+
+def test_preflight_cohorts_do_not_cross_accept(preflight):
+    core_root, cache, calls = preflight
+    full_root = core_root.parent / "full"
+    assert asyncio.run(calibration.run(core_root, cache, cohort="core4")) is True
+    assert len(calls) == 8
+    with pytest.raises(ValueError):
+        calibration.verify(core_root, cache)
+    assert len(calls) == 8
+
+    assert asyncio.run(calibration.run(full_root, cache)) is True
+    assert len(calls) == 18
+    assert [p["model"] for p in calls[8:]] == [m for m in matrix.MODELS for _ in range(2)]
+    assert calibration.verify(full_root, cache) is None
+    with pytest.raises(ValueError):
+        calibration.verify(full_root, cache, cohort="core4")
+    assert calibration.verify(core_root, cache, cohort="core4") is None
+    assert len(calls) == 18

@@ -116,7 +116,7 @@ async def _call_mcp(client: Any, tool: str, args: dict[str, Any]) -> dict[str, A
     return reply if isinstance(reply, dict) else None
 
 
-async def probe(model, view) -> dict:
+async def probe(model, view, *, instruction_last=False) -> dict:
     """Run a two-turn in-memory MCP probe against an explicit provider."""
     manifest = dict(model.manifest())
     events: list[dict[str, Any]] = []
@@ -154,10 +154,12 @@ async def probe(model, view) -> dict:
         if reply1 != inspect(view, "both"):
             return finish(False, "inspect_mismatch")
 
+        maps = compact(reply1)
+        second = maps + "\n" + STEP2_PROMPT if instruction_last else STEP2_PROMPT + "\n" + maps
         history.extend(
             [
                 {"role": "assistant", "content": compact({"tool": tool1, **args1})},
-                {"role": "user", "content": STEP2_PROMPT + "\n" + compact(reply1)},
+                {"role": "user", "content": second},
             ]
         )
 

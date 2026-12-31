@@ -35,7 +35,10 @@ def manifest(*, cohort=None):
 
     selected = calibrated(["E14"], cohort=cohort)
     check_catalog(selected)
-    return dict(plan=selected, tools=["inspect_window", "propose_route"], ttl_s=TTL)
+    result = dict(plan=selected, tools=["inspect_window", "propose_route"], ttl_s=TTL)
+    if cohort:
+        result["probe_format"] = "maps_then_instruction"
+    return result
 
 
 def _view(cache):
@@ -95,7 +98,11 @@ def receipt(plan, completed, results):
         )
     passed = sum(r["passed"] for r in rows)
     return dict(
-        **({"cohort": plan["plan"]["cohort"]} if "cohort" in plan["plan"] else {}),
+        **(
+            {"cohort": plan["plan"]["cohort"], "probe_format": plan["probe_format"]}
+            if "cohort" in plan["plan"]
+            else {}
+        ),
         protocol=plan["plan"]["protocol"],
         task="E14",
         completed=completed,
@@ -115,7 +122,7 @@ async def run(root, cache, *, cohort=None):
     results = []
     for i, cfg in enumerate(plan["plan"]["models"], 1):
         client = Client(cfg["model"], cfg["reasoning_effort"], audit_log=root / f"{i}.jsonl")
-        row = await probe(client, view)
+        row = await probe(client, view, instruction_last="probe_format" in plan)
         logs = _logs(root, i)
         if row["passed"] and not _matches(cfg, row, logs, view):
             row.update(passed=False, error="incomplete_transport_evidence")
