@@ -19,6 +19,8 @@ jobs:
       - run: uv run --frozen ruff format --check
       - run: uv run --frozen pytest -q -rs
       - run: uv build --wheel
+      - name: Check the wheel in a clean environment
+        run: bash ci/check_wheel.sh dist/*.whl
 
   kicad-smoke:
     runs-on: ubuntu-latest
@@ -61,3 +63,5 @@ jobs:
             eval audit --cache /cache --check docs/evaluation/v093/audit.json --out /tmp/graded.json
           docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
             eval replay docs/evaluation/v093/controls.json --cache /cache --out /tmp/report-open.html
+          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
+            eval replay docs/evaluation/v1/controls.json --cache /cache --out /tmp/paired.html

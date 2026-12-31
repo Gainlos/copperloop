@@ -19,7 +19,9 @@ def arguments(cmd):
         dest="action", required=True
     )
     for name, help_text in (
-        ("list", "List frozen tasks"),
+        ("list", "List historical task splits at first release"),
+        ("schema", "Print the stable paired archive JSON Schema"),
+        ("check", "Validate a paired archive offline and print JSON coverage"),
         ("fetch", "Download and verify pinned project files"),
         ("audit", "Rebuild the v0.9.3 false-acceptance and false-rejection fixtures in KiCad"),
         ("verify", "Check archived start and witness against KiCad"),
@@ -33,6 +35,11 @@ def arguments(cmd):
         ("harbor", "Export a task with an isolated Harbor verifier"),
     ):
         p = actions.add_parser(name, help=help_text)
+        if name == "schema":
+            continue
+        if name == "check":
+            p.add_argument("summary", type=Path)
+            continue
         if name not in ("list", "plan", "report"):
             p.add_argument("--cache", type=Path, default=Path("runs/upstream"))
         if name in ("grade", "export", "harbor"):
@@ -137,6 +144,17 @@ def main(args):
     if getattr(args, "cohort", None) and not args.live:
         raise ValueError("--cohort requires --live")
     tasks = getattr(args, "case", None) or list(records)
+    if action == "schema":
+        print(Path(__file__).with_name("paired.schema.json").read_text(encoding="utf-8").strip())
+        return 0
+    if action == "check":
+        from .comparison import PROTOCOL
+
+        data = read_archive(args.summary)
+        if data["plan"]["protocol"] != PROTOCOL:
+            raise ValueError("Use eval report for legacy studies")
+        print(json.dumps(data["coverage"], allow_nan=False))
+        return 0
     if action == "audit":
         from .grader_audit import run
 

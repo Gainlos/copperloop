@@ -1,12 +1,13 @@
 [project]
 name = "copperloop"
-version = "0.9.3"
+version = "1.0.0"
 description = "KiCad agent benchmarks for copper pours, routing and component placement with independent verification."
 readme = "README.md"
 license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
+    "jsonschema>=4.18,<5",
     "pydantic-ai-slim[mcp,openai]>=1.107.12,<2",
     "pydantic>=2.12,<3",
     "httpx>=0.28,<1",
@@ -22,7 +23,7 @@ dependencies = [
 copperloop = "copperloop.cli:main"
 
 [dependency-groups]
-dev = ["jsonschema>=4.18,<5", "pytest>=8,<10", "ruff>=0.12"]
+dev = ["pytest>=8,<10", "ruff>=0.12"]
 
 [build-system]
 requires = ["hatchling"]
@@ -41,3 +42,9 @@ default = true
 
 [tool.ruff.lint]
 select = ["E4","E7","E9","F","I","UP","B","SIM"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src", "/tests", "/docs", "/ci",
+    "/CHANGELOG.md", "/Dockerfile.kicad", "/.dockerignore", "/uv.lock",
+]

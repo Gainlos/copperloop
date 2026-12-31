@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..trial import kicad_version
-from . import open_map, open_study
+from . import comparison, open_map, open_study
 from .board import Route, submit
 from .matrix import CALIBRATED_PROTOCOL, calibrated, design, render_board, schedule
 from .metrics import summarize
@@ -114,6 +114,10 @@ def check_row(row, view, spec, suggestion):
 
 def validate(data):
     plan = data["plan"]
+    if plan.get("protocol") == comparison.PROTOCOL:
+        from . import comparison_audit
+
+        return comparison_audit.validate(data)
     tasks = list(plan["tasks"])
     from .gate20 import PROTOCOL as ISOLATED
 
@@ -184,11 +188,15 @@ def replay(data, cache):
         folder = Path(tmp)
         boards = {k: prepare(k, folder / k, cache) for k in data["plan"]["tasks"]}
         for k, b in boards.items():
-            view = (
-                open_map.public(b) if data["plan"]["protocol"] == open_study.PROTOCOL else public(b)
-            )
+            protocol = data["plan"]["protocol"]
+            if protocol == comparison.PROTOCOL:
+                view = comparison.maps(b)
+                display = view["open"]
+            else:
+                view = open_map.public(b) if protocol == open_study.PROTOCOL else public(b)
+                display = view
             require(
-                view == data["views"][k] and render_board(b, view) == data["boards"][k],
+                view == data["views"][k] and render_board(b, display) == data["boards"][k],
                 "native geometry",
             )
         grades = {}

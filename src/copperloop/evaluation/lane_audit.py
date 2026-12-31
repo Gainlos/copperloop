@@ -98,6 +98,12 @@ def validate_lanes(data):
     require(plan == expected, "20k protocol")
     admitted = check_receipt(plan, data["admission"])
     require(data["coverage"] == coverage(plan, data["rows"]), "coverage")
+    return validate_journal(data, admitted)
+
+
+def validate_journal(data, admitted):
+    """Check queue order, admission and stops independently of the metric version."""
+    plan = data["plan"]
     items = dict(enumerate(schedule(plan), 1))
     queues = defaultdict(deque)
     for i, item in items.items():

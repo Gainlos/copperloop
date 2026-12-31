@@ -4,6 +4,7 @@ import argparse
 import shutil
 import sys
 from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -19,6 +20,7 @@ SAMPLE = Path(__file__).with_name("bridge.kicad_pcb")
 
 def arguments(argv):
     parser = argparse.ArgumentParser(prog="copperloop", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('copperloop')}")
     cmd = parser.add_subparsers(dest="command", required=True)
     for name in ("demo", "run"):
         item = cmd.add_parser(

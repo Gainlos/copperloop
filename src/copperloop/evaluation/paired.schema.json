@@ -1,0 +1,2378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperloop Paired Evaluation Summary (copperloop-eval-1.0.0)",
+  "description": "Self-contained schema for summary.json emitted by copperloop.evaluation.comparison.execute.",
+  "type": "object",
+  "required": [
+    "plan",
+    "kicad",
+    "k",
+    "views",
+    "input_sha256",
+    "rows",
+    "journal",
+    "stopped",
+    "global_reason",
+    "boards",
+    "coverage"
+  ],
+  "properties": {
+    "plan": {
+      "$ref": "#/$defs/pairedPlan"
+    },
+    "kicad": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "k": {
+      "$ref": "#/$defs/positiveInt"
+    },
+    "views": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/pairedView"
+      }
+    },
+    "input_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sha256"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sessionRow"
+      }
+    },
+    "journal": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "not": {
+          "const": 0
+        }
+      },
+      "uniqueItems": true
+    },
+    "stopped": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/breakerReason"
+      }
+    },
+    "global_reason": {
+      "enum": [
+        "auth_failure",
+        "http_error",
+        null
+      ]
+    },
+    "boards": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/renderedBoard"
+      }
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverageSummary"
+    },
+    "admission": {
+      "$ref": "#/$defs/admissionReceipt"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "object",
+            "required": [
+              "models"
+            ],
+            "properties": {
+              "models": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "admission"
+        ],
+        "properties": {
+          "coverage": {
+            "properties": {
+              "models": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "admission"
+          ]
+        },
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/$defs/controlRow"
+            }
+          },
+          "stopped": {
+            "maxProperties": 0
+          },
+          "global_reason": {
+            "type": "null"
+          },
+          "coverage": {
+            "properties": {
+              "models": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "object",
+            "required": [
+              "arms"
+            ],
+            "properties": {
+              "arms": {
+                "const": [
+                  "agent"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rows": {
+            "items": {
+              "properties": {
+                "arm": {
+                  "not": {
+                    "const": "hybrid"
+                  }
+                }
+              }
+            }
+          },
+          "coverage": {
+            "properties": {
+              "cells": {
+                "items": {
+                  "properties": {
+                    "arm": {
+                      "not": {
+                        "const": "hybrid"
+                      }
+                    }
+                  }
+                }
+              },
+              "pairs": {
+                "items": {
+                  "properties": {
+                    "arm": {
+                      "not": {
+                        "const": "hybrid"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonNegativeInt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "positiveInt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "nonNegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "unitInterval": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "deltaRate": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "split": {
+      "enum": [
+        "development",
+        "holdout"
+      ]
+    },
+    "controlArm": {
+      "enum": [
+        "naive",
+        "solver",
+        "grid"
+      ]
+    },
+    "trialArm": {
+      "enum": [
+        "agent",
+        "hybrid"
+      ]
+    },
+    "arm": {
+      "enum": [
+        "naive",
+        "solver",
+        "grid",
+        "agent",
+        "hybrid"
+      ]
+    },
+    "regime": {
+      "enum": [
+        "legacy",
+        "open",
+        "mcp",
+        "region"
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "runtime_error",
+        "budget_exhausted"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "passed",
+        "topology",
+        "base_failed",
+        "no_ground",
+        "projection",
+        "unmeasurable",
+        "invalid"
+      ]
+    },
+    "breakerReason": {
+      "enum": [
+        "auth_failure",
+        "http_error",
+        "malformed_transport",
+        "consecutive_model_failure",
+        "failure_cluster"
+      ]
+    },
+    "checkName": {
+      "enum": [
+        "drc",
+        "connected",
+        "no_dangling",
+        "locked",
+        "reference",
+        "chain",
+        "spec",
+        "window",
+        "angles",
+        "route_length",
+        "eco",
+        "preserved",
+        "movement",
+        "placement",
+        "geometry",
+        "topology",
+        "length",
+        "skew",
+        "locality",
+        "other_signal",
+        "agreement"
+      ]
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "polyline": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2
+    },
+    "waypoints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "ring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 4
+    },
+    "polygon": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ring"
+      },
+      "minItems": 1
+    },
+    "polygonList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/polygon"
+      }
+    },
+    "emptyObject": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "modelIdentityProps": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model",
+        "api_protocol",
+        "reasoning_effort"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "api_protocol": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasoning_effort": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "modelManifest": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/modelIdentityProps"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "tokenUsageProps": {
+      "type": "object",
+      "required": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "properties": {
+        "input_tokens": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "output_tokens": {
+          "$ref": "#/$defs/nonNegativeInt"
+        }
+      }
+    },
+    "taskCard": {
+      "type": "object",
+      "required": [
+        "project",
+        "split",
+        "task_sha256"
+      ],
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "split": {
+          "$ref": "#/$defs/split"
+        },
+        "task_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "submissions",
+        "actions",
+        "output_per_request",
+        "reported_tokens",
+        "timeout_s"
+      ],
+      "properties": {
+        "submissions": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "actions": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "output_per_request": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "reported_tokens": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "timeout_s": {
+          "$ref": "#/$defs/positiveNumber"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceDigests": {
+      "type": "object",
+      "required": [
+        "spatial.py",
+        "board.py",
+        "session.py",
+        "metrics.py",
+        "gate20.py",
+        "probe.py",
+        "calibration.py",
+        "circuits.py",
+        "breaker.py",
+        "turns.py",
+        "isolated.py",
+        "../rededa.py",
+        "open_map.py",
+        "open_study.py",
+        "matrix.py",
+        "region.py",
+        "grid_search.py",
+        "inputs.py",
+        "pairs.py",
+        "comparison.py",
+        "registry.py",
+        "tasks.json",
+        "../return_path/geometry.py"
+      ],
+      "propertyNames": {
+        "enum": [
+          "spatial.py",
+          "board.py",
+          "session.py",
+          "metrics.py",
+          "gate20.py",
+          "probe.py",
+          "calibration.py",
+          "circuits.py",
+          "breaker.py",
+          "turns.py",
+          "isolated.py",
+          "../rededa.py",
+          "open_map.py",
+          "open_study.py",
+          "matrix.py",
+          "region.py",
+          "grid_search.py",
+          "inputs.py",
+          "pairs.py",
+          "comparison.py",
+          "registry.py",
+          "tasks.json",
+          "../return_path/geometry.py"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sha256"
+      }
+    },
+    "pairedPlan": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "tasks",
+        "k",
+        "models",
+        "limits",
+        "source",
+        "regimes",
+        "controls",
+        "control_submissions",
+        "arms"
+      ],
+      "properties": {
+        "cohort": {
+          "const": "core4"
+        },
+        "protocol": {
+          "const": "copperloop-eval-1.0.0"
+        },
+        "preflight_protocol": {
+          "const": "copperloop-eval-0.9.2"
+        },
+        "tasks": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/taskCard"
+          }
+        },
+        "k": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modelManifest"
+          }
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "source": {
+          "$ref": "#/$defs/sourceDigests"
+        },
+        "regimes": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "legacy"
+            },
+            {
+              "const": "open"
+            },
+            {
+              "const": "mcp"
+            },
+            {
+              "const": "region"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "items": false
+        },
+        "controls": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "naive"
+            },
+            {
+              "const": "solver"
+            },
+            {
+              "const": "grid"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": false
+        },
+        "control_submissions": {
+          "const": 1
+        },
+        "arms": {
+          "oneOf": [
+            {
+              "const": [
+                "agent"
+              ]
+            },
+            {
+              "const": [
+                "agent",
+                "hybrid"
+              ]
+            }
+          ]
+        }
+      },
+      "if": {
+        "required": [
+          "models"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cohort",
+          "preflight_protocol"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cohort"
+              ]
+            },
+            {
+              "required": [
+                "preflight_protocol"
+              ]
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "boardBriefProps": {
+      "type": "object",
+      "required": [
+        "ends",
+        "window",
+        "width_mm",
+        "length_limit_mm",
+        "gap_limit_mm",
+        "start",
+        "pads"
+      ],
+      "properties": {
+        "ends": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "window": {
+          "$ref": "#/$defs/bbox"
+        },
+        "width_mm": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "length_limit_mm": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "gap_limit_mm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "start": {
+          "$ref": "#/$defs/polyline"
+        },
+        "pads": {
+          "$ref": "#/$defs/polygonList"
+        }
+      }
+    },
+    "legacyBrief": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/boardBriefProps"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "openBrief": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/boardBriefProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "blocked_rule"
+          ],
+          "properties": {
+            "blocked_rule": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "legacyView": {
+      "type": "object",
+      "required": [
+        "brief",
+        "reference",
+        "blocked"
+      ],
+      "properties": {
+        "brief": {
+          "$ref": "#/$defs/legacyBrief"
+        },
+        "reference": {
+          "$ref": "#/$defs/polygonList"
+        },
+        "blocked": {
+          "$ref": "#/$defs/polygonList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "openView": {
+      "type": "object",
+      "required": [
+        "brief",
+        "reference",
+        "blocked"
+      ],
+      "properties": {
+        "brief": {
+          "$ref": "#/$defs/openBrief"
+        },
+        "reference": {
+          "$ref": "#/$defs/polygonList"
+        },
+        "blocked": {
+          "$ref": "#/$defs/polygonList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pairedView": {
+      "type": "object",
+      "required": [
+        "legacy",
+        "open"
+      ],
+      "properties": {
+        "legacy": {
+          "$ref": "#/$defs/legacyView"
+        },
+        "open": {
+          "$ref": "#/$defs/openView"
+        }
+      },
+      "additionalProperties": false
+    },
+    "renderedBoard": {
+      "type": "object",
+      "required": [
+        "window",
+        "signal",
+        "reference",
+        "pads",
+        "start",
+        "gap_limit_mm"
+      ],
+      "properties": {
+        "window": {
+          "$ref": "#/$defs/bbox"
+        },
+        "signal": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reference": {
+          "$ref": "#/$defs/polygonList"
+        },
+        "pads": {
+          "$ref": "#/$defs/polygonList"
+        },
+        "start": {
+          "$ref": "#/$defs/polyline"
+        },
+        "gap_limit_mm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        }
+      },
+      "additionalProperties": false
+    },
+    "transportMeta": {
+      "type": "object",
+      "required": [
+        "http",
+        "stop",
+        "reported"
+      ],
+      "properties": {
+        "http": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "stop": {
+          "enum": [
+            "end_turn",
+            "max_tokens",
+            "stop_sequence",
+            "tool_use",
+            "refusal",
+            "-"
+          ]
+        },
+        "reported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonNegativeInt"
+          },
+          "anyOf": [
+            {
+              "maxItems": 0
+            },
+            {
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        }
+      }
+    },
+    "transportRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/transportMeta"
+        },
+        {
+          "type": "object",
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "admissionResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/modelIdentityProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "passed",
+            "error",
+            "steps",
+            "responses"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "error": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "tool",
+                  "args"
+                ],
+                "properties": {
+                  "tool": {
+                    "enum": [
+                      "inspect_window",
+                      "propose_route"
+                    ]
+                  },
+                  "args": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "responses": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/transportMeta"
+                  }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "admissionReceipt": {
+      "type": "object",
+      "required": [
+        "cohort",
+        "probe_format",
+        "protocol",
+        "task",
+        "completed",
+        "required",
+        "passed",
+        "eligible",
+        "admitted",
+        "limits",
+        "results"
+      ],
+      "properties": {
+        "cohort": {
+          "const": "core4"
+        },
+        "probe_format": {
+          "const": "maps_then_instruction"
+        },
+        "protocol": {
+          "const": "copperloop-eval-0.9.2"
+        },
+        "task": {
+          "const": "E14"
+        },
+        "completed": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "required": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "passed": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "eligible": {
+          "const": true
+        },
+        "admitted": {
+          "$ref": "#/$defs/stringList",
+          "minItems": 1
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/admissionResult"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "attemptMetrics": {
+      "type": "object",
+      "required": [
+        "length_mm",
+        "bends",
+        "gap_mm",
+        "exposed_mm",
+        "supported_pct"
+      ],
+      "properties": {
+        "length_mm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "bends": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "gap_mm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "exposed_mm": {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        "supported_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "attemptChecks": {
+      "type": "object",
+      "required": [
+        "drc",
+        "connected",
+        "no_dangling",
+        "locked",
+        "reference",
+        "chain"
+      ],
+      "properties": {
+        "drc": {
+          "type": "boolean"
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "no_dangling": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "reference": {
+          "type": "boolean"
+        },
+        "chain": {
+          "type": "boolean"
+        },
+        "spec": {
+          "type": "boolean"
+        },
+        "window": {
+          "type": "boolean"
+        },
+        "angles": {
+          "type": "boolean"
+        },
+        "route_length": {
+          "type": "boolean"
+        },
+        "eco": {
+          "type": "boolean"
+        },
+        "preserved": {
+          "type": "boolean"
+        },
+        "movement": {
+          "type": "boolean"
+        },
+        "placement": {
+          "type": "boolean"
+        },
+        "geometry": {
+          "type": "boolean"
+        },
+        "topology": {
+          "type": "boolean"
+        },
+        "length": {
+          "type": "boolean"
+        },
+        "skew": {
+          "type": "boolean"
+        },
+        "locality": {
+          "type": "boolean"
+        },
+        "other_signal": {
+          "type": "boolean"
+        },
+        "agreement": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "invalidAttempt": {
+      "type": "object",
+      "required": [
+        "passed",
+        "outcome",
+        "points",
+        "metrics"
+      ],
+      "properties": {
+        "passed": {
+          "const": false
+        },
+        "outcome": {
+          "const": "invalid"
+        },
+        "points": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "metrics": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluatedAttempt": {
+      "type": "object",
+      "required": [
+        "passed",
+        "outcome",
+        "checks",
+        "errors",
+        "opens",
+        "points",
+        "metrics"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "topology",
+            "base_failed",
+            "no_ground",
+            "projection",
+            "unmeasurable"
+          ]
+        },
+        "checks": {
+          "$ref": "#/$defs/attemptChecks"
+        },
+        "errors": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "opens": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "metrics": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/attemptMetrics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "passed": {
+                "const": true
+              },
+              "points": {
+                "minItems": 2
+              },
+              "metrics": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "passed": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "topology"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "maxItems": 0
+              },
+              "metrics": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "points": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "projection"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "no_ground",
+                  "unmeasurable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/invalidAttempt"
+        },
+        {
+          "$ref": "#/$defs/evaluatedAttempt"
+        }
+      ]
+    },
+    "actionErrorReply": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "regionMapReply": {
+      "type": "object",
+      "required": [
+        "window",
+        "reference",
+        "blocked"
+      ],
+      "properties": {
+        "window": {
+          "$ref": "#/$defs/bbox"
+        },
+        "reference": {
+          "$ref": "#/$defs/polygonList"
+        },
+        "blocked": {
+          "$ref": "#/$defs/polygonList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "submitFeedbackReply": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "metrics",
+        "failed"
+      ],
+      "properties": {
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "metrics": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/attemptMetrics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkName"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "type": "object"
+              },
+              "failed": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "invalid",
+                  "topology",
+                  "no_ground",
+                  "unmeasurable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "projection"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "type": "object"
+              },
+              "failed": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "sessionEvent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/tokenUsageProps"
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "inspect_region"
+                },
+                "args": {
+                  "type": "object",
+                  "required": [
+                    "bounds"
+                  ],
+                  "properties": {
+                    "bounds": {
+                      "$ref": "#/$defs/bbox"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reply": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/regionMapReply"
+                    },
+                    {
+                      "$ref": "#/$defs/actionErrorReply"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "inspect_window"
+                },
+                "args": {
+                  "type": "object",
+                  "required": [
+                    "area"
+                  ],
+                  "properties": {
+                    "area": {
+                      "const": "both"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reply": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/regionMapReply"
+                    },
+                    {
+                      "$ref": "#/$defs/actionErrorReply"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "inspect_window"
+                },
+                "args": {
+                  "type": "object",
+                  "required": [
+                    "area"
+                  ],
+                  "properties": {
+                    "area": {
+                      "enum": [
+                        "reference",
+                        "blocked"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reply": {
+                  "$ref": "#/$defs/actionErrorReply"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "propose_route"
+                },
+                "args": {
+                  "$ref": "#/$defs/emptyObject"
+                },
+                "reply": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "waypoints"
+                      ],
+                      "properties": {
+                        "waypoints": {
+                          "$ref": "#/$defs/waypoints"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "$ref": "#/$defs/actionErrorReply"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "submit"
+                },
+                "args": {
+                  "type": "object",
+                  "required": [
+                    "waypoints"
+                  ],
+                  "properties": {
+                    "waypoints": {
+                      "$ref": "#/$defs/waypoints"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reply": {
+                  "$ref": "#/$defs/submitFeedbackReply"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "tool",
+                "args",
+                "reply"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "invalid"
+                },
+                "args": {
+                  "$ref": "#/$defs/emptyObject"
+                },
+                "reply": {
+                  "$ref": "#/$defs/actionErrorReply"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "rowBaseProps": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/modelIdentityProps"
+        },
+        {
+          "$ref": "#/$defs/tokenUsageProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "task",
+            "project",
+            "split",
+            "arm",
+            "regime",
+            "repeat",
+            "status",
+            "runtime",
+            "attempts",
+            "submissions",
+            "events",
+            "map_chars",
+            "elapsed_s"
+          ],
+          "properties": {
+            "task": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "project": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "split": {
+              "$ref": "#/$defs/split"
+            },
+            "arm": {
+              "$ref": "#/$defs/arm"
+            },
+            "regime": {
+              "$ref": "#/$defs/regime"
+            },
+            "repeat": {
+              "$ref": "#/$defs/positiveInt"
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "runtime": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "attempts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/attempt"
+              },
+              "maxItems": 2
+            },
+            "submissions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sessionEvent"
+              },
+              "maxItems": 4
+            },
+            "map_chars": {
+              "$ref": "#/$defs/positiveInt"
+            },
+            "elapsed_s": {
+              "$ref": "#/$defs/nonNegativeNumber"
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime": {
+                "type": "null"
+              },
+              "submissions": {
+                "minimum": 1
+              },
+              "attempts": {
+                "minItems": 1,
+                "contains": {
+                  "required": [
+                    "passed"
+                  ],
+                  "properties": {
+                    "passed": {
+                      "const": true
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              "events": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "attempts": {
+                "items": {
+                  "properties": {
+                    "passed": {
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "runtime_error"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "budget_exhausted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "runtime": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "controlRow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/rowBaseProps"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/controlArm"
+            },
+            "provider": {
+              "const": "local"
+            },
+            "model": {
+              "$ref": "#/$defs/controlArm"
+            },
+            "api_protocol": {
+              "const": "local"
+            },
+            "reasoning_effort": {
+              "const": "none"
+            },
+            "repeat": {
+              "const": 1
+            },
+            "status": {
+              "enum": [
+                "passed",
+                "budget_exhausted"
+              ]
+            },
+            "runtime": {
+              "type": "null"
+            },
+            "attempts": {
+              "maxItems": 1
+            },
+            "submissions": {
+              "maximum": 1
+            },
+            "input_tokens": {
+              "const": 0
+            },
+            "output_tokens": {
+              "const": 0
+            },
+            "events": {
+              "items": {
+                "properties": {
+                  "input_tokens": {
+                    "const": 0
+                  },
+                  "output_tokens": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "liveRow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/rowBaseProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "transport"
+          ],
+          "properties": {
+            "arm": {
+              "$ref": "#/$defs/trialArm"
+            },
+            "provider": {
+              "not": {
+                "const": "local"
+              }
+            },
+            "api_protocol": {
+              "not": {
+                "const": "local"
+              }
+            },
+            "transport": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/transportRecord"
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "sessionRow": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/controlRow"
+        },
+        {
+          "$ref": "#/$defs/liveRow"
+        }
+      ]
+    },
+    "coverageCountsProps": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/tokenUsageProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "planned",
+            "observed",
+            "remaining",
+            "complete",
+            "passed",
+            "runtime_errors",
+            "budget_exhausted",
+            "submitted",
+            "elapsed_s"
+          ],
+          "properties": {
+            "planned": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "observed": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "remaining": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "passed": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "runtime_errors": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "budget_exhausted": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "submitted": {
+              "$ref": "#/$defs/nonNegativeInt"
+            },
+            "elapsed_s": {
+              "$ref": "#/$defs/nonNegativeNumber"
+            }
+          }
+        }
+      ]
+    },
+    "coverageCounts": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/coverageCountsProps"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "coverageCell": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/coverageCountsProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "task",
+            "model",
+            "arm",
+            "regime",
+            "mean_map_chars",
+            "pass_at_1",
+            "pass_at_k",
+            "pass_all_k"
+          ],
+          "properties": {
+            "task": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "model": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "arm": {
+              "$ref": "#/$defs/arm"
+            },
+            "regime": {
+              "$ref": "#/$defs/regime"
+            },
+            "planned": {
+              "$ref": "#/$defs/positiveInt"
+            },
+            "mean_map_chars": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonNegativeNumber"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pass_at_1": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/unitInterval"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pass_at_k": {
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "pass_all_k": {
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "complete"
+            ],
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "remaining": {
+                "const": 0
+              },
+              "mean_map_chars": {
+                "$ref": "#/$defs/nonNegativeNumber"
+              },
+              "pass_at_1": {
+                "$ref": "#/$defs/unitInterval"
+              },
+              "pass_at_k": {
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "pass_all_k": {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "remaining": {
+                "minimum": 1
+              },
+              "pass_at_1": {
+                "type": "null"
+              },
+              "pass_at_k": {
+                "type": "null"
+              },
+              "pass_all_k": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "coveragePair": {
+      "type": "object",
+      "required": [
+        "task",
+        "model",
+        "arm",
+        "left",
+        "right",
+        "matched",
+        "complete",
+        "wins",
+        "losses",
+        "ties",
+        "right_minus_left_chars",
+        "right_minus_left_tokens",
+        "pass_delta"
+      ],
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "arm": {
+          "$ref": "#/$defs/arm"
+        },
+        "left": {
+          "$ref": "#/$defs/regime"
+        },
+        "right": {
+          "$ref": "#/$defs/regime"
+        },
+        "matched": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "wins": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "losses": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "ties": {
+          "$ref": "#/$defs/nonNegativeInt"
+        },
+        "right_minus_left_chars": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "right_minus_left_tokens": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pass_delta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/deltaRate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "left": {
+                  "const": "legacy"
+                },
+                "right": {
+                  "const": "open"
+                }
+              }
+            },
+            {
+              "properties": {
+                "left": {
+                  "const": "open"
+                },
+                "right": {
+                  "const": "mcp"
+                }
+              }
+            },
+            {
+              "properties": {
+                "left": {
+                  "const": "mcp"
+                },
+                "right": {
+                  "const": "region"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "required": [
+              "matched"
+            ],
+            "properties": {
+              "matched": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "complete": {
+                "const": false
+              },
+              "wins": {
+                "const": 0
+              },
+              "losses": {
+                "const": 0
+              },
+              "ties": {
+                "const": 0
+              },
+              "right_minus_left_chars": {
+                "type": "null"
+              },
+              "right_minus_left_tokens": {
+                "type": "null"
+              },
+              "pass_delta": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "right_minus_left_chars": {
+                "type": "number"
+              },
+              "right_minus_left_tokens": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "complete"
+            ],
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "matched": {
+                "minimum": 1
+              },
+              "pass_delta": {
+                "$ref": "#/$defs/deltaRate"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "pass_delta": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "coverageModel": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/coverageCountsProps"
+        },
+        {
+          "type": "object",
+          "required": [
+            "model",
+            "complete_tasks"
+          ],
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "complete_tasks": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "coverageSummary": {
+      "type": "object",
+      "required": [
+        "overview",
+        "cells",
+        "pairs",
+        "models"
+      ],
+      "properties": {
+        "overview": {
+          "$ref": "#/$defs/coverageCounts"
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/coverageCell"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/coveragePair"
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverageModel"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

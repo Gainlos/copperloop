@@ -63,6 +63,14 @@
       .event pre{margin:0;padding:10px 12px;max-height:320px;overflow:auto;color:#213e42;background:#f8f2e8;border-top:1px solid var(--line);font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
       .scope p{max-width:86ch;margin:10px 0 0;color:#29464a;font-size:13.5px;line-height:1.9}.scope p:first-child{margin-top:0}.scope p b{display:inline;color:var(--ink);font-weight:700}
       footer{padding:16px 3px 2px;color:var(--mute);font-size:12px;line-height:1.8;text-align:center}footer b{color:var(--ink);font-weight:700}
+      .inputs{margin:18px 0 0}.input-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+      .input{appearance:none;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px;text-align:left;background:#fffdf9;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);cursor:pointer}
+      .input b{display:flex;justify-content:space-between;font-size:14px;gap:8px;align-items:center;flex-wrap:wrap}
+      .input span{font-size:12px;line-height:1.55}.input i{background:#e8dfd1;height:4px;border-radius:4px;overflow:hidden}.input em{display:block;height:100%;background:#c78d57}
+      .input[aria-pressed=true]{color:white;background:#123d3f;border-color:#123d3f}.input[aria-pressed=true] i{background:#396465}.input[aria-pressed=true] em{background:#ffbb70}
+      .input:hover,.input:focus-visible{outline:2px solid #d87d43;outline-offset:1px}.input:disabled{opacity:.63;cursor:default}
+      .input-note{margin:8px 0 0;color:var(--mute);font-size:12px;line-height:1.7}
+      @media(max-width:780px){.input-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.input{padding:10px}.input b{font-size:13px}}
       @media(max-width:1020px){
         .head{flex-direction:column;align-items:flex-start;gap:20px}.meta{justify-content:flex-start;width:100%}.meta div:first-child{padding-left:0;border-left:0}
         .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.field.wide{grid-column:1/-1}.board-grid{grid-template-columns:1fr;gap:20px}.side{padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
@@ -95,6 +103,10 @@
         <label class="field"><span>输入方式</span><select id="sel-regime"></select></label>
         <label class="field wide"><span>试验</span><select id="sel-trial"></select></label>
       </div>
+      <section class="inputs" id="input-panel" hidden aria-label="同方法输入对照">
+        <div class="input-list" id="input-list"></div>
+        <p class="input-note" id="input-note"></p>
+      </section>
       <section class="paper" aria-labelledby="board-title">
         <div class="sec-head"><h2 id="board-title">走线与评测结果</h2><span class="sub">参考铜皮、端点焊盘与走线叠加显示</span></div>
         <div class="board-grid">
@@ -126,7 +138,7 @@
         <div class="sec-head"><h2 id="scope-title">口径与边界</h2><span class="sub">可复核范围与解释限制</span></div>
         <p><b>数据口径</b>　本报告汇总所选真实板卡项目的归档试验，指标来自数据文件中的逐次尝试记录。证据口径为 <span id="scope-evidence"></span>，KiCad 版本为 <span id="scope-kicad"></span>。</p>
         <p><b>通过率</b>　pass@1 是每个独立会话最终通过的均值，pass@k(any) 表示 k 次独立会话至少一次通过，pass^k(all) 表示 k 次独立会话全部通过。确定性方法按 k=1 计，样本不足时保留空缺。</p>
-        <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。单次输出触顶且没有返回动作的请求归入运行错误。会话预算耗尽指用完允许的动作、提交次数或会话用量后仍未通过。表中 Token 均值只汇总已解析的动作。若有接口用量记录，单次会话会另列含失败请求的已知用量。未返回用量的请求仍可能产生费用。</p>
+        <p><b>失败与成本</b>　失败区分预算耗尽、运行错误与其他未通过。耗时包含工具和 KiCad 执行。单次输出触顶且没有返回动作的请求归入运行错误。会话预算耗尽指用完允许的动作、提交次数或会话用量后仍未通过。<span id="token-scope">表中 Token 均值只汇总已解析的动作。</span>若有接口用量记录，单次会话会另列含失败请求的已知用量。未返回用量的请求仍可能产生费用。</p>
         <p><b>解释边界</b>　几何指标只描述参考铜皮、端点焊盘与提交路径之间的覆盖关系，不包含信号完整性仿真。结论仅针对本报告列出的板卡、模型与试验条件，不能外推到未测板卡、其他模型或普遍能力。</p>
       </section>
       <footer><p><b id="protocol-footer">CopperLoop v0.9.0</b>　真实板卡回流路径基准　·　静态单文件报告　·　数据与图形均在本地渲染</p></footer>
@@ -144,8 +156,9 @@
         const order = (a, seq) => uniq(a).slice().sort((x, y) => { const ix = seq.indexOf(x), iy = seq.indexOf(y); return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy); });
         const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
         const svg = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v); return n; };
-        const DET = new Set(["naive", "solver"]), ARM_ORDER = ["naive", "solver", "agent", "hybrid"], REGIME_ORDER = ["direct", "mcp"];
-        const ARM_LABEL = { naive: "naive 基线", solver: "solver 求解器", agent: "agent 智能体", hybrid: "hybrid 混合" }, REGIME_LABEL = { direct: "直接提供几何图", mcp: "MCP 自主查询" };
+        const paired = Array.isArray(ROOT.coverage?.pairs);
+        const DET = new Set(["naive", "solver", "grid"]), ARM_ORDER = ["naive", "solver", "grid", "agent", "hybrid"], REGIME_ORDER = ["direct", "legacy", "open", "mcp", "region"];
+        const ARM_LABEL = { naive: "naive 基线", solver: "solver 求解器", grid: "A* 网格搜索", agent: "agent 智能体", hybrid: "hybrid 混合" }, REGIME_LABEL = { direct: "直接提供几何图", legacy: "旧版全图", open: "新版全图", mcp: paired ? "MCP 全图" : "MCP 自主查询", region: "MCP 局部" };
         const STATUS_LABEL = { passed: "通过", budget_exhausted: "预算耗尽", runtime_error: "运行错误" }, NO_MODEL = "\u0000";
         const armOf = (r) => clean(r.arm) || "未标注方法", regimeOf = (r) => clean(r.regime) || "未标注输入方式";
         const modelKey = (v) => clean(v) || NO_MODEL, isDet = (r) => DET.has(clean(r && r.arm).toLowerCase());
@@ -179,7 +192,7 @@
           const det = g.det, targetK = det ? 1 : K, all = g.sessions;
           const base = det ? all : all.slice(0, Math.min(all.length, targetK)), n = base.length, passed = base.filter(finalPassed).length;
           const lane = ROOT.coverage?.models.find(m => m.model === g.model);
-          const enough = n >= targetK && (!lane || lane.complete_tasks.includes(base[0].task));
+          const enough = n >= targetK && (paired || !lane || lane.complete_tasks.includes(base[0].task));
           const p1 = n && enough ? passed / n : null, counts = { budget_exhausted: 0, runtime_error: 0, other: 0 };
           for (const r of base) {
             if (finalPassed(r)) continue;
@@ -203,7 +216,7 @@
           });
         }
 
-        const state = { project: projects[0] || "", arm: "solver", modelKey: "", regime: "", trialId: null, attempt: -1 };
+        const state = { project: (paired && rows.find(r => r.task === "H2")?._project) || projects[0] || "", arm: paired ? "grid" : "solver", modelKey: "", regime: paired ? "open" : "", trialId: null, attempt: -1 };
         let current = null;
         function resolve() {
           state.project = projects.includes(state.project) ? state.project : (projects[0] || "");
@@ -234,7 +247,10 @@
           sel.value = String(idx);
         }
         function renderControls(v) {
-          setOptions($("sel-project"), projects, projects.indexOf(v.project));
+          setOptions($("sel-project"), paired ? projects.map(name => {
+            const entry = rows.find(row => row._project === name);
+            return entry.task + " · " + name.replace(/-[0-9a-f]{8}$/, "");
+          }) : projects, projects.indexOf(v.project));
           setOptions($("sel-arm"), v.armLabels, v.arms.indexOf(state.arm));
           setOptions($("sel-model"), v.modelLabels, v.models.indexOf(state.modelKey));
           setOptions($("sel-regime"), v.regimeLabels, v.regimes.indexOf(state.regime));
@@ -342,6 +358,15 @@
           s.append(svg("rect", { x: vx, y: vy, width: vw, height: vh, fill: "url(#grid-" + uid + ")" }));
           if (padD) s.append(svg("path", { d: padD, fill: "none", "fill-rule": "evenodd", stroke: "#e4a168", "stroke-width": 1, "vector-effect": "non-scaling-stroke", opacity: ".9", "data-role": "pad-outline" }));
           const r = Math.hypot(vw, vh) * 0.013;
+          if (paired) {
+            const row = current.selected;
+            const boxes = (row?.events || []).filter(e => e.tool === "inspect_region" && e.reply.window);
+            for (const e of boxes) {
+              const [x,y,x2,y2] = e.reply.window;
+              s.append(svg("rect", { x, y, width:x2-x, height:y2-y, fill:"none", stroke:"#8ce9e7",
+                "stroke-dasharray":"6 3", "stroke-width":1.5, "vector-effect":"non-scaling-stroke", "data-role":"inspection" }));
+            }
+          }
           if (start.length >= 2) s.append(polyline(start, { stroke: "#ffe1a1", "stroke-width": 2, "stroke-dasharray": "5 4", opacity: ".95", "data-role": "start" }));
           for (const p of [start[0], start[start.length - 1]]) if (p) s.append(svg("circle", { cx: p[0], cy: p[1], r: r * 0.72, fill: "#ffe1a1", stroke: "#0c252c", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
           if (pts.length) {
@@ -399,6 +424,9 @@
           addMetric(metricsHost, "支撑比例", m && finite(m.supported_pct) ? num(m.supported_pct, 1) + "%" : "—", m && finite(m.supported_pct) ? "铜皮覆盖" : "");
           $("metrics-note").textContent = !sel ? "" : !att ? "当前没有可读取的尝试记录，几何指标留空。" : !hasMetrics ? "该尝试未提供几何指标，数值留空。" : "";
           $("session-detail").textContent = sel ? [fmtSec(sel.elapsed_s), "已解析动作 " + fmtTokens(tokensOf(sel)) + " tokens", clean(sel.runtime)].filter(Boolean).join(" · ") : "";
+          if (paired && sel) {
+            $("session-detail").textContent = [fmtSec(sel.elapsed_s), sel.map_chars.toLocaleString("zh-CN") + " 个几何输入字符", clean(sel.runtime)].filter(Boolean).join(" · ");
+          }
           if (sel?.transport?.length) {
             const records = sel.transport.filter(t => t.reported.length === 2);
             const total = records.reduce((n, t) => n + t.reported[0] + t.reported[1], 0);
@@ -428,7 +456,36 @@
         }
 
         function bindSelect(id, apply) { $(id).addEventListener("change", (e) => { const i = e.target.selectedIndex; if (!current || i < 0 || e.target.disabled) return; apply(i); render(); }); }
-        function render() { current = resolve(); renderControls(current); renderCompare(current); renderBoard(current); }
+        function renderInputs(v) {
+          if (!paired || !v.selected) return;
+          const belongs = r => r.task === v.task && r.model === v.selected.model && r.arm === v.selected.arm;
+          const cells = ROOT.coverage.cells.filter(belongs), pairs = ROOT.coverage.pairs.filter(belongs);
+          const host = $("input-list"), peak = Math.max(...cells.map(c => c.mean_map_chars || 0), 1);
+          host.replaceChildren(); $("input-panel").hidden = false;
+          for (const cell of cells) {
+            const b = el("button","input"), top = el("b"), line = el("i"), value = el("em");
+            b.type = "button"; b.disabled = !cell.observed;
+            b.setAttribute("aria-pressed", String(cell.regime === state.regime));
+            top.append(el("strong","",regimeLabel(cell.regime)),el("span","",cell.observed ? cell.passed + "/" + cell.observed + " 通过" : "未执行"));
+            value.style.width = 100 * (cell.mean_map_chars || 0) / peak + "%"; line.append(value);
+            const chars = cell.observed ? Math.round(cell.mean_map_chars).toLocaleString("zh-CN") + " 字符" : "无数据";
+            b.append(top,line,el("span","",chars + (cell.remaining ? " · 缺 " + cell.remaining + " 场" : "")));
+            b.addEventListener("click", () => {
+              const same = v.pr.find(r => belongs(r) && r.regime === cell.regime && r.repeat === v.selected.repeat);
+              state.trialId = same?._i ?? null; state.regime = cell.regime; state.attempt = -1; render();
+            });
+            host.append(b);
+          }
+          const p = pairs.find(x => x.right === state.regime) || pairs[0];
+          const scope = regimeLabel(p.left) + " → " + regimeLabel(p.right);
+          const n = p.right_minus_left_chars;
+          const size = n === 0 ? "平均字符数相同" : "平均" + (n > 0 ? "增加 " : "减少 ") + Math.abs(n).toLocaleString("zh-CN") + " 个字符";
+          const diff = p.matched ? scope + "，配对 " + p.matched + " 轮，新增通过 " + p.wins + " 轮，新增失败 " + p.losses + " 轮，" + size + "。" : scope + "，暂无可配对的场次。";
+          const inspected = v.selected.events.some(e => e.tool === "inspect_region" && e.reply.window);
+          $("input-note").textContent = "横条为简报和地图回复的平均字符数，含重复查询。分母只含已执行场次。" + diff +
+            (inspected ? "青色虚线标示查询范围，底图显示完整参考面。" : "");
+        }
+        function render() { current = resolve(); renderControls(current); renderInputs(current); renderCompare(current); renderBoard(current); }
 
         const reasonLabels = {
           consecutive_model_failure: "连续两次异常或无提交",
@@ -446,7 +503,7 @@
           $("health").textContent = "模型会话 " + modelRuns.length + " 次　·　通过 " + n + "　·　会话预算耗尽 " + exhausted + "　·　运行错误 " + failures +
             (failures > modelRuns.length/2 ? "。多数会话因运行错误中断，本次结果不足以比较模型的布线能力。" : "。");
         }
-        if (ROOT.coverage) {
+        if (ROOT.coverage?.models?.length) {
           const missing = ROOT.coverage.overview.remaining;
           const stops = modelRuns.flatMap(r => r.transport).filter(t => t.stop === "max_tokens").length;
           $("health").append(el("div", "", "单次输出上限 " + fmtTokens(ROOT.plan.limits.output_per_request) + " tokens　·　接口报告触及单次上限 " + stops + " 次"));
@@ -456,16 +513,17 @@
           });
           $("health").hidden = false;
           $("health").append(el("div", "", "各模型已执行 / 计划　" + lanes.join("　·　")));
-          if (missing) $("health").append(el("div", "", "未执行 " + missing + " 次，未计入失败。单个模型在该板的四组试验全部完成后才显示通过率。"));
+          if (missing) $("health").append(el("div", "", "未执行 " + missing + " 次，未计入失败。" + (paired ? "每组满 3 次才显示通过率。" : "单个模型在该板的四组试验全部完成后才显示通过率。")));
           if (ROOT.global_reason) $("health").append(el("div", "", "全局暂停　" + reasonLabels[ROOT.global_reason]));
         }
+        if (paired) $("token-scope").textContent = "表中 Token 均值包括接口报告的失败请求用量。";
         const protocolVersion = clean(ROOT.plan?.protocol).replace("copperloop-eval-", "");
         $("protocol-label").textContent = "V" + protocolVersion;
         $("protocol-footer").textContent = "CopperLoop v" + protocolVersion;
         const evidence = clean(ROOT.evidence) || "证据未注明", kicad = clean(ROOT.kicad) || "未记录";
         $("evidence-line").textContent = evidence + "　·　仅评测二维参考平面覆盖";
         $("scope-evidence").textContent = evidence; $("scope-kicad").textContent = kicad;
-        [["KiCad 版本", kicad], ["计划重复", ROOT.coverage || rows.some(r => !isDet(r)) ? String(K) : "1"], ["评估项目", String(projects.length)], ["归档试验", String(rows.length)]].forEach(([label, value]) => {
+        [["KiCad 版本", kicad], ["计划重复", ROOT.coverage?.models.length || rows.some(r => !isDet(r)) ? String(K) : "1"], ["评估项目", String(projects.length)], ["归档试验", String(rows.length)]].forEach(([label, value]) => {
           const d = el("div"); d.append(el("dt", "", label), el("dd", "", value)); $("meta").append(d);
         });
         bindSelect("sel-project", (i) => { state.project = projects[i] || ""; state.arm = ""; state.modelKey = ""; state.regime = ""; state.trialId = null; state.attempt = -1; });
