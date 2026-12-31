@@ -1,4 +1,4 @@
-"""Require five matching, fresh two-turn MCP traces before a live study."""
+"""Require matching, fresh two-turn MCP traces before a live study."""
 
 import json
 import time
@@ -21,16 +21,19 @@ class Client(RedEDA):
         return super().complete(messages, max_tokens=MAX_TOKENS, timeout=min(timeout, TIMEOUT_S))
 
 
-def configs():
+def configs(models=None):
     from .matrix import MODELS
 
-    return [Client(name, "provider_default").manifest() for name in MODELS]
+    return [
+        Client(name, "provider_default").manifest()
+        for name in (MODELS if models is None else models)
+    ]
 
 
-def manifest():
+def manifest(*, cohort=None):
     from .matrix import calibrated, check_catalog
 
-    selected = calibrated(["E14"])
+    selected = calibrated(["E14"], cohort=cohort)
     check_catalog(selected)
     return dict(plan=selected, tools=["inspect_window", "propose_route"], ttl_s=TTL)
 
@@ -92,6 +95,7 @@ def receipt(plan, completed, results):
         )
     passed = sum(r["passed"] for r in rows)
     return dict(
+        **({"cohort": plan["plan"]["cohort"]} if "cohort" in plan["plan"] else {}),
         protocol=plan["plan"]["protocol"],
         task="E14",
         completed=completed,
@@ -103,8 +107,8 @@ def receipt(plan, completed, results):
     )
 
 
-async def run(root, cache):
-    plan = manifest()
+async def run(root, cache, *, cohort=None):
+    plan = manifest(cohort=cohort)
     root.mkdir(parents=True)
     write(root / "plan.json", plan)
     view = _view(cache)
@@ -128,10 +132,10 @@ async def run(root, cache):
     return summary["eligible"]
 
 
-def verify(root, cache):
+def verify(root, cache, *, cohort=None):
     """Reconstruct tool outputs from the pinned project. Never invoke a provider."""
     if root is None:
-        raise ValueError("Five-model preflight required")
+        raise ValueError("Matching preflight required")
 
     def require(ok):
         if not ok:
@@ -140,7 +144,7 @@ def verify(root, cache):
     try:
         gate = json.loads((root / "gate.json").read_bytes())
         require(gate["passed"] is True and 0 <= time.time() - gate["completed"] < TTL)
-        plan = manifest()
+        plan = manifest(cohort=cohort)
         require(json.loads((root / "plan.json").read_bytes()) == plan)
         view = _view(cache)
         for i, cfg in enumerate(plan["plan"]["models"], 1):

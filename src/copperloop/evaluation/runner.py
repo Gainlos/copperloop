@@ -46,6 +46,11 @@ def arguments(cmd):
             p.add_argument("--evidence", type=Path, default=Path("docs/evaluation"))
         if name in ("run", "plan", "preflight"):
             p.add_argument(
+                "--cohort",
+                choices=["core4"],
+                help="Calibrated study without RedAtlas. Omit for the full five-model study.",
+            )
+            p.add_argument(
                 "--live",
                 action="store_true",
                 help="Select live models; paid only with preflight or run",
@@ -113,6 +118,8 @@ def grade(task, submission, out, cache):
 def main(args):
     records = registry()
     action = args.action
+    if getattr(args, "cohort", None) and not args.live:
+        raise ValueError("--cohort requires --live")
     tasks = getattr(args, "case", None) or list(records)
     if action == "list":
         for k, rec in records.items():
@@ -145,19 +152,24 @@ def main(args):
             raise ValueError("Preflight requires --live")
         from . import calibration
 
-        return 0 if asyncio.run(calibration.run(args.out, args.cache)) else 1
+        options = {"cohort": args.cohort} if args.cohort else {}
+        return 0 if asyncio.run(calibration.run(args.out, args.cache, **options)) else 1
     elif action in ("run", "plan"):
         if action == "plan":
             if args.calibrated and not args.live:
                 raise ValueError("--calibrated requires --live")
-            plan = calibrated(tasks) if args.calibrated else design(tasks, args.live)
+            plan = (
+                calibrated(tasks, cohort=args.cohort)
+                if args.calibrated or args.cohort
+                else design(tasks, args.live)
+            )
             install(args.out, plan)
             print(len(list(schedule(plan))), "scheduled sessions")
         else:
             if args.live:
                 if args.preflight is None:
                     raise ValueError("Live run requires --preflight")
-                plan = calibrated(tasks)
+                plan = calibrated(tasks, cohort=args.cohort)
             else:
                 plan = design(tasks, False)
             data = asyncio.run(

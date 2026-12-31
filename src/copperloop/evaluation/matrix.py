@@ -14,13 +14,13 @@ from .registry import prepare, registry
 from .session import LIMITS, compact, session
 from .spatial import public
 
-MODELS = (
+CORE4 = (
     "deepseek-flash",
     "qwen4-max",
     "glm-5.4",
     "MiniMax/MiniMax-M4",
-    "RedAtlas1.2-27B-Instruct",
 )
+MODELS = (*CORE4, "RedAtlas1.2-27B-Instruct")
 PROTOCOL = "copperloop-eval-0.9.0"
 CALIBRATED_PROTOCOL = "copperloop-eval-0.9.1"
 
@@ -38,14 +38,18 @@ def check_catalog(plan):
         raise ValueError("Missing preflight model in configured web profile")
 
 
-def calibrated(tasks):
+def calibrated(tasks, *, cohort=None):
     from . import calibration
 
+    if cohort not in (None, "core4"):
+        raise ValueError("Unknown model cohort")
     plan = design(tasks, False)
+    if cohort:
+        plan["cohort"] = cohort
     return {
         **plan,
         "protocol": CALIBRATED_PROTOCOL,
-        "models": calibration.configs(),
+        "models": calibration.configs(CORE4) if cohort else calibration.configs(),
         "limits": {**plan["limits"], "output_per_request": MAX_TOKENS},
     }
 
@@ -136,7 +140,7 @@ async def execute(root, cache, plan, jobs, *, resume=False, limit=None, prefligh
     live = bool(plan["models"])
     is_calibrated = live and plan.get("protocol") == CALIBRATED_PROTOCOL
     if is_calibrated:
-        if plan != calibrated(tasks):
+        if plan != calibrated(tasks, cohort=plan.get("cohort")):
             raise ValueError("Incorrect or stale plan")
     elif plan != design(tasks, live):
         raise ValueError("Incorrect or stale plan")
@@ -182,7 +186,10 @@ async def execute(root, cache, plan, jobs, *, resume=False, limit=None, prefligh
                 install(root, plan)
                 write(breaker_file, {"reason": reason, "session": i})
                 raise ValueError(f"Circuit breaker tripped at session {i}: {reason}")
-        calibration.verify(Path(preflight), cache)
+        if "cohort" in plan:
+            calibration.verify(Path(preflight), cache, cohort=plan["cohort"])
+        else:
+            calibration.verify(Path(preflight), cache)
     install(root, plan)
     version = kicad_version()
     engine = root / "engine.json"

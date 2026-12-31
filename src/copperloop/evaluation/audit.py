@@ -115,7 +115,7 @@ def validate(data):
     tasks = list(plan["tasks"])
     live = bool(plan["models"])
     expected = (
-        calibrated(tasks)
+        calibrated(tasks, cohort=plan.get("cohort"))
         if live and plan.get("protocol") == CALIBRATED_PROTOCOL
         else design(tasks, live)
     )

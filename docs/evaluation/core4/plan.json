@@ -1,0 +1,73 @@
+{
+  "protocol": "copperloop-eval-0.9.1",
+  "tasks": {
+    "E14": {
+      "project": "thermo",
+      "split": "development",
+      "task_sha256": "51e4f3148128f2e1f883c790d04c09a626ebcb8c396ee241681cc5f3f8856a6a"
+    },
+    "H1": {
+      "project": "nixie-2db3777a",
+      "split": "holdout",
+      "task_sha256": "67e8bbb655ac5bc0bd425a1089f183b8bcb6d49ccc0eaca9c38e880f07de3d76"
+    },
+    "H2": {
+      "project": "vibrationmonitor-mpu-a4de5046",
+      "split": "holdout",
+      "task_sha256": "4cf8add2f8ca1cf316fed22695e88fb61661a2a622f41da18f1a42240e942b8d"
+    }
+  },
+  "k": 3,
+  "models": [
+    {
+      "provider": "rededa",
+      "model": "deepseek-flash",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "provider": "rededa",
+      "model": "qwen4-max",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "provider": "rededa",
+      "model": "glm-5.4",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "provider": "rededa",
+      "model": "MiniMax/MiniMax-M4",
+      "api_protocol": "anthropic-messages",
+      "reasoning_effort": "provider_default"
+    }
+  ],
+  "limits": {
+    "submissions": 2,
+    "actions": 4,
+    "output_per_request": 6000,
+    "reported_tokens": 24000,
+    "timeout_s": 100
+  },
+  "source": {
+    "spatial.py": "6b6d9344146bf46a22fbf5ba6ce63bb08c78c773530e9c530ef1b577de5dbe87",
+    "board.py": "47e47742f71adf07cf0819bb3bd946ff955c0bae7375ca63979545f238b0125f",
+    "session.py": "8b8f0d8a49d1991091de75aafb35e81b9c054c33947e05a9057e0c4e26f433e2",
+    "metrics.py": "124830b555265ccadddf18b6ea1b1a1289ae976ae5b829d87d2f2b34d17528ed"
+  },
+  "regimes": [
+    "direct",
+    "mcp"
+  ],
+  "controls": [
+    "naive",
+    "solver"
+  ],
+  "arms": [
+    "agent",
+    "hybrid"
+  ],
+  "cohort": "core4"
+}
