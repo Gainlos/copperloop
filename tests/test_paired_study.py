@@ -177,3 +177,29 @@ def test_capped_responses_keep_cost_and_stop_lanes(monkeypatch, tmp_path):
     assert all(c["pass_at_1"] is None for c in archive["coverage"]["cells"] if c["arm"] == "agent")
     assert main(args) == 2
     assert sorted(calls) == sorted(matrix.CORE4 * 2)
+
+
+def test_published_h2_is_censored_and_costs_include_empty_responses():
+    data = audit.read_archive(DOC / "h2.json")
+    assert set(data["admission"]["admitted"]) == set(matrix.CORE4)
+    assert data["plan"]["arms"] == ["agent"]
+    paid = [r for r in data["rows"] if r["provider"] != "local"]
+    totals = data["coverage"]["overview"]
+    assert len(paid) == 13 and totals["remaining"] == 35
+    assert (totals["input_tokens"], totals["output_tokens"]) == (67022, 263470)
+    assert not data["global_reason"] and set(data["stopped"]) == set(matrix.CORE4)
+    assert all(r["arm"] == "agent" and r["task"] == "H2" for r in paid)
+    assert not any(e["tool"] == "propose_route" for r in paid for e in r["events"])
+    passes = [r for r in paid if r["status"] == "passed"]
+    assert len(passes) == 4
+    assert len({json.dumps(r["attempts"][-1]["points"]) for r in passes}) == 3
+    assert all(r["attempts"][-1]["metrics"]["gap_mm"] == 0 for r in passes)
+    errors = [r for r in paid if r["status"] == "runtime_error"]
+    assert len(errors) == 9
+    for row in errors:
+        assert row["transport"][-1]["stop"] == "max_tokens"
+        assert row["transport"][-1]["reported"][1] == 20000 and not row["submissions"]
+    pairs = [p for p in data["coverage"]["pairs"] if p["arm"] == "agent"]
+    assert all(p["pass_delta"] is None for p in pairs)
+    requests = [r["events"][0]["args"]["bounds"] for r in paid if r["regime"] == "region"]
+    assert requests == [registry()["H2"]["spec"]["window"]] * 3

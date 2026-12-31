@@ -1,6 +1,12 @@
 # Changelog
 
-Version history for CopperLoop through v0.9.3. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop through v1.0.0. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v1.0.0 · Stable paired evaluation
+
+- Publish the [CLI and summary contract](docs/evaluation/v1/CONTRACT.md), a self-contained Draft 2020-12 schema, a machine-readable offline check and an interactive comparison of four input modes.
+- Add bounded MCP inspections and a rectilinear A* control. Compare three deterministic policies in [36 verified sessions](docs/evaluation/v1/README.md) and isolate [standalone H2 model trials](docs/evaluation/v1/H2.md) from assisted agents.
+- Reconcile matched repeats and missing trials, include reported usage on requests without actions, verify installed wheels and replay archived routes on Linux. Preserve the v0.9 protocols and their original defaults.
 
 ## v0.9.3 · Boundary contact and native grading regressions
 

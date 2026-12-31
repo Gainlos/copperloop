@@ -1,42 +1,39 @@
 # CopperLoop
 
-**A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [v0.9 protocol](docs/evaluation/README.md) · [Five-model results](docs/evaluation/RESULTS.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
+**A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [Stable benchmark](docs/evaluation/v1/README.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
 
-## v0.9.3 · Geometry and grader audit
+## v1.0.0 · Can the agent see a valid route?
 
-The merged H2 obstacle map covered a legal 0.7375 mm pad exit. The new map preserves boundary contact and still catches a 0.10 mm clearance violation inside that same pad. Five false warnings were removed across 17 labeled paths. All 19 verifier fixtures matched their expected outcomes. [Evidence, limitations and commands](docs/evaluation/v093/README.md)
+The original H2 trace passes KiCad design rules yet crosses **0.48 mm** of missing reference copper. The older obstacle representation also hides the legal pad exit. A bounded A* search repairs H2 with **zero unsupported length** on the corrected map. The same search on the historical map and the short dogleg solver on either map both miss the target.
 
-```sh
-uv run copperloop eval report docs/evaluation/v093/controls.json --out runs/open-report.html
-```
+[Paired experiment](docs/evaluation/v1/README.md) · [Stable CLI and JSON contract](docs/evaluation/v1/CONTRACT.md) · [Four-model H2 study](docs/evaluation/v1/H2.md) · [19 grading regressions](docs/evaluation/v093/README.md)
 
-## v0.9.2 · Four models at 20,000 output tokens
+### Inspect the benchmark without model access
 
-**26 of 36 observed model sessions passed.** All four models reached the difficult H2 board. Ten requests exhausted the new output limit without a text action. Per-model breakers left 108 sessions unrun, so this study cannot rank models. MiniMax solved H2 twice with the same four-bend route where the solver left a 0.48 mm gap. [Results, token use and replay](docs/evaluation/v092/README.md)
+With Python 3.11+ and [uv](https://docs.astral.sh/uv/), run from this checkout. Only dependency installation needs network access.
 
 ```sh
-uv run copperloop eval report docs/evaluation/v092/summary.json --out runs/20k-report.html
+uv sync --locked
+uv run copperloop --version
+uv run copperloop eval check docs/evaluation/v1/controls.json
+uv run copperloop eval report docs/evaluation/v1/controls.json --out runs/paired.html
 ```
 
-## v0.9.1 · Check model access before starting a study
+Open `runs/paired.html` to compare four inputs, inspect the queried rectangle, and step through the measurements. The offline report validates recorded decisions and trusts stored KiCad measurements. [Native replay](docs/evaluation/v1/README.md#read-the-evidence) rebuilds the projects and reruns KiCad 10.0.8.
 
-**Four-model follow-up.** All four models passed the revised MCP check. The live study then stopped when DeepSeek hit the 6,000-token output cap twice. No model submitted a trace. [See the interrupted study and accounting](docs/evaluation/core4/README.md).
+[![H2 grid repair with zero gap, four input modes and the bounds sent to the spatial tool](docs/evaluation/v1/dashboard.png)](docs/evaluation/v1/README.md)
 
-**Four of five models completed the E14 MCP preflight.** RedAtlas returned HTTP 502, so the host blocked the formal study after nine preflight requests. Each model must inspect the board window and request a solver proposal. A circuit breaker stops admitted runs on provider failures or repeated empty sessions. [Preflight evidence and operating limits](docs/evaluation/PREFLIGHT.md)
+| Three development boards × four inputs | Passed | H2 with the new direct map |
+| --- | ---: | --- |
+| Naive corner | 4/12 | DRC failure |
+| Short doglegs | 8/12 | 0.48 mm unsupported |
+| Bounded A* | 11/12 | 0 mm unsupported |
 
-## v0.9.0 · Real-board reference-plane repair
+These 36 sessions produced seven unique routes. The H2 opening is engineered. This geometric screen measures reference-plane support, with no simulation of signal integrity or EMI. Inspect the [model evidence](docs/evaluation/v1/H2.md) separately from the deterministic controls.
 
-A route on a thermostat, a clock and a vibration monitor passes DRC on each project while failing a geometric ground-support limit. Each task includes a verified repair. A solver handles two projects. It misses the third even with direct access to both local maps.
+**Four-model H2 run.** All four models passed preflight. Four of 13 observed standalone sessions produced legal repairs, with three distinct geometries. Nine responses hit the output ceiling. Breakers left 35 of 48 model sessions unrun. None of the three agents that used regional queries started with a smaller map. No condition has enough repeats for a model ranking.
 
-**The five-model run exposed a transport problem.** Of 180 scheduled sessions, 178 ended in runtime errors, one exhausted its action budget and one accepted the solver's suggestion. Both deterministic controls already found that same route. The evidence is insufficient to rank the models. [Read the failure breakdown](docs/evaluation/RESULTS.md).
-
-[![H1 route, initial path, verification result and tool timeline](docs/evaluation/dashboard.png)](docs/evaluation/README.md)
-
-Explore all 192 archived sessions without KiCad or provider access after installing dependencies.
-
-```sh
-uv run copperloop eval report docs/evaluation/summary.json --out runs/study.html
-```
+Previous studies remain reproducible. See [the merged-map benchmark](docs/evaluation/README.md), [preflight](docs/evaluation/PREFLIGHT.md), [20k response study](docs/evaluation/v092/README.md) and [boundary audit](docs/evaluation/v093/README.md).
 
 ## Problem
 
@@ -48,7 +45,7 @@ On the example board both sides passed DRC. The front reached **81.67%** and fai
 
 ## Architecture
 
-The [evaluation package](src/copperloop/evaluation) owns the v0.9 task registry, controlled direct versus MCP inputs, execution schedule and artifact replay. The original copper-pour demo below illustrates the edit and verification loop.
+The [evaluation package](src/copperloop/evaluation) owns the task registry, controlled direct versus MCP inputs, execution schedule and artifact replay. The original copper-pour demo below illustrates the edit and verification loop.
 
 1. The host copies the source board into a fresh workspace. `inspect_pcb` returns the outline, nets and allowed parameter combinations. Only `--layer auto` permits both sides, and each extra clearance needs explicit permission.
 2. The agent chooses MCP tools and arguments. `preview_zone` rejects proposals outside the allowed set and repeats of measured plans. Pydantic AI pauses for approval before `apply_zone`. The MCP worker consumes one approval and builds a fresh candidate from the normalized input.

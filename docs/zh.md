@@ -1,4 +1,53 @@
-# CopperLoop · 会根据实测结果重新规划的布铜 Agent
+# CopperLoop · 用 KiCad 独立验证 PCB Agent 的操作结果
+
+[English](../README.md) · [评测协议](evaluation/v1/CONTRACT.md) · [四模型 H2 实测](evaluation/v1/H2.md) · [版本历史](../CHANGELOG.md)
+
+## v1.0.0 · 同一块板，四种几何输入
+
+H2 原走线符合 KiCad 设计规则，背面的参考铜皮却有 0.48 mm 缺口，工单只允许 0.10 mm。旧地图还把起始焊盘的一段合法出线误标为障碍。新地图保留了这条出路，A* 在相同走线长度下找到三拐点、零缺口的方案。短折线路径搜索在两种地图上都没有通过。
+
+| 本地方法 | 通过场次 | H2 新版全图结果 |
+| --- | ---: | --- |
+| 朴素走线 | 4/12 | 违反设计规则 |
+| 短折线搜索 | 8/12 | 缺口 0.48 mm |
+| A* 网格搜索 | 11/12 | 缺口 0 mm |
+
+三块开发板各测了旧版全图、新版全图、MCP 全图和 MCP 按需查询。36 次对照产生 7 条不同路线。H2 的缺口由实验人为引入，结果仅描述这些任务的二维参考面覆盖。
+
+### 四模型 H2 实测
+
+四个模型均通过预检。计划 48 场独立 Agent 试验，实际完成 13 场。GLM 在新版全图下通过一次，MiniMax 在新版全图、MCP 全图、MCP 按需查询下各通过一次。共得到 3 条不同的零缺口走线。其余 9 场因单次响应触及 20,000 Token 上限而没有提交。熔断后 35 场未运行，不能据此给模型排名。
+
+进入按需查询组的三个模型都先请求了全图。确定性方法在 H2 减少了 27.6% 的几何字符，模型没有复现这种节省。[完整数据与顺序效应](evaluation/v1/H2.md)
+
+### 打开交互报告
+
+安装 Python 3.11 及以上版本和 uv 后，在仓库根目录执行以下命令。离线复核使用归档的测量值，不需要 KiCad 和模型密钥。
+
+```sh
+uv sync --locked
+uv run copperloop eval check docs/evaluation/v1/controls.json
+uv run copperloop eval report docs/evaluation/v1/controls.json --out runs/paired.html
+uv run copperloop eval report docs/evaluation/v1/h2.json --out runs/h2.html
+```
+
+打开 HTML，点击上方四张输入卡片切换同一方法的试验。青色虚线显示实际查询区域。点击工具调用可以查看参数与返回值。只对两组都执行过的同一轮计算输赢。
+
+[![局部查图、工具调用和 H2 零缺口路线](evaluation/v1/dashboard.png)](evaluation/v1/README.md)
+
+### 用 KiCad 独立复验
+
+准备 KiCad CLI 10.0.8。首次下载工程后，可以断网重建板卡并复验所有不同的提交。
+
+```sh
+uv run copperloop eval fetch
+uv run copperloop eval replay docs/evaluation/v1/h2.json --out runs/h2-replay.html
+uv run copperloop eval run --profile paired --out runs/new-study
+```
+
+新实验显式使用 `--profile paired`。不指定 profile 时保持历史行为。运行付费模型另需显式开启 `--live` 并通过预检。详见[稳定版接口约定](evaluation/v1/CONTRACT.md)。
+
+## 早期布铜示例
 
 在一块双层 PCB 上，用户要求铺设 GND 铜区，覆盖率至少 90%，并保留原有走线。
 DeepSeek 首先选择正面。KiCad 设计规则检查（DRC）通过，但实际覆盖率只有 **81.67%**。
