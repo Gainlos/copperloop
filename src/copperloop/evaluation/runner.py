@@ -58,8 +58,8 @@ def arguments(cmd):
         if name in ("run", "plan", "preflight"):
             p.add_argument(
                 "--profile",
-                choices=["20k", "open"],
-                help="open: v0.9.3 separate interiors (local or live), 20k: frozen v0.9.2 live",
+                choices=["20k", "open", "paired", "paired-hybrid"],
+                help="paired compares four spatial inputs, paired-hybrid adds a solver-assisted arm, open uses v0.9.3 maps, 20k keeps the v0.9.2 live protocol",
             )
             p.add_argument(
                 "--cohort",
@@ -141,8 +141,10 @@ def main(args):
         from .grader_audit import run
 
         return run(args.out, args.cache, args.check)
-    if getattr(args, "profile", None) == "open":
-        from . import open_study
+    if getattr(args, "profile", None) in ("open", "paired", "paired-hybrid"):
+        from . import comparison, open_study
+
+        study = open_study if args.profile == "open" else comparison
 
         if getattr(args, "calibrated", False):
             raise ValueError("--calibrated and --profile are mutually exclusive")
@@ -150,18 +152,17 @@ def main(args):
             from . import isolated
 
             return isolated.main(args, tasks)
-        plan = open_study.design(tasks, args.live)
+        options = {"hybrid": True} if args.profile == "paired-hybrid" else {}
+        plan = study.design(tasks, args.live, **options)
         if action == "plan":
             install(args.out, plan)
             print(len(list(schedule(plan))), "scheduled sessions")
             return 0
         if args.limit is not None or args.resume or (args.preflight and not args.live):
             raise ValueError(
-                "Open-map run requires a fresh directory, no --limit/--resume, and --preflight only for --live"
+                "Study requires a fresh directory, no --limit/--resume, and --preflight only for --live"
             )
-        data = asyncio.run(
-            open_study.execute(args.out, args.cache, plan, args.jobs, args.preflight)
-        )
+        data = asyncio.run(study.execute(args.out, args.cache, plan, args.jobs, args.preflight))
         validate(data)
         report(data, args.out / "report.html")
         if args.live:
