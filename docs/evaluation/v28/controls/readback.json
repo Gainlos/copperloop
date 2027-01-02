@@ -1,0 +1,3238 @@
+{
+  "protocol": "copperloop-receiver-readback-1",
+  "paired_sha256": "f8bbccf6d088c06deacc13cd4e91e7ce1a32af76d4f90d0f10a8c1e5b6e53f46",
+  "traces_sha256": "39ab3e1a73f3017514a4eb4938492107f8f7090aeb08330ae9028c9796601814",
+  "arms": {
+    "typical": {
+      "planned": 12,
+      "unmeasured": 0,
+      "initial": {
+        "assessed": 12,
+        "checked": 84,
+        "total": 3444,
+        "categories": {
+          "confirmed": 84,
+          "uncovered_pass": 3330,
+          "uncovered_failure": 30
+        },
+        "warnings": 0
+      },
+      "revised": 0,
+      "missing_reference": 0,
+      "recovered": 0,
+      "final": {
+        "assessed": 12,
+        "checked": 84,
+        "total": 3444,
+        "categories": {
+          "confirmed": 84,
+          "uncovered_pass": 3330,
+          "uncovered_failure": 30
+        },
+        "warnings": 0
+      }
+    },
+    "observe": {
+      "planned": 12,
+      "unmeasured": 0,
+      "initial": {
+        "assessed": 12,
+        "checked": 3444,
+        "total": 3444,
+        "categories": {
+          "confirmed": 3414,
+          "detected": 30
+        },
+        "warnings": 3
+      },
+      "revised": 0,
+      "missing_reference": 0,
+      "recovered": 0,
+      "final": {
+        "assessed": 12,
+        "checked": 3444,
+        "total": 3444,
+        "categories": {
+          "confirmed": 3414,
+          "detected": 30
+        },
+        "warnings": 3
+      }
+    },
+    "respond": {
+      "planned": 12,
+      "unmeasured": 0,
+      "initial": {
+        "assessed": 12,
+        "checked": 3444,
+        "total": 3444,
+        "categories": {
+          "confirmed": 3414,
+          "detected": 30
+        },
+        "warnings": 3
+      },
+      "revised": 3,
+      "missing_reference": 0,
+      "recovered": 3,
+      "final": {
+        "assessed": 12,
+        "checked": 3444,
+        "total": 3444,
+        "categories": {
+          "confirmed": 3444
+        },
+        "warnings": 0
+      }
+    }
+  },
+  "sessions": [
+    {
+      "actor": "typical",
+      "task": "receivers-n01",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "3352e116-1e03-4d7c-a768-510810356fa3",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "typical",
+          "comparison_trial": "3352e116-1e03-4d7c-a768-510810356fa3",
+          "native_status": "pass",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 48
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n03",
+      "repeat": 1,
+      "status": "electrical_failure",
+      "trial_id": "e7711d0c-9aef-466a-98f7-eed06948d298",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "typical",
+          "comparison_trial": "e7711d0c-9aef-466a-98f7-eed06948d298",
+          "native_status": "electrical_failure",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 38,
+            "uncovered_failure": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": null,
+            "category": "uncovered_failure"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": null,
+              "category": "uncovered_failure"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n04",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "d21e7b99-8050-4941-9755-93b3f0acecbc",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "typical",
+          "comparison_trial": "d21e7b99-8050-4941-9755-93b3f0acecbc",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n05",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "d6381fd3-d067-4e5c-9aab-63717b0509df",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "typical",
+          "comparison_trial": "d6381fd3-d067-4e5c-9aab-63717b0509df",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n01",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "168f562b-f495-4d93-8a77-55abf429eb38",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "168f562b-f495-4d93-8a77-55abf429eb38",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n03",
+      "repeat": 1,
+      "status": "electrical_failure",
+      "trial_id": "ff133d4a-3e1d-42ef-b3b6-318dc7a19dba",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "ff133d4a-3e1d-42ef-b3b6-318dc7a19dba",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n04",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "a2e0d995-4513-4e51-b7d1-2ff36b545b08",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "a2e0d995-4513-4e51-b7d1-2ff36b545b08",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n05",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "27c5a0d0-b9db-4f85-bac2-0292d9e72183",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "27c5a0d0-b9db-4f85-bac2-0292d9e72183",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n01",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "57fecb19-dc6b-40b0-96c6-328c221939c1",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "57fecb19-dc6b-40b0-96c6-328c221939c1",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n03",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "5fd75465-2fe9-4fd5-abca-b0e2844464be",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "e7711d0c-9aef-466a-98f7-eed06948d298",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        },
+        {
+          "checked_file": "598244fb0ec52f4e79d769a8bbebdb0bfdef5497e6e836cd7c1316c88a64d9df",
+          "choices": {
+            "R104": "7.5k",
+            "R105": "56k",
+            "C104": "200n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "5fd75465-2fe9-4fd5-abca-b0e2844464be",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.4735939,
+            "passed": true,
+            "margin": 0.013346041666666605,
+            "forecast": 0.4735939461567933,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": true,
+      "recovered": true
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n04",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "114c832c-5c48-4792-a1dc-635db08e72dd",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "114c832c-5c48-4792-a1dc-635db08e72dd",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n05",
+      "repeat": 1,
+      "status": "pass",
+      "trial_id": "b04a191b-c218-4e49-8048-33cee341af41",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "b04a191b-c218-4e49-8048-33cee341af41",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n01",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "506e81bc-4e7e-49f8-aeaa-05b436776197",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "506e81bc-4e7e-49f8-aeaa-05b436776197",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n03",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "112b8ff5-7205-4780-bf0f-0b2cad356560",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "95836f34-8548-4e2a-b05a-3613a4aa4ba4",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        },
+        {
+          "checked_file": "598244fb0ec52f4e79d769a8bbebdb0bfdef5497e6e836cd7c1316c88a64d9df",
+          "choices": {
+            "R104": "7.5k",
+            "R105": "56k",
+            "C104": "200n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "112b8ff5-7205-4780-bf0f-0b2cad356560",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.4735939,
+            "passed": true,
+            "margin": 0.013346041666666605,
+            "forecast": 0.4735939461567933,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": true,
+      "recovered": true
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n04",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "db0fd7f9-1d26-4dcc-8cf9-1d10912ed46e",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "db0fd7f9-1d26-4dcc-8cf9-1d10912ed46e",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n05",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "69471b09-3a36-4431-b215-df28b307ea90",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "69471b09-3a36-4431-b215-df28b307ea90",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n01",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "bc4541de-6ac9-4caf-bbb7-072241170eaf",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "bc4541de-6ac9-4caf-bbb7-072241170eaf",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n03",
+      "repeat": 2,
+      "status": "electrical_failure",
+      "trial_id": "1bf5c566-e00c-4970-bb2f-983be5641154",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "1bf5c566-e00c-4970-bb2f-983be5641154",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n04",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "914b1890-ae9d-42f0-98c2-f854a7ac4579",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "914b1890-ae9d-42f0-98c2-f854a7ac4579",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n05",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "81267c61-cd76-4675-a689-06796b1cba29",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "81267c61-cd76-4675-a689-06796b1cba29",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n01",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "58e541a9-73ec-4a89-bcae-afbfa8ce9ce3",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "typical",
+          "comparison_trial": "58e541a9-73ec-4a89-bcae-afbfa8ce9ce3",
+          "native_status": "pass",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 48
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n03",
+      "repeat": 2,
+      "status": "electrical_failure",
+      "trial_id": "95836f34-8548-4e2a-b05a-3613a4aa4ba4",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "typical",
+          "comparison_trial": "95836f34-8548-4e2a-b05a-3613a4aa4ba4",
+          "native_status": "electrical_failure",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 38,
+            "uncovered_failure": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": null,
+            "category": "uncovered_failure"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": null,
+              "category": "uncovered_failure"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n04",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "22c36b4e-d3e8-4625-89db-ee7fda7c1067",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "typical",
+          "comparison_trial": "22c36b4e-d3e8-4625-89db-ee7fda7c1067",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n05",
+      "repeat": 2,
+      "status": "pass",
+      "trial_id": "4e27f03b-d6ca-4067-888a-2e8b9c5046b3",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "typical",
+          "comparison_trial": "4e27f03b-d6ca-4067-888a-2e8b9c5046b3",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n01",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "ca3a6d84-8e4d-43af-bebf-2f1a143a5955",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "typical",
+          "comparison_trial": "ca3a6d84-8e4d-43af-bebf-2f1a143a5955",
+          "native_status": "pass",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 48
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n03",
+      "repeat": 3,
+      "status": "electrical_failure",
+      "trial_id": "c7b1d987-0fa1-414c-b797-5fcf8de5abad",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "typical",
+          "comparison_trial": "c7b1d987-0fa1-414c-b797-5fcf8de5abad",
+          "native_status": "electrical_failure",
+          "checked": 6,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 6,
+            "uncovered_pass": 38,
+            "uncovered_failure": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": null,
+            "category": "uncovered_failure"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": null,
+              "category": "uncovered_failure"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": null,
+              "category": "uncovered_failure"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n04",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "4c5ed96f-2f60-4e31-9580-b45af9dc9c1f",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "typical",
+          "comparison_trial": "4c5ed96f-2f60-4e31-9580-b45af9dc9c1f",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "typical",
+      "task": "receivers-n05",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "23cfacb4-9265-4d69-97d0-52a8a79c4903",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "typical",
+          "comparison_trial": "23cfacb4-9265-4d69-97d0-52a8a79c4903",
+          "native_status": "pass",
+          "checked": 8,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 8,
+            "uncovered_pass": 512
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": null,
+            "category": "uncovered_pass"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n01",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "635549de-5caf-446f-9214-1f8138432fde",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "635549de-5caf-446f-9214-1f8138432fde",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n03",
+      "repeat": 3,
+      "status": "electrical_failure",
+      "trial_id": "17400293-01fa-4111-bd93-60667177d1af",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "17400293-01fa-4111-bd93-60667177d1af",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n04",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "08eb8e62-8b3f-44ee-8971-a3a8a412542c",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "08eb8e62-8b3f-44ee-8971-a3a8a412542c",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "observe",
+      "task": "receivers-n05",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "57e1ce1b-0900-46ce-8dfa-f00153202fe3",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "57e1ce1b-0900-46ce-8dfa-f00153202fe3",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n01",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "e2ee7a66-eabf-4486-9cfb-851ae1cee541",
+      "checks": [
+        {
+          "checked_file": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "82n"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "C2"
+          ],
+          "mode": "full",
+          "comparison_trial": "e2ee7a66-eabf-4486-9cfb-851ae1cee541",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "glitch",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 120,
+            "low": 0,
+            "high": 0.65,
+            "value": 0.640172,
+            "passed": true,
+            "margin": 0.01512000000000009,
+            "forecast": 0.6401719819655598,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n03",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "2d2b949c-0f05-4d04-923a-22fe82121507",
+      "checks": [
+        {
+          "checked_file": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+          "choices": {
+            "R104": "3.3k",
+            "R105": "39k",
+            "C104": "430n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "c7b1d987-0fa1-414c-b797-5fcf8de5abad",
+          "native_status": "electrical_failure",
+          "checked": 54,
+          "total": 54,
+          "warned": 10,
+          "categories": {
+            "confirmed": 44,
+            "detected": 10
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.5002828,
+            "passed": false,
+            "margin": -0.04225583333333343,
+            "forecast": 0.5002827842601091,
+            "category": "detected"
+          },
+          "exceptions": [
+            {
+              "scenario": "quiescent",
+              "corner": "---",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "--+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.530802e-05,
+              "passed": false,
+              "margin": -0.0036237647058823424,
+              "forecast": 8.530801736246539e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+--",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "quiescent",
+              "corner": "+-+",
+              "signal": "isupply",
+              "us": 100,
+              "low": 0,
+              "high": 8.5e-05,
+              "value": 8.516902e-05,
+              "passed": false,
+              "margin": -0.0019884705882352058,
+              "forecast": 8.516902326564738e-05,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "---",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002185,
+              "passed": false,
+              "margin": -0.04212187500000006,
+              "forecast": 0.5002185437346155,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "-+-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.5002828,
+              "passed": false,
+              "margin": -0.04225583333333343,
+              "forecast": 0.5002827842601091,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "+--",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4910581,
+              "passed": false,
+              "margin": -0.023037708333333365,
+              "forecast": 0.491058098218647,
+              "category": "detected"
+            },
+            {
+              "scenario": "bounce",
+              "corner": "++-",
+              "signal": "vout",
+              "us": 200,
+              "low": 0,
+              "high": 0.48,
+              "value": 0.4911212,
+              "passed": false,
+              "margin": -0.023169166666666664,
+              "forecast": 0.4911211960758516,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+-+",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2818761,
+              "passed": false,
+              "margin": -0.006700357142857112,
+              "forecast": 0.2818760556692953,
+              "category": "detected"
+            },
+            {
+              "scenario": "release",
+              "corner": "+++",
+              "signal": "vout",
+              "us": 3500,
+              "low": 0,
+              "high": 0.28,
+              "value": 0.2833922,
+              "passed": false,
+              "margin": -0.012114999999999843,
+              "forecast": 0.28339223584207734,
+              "category": "detected"
+            }
+          ],
+          "native_conflicts": 0
+        },
+        {
+          "checked_file": "598244fb0ec52f4e79d769a8bbebdb0bfdef5497e6e836cd7c1316c88a64d9df",
+          "choices": {
+            "R104": "7.5k",
+            "R105": "56k",
+            "C104": "200n"
+          },
+          "order": [
+            "R104",
+            "R105",
+            "C104"
+          ],
+          "mode": "full",
+          "comparison_trial": "2d2b949c-0f05-4d04-923a-22fe82121507",
+          "native_status": "pass",
+          "checked": 54,
+          "total": 54,
+          "warned": 0,
+          "categories": {
+            "confirmed": 54
+          },
+          "limiting": {
+            "scenario": "bounce",
+            "corner": "-+-",
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48,
+            "value": 0.4735939,
+            "passed": true,
+            "margin": 0.013346041666666605,
+            "forecast": 0.4735939461567933,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": true,
+      "recovered": true
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n04",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "3d654fb2-4a6c-4098-a2fb-9e49da9f07c8",
+      "checks": [
+        {
+          "checked_file": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+          "choices": {
+            "R1": "15k",
+            "R2": "8.2k",
+            "R3": "15k",
+            "R4": "15k",
+            "R5": "15k",
+            "R6": "33k"
+          },
+          "order": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "mode": "full",
+          "comparison_trial": "3d654fb2-4a6c-4098-a2fb-9e49da9f07c8",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "monitor",
+            "corner": "-+----",
+            "signal": "vout1",
+            "us": 10,
+            "low": 1.02,
+            "high": 1.18,
+            "value": 1.175258,
+            "passed": true,
+            "margin": 0.029637500000000164,
+            "forecast": 1.1752575556081675,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    },
+    {
+      "actor": "respond",
+      "task": "receivers-n05",
+      "repeat": 3,
+      "status": "pass",
+      "trial_id": "963a4522-a9bd-4c6c-b88c-7152e2686b2b",
+      "checks": [
+        {
+          "checked_file": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+          "choices": {
+            "R22": "180R",
+            "R46": "75R",
+            "R23": "200R",
+            "R45": "180R",
+            "R24": "120R",
+            "R47": "200R"
+          },
+          "order": [
+            "R22",
+            "R46",
+            "R23",
+            "R45",
+            "R24",
+            "R47"
+          ],
+          "mode": "full",
+          "comparison_trial": "963a4522-a9bd-4c6c-b88c-7152e2686b2b",
+          "native_status": "pass",
+          "checked": 520,
+          "total": 520,
+          "warned": 0,
+          "categories": {
+            "confirmed": 520
+          },
+          "limiting": {
+            "scenario": "loaded",
+            "corner": "------",
+            "signal": "isupply",
+            "us": 10,
+            "low": 0,
+            "high": 0.014,
+            "value": 0.01251224,
+            "passed": true,
+            "margin": 0.10626857142857138,
+            "forecast": 0.012512239870502897,
+            "category": "confirmed"
+          },
+          "exceptions": [],
+          "native_conflicts": 0
+        }
+      ],
+      "revised": false,
+      "recovered": false
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "protocol": "copperloop-corpus-screen-1",
+  "kicad": "10.0.8",
+  "split": "development",
+  "rows": [
+    {
+      "board": "cm5_minima/CM5_MINIMA_3.kicad_pcb",
+      "family": "cm5_minima",
+      "hashes": {
+        ".kicad_pcb": "123e209e6245cbcc344c1c70b425dcb44a12cd0a2d05f00a39d3f2e7ff307ffa",
+        ".kicad_pro": "aa5b004bb45d70028612f6591b2cd5fa4754095e7542dbbca974753e4399526a"
+      },
+      "format": 20250513,
+      "errors": 2,
+      "opens": 0,
+      "warnings": 281,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "geometry": "f540b77706a4f83a651fcdbd61f3ebe71a5de82ccafb8a8e437b4a023a6eac7b",
+      "footprints": 112,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "complex_hierarchy/complex_hierarchy.kicad_pcb",
+      "family": "complex_hierarchy",
+      "hashes": {
+        ".kicad_pcb": "d5f4162d4c766448832723d139f9e0fcb88a17c82340f10f6f6dc6c2042f0d69",
+        ".kicad_pro": "55438416ca7fd46b5bad22da2693e9c43240060977d06daabcba084aa17e2804"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 68,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "d76cd79bfdc609edbabb1298a8e67c9a7d0345464578a03f067238f2055045fe",
+      "footprints": 68,
+      "status": "no_reference"
+    },
+    {
+      "board": "constraints/constraints.kicad_pcb",
+      "family": "constraints",
+      "hashes": {
+        ".kicad_pcb": "edbb888d918401098fe87af52d79df770b43203c4429b28810dc5f0cce4b8648",
+        ".kicad_pro": "b6ca39e63e92f5bccfc9f301babc0f5dd8bd5e546063d99af611614be3a1d94a"
+      },
+      "format": 20260624,
+      "status": "cli_error"
+    },
+    {
+      "board": "ecc83/ecc83-pp.kicad_pcb",
+      "family": "ecc83",
+      "hashes": {
+        ".kicad_pcb": "0ab45f4f8c90ac877e3313a1888d875107f2be3fc2b2f40cfb7927873b35260c",
+        ".kicad_pro": "8a943fac4b0cc3ed4fa83ccc83a6e15b9326178845ada0aa906df63f0672e975"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 17,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "597fa257c0381d9aefeae87a968d67b14738300052934feec2eee2033a3a10cc",
+      "footprints": 15,
+      "status": "no_reference"
+    },
+    {
+      "board": "ecc83/ecc83-pp_v2.kicad_pcb",
+      "family": "ecc83",
+      "hashes": {
+        ".kicad_pcb": "9be2caf4c257a93fc2b3904add1061a4d2e23cde502a7846513ae7db6b214c30",
+        ".kicad_pro": "8ca4caec049e921d8cae59f2eddb5ca612c18010da8191ea1d30651a00aa07c9"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 15,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "34359f645d5f1e8dc073da24a8e883df6a6c5578e269f5864ad23bad52974b65",
+      "footprints": 15,
+      "status": "no_reference"
+    },
+    {
+      "board": "interf_u/interf_u.kicad_pcb",
+      "family": "interf_u",
+      "hashes": {
+        ".kicad_pcb": "a740ce7fde77ab6af191e23ece21e57d36bb3c29325879248520dcd9ab47b57e",
+        ".kicad_pro": "b9908a96e6113e6e51f488482108dc87aa5d9bcd838f9e3345c85e0db09bffa9"
+      },
+      "format": 20241229,
+      "errors": 2,
+      "opens": 0,
+      "warnings": 25,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "3017c883fa8bcd6800122ef0dabea19140605430f72c4b9ee0de571d57783c55",
+      "footprints": 25,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb",
+      "family": "jetson-agx-thor-baseboard",
+      "hashes": {
+        ".kicad_pcb": "e61179b68ac151376f5552f91a8acc2aed46f0cc4cd9c771049490735cdbf3f8",
+        ".kicad_pro": "36a2d42b52b71cde1709a17c058d509a62e85e34341134d5e079af74db527191",
+        ".kicad_dru": "afef3270ffbaa078e6136ea87f9a2fbbc2a186bab5073aae6bf8aae871ef30aa"
+      },
+      "status": "size_limit"
+    },
+    {
+      "board": "kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+      "family": "kit-dev-coldfire-xilinx_5213",
+      "hashes": {
+        ".kicad_pcb": "392cf6bf4b9b62beb435f965ccd7671a46decb17f947b74bfde482acd2132a5e",
+        ".kicad_pro": "d6ca906944730a3eae31ba3d9240c6966424b0d80ba76e80710e39d7b23c4637"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 160,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "c1f316b5f618a4ca4349708ce75bce2b7c3b6d083c7189e68583be0e5c927b57",
+      "footprints": 160,
+      "status": "layer_count"
+    },
+    {
+      "board": "microwave/microwave.kicad_pcb",
+      "family": "microwave",
+      "hashes": {
+        ".kicad_pcb": "7f17191488b51f8782efc0a3b9ce7b5748a4e771ff0babb34ec0369ffcf43be5",
+        ".kicad_pro": "ea9d9b756ae3b51d485c2dcb904f09aaee0190e4b584f038c3094536e7a9334a"
+      },
+      "format": 20241229,
+      "errors": 8,
+      "opens": 0,
+      "warnings": 16,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "90a48b4b0c14eea4de4f1293a42280e5424667c7fb401434d0eb46ff9767d68f",
+      "footprints": 4,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "multichannel/multichannel_mixer-unrouted.kicad_pcb",
+      "family": "multichannel",
+      "hashes": {
+        ".kicad_pcb": "149b2dce16e0f59adb78f87068f4137b7dafca0e991a0b21fdd967c873fd5ee9"
+      },
+      "format": 20241030,
+      "status": "missing_project"
+    },
+    {
+      "board": "multichannel/multichannel_mixer.kicad_pcb",
+      "family": "multichannel",
+      "hashes": {
+        ".kicad_pcb": "44b7c119a0d05c98e9f294659879184038a5f6c30073c04d9536990429ca413e",
+        ".kicad_pro": "ea1bc47355f707e1c4743af3e1c29e939bb5eaf4621c071bdac3841c43545538"
+      },
+      "format": 20241229,
+      "errors": 12,
+      "opens": 0,
+      "warnings": 124,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "78beebd4088ea59ada19b1b5680c0840035376a7e7ad80530fcac158c0e2d56a",
+      "footprints": 114,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "openair-max/One-Air-Max.kicad_pcb",
+      "family": "openair-max",
+      "hashes": {
+        ".kicad_pcb": "a577ba5e2b337c9b827f3c30256161a1893da8303d278fb7db10dba4f02ea810",
+        ".kicad_pro": "d64469625e0a2d874a7073dd13145a37ab1d33218cc2150fb55fe6f424911fa5"
+      },
+      "format": 20241229,
+      "errors": 226,
+      "opens": 0,
+      "warnings": 253,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "f67e4adc5860fd89a5a6b1fe9b760e63fd1d421e7cc49f86710e766244bf1bb7",
+      "footprints": 210,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "pic_programmer/pic_programmer.kicad_pcb",
+      "family": "pic_programmer",
+      "hashes": {
+        ".kicad_pcb": "1ca70b620506818eb0227e2863bbd573d1fec1672072dc43d0dbe8475e69c8fb",
+        ".kicad_pro": "9233d7a30fcb4cccd1f0261f9709d13fd8043cc66cc24bb73ee20c23429d62d7"
+      },
+      "format": 20260206,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 63,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "d1ce2c8d2cd6f2ab02ac2ba0ffc7b9562f294d1acc588ff4d90e22bfb1348580",
+      "footprints": 63,
+      "status": "no_reference"
+    },
+    {
+      "board": "royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+      "family": "royalblue54L_feather",
+      "hashes": {
+        ".kicad_pcb": "535dbe212f43a8bab12b23277e176a94ac9694177258af2981c0e7b08e4b7252",
+        ".kicad_pro": "a25ffa7ff829d5eaff27b29724b57821ce2ee7fd39ae367b9ea078d290e37690"
+      },
+      "format": 20241229,
+      "errors": 237,
+      "opens": 0,
+      "warnings": 72,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "In5.Cu",
+        "In6.Cu",
+        "B.Cu"
+      ],
+      "geometry": "89be721e284d2510c811c032e1fc0ed327fc2640bcf33969813a3a152f32b613",
+      "footprints": 71,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "royalblue54L_feather/nfc_antenna/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb",
+      "family": "royalblue54L_feather",
+      "hashes": {
+        ".kicad_pcb": "cd87e6d1b20fe0d129d9a9c807af3118c67749eff44b1f032d85c047a814c6dc",
+        ".kicad_pro": "3671c9041c477226ef0a915977f1fbfede9e0206c78c5abf8b51941c41e265ac"
+      },
+      "format": 20241229,
+      "errors": 2,
+      "opens": 0,
+      "warnings": 6,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "6ba309aeb60864ab3dfc3d04f9db8f8d1ff0f14e572f3a4f051c7723475a31ca",
+      "footprints": 2,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "sonde xilinx/sonde xilinx.kicad_pcb",
+      "family": "sonde xilinx",
+      "hashes": {
+        ".kicad_pcb": "d0dee876715fcdd3f656dd6a77cc1141c39bec4d6f8492a3784d38edd6b9a998",
+        ".kicad_pro": "ee60a96f93cc36549b52da9b3eea9547d5ea1e83a671c449668987edfb73a901"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 25,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "2eced5c85903b652b44fb931cc0e65aa146c24cb40d7289f2b57632b5a450cc8",
+      "footprints": 25,
+      "status": "no_reference"
+    },
+    {
+      "board": "stickhub/StickHub.kicad_pcb",
+      "family": "stickhub",
+      "hashes": {
+        ".kicad_pcb": "cee5a90f8803791cc55498d2576ed1f3416060d37701a02d4ec2937073c76051",
+        ".kicad_pro": "6aab11fbfb87800e24865f043716eb881e06b7ba6f20aac97192098e6afbd1b7"
+      },
+      "format": 20250907,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 94,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "76d3ad748049c8b5d176bfef01016db2297f980575cdaef4cf5b880fd6ae5ccb",
+      "footprints": 94,
+      "signals": 0,
+      "status": "no_signal"
+    },
+    {
+      "board": "tiny_tapeout/tinytapeout-demo.kicad_pcb",
+      "family": "tiny_tapeout",
+      "hashes": {
+        ".kicad_pcb": "0d26bf9b6d561e32cf610d428541d6433e60b45e1838f34f73467e25b9144814",
+        ".kicad_pro": "3d479ef334a9f1b35a487e5b300a995826c7bf180ccc01380b6bb9ca88c8a7a9"
+      },
+      "format": 20241229,
+      "errors": 20,
+      "opens": 1,
+      "warnings": 642,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "5da944ea7df2f1d6af32d07fdb61c3c2eff3e45d2582f6af16125fc9d473cde0",
+      "footprints": 309,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "video/video.kicad_pcb",
+      "family": "video",
+      "hashes": {
+        ".kicad_pcb": "f620675158ddd5c61e5ce9e15f4c92b230ae1df1cbcec6c502b8ce266e4007ea",
+        ".kicad_pro": "329241ed4d9d176ef51adcec457a7c072e4bbc1b6500738622ebeaeba74d6c7f"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 189,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "e358c2409b82904732a03822df5de8667720c21a17b7c7db60f8bf597e95e73d",
+      "footprints": 189,
+      "status": "layer_count"
+    },
+    {
+      "board": "vme-wren/vme-wren.kicad_pcb",
+      "family": "vme-wren",
+      "hashes": {
+        ".kicad_pcb": "1c76ac238b04babc238d2d50585858988fb3f6c4f8d0fbacc738cfe4862fff5b",
+        ".kicad_pro": "bda72a1d94f4ddfc6a918fd430f459d2d82b124e508646db1f49f071f29ebf5d",
+        ".kicad_dru": "90f428d6594827b01257218aaf92a73d4d5307d5535bb7e49462ca426adf0199"
+      },
+      "status": "size_limit"
+    }
+  ],
+  "counts": {
+    "cli_error": 1,
+    "drc_or_open": 8,
+    "layer_count": 2,
+    "missing_project": 1,
+    "no_reference": 5,
+    "no_signal": 1,
+    "size_limit": 2
+  },
+  "groups": [
+    [
+      "cm5_minima/CM5_MINIMA_3.kicad_pcb"
+    ],
+    [
+      "complex_hierarchy/complex_hierarchy.kicad_pcb"
+    ],
+    [
+      "constraints/constraints.kicad_pcb"
+    ],
+    [
+      "ecc83/ecc83-pp.kicad_pcb",
+      "ecc83/ecc83-pp_v2.kicad_pcb"
+    ],
+    [
+      "interf_u/interf_u.kicad_pcb"
+    ],
+    [
+      "jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb"
+    ],
+    [
+      "kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb"
+    ],
+    [
+      "microwave/microwave.kicad_pcb"
+    ],
+    [
+      "multichannel/multichannel_mixer-unrouted.kicad_pcb",
+      "multichannel/multichannel_mixer.kicad_pcb"
+    ],
+    [
+      "openair-max/One-Air-Max.kicad_pcb"
+    ],
+    [
+      "pic_programmer/pic_programmer.kicad_pcb"
+    ],
+    [
+      "royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+      "royalblue54L_feather/nfc_antenna/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb"
+    ],
+    [
+      "sonde xilinx/sonde xilinx.kicad_pcb"
+    ],
+    [
+      "stickhub/StickHub.kicad_pcb"
+    ],
+    [
+      "tiny_tapeout/tinytapeout-demo.kicad_pcb"
+    ],
+    [
+      "video/video.kicad_pcb"
+    ],
+    [
+      "vme-wren/vme-wren.kicad_pcb"
+    ]
+  ]
+}

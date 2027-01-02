@@ -1,0 +1,1125 @@
+{
+  "ledger": {
+    "by_category": {
+      "change": {
+        "attempts": 6,
+        "empty_zero": 2,
+        "matched": 2,
+        "missing": 3,
+        "paired": 0,
+        "partial": 1,
+        "reference_full": 0,
+        "tasks": 3
+      },
+      "design": {
+        "attempts": 8,
+        "empty_zero": 4,
+        "matched": 6,
+        "missing": 2,
+        "paired": 2,
+        "partial": 0,
+        "reference_full": 2,
+        "tasks": 4
+      },
+      "upgrade": {
+        "attempts": 6,
+        "empty_zero": 2,
+        "matched": 3,
+        "missing": 2,
+        "paired": 1,
+        "partial": 1,
+        "reference_full": 1,
+        "tasks": 3
+      }
+    },
+    "by_path": {
+      "/app/output": {
+        "attempts": 2,
+        "empty_zero": 1,
+        "matched": 2,
+        "missing": 0,
+        "paired": 1,
+        "partial": 0,
+        "reference_full": 1,
+        "tasks": 1
+      },
+      "/app/submission": {
+        "attempts": 18,
+        "empty_zero": 7,
+        "matched": 9,
+        "missing": 7,
+        "paired": 2,
+        "partial": 2,
+        "reference_full": 2,
+        "tasks": 9
+      }
+    },
+    "context": {
+      "dataset": "hhhhhhejia/PCBA-Bench",
+      "docker_engine": "29.5.3",
+      "manifest_sha256": "e73a81cfcd8bee09354e2980db0b8ca952dfb18c8112f9aa5e64cac28a5bcbb1",
+      "mode": "docker-final-stage",
+      "platform": "linux/amd64",
+      "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+      "runtime_user": "65532:65532"
+    },
+    "roles": {
+      "diagnostic": {
+        "attempts": 8,
+        "eligible": false,
+        "files": [
+          "diagnostics.json"
+        ],
+        "tasks": 4
+      },
+      "formal": {
+        "attempts": 20,
+        "eligible": true,
+        "files": [
+          "first-three.json",
+          "additional-seven.json"
+        ],
+        "tasks": 10
+      },
+      "probe": {
+        "attempts": 0,
+        "eligible": false,
+        "files": [
+          "runtime.json"
+        ],
+        "tasks": 1
+      },
+      "setup": {
+        "attempts": 2,
+        "eligible": false,
+        "files": [
+          "ht-fer-setup.json"
+        ],
+        "tasks": 1
+      }
+    },
+    "schema": "pcba.offline-receipts.v1",
+    "tasks": {
+      "ac-mx-v1-design": {
+        "calibrated": false,
+        "category": "design",
+        "contract": {
+          "agent_seconds": 10800,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "0121a5e24af11b43a0de39ced4faaad652c5defdf6e65d7d19eee993ecc1d8e6",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "65532:65532"
+        },
+        "diagnostic": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 1.266
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (infrastructure_error)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 370.673
+          }
+        },
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "115c10dd195c28165a7537e26ae298ec6d87529f24ab0129210295a3569a496d",
+          "image": "sha256:d9bf47e21dfe697dd1d445583f824618278550d18b4ef97e20f71f4f5318cfe7",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "78a1196e840891a87df869298b2636bb79401a0b67972f5b662fd7d817c917e7"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 0.973
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (unknown)",
+            "expected": 1,
+            "matched": false,
+            "reward": null,
+            "seconds": 308.756
+          }
+        },
+        "formal_source": "first-three.json",
+        "observations": {
+          "declared_root": false,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "diagnostics.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": {
+          "docker": {
+            "CapDrop": [
+              "ALL"
+            ],
+            "Memory": 4294967296,
+            "MemorySwap": 4294967296,
+            "NanoCpus": 2000000000,
+            "NetworkMode": "none",
+            "PidsLimit": 256,
+            "Privileged": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges:true"
+            ]
+          },
+          "image": "sha256:d9bf47e21dfe697dd1d445583f824618278550d18b4ef97e20f71f4f5318cfe7",
+          "inside": {
+            "architecture": "x86_64",
+            "gid": 65532,
+            "kernel": "6.12.76-linuxkit",
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "process": {
+              "CapEff": "0000000000000000",
+              "NoNewPrivs": "1",
+              "Seccomp": "2"
+            },
+            "temporary_flags": {
+              "ST_NODEV": true,
+              "ST_NOEXEC": true,
+              "ST_NOSUID": true
+            },
+            "uid": 65532
+          },
+          "mode": "read-only-probe",
+          "task": "ac-mx-v1-design"
+        },
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "dw-hub-v2.0-upgrade": {
+        "calibrated": true,
+        "category": "upgrade",
+        "contract": {
+          "agent_seconds": 10800,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:b6a10f22a60d6458e8ae1635dc8406468df75e7446f7efcbc073c64d9aa7883e",
+          "build_seconds": 180,
+          "cpus": 2,
+          "dockerfile_sha256": "f4d45518ada589e2f636e1e325e6de610cc1f3eb00dc87d2f7fd6cae26b24b49",
+          "memory_mb": 3968,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [
+            "schematic",
+            "layout",
+            "integration"
+          ],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "root"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:b6a10f22a60d6458e8ae1635dc8406468df75e7446f7efcbc073c64d9aa7883e",
+          "context_sha256": "86460244d15a8cc6a37a2fc44de2144534329cf8bd9c509bd5461bc562dfb778",
+          "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "460f3b28584f1be9b334452374fa305d28200ad1055c4a5c877951e262006392"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 1.435
+          },
+          "reference": {
+            "arm": "reference",
+            "expected": 1,
+            "matched": true,
+            "reward": 1.0,
+            "seconds": 144.31
+          }
+        },
+        "formal_source": "first-three.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": null,
+          "landlock_sources": [],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "ht-fer-v0.2-change": {
+        "calibrated": false,
+        "category": "change",
+        "contract": {
+          "agent_seconds": 1800,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "37cb5e2f839d9dc6761c017da8721536fd5b0d266d8bdde983a54dc373dc6e60",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [
+            "landlock",
+            "prctl",
+            "seccomp"
+          ],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "65532:65532"
+        },
+        "diagnostic": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 1.634
+          },
+          "reference": {
+            "arm": "reference",
+            "diagnostic_markers": [
+              "build policy could not be installed",
+              "function not implemented",
+              "valueerror",
+              "traceback"
+            ],
+            "expected": 1,
+            "matched": false,
+            "reward": 0.29,
+            "seconds": 26.819
+          }
+        },
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "2b594d5255b025001b9ce2f5c29020a97accadc89624e5a98ebae8881fa94c15",
+          "image": "sha256:f0a447cd48218926b0bafa59109b260e13e2c6d7050e11a4e01d8c5b843305c6",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "671ec90c39b8b85093b1444bcf2d6544431edd0cd56e69f2901ea46960df2377"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 1.021
+          },
+          "reference": {
+            "arm": "reference",
+            "expected": 1,
+            "matched": false,
+            "reward": 0.29,
+            "seconds": 16.625
+          }
+        },
+        "formal_source": "first-three.json",
+        "observations": {
+          "declared_root": false,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "diagnostics.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 0.967
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (read-only file system)",
+            "expected": 1,
+            "matched": false,
+            "reward": null,
+            "seconds": 1.205
+          }
+        },
+        "target": "/app/submission"
+      },
+      "ht-ktl-v2.0-upgrade": {
+        "calibrated": false,
+        "category": "upgrade",
+        "contract": {
+          "agent_seconds": 10800,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 180,
+          "cpus": 2,
+          "dockerfile_sha256": "1c6c5de37da63264b461a85504125e4e5a6c04aa7f6177a47a55644596059c14",
+          "memory_mb": 3968,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [
+            "prctl",
+            "seccomp"
+          ],
+          "schema": "1.4",
+          "steps": [
+            "schematic",
+            "layout",
+            "integration"
+          ],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "root"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "0afe97634791ce8d0e9293064b922ed791df96415cb103574e6f1d802b89fc00",
+          "image": "sha256:d217411cb102b40500f555a2ae76d3b01bd750b7cb45f99e03429826fe30825e",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "d5728e0e0038e0b0a8c17a88d106aebd05787563314d47dac266f36909972b88"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "diagnostic": "verifier_requires_uid_zero",
+            "error": "docker run exited 1 (unknown)",
+            "expected": 0,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 0.598
+          },
+          "reference": {
+            "arm": "reference",
+            "diagnostic": "verifier_requires_uid_zero",
+            "error": "docker run exited 1 (unknown)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 1.022
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json"
+          ],
+          "verifier_uid_zero_required": true
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "lw-dim-v1-change-b": {
+        "calibrated": false,
+        "category": "change",
+        "contract": {
+          "agent_seconds": 7200,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "e035881b578fe0b03c1b8d2973cc6e9551e6677fbc6f3cde72763c0591bd7fcb",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [
+            "prctl",
+            "seccomp"
+          ],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "65532:65532"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "e0801cfa0e3e3ae902642f5a1405d4aa41bf60fea141f8846cf7da1bf00dc359",
+          "image": "sha256:c14b89fb2702d2bc505a1cb1a707cdea4ef0f77dc573480dd2fabc2cb74edc8a",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "2a5449f564d3214b4cd075f46bce6f9911d619b532926241c29652915165df9c"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 0.914
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (infrastructure_error)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 6.439
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": false,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "pf-desk-v2.0-upgrade": {
+        "calibrated": false,
+        "category": "upgrade",
+        "contract": {
+          "agent_seconds": 10800,
+          "agent_user": "solver",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 360,
+          "cpus": 2,
+          "dockerfile_sha256": "86e5b39f8c868f42e63903e9681a2186db218c84c3d8edc134f2b85f39a7101c",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [
+            "schematic",
+            "layout",
+            "firmware",
+            "integration"
+          ],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "65532"
+        },
+        "diagnostic": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 0.833
+          },
+          "reference": {
+            "arm": "reference",
+            "diagnostic_markers": [
+              "no parseable native"
+            ],
+            "expected": 1,
+            "matched": false,
+            "reward": 0.15,
+            "seconds": 1.312
+          }
+        },
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "f3cefb85d6dcb5fec02cc56a72bc6492f11be09010224fcb118dacf8d3cbfb46",
+          "image": "sha256:592dd3a714ddb8bfa631ccdc0382d65f868542489328b7b41f7f0eaf94f7c1bd",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "c30b06557a28b1a3790005b6ca0f2790d8fd1a17de7a2e80b07859b02a41d354"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 0.716
+          },
+          "reference": {
+            "arm": "reference",
+            "expected": 1,
+            "matched": false,
+            "reward": 0.15,
+            "seconds": 1.063
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": false,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json",
+            "diagnostics.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "rf-dock-v0.1-design": {
+        "calibrated": true,
+        "category": "design",
+        "contract": {
+          "agent_seconds": 21600,
+          "agent_user": "designer",
+          "artifacts": [
+            "/app/output"
+          ],
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "bd7d657a2b39aef77cee10d8f554475e7a83dc15708afe109a20ba78911cbbb4",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 14400,
+          "verifier_user": "root"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "context_sha256": "4665abfdb7aa6ba30d33b5c859c11629a45284102c9a277fe5be0e343e306030",
+          "image": "sha256:f14e4e604bd6ddad938c4928e0dcbf797671c5c8b42398ec05b08ad5b25a51cc",
+          "tools": {
+            "arm-none-eabi-gcc": "absent",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "2d72596fad8c1c08f0820fd9dc1539e39bb11d765a5a691f6ccf9f9e6e7e3b59"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 2.136
+          },
+          "reference": {
+            "arm": "reference",
+            "expected": 1,
+            "matched": true,
+            "reward": 1.0,
+            "seconds": 27.898
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/output"
+      },
+      "rf-tab-v0.9-change": {
+        "calibrated": false,
+        "category": "change",
+        "contract": {
+          "agent_seconds": 7200,
+          "agent_user": "solver",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "fb21a1d3633dd827154b30c36d241616abf47813e677bab735e81f2187d8620b",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 5400,
+          "verifier_user": "root"
+        },
+        "diagnostic": {
+          "noop": {
+            "arm": "noop",
+            "error": "docker run exited 1 (failed to map segment)",
+            "expected": 0,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 1.972
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (failed to map segment)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 2.676
+          }
+        },
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+          "context_sha256": "d93378195750faa754e7d501d26ba2150e914adb90dbdbd36614e2a3c9ba5ff8",
+          "image": "sha256:f8b51a1546c5869fdab84ddf46b53c5ad1255a0a8ffb96dc7276717f7b51607a",
+          "tools": {
+            "arm-none-eabi-gcc": "14.2.1",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "6c7f344339da27d851f015b75561a136e72b14a322bf836d234e7a5a7e235a7b"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "error": "docker run exited 1 (traceback)",
+            "expected": 0,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 2.02
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (traceback)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 2.362
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json",
+            "diagnostics.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "sf-spk-v1.0.1-design": {
+        "calibrated": false,
+        "category": "design",
+        "contract": {
+          "agent_seconds": 7200,
+          "agent_user": "65532:65532",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "build_seconds": 600,
+          "cpus": 2,
+          "dockerfile_sha256": "b861f77b835f57c8624af8861f32915d0f1de3191ea238bdba3ea9beb2007746",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 4096,
+          "verifier_mode": "separate",
+          "verifier_seconds": 1800,
+          "verifier_user": "root"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "context_sha256": "d4c118425c1fb64395a0aaf86d5ec683fc2f57db642bbe349c4d35bac935707d",
+          "image": "sha256:32a4584dab39bf80951630fe15bb87930654b2581944add44f5e06cb3db12b65",
+          "tools": {
+            "arm-none-eabi-gcc": "absent",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "622bb443a12b2f64487e7fe6e2eee992112e9810ac9c3731b2d9d162b009dbaf"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 1.767
+          },
+          "reference": {
+            "arm": "reference",
+            "error": "docker run exited 1 (timeout)",
+            "expected": 1,
+            "matched": false,
+            "phase": "verifier",
+            "reward": null,
+            "seconds": 46.516
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      },
+      "vp-aux-v0.1-design": {
+        "calibrated": true,
+        "category": "design",
+        "contract": {
+          "agent_seconds": 10800,
+          "agent_user": "solver",
+          "artifacts": [
+            "/app/submission"
+          ],
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "build_seconds": 180,
+          "cpus": 2,
+          "dockerfile_sha256": "5f3af5573c025665769805c3e69d1091f191aa964e737e564c795b86ce36b622",
+          "memory_mb": 4096,
+          "network": "no-network",
+          "platform": "linux/amd64",
+          "sandbox_markers": [],
+          "schema": "1.4",
+          "steps": [],
+          "storage_mb": 2048,
+          "verifier_mode": "separate",
+          "verifier_seconds": 5400,
+          "verifier_user": "root"
+        },
+        "diagnostic": null,
+        "environment": {
+          "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+          "context_sha256": "6b19625e857ee82ad214dfef4c442ad26ab3bcf31427831751a152656c417cdc",
+          "image": "sha256:5ee6eab246f5d27771448aca9a946930ec2869815dea758cf7e0d3e1443ee4c1",
+          "tools": {
+            "arm-none-eabi-gcc": "absent",
+            "kicad-cli": "9.0.8",
+            "ngspice": "ngspice-44.2",
+            "python": "Python 3.13.5"
+          },
+          "zip_sha256": "0383533cd812eb9800ed6677898f1a4e25779a730bce6508450b91d8e0327134"
+        },
+        "formal": {
+          "noop": {
+            "arm": "noop",
+            "expected": 0,
+            "matched": true,
+            "reward": 0.0,
+            "seconds": 2.209
+          },
+          "reference": {
+            "arm": "reference",
+            "expected": 1,
+            "matched": true,
+            "reward": 1.0,
+            "seconds": 761.839
+          }
+        },
+        "formal_source": "additional-seven.json",
+        "observations": {
+          "declared_root": true,
+          "landlock": {
+            "landlock_abi": null,
+            "landlock_errno": 38,
+            "runtime_uid": 65532
+          },
+          "landlock_sources": [
+            "additional-seven.json"
+          ],
+          "verifier_uid_zero_required": false
+        },
+        "runtime": null,
+        "setup": null,
+        "target": "/app/submission"
+      }
+    },
+    "totals": {
+      "attempts": 20,
+      "empty_zero": 8,
+      "matched": 11,
+      "missing": 7,
+      "paired": 3,
+      "partial": 2,
+      "reference_full": 3,
+      "tasks": 10
+    }
+  },
+  "totals": {
+    "by_category": {
+      "change": {
+        "attempts": 6,
+        "empty_zero": 2,
+        "matched": 2,
+        "missing": 3,
+        "paired": 0,
+        "partial": 1,
+        "reference_full": 0,
+        "tasks": 3
+      },
+      "design": {
+        "attempts": 8,
+        "empty_zero": 4,
+        "matched": 6,
+        "missing": 2,
+        "paired": 2,
+        "partial": 0,
+        "reference_full": 2,
+        "tasks": 4
+      },
+      "upgrade": {
+        "attempts": 6,
+        "empty_zero": 2,
+        "matched": 3,
+        "missing": 2,
+        "paired": 1,
+        "partial": 1,
+        "reference_full": 1,
+        "tasks": 3
+      }
+    },
+    "by_path": {
+      "/app/output": {
+        "attempts": 2,
+        "empty_zero": 1,
+        "matched": 2,
+        "missing": 0,
+        "paired": 1,
+        "partial": 0,
+        "reference_full": 1,
+        "tasks": 1
+      },
+      "/app/submission": {
+        "attempts": 18,
+        "empty_zero": 7,
+        "matched": 9,
+        "missing": 7,
+        "paired": 2,
+        "partial": 2,
+        "reference_full": 2,
+        "tasks": 9
+      }
+    },
+    "complete": true,
+    "fresh_official": 0,
+    "fresh_transfers": 0,
+    "historical": {
+      "attempts": 20,
+      "empty_zero": 8,
+      "matched": 11,
+      "missing": 7,
+      "paired": 3,
+      "partial": 2,
+      "reference_full": 3,
+      "tasks": 10
+    },
+    "landlock_38": {
+      "observed": 9,
+      "paired": 2
+    },
+    "marker_status": {
+      "confirmed": 10
+    },
+    "model_calls": 0,
+    "root": {
+      "declared": 6,
+      "explicit_requirement": 1,
+      "paired": 3
+    },
+    "transfers_per_batch": [
+      10,
+      10
+    ]
+  },
+  "transport": {
+    "ac-mx-v1-design": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "dw-hub-v2.0-upgrade": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "ht-fer-v0.2-change": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "ht-ktl-v2.0-upgrade": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "lw-dim-v1-change-b": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "pf-desk-v2.0-upgrade": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "rf-dock-v0.1-design": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/output"
+    },
+    "rf-tab-v0.9-change": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "sf-spk-v1.0.1-design": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    },
+    "vp-aux-v0.1-design": {
+      "first": "confirmed",
+      "second": "confirmed",
+      "status": "confirmed",
+      "target": "/app/submission"
+    }
+  }
+}

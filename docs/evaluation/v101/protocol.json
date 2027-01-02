@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "nominal",
+    "screen4",
+    "screen8",
+    "slope12",
+    "reuse8"
+  ],
+  "budgets": [
+    12,
+    20,
+    28
+  ],
+  "driver": "b83a455003b9aaa3b482805978d26a382cf9889446ad54b01ee0a04bdcdee2ba",
+  "plan": "4ddf153499c4edce522e72b9695a1873d7da84b33de2a3ab514a6f5ddaceaac7",
+  "program": {
+    "copperloop.blindprobe.participant": "c7ac4a87e7c45494b95e2b53ed148ccbd7111a757641222a1169860223f04f6d",
+    "copperloop.leverlab.fixture": "19ac81c0cec5e9eead3efd0e55807f7672ecf6342d3ac9b2add616bc4f9f2b23",
+    "copperloop.servicebench.policy": "ebd8c8e9bb0d86ec622eb3e60d382ea93abf52067dfbe5c39eef14ccebfda3c2",
+    "copperloop.stresstest.meter": "4f79594f96d05acbeee39a68b7c72d9303901f525d4ba6cfbef8b954e631c406",
+    "copperloop.stresstest.participant": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f",
+    "copperloop.stresstest.study": "2dd319878f260e68434c6e54aa5335f670950c571526a32de07de60f95ff9503",
+    "copperloop.testrepair.cases": "68be1fd4acd5c2abd6e8b4b85c29b89dede45b1e0bd0eea12cd2f214fa88c6ce",
+    "copperloop.testrepair.participant": "83191e6c12f5f1abafe2daf1377cee5b6d8a5a2538a71a9bfa542a1d5cbc0df7"
+  }
+}

@@ -1,270 +1,99 @@
 # CopperLoop
 
-**A PCB agent benchmark with independent KiCad verification.** CopperLoop gives agents a board-editing task, grades the saved board against design rules and geometric targets, and records how each agent uses feedback. [中文说明](docs/zh.md) · [Quickstart](#quickstart) · [Stable benchmark](docs/evaluation/v1/README.md) · [Version history](CHANGELOG.md) · [License](LICENSE)
+[中文说明](docs/zh.md) · [Quickstart](#quickstart) · [Try your own agent](#try-your-own-agent) · [Reproduction guide](docs/reproduction.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-## v1.0.0 · Can the agent see a valid route?
+**CopperLoop is a Python benchmark for PCB design agents.** It records what the agent measured, which edits it made and whether the saved schematic, board and bill of materials (BOM) meet the engineering brief.
 
-The original H2 trace passes KiCad design rules yet crosses **0.48 mm** of missing reference copper. The older obstacle representation also hides the legal pad exit. A bounded A* search repairs H2 with **zero unsupported length** on the corrected map. The same search on the historical map and the short dogleg solver on either map both miss the target.
+**Can an agent catch every fault and still pick the wrong circuit?** In [v1.18.8](docs/evaluation/v115/README.md), a fixed sampling policy detected every failing design on a lever interface. It still overestimated the voltage margin of its preferred design. An adaptive policy selected a better combination of three resistors on the same routed board.
 
-[Paired experiment](docs/evaluation/v1/README.md) · [Stable CLI and JSON contract](docs/evaluation/v1/CONTRACT.md) · [Four-model H2 study](docs/evaluation/v1/H2.md) · [19 grading regressions](docs/evaluation/v093/README.md)
+| Design | R1 / R4 / R6 | Estimated minimum margin | Independently verified margin |
+|---|---|---:|---:|
+| L177 · fixed sampling | 4.93 / 51 / 10.7 kΩ | 326.440 mV | 292.873 mV |
+| L250 · adaptive sampling | 6.04 / 82 / 11.5 kΩ | 294.237 mV | **294.237 mV** |
 
-### Inspect the benchmark without model access
-
-With Python 3.11+ and [uv](https://docs.astral.sh/uv/), run from this checkout. Only dependency installation needs network access.
-
-```sh
-uv sync --locked
-uv run copperloop --version
-uv run copperloop eval check docs/evaluation/v1/controls.json
-uv run copperloop eval report docs/evaluation/v1/controls.json --out runs/paired.html
-```
-
-Open `runs/paired.html` to compare four inputs, inspect the queried rectangle, and step through the measurements. The offline report validates recorded decisions and trusts stored KiCad measurements. [Native replay](docs/evaluation/v1/README.md#read-the-evidence) rebuilds the projects and reruns KiCad 10.0.8.
-
-[![H2 grid repair with zero gap, four input modes and the bounds sent to the spatial tool](docs/evaluation/v1/dashboard.png)](docs/evaluation/v1/README.md)
-
-| Three development boards × four inputs | Passed | H2 with the new direct map |
-| --- | ---: | --- |
-| Naive corner | 4/12 | DRC failure |
-| Short doglegs | 8/12 | 0.48 mm unsupported |
-| Bounded A* | 11/12 | 0 mm unsupported |
-
-These 36 sessions produced seven unique routes. The H2 opening is engineered. This geometric screen measures reference-plane support, with no simulation of signal integrity or EMI. Inspect the [model evidence](docs/evaluation/v1/H2.md) separately from the deterministic controls.
-
-**Four-model H2 run.** All four models passed preflight. Four of 13 observed standalone sessions produced legal repairs, with three distinct geometries. Nine responses hit the output ceiling. Breakers left 35 of 48 model sessions unrun. None of the three agents that used regional queries started with a smaller map. No condition has enough repeats for a model ranking.
-
-Previous studies remain reproducible. See [the merged-map benchmark](docs/evaluation/README.md), [preflight](docs/evaluation/PREFLIGHT.md), [20k response study](docs/evaluation/v092/README.md) and [boundary audit](docs/evaluation/v093/README.md).
-
-## Problem
-
-A PCB edit can pass design rule checks and still miss a physical target such as 90% ground fill or a continuous reference plane. CopperLoop closes that gap by returning measured failures and remaining attempts to the agent, which can revise its plan on a new board copy.
-
-On the example board both sides passed DRC. The front reached **81.67%** and failed the 90% target. The agent then selected the back and reached **96.48%** with the original routing intact.
-
-![Original PCB, first attempt below the 90% target, and second attempt passing all five checks](docs/report.png)
-
-## Architecture
-
-The [evaluation package](src/copperloop/evaluation) owns the task registry, controlled direct versus MCP inputs, execution schedule and artifact replay. The original copper-pour demo below illustrates the edit and verification loop.
-
-1. The host copies the source board into a fresh workspace. `inspect_pcb` returns the outline, nets and allowed parameter combinations. Only `--layer auto` permits both sides, and each extra clearance needs explicit permission.
-2. The agent chooses MCP tools and arguments. `preview_zone` rejects proposals outside the allowed set and repeats of measured plans. Pydantic AI pauses for approval before `apply_zone`. The MCP worker consumes one approval and builds a fresh candidate from the normalized input.
-3. KiCad refills the candidate and runs DRC. A Python verifier compares protected tracks, arcs and vias, checks connectivity and measures actual filled copper with Shapely.
-4. The host returns the grade, failed checks, target and remaining attempts in the `apply_zone` tool result. Passing or exhausting attempts disables the tools, and the last measured board sets the verdict.
-
-Key files include [the host](src/copperloop/cli.py), [the agent](src/copperloop/agent.py), [the MCP worker](src/copperloop/server.py) and [the verifier](src/copperloop/board.py).
-
-## Signature findings
-
-These results include negative outcomes and define the current evidence limits.
-
-### v0.8.1 · Grid parity with DeepSeek
-
-On eight known layouts, a 1 mm grid planner and the recorded DeepSeek first answers both passed 8/8. Straight traces passed 1/8 despite zero DRC errors and opens. The passing routes differ in length, bends and edge clearance. On R08 the archived model route used 0.828 mm more length and two more bends for 0.207 mm more edge clearance. This is a post-hoc replay of one small synthetic panel, with no new model calls.
-
-[Calibration and results](docs/return-path/calibration/README.md) · [Compare routes](docs/return-path/calibration/panel.png) · [KiCad CI](docs/return-path/ci.md)
-
-### E14 · A transfer failure on a fifth board
-
-The collision guard that recovered 15 starts on four development boards declined a useful joint move on the thermostat PCB. The guarded policy passed 1/19 starts. Its predecessor passed 19/19. Both policies made the same first submission, and the 18 losses diverged inside the four-attempt budget.
-
-A later return-path audit of archived E14 passing routes found the unsupported length under /OPTO_A grew from 0.0005 mm to 0.9009–1.1277 mm after the ECO, while /K7R stayed at 0. The screen covers geometric pour support only.
-
-[Thermostat experiment](docs/eco/thermo/README.md) · [Return-path transfer](docs/return-path/README.md#transfer-to-an-archived-pcb) · [Paired replay](docs/eco/thermo/report.png)
-
-### E13 · Zero transfer on a fourth board
-
-Neither frozen solver passed any of 19 starts on MIDI4MiSTer. All 152 submissions failed placement. An independently built legal board passed the same grader at 87.659. The result covers one held-out board with 19 starting probes, and follow-up work on E13 treats it as development data.
-
-[Holdout study](docs/eco/holdout/README.md) · [Failure matrix](docs/eco/holdout/report.png) · [Measurements](docs/eco/holdout/summary.json)
+Both designs passed KiCad 9 and 10 electrical and design rule checks. KiCad 10 reported 13 footprint library warnings per design. The margins come from a [static circuit model](docs/evaluation/v114/README.md). These were scripted policies on a development circuit, with no hardware measurements or new model calls.
 
 ## Quickstart
 
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and [KiCad 10](https://www.kicad.org/download/). Check that `kicad-cli version` prints 10.x. On macOS the executable is under `KiCad.app/Contents/MacOS`.
+Install [uv](https://docs.astral.sh/uv/) and use Python 3.11 or later. Setup may need network access. The examples below run offline after setup, without KiCad or API keys.
 
 ```sh
 git clone https://github.com/Gainlos/copperloop.git
 cd copperloop
 uv sync --locked
-uv run copperloop demo --layer auto --min-coverage 90
+uv run --frozen copperloop marginboard check docs/evaluation/v115
+uv run --frozen copperloop reserveaudit report docs/evaluation/v113 preferences.html
 ```
 
-The demo is an offline replay with a scripted Pydantic AI FunctionModel and a pre-approved bundled board. The MCP worker, edits, KiCad, geometry checks and plots run locally. Open the printed `report.html` to compare every attempt and expand the tool trace. Live runs need credentials and may incur API charges. See [Live DeepSeek](#live-deepseek) and [Version history](CHANGELOG.md).
+The first check verifies archived evidence for L177 and L250. Look for `gain_mv` of `1.364262`. The second command builds a local HTML report. **Open `preferences.html` in a browser** and try stock order **629** in the Chinese-language viewer.
 
-## Usage
+| Requested margin | Selected design | Trace added or removed | Via changes |
+|---|---:|---:|---:|
+| 50 mV | 51.883 mV | 131.750 mm | 13 |
+| 75 mV | 35.688 mV | 37.524 mm | 2 |
 
-The **offline replay** uses a scripted Pydantic AI FunctionModel and pre-approves
-the bundled board. The MCP worker, edits, KiCad, geometry checks and plots run locally.
-Open the printed `report.html` link to compare every attempt and expand the tool trace.
+Why does a higher target lead to a lower margin? This order tops out at 51.883 mV. The target is a soft preference. When it is unreachable, the planner falls back to the electrically valid option with the least routing change. [Inspect the measurements and decision rules](docs/evaluation/v112/README.md).
 
-### v0.4 · Let the planner choose the pour
+<details>
+<summary>Preview the interactive stock explorer</summary>
 
-Name a component and set physical goals. The planner queries the board over MCP,
-finds the nearest ground via and decides **where to pour, on which side, and at
-what clearance**. There is no list of candidate rectangles or parameter choices.
-KiCad measures the result. The verifier counts only contiguous fill reaching the
-target via and checks both its absolute area and its fraction of the rectangle.
+[![Order 629 with two design choices, voltage margins, trace edits and via changes](docs/images/preferences.png)](docs/evaluation/v113/README.md)
+
+</details>
+
+## What CopperLoop measures
+
+| Question | Finding | Scope |
+|---|---|---|
+| [Did the agent deliver consistently?](docs/evaluation/v59/README.md) | 96 historical model attempts produced 59 complete submissions and 49 original passes. At the 80k output cap, all eight model–task pairs passed at least once. Only three passed all three runs. | Four models, two briefs sharing one carrier. The initial and budget studies had different time limits. |
+| [Did self-tests miss a fault?](docs/evaluation/v109/README.md) | Fixed probes wrongly accepted 29 orders. Choosing probes from circuit sensitivities reduced that count to zero and referred 3,149 infeasible orders for review. | 175,616 stock combinations on one fixture, with 28 measurements per order. The revised policy used known development failures. |
+| [Can an electrical check change the verdict?](docs/evaluation/v36/README.md) | Seven submissions that triggered ngspice errors met the AC requirements on independent reanalysis. The original scores remain intact. | Two replays of 59 model deliveries and 12 deterministic controls. |
+
+The [circuit search](docs/evaluation/v104/README.md) covers 12 wiring choices and 512 resistor combinations per choice. Of those 6,144 candidate circuits, 268 met all static requirements.
+
+The [public PCBA-Bench comparisons](docs/evaluation/v63/README.md) use separate development submissions. The [pen dock](docs/evaluation/v75/README.md) scored 0.29 and the [eight-layer hub](docs/evaluation/v82/README.md) scored 0.26. Both [VP-AUX attempts](docs/evaluation/v98/README.md) exited verification without a score. These results concern specific engineering programs and do not support a model ranking.
+
+## Architecture
+
+1. **Agent App** · The [host](src/copperloop/cli.py) gives a participant a brief, tools and a budget. The [Pydantic AI agent](src/copperloop/agent.py) can revise a copper pour using feedback from KiCad. The [MCP repair study](docs/evaluation/v102/README.md) records each observation and revision. The [engineering review workflow](docs/evaluation/v37/README.md) supports approval, rejection and rollback.
+2. **Agent Eval** · The verifier [reads the saved artifacts](src/copperloop/netboard/recover.py), checks required connections and re-evaluates electrical limits. The [native workflow](ci/marginaudit.py) also runs KiCad. The available checks depend on the task.
+3. **Review** · Compare the tool trace, failed requirements and final files. [Historical evidence](docs/evaluation/v59/README.md) separates missing submissions, budget exhaustion, execution errors and engineering failures.
 
 ```sh
-uv run copperloop bench fetch
-uv run copperloop plan --project stm32 --near C11 --min-area 48 --min-coverage 85 --max-area 90 --radius 7
-uv run copperloop bench verify --suite open
+uv run --frozen copperloop fieldrepair report docs/evaluation/v102 --out repair.html
+uv run --frozen copperloop evidence report docs/evaluation --out evidence.html
 ```
 
-After fetching the pinned inputs these commands run offline. Add
-`--strategy feedback --dsh` to the `plan` command for a live, billable run with
-your local dsh credentials. The open mode supports one outer-layer GND rectangle
-on an isolated copy of the STM32F4 or Caldera fixture.
+Use fresh output filenames on repeat runs. These reports read archived observations. To rerun physical checks, follow the [native project instructions](docs/evaluation/v115/README.md) or the [stable paired benchmark](docs/evaluation/v1/CONTRACT.md). A valid archive can include failed or unfinished work.
 
-[DeepSeek's C11 trace](docs/planning/op-01-tools.json) shows how it chose a
-7.50 × 7.35 mm back-side pour with 0.25 mm clearance and reached **95.46%**.
-An initial Caldera run hit the token limit. A separate run with shorter tool
-responses passed. Read the [results and offline replay instructions](docs/planning/README.md)
-for both batches and the four-case heuristic baseline.
+## Try your own agent
 
-### v0.3.1 · Edit copper on real boards
-
-The [real-board suite](docs/real/README.md) has **13 tasks on three pinned GitHub
-projects**. Change an inner plane, cut a window on both layers or repair a ground
-connection with a local pour. The verifier measures actual fill, via gaps, edits
-outside the requested region and connectivity.
+Export a [public circuit design exercise](docs/evaluation/v33/README.md) and a prompt for a participant. Give the participant only its exported kit and instructions. Keep the grader and known solutions outside its workspace.
 
 ```sh
-uv run copperloop bench fetch
-uv run copperloop bench verify --suite real
-uv run copperloop bench run --suite real --strategy smallest
+uv run --frozen copperloop blind dev --out runs/t00
+uv run --frozen copperloop blind prompt runs/t00 > runs/prompt.txt
 ```
 
-Only the first command downloads project files. The other two run offline.
-Open the report for **rz-10** and **rz-11** to see the repair and the cutout that
-breaks connectivity. For a live run, use `--strategy feedback` with a configured
-DeepSeek key. API charges may apply.
-
-In one run per case, DeepSeek Flash solved **8/12** on its first attempt and
-**12/12** with retries. The smallest-clearance rule solved **10/12** immediately,
-then recovered on both via-gap tasks. The negative control is tracked separately.
-[Inspect the measurements, upstream credits and limits](docs/real/README.md).
-
-### v0.3 · Synthetic benchmark
-
-The [ground-pour dataset](src/copperloop/benchmark/cases.json) has **18 tasks on
-7 synthetic layouts**. It includes 15 feasible tasks and 3 negative controls.
-In one pair the boards expose identical observations, yet the only valid choices
-are on opposite sides. The independent verifier checks all 63 permitted task–plan
-combinations against the labels.
+For a local MCP demo, install [KiCad 10](https://www.kicad.org/download/) and make `kicad-cli` available. A scripted agent pours copper, reads verification feedback and can revise its work on the bundled board.
 
 ```sh
-uv run copperloop bench list
-uv run copperloop bench verify
-uv run copperloop bench run --strategy density
+uv run --frozen copperloop demo --layer auto --min-coverage 90
 ```
-
-DeepSeek Flash solved 9 of 15 feasible tasks on the first try and all 15 within
-budget. A simple track-density rule also solved all 15, with 13 first-try passes.
-These are single runs on related synthetic layouts.
-
-All three commands run without a model key. The batch report links each task to its
-board plots, score breakdown and tool trace. Read the [scoring rules, measured baselines
-and limitations](docs/benchmark/README.md) before comparing strategies. Use
-`--strategy feedback --case cl-17 --case cl-18` with a configured provider to
-try the ambiguous pair. Live API usage may incur charges.
 
 ### Live DeepSeek
 
-With `DEEPSEEK_API_KEY` set in your environment, run the following command. If you
-already use dsh, add `--dsh` to read its saved DeepSeek key instead. Live runs use
-the provider's API and may incur charges.
+[Live examples](docs/reproduction.md#live-deepseek) are optional and may incur charges. Use only boards cleared for provider access. Keep credentials outside the repository.
+
+## Development
 
 ```sh
-uv run copperloop run --layer auto --min-coverage 90 \
-  --prompt "Try the front first. Pour GND with a 1 mm inset and 0.3 mm clearance. Preserve the routing. If fill is below 90%, replan using the measured feedback."
-```
-
-- The default is `--model deepseek:deepseek-flash`. The opt-in `--dsh` reader uses
-  `refs.DEEPSEEK_API_KEY` from `$DSH_HOME/.credentials.yaml` (default `~/.dsh`).
-  It only works with the official DeepSeek provider and leaves dsh unchanged.
-  Other Pydantic AI models such as `--model ollama:YOUR_MODEL` use their own credentials.
-- Review each proposed edit in the terminal. For a hands-free run on the bundled
-  fixture, pass `--approve-sample`. The CLI rejects combining it with `--board`.
-- The provider receives the task, tool definitions and results including the board
-  bounds, pad net names, estimated routing area, available plans and grades. Use only boards cleared for this
-  purpose. The agent has no general file, shell or network tools.
-
-### Three single-board checks from v0.2
-
-Each row records one DeepSeek Flash run on the **same synthetic PCB** with KiCad
-10.0.8. These examples show behavior under different constraints. They do not
-estimate a model success rate. Click a case for its JSON evidence.
-
-| Case | Target | Trial 1 | Trial 2 | Outcome |
-| --- | ---: | --- | --- | --- |
-| [Either side, prefer front](docs/example-result.json) | 90% | F.Cu 81.67% | B.Cu 96.48% | Pass |
-| [Front only, two clearances](docs/clearance-result.json) | 80% | 0.65 mm 45.32% | 0.30 mm 81.67% | Pass |
-| [Front only, fixed clearance](docs/locked-result.json) | 90% | F.Cu 81.67% | No legal alternative | Fail |
-
-```sh
-# Correct clearance while staying on the front
-uv run copperloop run --layer F.Cu --clearance 0.65 --allow-clearance 0.3 --min-coverage 80
-
-# Keep both the layer and the clearance fixed. Expect exit code 1
-uv run copperloop run --layer F.Cu --min-coverage 90
-```
-
-## How the loop works
-
-1. [The host](src/copperloop/cli.py) copies the source into a new workspace.
-   `inspect_pcb` returns the outline, nets and the allowed parameter combinations.
-   `--layer` defaults to F.Cu. Only `auto` allows both sides. The inset is fixed and
-   each additional clearance must be explicitly permitted.
-2. [The model](src/copperloop/agent.py) selects tools and arguments. `preview_zone`
-   rejects proposals outside the allowed set and attempts to repeat a measured plan.
-   Pydantic AI defers `apply_zone` for approval. The [MCP worker](src/copperloop/server.py)
-   consumes that one approval and builds a fresh candidate from the normalized input.
-3. [The verifier](src/copperloop/board.py) runs KiCad refill and DRC. It checks the
-   zone count, net, layer, boundary, clearance and unchanged tracks, arcs and vias.
-   Shapely unions the actual filled polygons and measures their intersection with
-   the target rectangle. The threshold uses unrounded coverage. DRC errors or
-   unconnected items fail the task. Warnings remain visible.
-4. [The host](src/copperloop/experiment.py) returns the grade, failed checks, target
-   and remaining attempts in the `apply_zone` tool result. The model chooses a new plan
-   if needed. Passing or running out of alternatives or attempts disables the tools.
-   The last measured board determines the verdict, even if the model claims success.
-
-The default limit is three graded attempts (`--max-attempts` accepts 1–4). A run
-also has limits of 14 model requests, 12 tool calls and 40,000 reported tokens
-across approval pauses. Model requests use a 60-second timeout. KiCad commands
-time out after 60 seconds each.
-
-### Evidence and scope
-
-Each completed run under `runs/` has `result.json`, `trace.json`, a self-contained
-HTML report and the last candidate as `after.kicad_pcb`, **including failed trials**.
-Each `attempts/NN/` directory holds the proposal, approval, board, DRC and grade.
-Active time covers the agent loop and grading, excluding human approval time.
-Traces keep tool arguments and results. Prompts, private reasoning and credentials
-are omitted. Review board metadata before sharing reports.
-
-Exit code **0** means pass, **1** means a measured failure and **2** means declined
-approval, invalid input or execution error.
-
-For `run --board path/to/file.kicad_pcb`, use a trusted, standalone two-layer PCB
-with a single rectangular `gr_rect` outline on Edge.Cuts, a GND pad and no zones.
-The only edit is one rectangular GND zone. Project settings, custom design rules
-and schematics stay outside the workspace. Recheck the design in its original
-project before fabrication.
-
-### Develop
-
-```sh
-uv run ruff check
-uv run ruff format --check
-uv run pytest -q -rs
+uv run --frozen ruff check
+uv run --frozen ruff format --check
+uv run --frozen pytest -q -rs
 uv build --wheel
 ```
 
-Tests use local chat protocol stubs and require no API key. The twelve
-[KiCad integration cases](tests/test_end_to_end.py) run when KiCad 10 is on PATH.
-The [repair integration test](tests/test_real.py) also requires `bench fetch`.
+[CI](.github/workflows/test.yml) checks the installed wheel and runs a separate native KiCad job. The [1.x contract](docs/evaluation/v1/CONTRACT.md) covers the documented `eval` commands and paired summary format. See the [study index](docs/evaluation/DEVELOPMENT.md) for experimental workflows.
 
-Source available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE).
-See the [upstream license project](https://github.com/the-shop/mitnc) for the template.
+Source available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Third-party materials retain their respective terms.

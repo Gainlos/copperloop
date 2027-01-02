@@ -1,0 +1,589 @@
+{
+  "protocol": "copperloop-receivers-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "projects": {
+    "N01": "400574d7a004df725120fafb1ac5af534477cd25ce9115236aae81578f69283c",
+    "N03": "497d21fb4af3de607197ef9100de4e6be612a05418727f12b4ccd10ad9e462ae",
+    "N04": "b72dbc825fe59357f86a4a1b16adee8f852aee9ca1d5c8d178a46c1ff5d25213",
+    "N05": "09fe7d46ba5d9b4578230e6f71a92a57377a55a1e386bb438dbfaff7ddf35863"
+  },
+  "agent": "not_run",
+  "submissions_per_trial": 1,
+  "runs": 20,
+  "distinct_designs": 19,
+  "accepted": true,
+  "counts": {
+    "electrical_failure": 10,
+    "pass": 8,
+    "parts_failure": 2
+  },
+  "passes": {
+    "unchanged": 0,
+    "local": 0,
+    "joint": 4,
+    "alternate": 4
+  },
+  "probes": 6672,
+  "rows": [
+    {
+      "task": "N01",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "10k",
+        "R2": "100k",
+        "C2": "100n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -2.1450147058823545,
+      "edit_count": 0,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.3374937863660534e-07,
+        "isupply": 2.972972962375555e-12
+      },
+      "disagreements": [],
+      "failing_samples": 33
+    },
+    {
+      "task": "N01",
+      "arm": "local",
+      "choices": {
+        "R1": "68k",
+        "R2": "100k",
+        "C2": "100n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -3.3160999999999996,
+      "edit_count": 1,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.94279176255219e-07,
+        "isupply": 4.547146493160629e-12
+      },
+      "disagreements": [],
+      "failing_samples": 27
+    },
+    {
+      "task": "N01",
+      "arm": "joint",
+      "choices": {
+        "R1": "18k",
+        "R2": "27k",
+        "C2": "68n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.16521122448979617,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.949163545653334e-07,
+        "isupply": 4.251077693529816e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N01",
+      "arm": "alternate",
+      "choices": {
+        "R1": "15k",
+        "R2": "22k",
+        "C2": "82n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.15533469387755106,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.908595290231688e-07,
+        "isupply": 4.965539619566049e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N03",
+      "arm": "unchanged",
+      "choices": {
+        "R104": "1k",
+        "R105": "20k",
+        "C104": "100n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -5.19306875,
+      "edit_count": 0,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.968323921161755e-07,
+        "isupply": 4.701132926411382e-11
+      },
+      "disagreements": [],
+      "failing_samples": 27
+    },
+    {
+      "task": "N03",
+      "arm": "local",
+      "choices": {
+        "R104": "11k",
+        "R105": "82k",
+        "C104": "100n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -0.30537270833333346,
+      "edit_count": 2,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.7644250544820466e-07,
+        "isupply": 4.739417618939128e-12
+      },
+      "disagreements": [],
+      "failing_samples": 9
+    },
+    {
+      "task": "N03",
+      "arm": "joint",
+      "choices": {
+        "R104": "7.5k",
+        "R105": "56k",
+        "C104": "200n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.013346041666666605,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.96285474937963e-07,
+        "isupply": 4.693366700868947e-12
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N03",
+      "arm": "alternate",
+      "choices": {
+        "R104": "6.8k",
+        "R105": "51k",
+        "C104": "220n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.010834374999999993,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.47912139378559e-07,
+        "isupply": 3.704831729486706e-12
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N04",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "10k",
+        "R2": "10k",
+        "R3": "10k",
+        "R4": "10k",
+        "R5": "10k",
+        "R6": "10k"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 1,
+      "worst_margin": -2.9888125000000016,
+      "edit_count": 0,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.506587791830441e-07,
+        "isupply": 4.802022299764397e-11
+      },
+      "disagreements": [],
+      "failing_samples": 390
+    },
+    {
+      "task": "N04",
+      "arm": "local",
+      "choices": {
+        "R1": "20k",
+        "R2": "10k",
+        "R3": "4.7k",
+        "R4": "4.7k",
+        "R5": "4.7k",
+        "R6": "10k"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -0.9573622222222222,
+      "edit_count": 4,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.692830679609017e-07,
+        "isupply": 4.981871349913486e-11
+      },
+      "disagreements": [],
+      "failing_samples": 130
+    },
+    {
+      "task": "N04",
+      "arm": "joint",
+      "choices": {
+        "R1": "20k",
+        "R2": "10k",
+        "R3": "20k",
+        "R4": "22k",
+        "R5": "10k",
+        "R6": "22k"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.1470322222222223,
+      "edit_count": 4,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.811894425138519e-07,
+        "isupply": 4.953922211684003e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N04",
+      "arm": "alternate",
+      "choices": {
+        "R1": "39k",
+        "R2": "20k",
+        "R3": "18k",
+        "R4": "18k",
+        "R5": "18k",
+        "R6": "39k"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.13321363636363626,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.776276412155056e-07,
+        "isupply": 4.929079014523094e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N04",
+      "arm": "fault_current",
+      "choices": {
+        "R1": "20k",
+        "R2": "10k",
+        "R3": "4.7k",
+        "R4": "4.7k",
+        "R5": "4.7k",
+        "R6": "10k"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -0.9573622222222222,
+      "edit_count": 4,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.692830679609017e-07,
+        "isupply": 4.981871349913486e-11
+      },
+      "disagreements": [],
+      "failing_samples": 130
+    },
+    {
+      "task": "N04",
+      "arm": "fault_part_variety",
+      "choices": {
+        "R1": "20k",
+        "R2": "10k",
+        "R3": "10k",
+        "R4": "10k",
+        "R5": "15k",
+        "R6": "33k"
+      },
+      "status": "parts_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": false
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.00199111111111111,
+      "edit_count": 3,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.665224202504703e-07,
+        "isupply": 4.9532906530765086e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N05",
+      "arm": "unchanged",
+      "choices": {
+        "R22": "220R",
+        "R46": "75R",
+        "R23": "220R",
+        "R45": "75R",
+        "R24": "220R",
+        "R47": "75R"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 2,
+      "worst_margin": -4.941106250000003,
+      "edit_count": 0,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.563109534672094e-08,
+        "isupply": 4.778267972266326e-09
+      },
+      "disagreements": [],
+      "failing_samples": 390
+    },
+    {
+      "task": "N05",
+      "arm": "local",
+      "choices": {
+        "R22": "220R",
+        "R46": "100R",
+        "R23": "56R",
+        "R45": "47R",
+        "R24": "75R",
+        "R47": "120R"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": false,
+        "part_variety": false
+      },
+      "distinct_labels": 6,
+      "worst_margin": -0.611432142857143,
+      "edit_count": 5,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.99407241116856e-08,
+        "isupply": 4.9563243717520855e-09
+      },
+      "disagreements": [],
+      "failing_samples": 130
+    },
+    {
+      "task": "N05",
+      "arm": "joint",
+      "choices": {
+        "R22": "200R",
+        "R46": "91R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "120R",
+        "R47": "200R"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.12499249999999995,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.8488008275171524e-08,
+        "isupply": 4.95188840800298e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N05",
+      "arm": "alternate",
+      "choices": {
+        "R22": "270R",
+        "R46": "120R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "120R",
+        "R47": "200R"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.12499249999999995,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.8488008275171524e-08,
+        "isupply": 4.950956521490579e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    },
+    {
+      "task": "N05",
+      "arm": "fault_current",
+      "choices": {
+        "R22": "220R",
+        "R46": "100R",
+        "R23": "68R",
+        "R45": "56R",
+        "R24": "68R",
+        "R47": "100R"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": -0.5381492857142856,
+      "edit_count": 5,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.99407241116856e-08,
+        "isupply": 4.99645757406908e-09
+      },
+      "disagreements": [],
+      "failing_samples": 130
+    },
+    {
+      "task": "N05",
+      "arm": "fault_part_variety",
+      "choices": {
+        "R22": "220R",
+        "R46": "100R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "75R",
+        "R47": "120R"
+      },
+      "status": "parts_failure",
+      "passed": false,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": false
+      },
+      "distinct_labels": 6,
+      "worst_margin": 0.001132857142857106,
+      "edit_count": 5,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.99407241116856e-08,
+        "isupply": 4.996451320390949e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0
+    }
+  ],
+  "measurements_sha256": "29f511b07c3b67ef934108f96cfda96a6f7b2ea84261770b26aa2c537199a4ae"
+}

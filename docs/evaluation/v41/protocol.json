@@ -1,0 +1,36 @@
+{
+  "code": {
+    "blind/workorder.py": "0c69327da307b02c0c916fd75b21ff64c3892320756fce19766aaa371d1f5602",
+    "board.py": "c16f9e61fd1baab818edd7dfff9b46cd027ed2da62bcfd99c8afc83675d2420b",
+    "catalogue.py": "8f6287447c508137ae5c7f6cd225fa8534735711372e21cb3f7c790ee5dd379f",
+    "electrical.py": "9605adc56f675fac9ba57192d73f10ea1fe01a6f22f5f6912484c4f9c1752ec4",
+    "engineering/review.py": "05a4fb601bb321843fcb3b697f736b95449d985ba7dadd1cbd03de9f2bad9475",
+    "experiment.py": "457ae8ad905031607925e5cb3811cac0dc4f7ca196706ef83ab308cc1a90a5a7",
+    "intake/fetch.py": "aca3250029e3750d3925d70a50bfb9316597ec14b1a151a8960f4eb46e10518d",
+    "intake/screen.py": "224ecbb4a798f7584785f5fdb05de9c8b2d1e1a5251e355701e0ac8617bc6813",
+    "physical.py": "0e17d4d801776b0aa0af17f7fcdaa2454ff0917a6c87eb4810ffcb92d9130111",
+    "pool/catalog.py": "089406b671db2bd1aeb84502f411344a581d2162037d4621e9b28ee92e1741ac",
+    "pool/study.py": "6af4a1dc200e399c9cbad0bc97f03e90d7d5cd0fbe96ccb2203a449f0e1879c3",
+    "project.py": "53babe9e88120dcab5ac92647a7e47f47df0166ecf4b0a93e11433646384fc31",
+    "revision/core.py": "b180f90149813cc288881c69923defc63f982154a9e60e046b9f6d05bfdd3c26",
+    "worker.py": "c617968eeb56d2544a8b26c05034f8f576be73dc5efc66223709c27418bff1ee"
+  },
+  "inputs": {
+    "PLAN.md": "4ff2450c4ed2c379a6127507467901745120ea96defff28a2f51bb9dd2200504",
+    "components.json": "cac127ec65055082a0d30c86b6b5c0eeb85e495a952e82de8d08a6572c077c37"
+  },
+  "intake": "bd95fb9d9a3c88cb09bf895ba00520257a92e68cc98f1a1bbdc39f68d0621ab7",
+  "kicad": "10.0.8",
+  "negative": {
+    "board_only": "cad_disagreement",
+    "extra_file": "unexpected_files",
+    "missing_notice": "unexpected_files",
+    "moved_copper": "outside_c5",
+    "rule_edit": "protected_file",
+    "schematic_only": "cad_disagreement",
+    "wrong_order": "order_disagreement"
+  },
+  "ngspice": "44.2",
+  "results": "c32821c87e75caf46b9e5988ff317d6c2a008a03b2cf5d695a2fc16edd871f14",
+  "schema": "copperloop-filter-qualification-1"
+}

@@ -1,0 +1,1842 @@
+{
+  "candidate_recipes": 3000,
+  "controls": [
+    {
+      "bounds": {
+        "fall": [
+          0.4240214422117883,
+          0.44142531333385493
+        ],
+        "high": [
+          0.9976328387861394,
+          0.999459569855476
+        ],
+        "low": [
+          6.452513619780596e-05,
+          0.00026748684200371495
+        ],
+        "ref_high": [
+          0.5605336683430397,
+          0.5706522378674974
+        ],
+        "ref_low": [
+          0.42928460010652514,
+          0.4391924584694211
+        ],
+        "rise": [
+          0.5583008134786059,
+          0.5759153957622343
+        ],
+        "sink_ma": [
+          0.004037775668660092,
+          0.0046426421040537255
+        ],
+        "window": [
+          0.12954864337887995,
+          0.13922242754366135
+        ]
+      },
+      "checks": {
+        "common_mode": true,
+        "fall": true,
+        "high": true,
+        "low": true,
+        "rise": true,
+        "sink": true,
+        "steps": true,
+        "window": true
+      },
+      "count": 512,
+      "design": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "status": "pass"
+    },
+    {
+      "bounds": {
+        "fall": [
+          0.4240214422117883,
+          0.44142531333385493
+        ],
+        "high": [
+          0.09345481345194911,
+          0.11008698231737597
+        ],
+        "low": [
+          6.452513619780596e-05,
+          0.00026748684200371495
+        ],
+        "ref_high": [
+          0.44186402228023125,
+          0.45332325635764836
+        ],
+        "ref_low": [
+          0.42928460010652514,
+          0.4391924584694211
+        ],
+        "rise": [
+          0.43963116741579744,
+          0.45858641425238517
+        ],
+        "sink_ma": [
+          0.004037775668660092,
+          0.0046426421040537255
+        ],
+        "window": [
+          0.012793771567919996,
+          0.020024511970367337
+        ]
+      },
+      "checks": {
+        "common_mode": true,
+        "fall": true,
+        "high": false,
+        "low": true,
+        "rise": false,
+        "sink": true,
+        "steps": false,
+        "window": false
+      },
+      "count": 1024,
+      "design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "status": "failed"
+    },
+    {
+      "bounds": {
+        "fall": [
+          0.42467476445749297,
+          0.4440013741559655
+        ],
+        "high": [
+          0.8936562136541831,
+          0.9044114747844522
+        ],
+        "low": [
+          0.004987098611554901,
+          0.020017018977318186
+        ],
+        "ref_high": [
+          0.5469920986506113,
+          0.5580161883206187
+        ],
+        "ref_low": [
+          0.42993792235222983,
+          0.4417685192915317
+        ],
+        "rise": [
+          0.5447592437861775,
+          0.5632793462153556
+        ],
+        "sink_ma": [
+          0.30754645268080616,
+          0.35264967336474445
+        ],
+        "window": [
+          0.11364026765152341,
+          0.12578958794026393
+        ]
+      },
+      "checks": {
+        "common_mode": true,
+        "fall": true,
+        "high": true,
+        "low": true,
+        "rise": true,
+        "sink": true,
+        "steps": true,
+        "window": true
+      },
+      "count": 2048,
+      "design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        330,
+        10
+      ],
+      "status": "pass"
+    },
+    {
+      "bounds": {
+        "fall": [
+          0.4240870651849751,
+          0.4416875824277437
+        ],
+        "high": [
+          0.48308811187143846,
+          0.5135707169568946
+        ],
+        "low": [
+          0.0005589731862594522,
+          0.0022781890021415646
+        ],
+        "ref_high": [
+          0.49339451378023674,
+          0.5061628429724819
+        ],
+        "ref_low": [
+          0.4293502230797119,
+          0.4394547275633099
+        ],
+        "rise": [
+          0.49116165891580293,
+          0.5114260008672188
+        ],
+        "sink_ma": [
+          0.034927069258949006,
+          0.03960135422636179
+        ],
+        "window": [
+          0.06286466495258007,
+          0.0740218952490188
+        ]
+      },
+      "checks": {
+        "common_mode": true,
+        "fall": true,
+        "high": false,
+        "low": true,
+        "rise": false,
+        "sink": true,
+        "steps": false,
+        "window": false
+      },
+      "count": 2048,
+      "design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        330,
+        100
+      ],
+      "status": "failed"
+    },
+    {
+      "bounds": {
+        "fall": [
+          0.426940146170694,
+          0.4523682338553624
+        ],
+        "high": [
+          0.9742440973783042,
+          0.9770510127133127
+        ],
+        "low": [
+          0.022056022019730226,
+          0.08416212360798138
+        ],
+        "ref_high": [
+          0.5574885346041625,
+          0.5676722458644944
+        ],
+        "ref_low": [
+          0.4322033040654308,
+          0.4501353789909286
+        ],
+        "rise": [
+          0.5552556797397287,
+          0.5729354037592312
+        ],
+        "sink_ma": [
+          1.294977833912144,
+          1.5588197794394727
+        ],
+        "window": [
+          0.1157516486305533,
+          0.13321062267723002
+        ]
+      },
+      "checks": {
+        "common_mode": true,
+        "fall": true,
+        "high": true,
+        "low": true,
+        "rise": true,
+        "sink": false,
+        "steps": true,
+        "window": true
+      },
+      "count": 2048,
+      "design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        330,
+        2.2
+      ],
+      "status": "failed"
+    }
+  ],
+  "current_unit": "mA",
+  "family": "synthetic settled inversion at discrete endpoints",
+  "fixed_solution": {
+    "counts": {
+      "1": 97,
+      "2": 36,
+      "3": 5,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "covered": [
+      "C1",
+      "C2",
+      "C3",
+      "C5"
+    ],
+    "design": [
+      "TLV7041DBVR",
+      110,
+      120,
+      330,
+      18
+    ],
+    "maximum": 4,
+    "none": 2861
+  },
+  "loads": [
+    {
+      "current_sweep": [
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.1,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.12,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.15,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.18,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 3,
+            "Rt+Rb+Rf+Ru": 4,
+            "Rt+Rb+Ru": 1,
+            "Rt+Rf+Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          "limit_ma": 0.22,
+          "minimal_resistor_edits": 3,
+          "passed": 10
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 5,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            11,
+            7
+          ],
+          "limit_ma": 0.25,
+          "minimal_resistor_edits": 3,
+          "passed": 18
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 7,
+            "Rt+Rb+Rf+Ru": 11,
+            "Rt+Rb+Ru": 3,
+            "Rt+Rf+Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            16,
+            11
+          ],
+          "limit_ma": 0.3,
+          "minimal_resistor_edits": 3,
+          "passed": 27
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 7,
+            "Rt+Rb+Rf+Ru": 11,
+            "Rt+Rb+Ru": 3,
+            "Rt+Rf+Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            16,
+            11
+          ],
+          "limit_ma": 0.35,
+          "minimal_resistor_edits": 3,
+          "passed": 27
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 1,
+            "Rt+Rb+Rf+Ru": 16,
+            "Rt+Rb+Ru": 5,
+            "Rt+Rf+Ru": 7
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            1,
+            21,
+            16
+          ],
+          "limit_ma": 0.4,
+          "minimal_resistor_edits": 2,
+          "passed": 38
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 11,
+            "Rf+Ru": 3,
+            "Rt+Rb+Rf+Ru": 22,
+            "Rt+Rb+Ru": 8,
+            "Rt+Rf+Ru": 8
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            3,
+            27,
+            22
+          ],
+          "limit_ma": 0.45,
+          "minimal_resistor_edits": 2,
+          "passed": 52
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 11,
+            "Rf+Ru": 3,
+            "Rt+Rb+Rf+Ru": 22,
+            "Rt+Rb+Ru": 8,
+            "Rt+Rf+Ru": 8
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            3,
+            27,
+            22
+          ],
+          "limit_ma": 0.5,
+          "minimal_resistor_edits": 2,
+          "passed": 52
+        }
+      ],
+      "load_k": 47,
+      "min_peak_ma_by_max_edits": [
+        null,
+        0.5149367380985687,
+        0.35331705902625143,
+        0.1984133127562764,
+        0.1984133127562764
+      ],
+      "noncurrent_passes": 117,
+      "total_endpoint_evaluations": 5939200
+    },
+    {
+      "current_sweep": [
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.1,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.12,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.15,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 3,
+            "Rt+Rb+Ru": 1,
+            "Rt+Rf+Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            5,
+            3
+          ],
+          "limit_ma": 0.18,
+          "minimal_resistor_edits": 3,
+          "passed": 8
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            10,
+            7
+          ],
+          "limit_ma": 0.22,
+          "minimal_resistor_edits": 3,
+          "passed": 17
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 6,
+            "Rt+Rb+Rf+Ru": 10,
+            "Rt+Rb+Ru": 3,
+            "Rt+Rf+Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            14,
+            10
+          ],
+          "limit_ma": 0.25,
+          "minimal_resistor_edits": 3,
+          "passed": 24
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 17,
+            "Rt+Rb+Ru": 6,
+            "Rt+Rf+Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            2,
+            20,
+            17
+          ],
+          "limit_ma": 0.3,
+          "minimal_resistor_edits": 2,
+          "passed": 39
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 17,
+            "Rt+Rb+Ru": 6,
+            "Rt+Rf+Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            2,
+            20,
+            17
+          ],
+          "limit_ma": 0.35,
+          "minimal_resistor_edits": 2,
+          "passed": 39
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 10,
+            "Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 25,
+            "Rt+Rb+Ru": 9,
+            "Rt+Rf+Ru": 7
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            4,
+            26,
+            25
+          ],
+          "limit_ma": 0.4,
+          "minimal_resistor_edits": 2,
+          "passed": 55
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 11,
+            "Rf+Ru": 6,
+            "Rt+Rb+Rf+Ru": 33,
+            "Rt+Rb+Ru": 12,
+            "Rt+Rf+Ru": 8,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            6,
+            31,
+            33
+          ],
+          "limit_ma": 0.45,
+          "minimal_resistor_edits": 1,
+          "passed": 71
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 11,
+            "Rf+Ru": 6,
+            "Rt+Rb+Rf+Ru": 33,
+            "Rt+Rb+Ru": 12,
+            "Rt+Rf+Ru": 8,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            6,
+            31,
+            33
+          ],
+          "limit_ma": 0.5,
+          "minimal_resistor_edits": 1,
+          "passed": 71
+        }
+      ],
+      "load_k": 68,
+      "min_peak_ma_by_max_edits": [
+        null,
+        0.4284787429181111,
+        0.29521797642747005,
+        0.16333274729858047,
+        0.16333274729858047
+      ],
+      "noncurrent_passes": 134,
+      "total_endpoint_evaluations": 5939200
+    },
+    {
+      "current_sweep": [
+        {
+          "by_changed_components": {},
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit_ma": 0.1,
+          "minimal_resistor_edits": null,
+          "passed": 0
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 3,
+            "Rt+Rb+Ru": 1,
+            "Rt+Rf+Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            5,
+            3
+          ],
+          "limit_ma": 0.12,
+          "minimal_resistor_edits": 3,
+          "passed": 8
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 3,
+            "Rt+Rb+Ru": 1,
+            "Rt+Rf+Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            5,
+            3
+          ],
+          "limit_ma": 0.15,
+          "minimal_resistor_edits": 3,
+          "passed": 8
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            9,
+            7
+          ],
+          "limit_ma": 0.18,
+          "minimal_resistor_edits": 3,
+          "passed": 16
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 6,
+            "Rf+Ru": 1,
+            "Rt+Rb+Rf+Ru": 12,
+            "Rt+Rb+Ru": 4,
+            "Rt+Rf+Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            1,
+            14,
+            12
+          ],
+          "limit_ma": 0.22,
+          "minimal_resistor_edits": 2,
+          "passed": 27
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 3,
+            "Rt+Rb+Rf+Ru": 18,
+            "Rt+Rb+Ru": 7,
+            "Rt+Rf+Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            3,
+            20,
+            18
+          ],
+          "limit_ma": 0.25,
+          "minimal_resistor_edits": 2,
+          "passed": 41
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 5,
+            "Rt+Rb+Rf+Ru": 27,
+            "Rt+Rb+Ru": 10,
+            "Rt+Rf+Ru": 6,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            5,
+            25,
+            27
+          ],
+          "limit_ma": 0.3,
+          "minimal_resistor_edits": 1,
+          "passed": 58
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 5,
+            "Rt+Rb+Rf+Ru": 27,
+            "Rt+Rb+Ru": 10,
+            "Rt+Rf+Ru": 6,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            5,
+            25,
+            27
+          ],
+          "limit_ma": 0.35,
+          "minimal_resistor_edits": 1,
+          "passed": 58
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 8,
+            "Rt+Rb+Rf+Ru": 39,
+            "Rt+Rb+Ru": 14,
+            "Rt+Rf+Ru": 6,
+            "Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            2,
+            8,
+            29,
+            39
+          ],
+          "limit_ma": 0.4,
+          "minimal_resistor_edits": 1,
+          "passed": 78
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 10,
+            "Rt+Rb+Rf+Ru": 49,
+            "Rt+Rb+Ru": 17,
+            "Rt+Rf+Ru": 6,
+            "Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            3,
+            10,
+            32,
+            49
+          ],
+          "limit_ma": 0.45,
+          "minimal_resistor_edits": 1,
+          "passed": 94
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 9,
+            "Rf+Ru": 10,
+            "Rt+Rb+Rf+Ru": 49,
+            "Rt+Rb+Ru": 17,
+            "Rt+Rf+Ru": 6,
+            "Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            3,
+            10,
+            32,
+            49
+          ],
+          "limit_ma": 0.5,
+          "minimal_resistor_edits": 1,
+          "passed": 94
+        }
+      ],
+      "load_k": 100,
+      "min_peak_ma_by_max_edits": [
+        null,
+        0.2948914437466216,
+        0.19927415505719268,
+        0.11057676304024311,
+        0.11057676304024311
+      ],
+      "noncurrent_passes": 162,
+      "total_endpoint_evaluations": 5939200
+    },
+    {
+      "current_sweep": [
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 3,
+            "Rt+Rb+Ru": 1,
+            "Rt+Rf+Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            5,
+            3
+          ],
+          "limit_ma": 0.1,
+          "minimal_resistor_edits": 3,
+          "passed": 8
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            11,
+            7
+          ],
+          "limit_ma": 0.12,
+          "minimal_resistor_edits": 3,
+          "passed": 18
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            0,
+            11,
+            7
+          ],
+          "limit_ma": 0.15,
+          "minimal_resistor_edits": 3,
+          "passed": 18
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 6,
+            "Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 14,
+            "Rt+Rb+Ru": 5,
+            "Rt+Rf+Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            2,
+            17,
+            14
+          ],
+          "limit_ma": 0.18,
+          "minimal_resistor_edits": 2,
+          "passed": 33
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 7,
+            "Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 24,
+            "Rt+Rb+Ru": 8,
+            "Rt+Rf+Ru": 7,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            4,
+            22,
+            24
+          ],
+          "limit_ma": 0.22,
+          "minimal_resistor_edits": 1,
+          "passed": 51
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 7,
+            "Rt+Rb+Rf+Ru": 35,
+            "Rt+Rb+Ru": 12,
+            "Rt+Rf+Ru": 8,
+            "Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            2,
+            7,
+            28,
+            35
+          ],
+          "limit_ma": 0.25,
+          "minimal_resistor_edits": 1,
+          "passed": 72
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 9,
+            "Rt+Rb+Rf+Ru": 46,
+            "Rt+Rb+Ru": 15,
+            "Rt+Rf+Ru": 8,
+            "Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            3,
+            9,
+            31,
+            46
+          ],
+          "limit_ma": 0.3,
+          "minimal_resistor_edits": 1,
+          "passed": 89
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 9,
+            "Rt+Rb+Rf+Ru": 46,
+            "Rt+Rb+Ru": 15,
+            "Rt+Rf+Ru": 8,
+            "Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            3,
+            9,
+            31,
+            46
+          ],
+          "limit_ma": 0.35,
+          "minimal_resistor_edits": 1,
+          "passed": 89
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 12,
+            "Rt+Rb+Rf+Ru": 59,
+            "Rt+Rb+Ru": 17,
+            "Rt+Rf+Ru": 8,
+            "Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            4,
+            12,
+            33,
+            59
+          ],
+          "limit_ma": 0.4,
+          "minimal_resistor_edits": 1,
+          "passed": 108
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 15,
+            "Rt+Rb+Rf+Ru": 71,
+            "Rt+Rb+Ru": 19,
+            "Rt+Rf+Ru": 8,
+            "Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            5,
+            15,
+            35,
+            71
+          ],
+          "limit_ma": 0.45,
+          "minimal_resistor_edits": 1,
+          "passed": 126
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rf+Ru": 15,
+            "Rt+Rb+Rf+Ru": 71,
+            "Rt+Rb+Ru": 19,
+            "Rt+Rf+Ru": 8,
+            "Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            5,
+            15,
+            35,
+            71
+          ],
+          "limit_ma": 0.5,
+          "minimal_resistor_edits": 1,
+          "passed": 126
+        }
+      ],
+      "load_k": 150,
+      "min_peak_ma_by_max_edits": [
+        null,
+        0.19844377471297012,
+        0.16368268102937364,
+        0.07910011823967492,
+        0.07910011823967492
+      ],
+      "noncurrent_passes": 198,
+      "total_endpoint_evaluations": 5939200
+    },
+    {
+      "current_sweep": [
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 5,
+            "Rb+Ru": 1,
+            "Rt+Rb+Rf+Ru": 7,
+            "Rt+Rb+Ru": 2,
+            "Rt+Rf+Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            1,
+            12,
+            7
+          ],
+          "limit_ma": 0.1,
+          "minimal_resistor_edits": 2,
+          "passed": 20
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 7,
+            "Rb+Ru": 1,
+            "Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 14,
+            "Rt+Rb+Ru": 5,
+            "Rt+Rf+Ru": 7
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            3,
+            19,
+            14
+          ],
+          "limit_ma": 0.12,
+          "minimal_resistor_edits": 2,
+          "passed": 36
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 7,
+            "Rb+Ru": 1,
+            "Rf+Ru": 2,
+            "Rt+Rb+Rf+Ru": 14,
+            "Rt+Rb+Ru": 5,
+            "Rt+Rf+Ru": 7
+          },
+          "by_resistor_edits": [
+            0,
+            0,
+            3,
+            19,
+            14
+          ],
+          "limit_ma": 0.15,
+          "minimal_resistor_edits": 2,
+          "passed": 36
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 4,
+            "Rt+Rb+Rf+Ru": 25,
+            "Rt+Rb+Ru": 8,
+            "Rt+Rf+Ru": 8,
+            "Ru": 1
+          },
+          "by_resistor_edits": [
+            0,
+            1,
+            5,
+            24,
+            25
+          ],
+          "limit_ma": 0.18,
+          "minimal_resistor_edits": 1,
+          "passed": 55
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 7,
+            "Rt+Rb+Rf+Ru": 37,
+            "Rt+Rb+Ru": 12,
+            "Rt+Rf+Ru": 8,
+            "Ru": 2
+          },
+          "by_resistor_edits": [
+            0,
+            2,
+            8,
+            28,
+            37
+          ],
+          "limit_ma": 0.22,
+          "minimal_resistor_edits": 1,
+          "passed": 75
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 10,
+            "Rt+Rb+Rf+Ru": 49,
+            "Rt+Rb+Ru": 15,
+            "Rt+Rf+Ru": 8,
+            "Ru": 3
+          },
+          "by_resistor_edits": [
+            0,
+            3,
+            11,
+            31,
+            49
+          ],
+          "limit_ma": 0.25,
+          "minimal_resistor_edits": 1,
+          "passed": 94
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 13,
+            "Rt+Rb+Rf+Ru": 62,
+            "Rt+Rb+Ru": 17,
+            "Rt+Rf+Ru": 8,
+            "Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            4,
+            14,
+            33,
+            62
+          ],
+          "limit_ma": 0.3,
+          "minimal_resistor_edits": 1,
+          "passed": 113
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 13,
+            "Rt+Rb+Rf+Ru": 62,
+            "Rt+Rb+Ru": 17,
+            "Rt+Rf+Ru": 8,
+            "Ru": 4
+          },
+          "by_resistor_edits": [
+            0,
+            4,
+            14,
+            33,
+            62
+          ],
+          "limit_ma": 0.35,
+          "minimal_resistor_edits": 1,
+          "passed": 113
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 16,
+            "Rt+Rb+Rf+Ru": 74,
+            "Rt+Rb+Ru": 20,
+            "Rt+Rf+Ru": 8,
+            "Ru": 5
+          },
+          "by_resistor_edits": [
+            0,
+            5,
+            17,
+            36,
+            74
+          ],
+          "limit_ma": 0.4,
+          "minimal_resistor_edits": 1,
+          "passed": 132
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 19,
+            "Rt+Rb+Rf+Ru": 86,
+            "Rt+Rb+Ru": 23,
+            "Rt+Rf+Ru": 8,
+            "Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            6,
+            20,
+            39,
+            86
+          ],
+          "limit_ma": 0.45,
+          "minimal_resistor_edits": 1,
+          "passed": 151
+        },
+        {
+          "by_changed_components": {
+            "Rb+Rf+Ru": 8,
+            "Rb+Ru": 1,
+            "Rf+Ru": 19,
+            "Rt+Rb+Rf+Ru": 86,
+            "Rt+Rb+Ru": 23,
+            "Rt+Rf+Ru": 8,
+            "Ru": 6
+          },
+          "by_resistor_edits": [
+            0,
+            6,
+            20,
+            39,
+            86
+          ],
+          "limit_ma": 0.5,
+          "minimal_resistor_edits": 1,
+          "passed": 151
+        }
+      ],
+      "load_k": 220,
+      "min_peak_ma_by_max_edits": [
+        null,
+        0.16330445951880773,
+        0.07918953733947155,
+        0.05616184900443391,
+        0.05616184900443391
+      ],
+      "noncurrent_passes": 224,
+      "total_endpoint_evaluations": 5939200
+    }
+  ],
+  "orders": {
+    "all_five": {
+      "by_changed_components": {
+        "Rt+Rb+Ru": 1
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "common_before_sink": 57,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 18,
+          "load_k": 47,
+          "possible_ru_k": [
+            15,
+            18
+          ]
+        },
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 24,
+          "load_k": 68,
+          "possible_ru_k": [
+            15,
+            18,
+            22
+          ]
+        },
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 41,
+          "load_k": 100,
+          "possible_ru_k": [
+            15,
+            18,
+            22,
+            33
+          ]
+        },
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 72,
+          "load_k": 150,
+          "possible_ru_k": [
+            15,
+            18,
+            22,
+            33,
+            47
+          ]
+        },
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 94,
+          "load_k": 220,
+          "possible_ru_k": [
+            15,
+            18,
+            22,
+            33,
+            47,
+            68
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 3,
+      "minimal_worst_sink_excess_ma": -0.05142910396609557,
+      "passed": 1,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        110,
+        120,
+        330,
+        18
+      ]
+    },
+    "divider": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 3,
+        "Rt+Rb+Rf+Ru": 4,
+        "Rt+Rb+Ru": 1,
+        "Rt+Rf+Ru": 2
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        6,
+        4
+      ],
+      "common_before_sink": 117,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.22,
+          "individual_passes": 10,
+          "load_k": 47,
+          "possible_ru_k": [
+            18
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 3,
+      "minimal_worst_sink_excess_ma": -0.02158668724372359,
+      "passed": 10,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        91,
+        100,
+        220,
+        18
+      ]
+    },
+    "feedback": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 11,
+        "Rf+Ru": 3,
+        "Rt+Rb+Rf+Ru": 22,
+        "Rt+Rb+Ru": 8,
+        "Rt+Rf+Ru": 8
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        3,
+        27,
+        22
+      ],
+      "common_before_sink": 117,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.5,
+          "individual_passes": 52,
+          "load_k": 47,
+          "possible_ru_k": [
+            8.2,
+            10,
+            12,
+            15,
+            18
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 2,
+      "minimal_worst_sink_excess_ma": -0.3015866872437236,
+      "passed": 52,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        270,
+        8.2
+      ]
+    },
+    "impossible_single": {
+      "by_changed_components": {},
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_before_sink": 117,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.18,
+          "individual_passes": 0,
+          "load_k": 47,
+          "possible_ru_k": []
+        }
+      ],
+      "minimal_resistor_edits": null,
+      "minimal_worst_sink_excess_ma": 0.018413312756276418,
+      "passed": 0,
+      "sample_minimal_edit_design": null
+    },
+    "pullup": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 9,
+        "Rf+Ru": 10,
+        "Rt+Rb+Rf+Ru": 49,
+        "Rt+Rb+Ru": 17,
+        "Rt+Rf+Ru": 6,
+        "Ru": 3
+      },
+      "by_resistor_edits": [
+        0,
+        3,
+        10,
+        32,
+        49
+      ],
+      "common_before_sink": 162,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.5,
+          "individual_passes": 94,
+          "load_k": 100,
+          "possible_ru_k": [
+            8.2,
+            10,
+            12,
+            15,
+            18,
+            22,
+            33
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 1,
+      "minimal_worst_sink_excess_ma": -0.3894232369597569,
+      "passed": 94,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        100,
+        100,
+        330,
+        8.2
+      ]
+    },
+    "quiet": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 2,
+        "Rt+Rb+Rf+Ru": 3,
+        "Rt+Rb+Ru": 1,
+        "Rt+Rf+Ru": 2
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        5,
+        3
+      ],
+      "common_before_sink": 162,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.12,
+          "individual_passes": 8,
+          "load_k": 100,
+          "possible_ru_k": [
+            33
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 3,
+      "minimal_worst_sink_excess_ma": -0.009423236959756887,
+      "passed": 8,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        91,
+        100,
+        220,
+        33
+      ]
+    },
+    "shared_conflict": {
+      "by_changed_components": {},
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_before_sink": 57,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 18,
+          "load_k": 47,
+          "possible_ru_k": [
+            15,
+            18
+          ]
+        },
+        {
+          "current_limit_ma": 0.15,
+          "individual_passes": 36,
+          "load_k": 220,
+          "possible_ru_k": [
+            33,
+            47,
+            68
+          ]
+        }
+      ],
+      "minimal_resistor_edits": null,
+      "minimal_worst_sink_excess_ma": 0.04857089603390444,
+      "passed": 0,
+      "sample_minimal_edit_design": null
+    },
+    "shared_one": {
+      "by_changed_components": {
+        "Rt+Rb+Ru": 1
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "common_before_sink": 57,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 18,
+          "load_k": 47,
+          "possible_ru_k": [
+            15,
+            18
+          ]
+        },
+        {
+          "current_limit_ma": 0.25,
+          "individual_passes": 94,
+          "load_k": 220,
+          "possible_ru_k": [
+            15,
+            18,
+            22,
+            33,
+            47,
+            68
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 3,
+      "minimal_worst_sink_excess_ma": -0.05142910396609557,
+      "passed": 1,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        110,
+        120,
+        330,
+        18
+      ]
+    },
+    "shared_three": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 1,
+        "Rt+Rb+Ru": 1,
+        "Rt+Rf+Ru": 1
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "common_before_sink": 83,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.18,
+          "individual_passes": 8,
+          "load_k": 68,
+          "possible_ru_k": [
+            22
+          ]
+        },
+        {
+          "current_limit_ma": 0.18,
+          "individual_passes": 55,
+          "load_k": 220,
+          "possible_ru_k": [
+            22,
+            33,
+            47,
+            68
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 3,
+      "minimal_worst_sink_excess_ma": -0.016588435695264803,
+      "passed": 3,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        91,
+        100,
+        270,
+        22
+      ]
+    },
+    "sleep": {
+      "by_changed_components": {
+        "Rb+Rf+Ru": 5,
+        "Rb+Ru": 1,
+        "Rt+Rb+Rf+Ru": 7,
+        "Rt+Rb+Ru": 2,
+        "Rt+Rf+Ru": 5
+      },
+      "by_resistor_edits": [
+        0,
+        0,
+        1,
+        12,
+        7
+      ],
+      "common_before_sink": 224,
+      "fixtures": [
+        {
+          "current_limit_ma": 0.1,
+          "individual_passes": 20,
+          "load_k": 220,
+          "possible_ru_k": [
+            47,
+            68
+          ]
+        }
+      ],
+      "minimal_resistor_edits": 2,
+      "minimal_worst_sink_excess_ma": -0.043838150995566094,
+      "passed": 20,
+      "sample_minimal_edit_design": [
+        "TLV7041DBVR",
+        100,
+        110,
+        330,
+        47
+      ]
+    }
+  },
+  "recipe_load_pairs": 15000,
+  "reference_parts_k": [
+    100,
+    100,
+    330,
+    0
+  ],
+  "required_part": "TLV7041DBVR",
+  "total_endpoint_evaluations": 29696000,
+  "variable_order": [
+    "Rt",
+    "Rb",
+    "Rf",
+    "Ru"
+  ]
+}

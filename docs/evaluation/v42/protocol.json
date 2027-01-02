@@ -1,0 +1,44 @@
+{
+  "budget": 256,
+  "code": {
+    "controls": "d736d15dae09147dc32a82f85dd4f54f1e8f5cdc71f998d4fd85548e57cf5c61",
+    "electrical": "b2d7232a5c2ce67af350332108dc938215cd36d4dacfdbcbf3c46ef1068f6d34",
+    "footprints": "e0987ef01b1f35d9ebc1be02badf71a3a7c52b620508bde01d738946af07da09",
+    "layout": "98ad968649e6ac8a419448097d13d4b1dcd1f0473e63f0e8abc25c042e64adae",
+    "package": "de116983e224cdfa07dad8d676acb67fb45c45c9fd313eeacb4dbb3d5ef6682e",
+    "readback": "13a900c41aafd34bc1a2db571e8d5c6686b17346c3e70187e13559c4ed88f025",
+    "sandbox": "7258e07dbb2c5717dcd6c804654f153c1226ebbb8b5c1e4be1d5bac4a8c1f27a",
+    "schema": "44123785be6b2642f186bb3772bf336bc1fbaa86448a4f414a0b72a9227961fd",
+    "schematic": "9253723d023d7f7d0816dd8c681ca94a6cef4a4bc47d801796b6dae9bbfe480c",
+    "solver": "31233eaecc24e5fdfc84d12402592d92819345623d5cbc5937b6784f3ca1ebcd",
+    "symbols": "268a7374c0d83fc9261997d5a56d4d2b6185962f781b5af4cfde9163048ef853",
+    "trial": "c821048a98990278e14edcdf82c0471ef83ceefe99ef5c68df6d36529247b264",
+    "worker": "bd2a7f836dbae2cd86381652c8ffd20c27bdc41185d0cbdbca982cd3e6fdc232"
+  },
+  "expected": {
+    "bill": "invalid_delivery",
+    "divider": "pass",
+    "engine_outage": "unresolved",
+    "lowpass": "pass",
+    "nominal": "electrical_failure",
+    "open_circuit": "physical_failure",
+    "original_load": "electrical_failure",
+    "ripple": "electrical_failure",
+    "rules": "invalid_delivery",
+    "scalar_only": "invalid_delivery",
+    "search": null,
+    "short_circuit": "physical_failure",
+    "short_current": "electrical_failure",
+    "slow": "electrical_failure",
+    "unchanged": "invalid_delivery",
+    "untracked": "invalid_delivery"
+  },
+  "kicad": "10.0.8",
+  "kit": {
+    "BRIEF.md": "8f256d2176bf9ea3f52b16c315ccfa6db258127a1a219f5beab2ccbef437652c",
+    "PLAN.md": "e36a036cb049070f39e3c76ac5a8da3b0597a2e081243cbd6efc19d385795911"
+  },
+  "ngspice": "44.2",
+  "parent": "82d33059477bc922fe25429b773cf86b738f1529ee5e9f464fa9d81f8fee25cd",
+  "schema": "sns07-extension-1"
+}

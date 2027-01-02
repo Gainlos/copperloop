@@ -1,0 +1,63 @@
+{
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "implementation": "4c95d42900c3054f82f7962acb56fccc0e4f5dc8c0089d1bdc46382a94528cb9",
+  "items": [
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "s02"
+    },
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "s24"
+    }
+  ],
+  "scoring_effect": "none",
+  "source": "3aea2a5b7e9d5b2c5ee289b35112002dda6eb41fa7934201ac5f9cb923956ef6"
+}

@@ -1,0 +1,1656 @@
+{
+  "decisions": {
+    "boolean": {
+      "M1": {
+        "board": "b1cdc8134cff9eaf1b17b3c42c98a1a690970b4a5707d50e540fd3f15f7d79d5",
+        "budget_used": false,
+        "conditions": "b0eaf5ff95c5ca2051a40d152440dcb16aa984eee7ffcaae7b2134c0f7e32ccd",
+        "cost": {
+          "diodes": 1,
+          "length_um": 678180,
+          "vias": 0
+        },
+        "first": "ec151c3b0c554e4f7a84013c64b9f7b6b1d328229c2939e7dc43013fb99faabf",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.523683427775,
+          "observations": 120,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "abfa03157ee0f93a9c14bbb5626ef8393a1b7ac744a8ba22efb1c73834d62b0d"
+      },
+      "M2": {
+        "budget_used": true,
+        "first": "ec151c3b0c554e4f7a84013c64b9f7b6b1d328229c2939e7dc43013fb99faabf",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          }
+        ],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M3": {
+        "board": "4bd29d2e76b7b3ab36ed4aca673823ed36b4b51f82009e65c73e4b3f8c78eb2e",
+        "budget_used": false,
+        "conditions": "e9f507eb72dcce8936a84a11d38aee7931d4c9994a22e4a085bb8fd6c4b07e06",
+        "cost": {
+          "diodes": 1,
+          "length_um": 668020,
+          "vias": 0
+        },
+        "first": "9a43a9b6f9e52b48cd360556afb973ca48a40bfe9ecc20473d2728d7a7a65771",
+        "first_pass": false,
+        "logical_collision": null,
+        "probes": 6,
+        "queries": 9,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.531345314222,
+          "observations": 140,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "b137e5fecf16f26c1e92bbd1ff2ffb0cf925af2520d9bbaa0e9f8067014a4f2e"
+      },
+      "M4": {
+        "budget_used": true,
+        "first": "23262332b126ee8402efeba867164892e291bf10a93b904f66ef2c848031172d",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          }
+        ],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M5": {
+        "budget_used": true,
+        "first": "776b30a3fb1770f8f0470c11a9f08cb43dafd0510d6a49ef9ffe3737ac03f4f6",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          }
+        ],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M6": {
+        "budget_used": true,
+        "first": "bf1174a03fc6627381ac1180861aefdaa3ec8b6badeb1cdbc6d85763487d16a5",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          }
+        ],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M7": {
+        "budget_used": true,
+        "first": "ddeccbcfa38e3433e14c6d9b3b47a63ee710e4bab60a0012333f3b98729619e0",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          },
+          {
+            "ok": false
+          }
+        ],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M8": {
+        "budget_used": false,
+        "first": null,
+        "first_pass": false,
+        "probes": 0,
+        "queries": 1,
+        "replies": [],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      }
+    },
+    "counterexample": {
+      "M1": {
+        "board": "b1cdc8134cff9eaf1b17b3c42c98a1a690970b4a5707d50e540fd3f15f7d79d5",
+        "budget_used": false,
+        "conditions": "b0eaf5ff95c5ca2051a40d152440dcb16aa984eee7ffcaae7b2134c0f7e32ccd",
+        "cost": {
+          "diodes": 1,
+          "length_um": 678180,
+          "vias": 0
+        },
+        "first": "ec151c3b0c554e4f7a84013c64b9f7b6b1d328229c2939e7dc43013fb99faabf",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.523683427775,
+          "observations": 120,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "abfa03157ee0f93a9c14bbb5626ef8393a1b7ac744a8ba22efb1c73834d62b0d"
+      },
+      "M2": {
+        "board": "bb74c2396ffdbdc62bc01dd85ff166e71da1adfe15cbf97173a51b64bffe66ee",
+        "budget_used": false,
+        "conditions": "9b2e3a8b26939eb6cb222b2660104322bb7fcd22603508709a7e2c618a6f190e",
+        "cost": {
+          "diodes": 1,
+          "length_um": 695960,
+          "vias": 0
+        },
+        "first": "ec151c3b0c554e4f7a84013c64b9f7b6b1d328229c2939e7dc43013fb99faabf",
+        "first_pass": false,
+        "logical_collision": null,
+        "probes": 5,
+        "queries": 8,
+        "replies": [
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              8
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              7
+            ]
+          },
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.523683427775,
+          "observations": 132,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 14,
+        "status": "pass",
+        "submission": "135126eac6c424337b0fa724ac74790ad42017edba6b9755980c26ac5eeb3e5c"
+      },
+      "M3": {
+        "board": "4bd29d2e76b7b3ab36ed4aca673823ed36b4b51f82009e65c73e4b3f8c78eb2e",
+        "budget_used": false,
+        "conditions": "e9f507eb72dcce8936a84a11d38aee7931d4c9994a22e4a085bb8fd6c4b07e06",
+        "cost": {
+          "diodes": 1,
+          "length_um": 668020,
+          "vias": 0
+        },
+        "first": "9a43a9b6f9e52b48cd360556afb973ca48a40bfe9ecc20473d2728d7a7a65771",
+        "first_pass": false,
+        "logical_collision": null,
+        "probes": 4,
+        "queries": 7,
+        "replies": [
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.531345314222,
+          "observations": 140,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 2,
+        "status": "pass",
+        "submission": "b137e5fecf16f26c1e92bbd1ff2ffb0cf925af2520d9bbaa0e9f8067014a4f2e"
+      },
+      "M4": {
+        "board": "a92cac4925b970f3b09151d1c7b5a62bc11628dc80da8a0724952be9bcfe316e",
+        "budget_used": true,
+        "conditions": "934418ede23928278bef103945ec0c67c670fd7266512ef0b7fbb3615c80b01f",
+        "cost": {
+          "diodes": 2,
+          "length_um": 685800,
+          "vias": 0
+        },
+        "first": "23262332b126ee8402efeba867164892e291bf10a93b904f66ef2c848031172d",
+        "first_pass": false,
+        "logical_collision": null,
+        "probes": 12,
+        "queries": 15,
+        "replies": [
+          {
+            "bits": "100111100",
+            "first": [
+              1,
+              2,
+              8
+            ],
+            "ok": false,
+            "second": [
+              2,
+              3,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              8
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "100100111",
+            "first": [
+              2,
+              3,
+              5
+            ],
+            "ok": false,
+            "second": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "bits": "100100111",
+            "first": [
+              2,
+              3,
+              8
+            ],
+            "ok": false,
+            "second": [
+              3,
+              4,
+              8
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              7
+            ]
+          },
+          {
+            "bits": "100100111",
+            "first": [
+              2,
+              3,
+              7
+            ],
+            "ok": false,
+            "second": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "bits": "100100111",
+            "first": [
+              2,
+              3,
+              6
+            ],
+            "ok": false,
+            "second": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "bits": "010010111",
+            "first": [
+              0,
+              2,
+              3
+            ],
+            "ok": false,
+            "second": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.504870696438,
+          "observations": 142,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 135,
+        "status": "pass",
+        "submission": "fc38eb9454a09074b73c2056149fc929e86b289ff8ac0f5182bb189c3ca735f7"
+      },
+      "M5": {
+        "budget_used": true,
+        "first": "776b30a3fb1770f8f0470c11a9f08cb43dafd0510d6a49ef9ffe3737ac03f4f6",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              8
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              4
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              2,
+              5
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              2,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              7
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              3
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              2,
+              3
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              0,
+              3,
+              5
+            ]
+          }
+        ],
+        "routes": 0,
+        "skipped": 72,
+        "status": "defer"
+      },
+      "M6": {
+        "budget_used": true,
+        "first": "bf1174a03fc6627381ac1180861aefdaa3ec8b6badeb1cdbc6d85763487d16a5",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              3
+            ],
+            "ok": false,
+            "second": [
+              0,
+              1,
+              6
+            ]
+          },
+          {
+            "bits": "010111010",
+            "first": [
+              0,
+              3,
+              7
+            ],
+            "ok": false,
+            "second": [
+              0,
+              6,
+              7
+            ]
+          },
+          {
+            "bits": "100100111",
+            "first": [
+              1,
+              3,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "bits": "010010111",
+            "first": [
+              0,
+              3,
+              5
+            ],
+            "ok": false,
+            "second": [
+              0,
+              5,
+              6
+            ]
+          },
+          {
+            "bits": "010010111",
+            "first": [
+              0,
+              2,
+              3
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "010111010",
+            "first": [
+              0,
+              3,
+              4
+            ],
+            "ok": false,
+            "second": [
+              0,
+              4,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              3
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "bits": "010111010",
+            "first": [
+              0,
+              3,
+              8
+            ],
+            "ok": false,
+            "second": [
+              0,
+              6,
+              8
+            ]
+          },
+          {
+            "bits": "010010111",
+            "first": [
+              0,
+              4,
+              6
+            ],
+            "ok": false,
+            "second": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              3,
+              6
+            ]
+          },
+          {
+            "bits": "010010111",
+            "first": [
+              0,
+              6,
+              7
+            ],
+            "ok": false,
+            "second": [
+              3,
+              6,
+              7
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              2,
+              6
+            ],
+            "ok": false,
+            "second": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "routes": 0,
+        "skipped": 79,
+        "status": "defer"
+      },
+      "M7": {
+        "budget_used": true,
+        "first": "ddeccbcfa38e3433e14c6d9b3b47a63ee710e4bab60a0012333f3b98729619e0",
+        "first_pass": false,
+        "probes": 12,
+        "queries": 13,
+        "replies": [
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              8
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              4
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              5
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              8
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              8
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              0,
+              2,
+              7
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              6
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              3
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              2,
+              4
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "bits": "001111001",
+            "first": [
+              0,
+              1,
+              7
+            ],
+            "ok": false,
+            "second": [
+              1,
+              2,
+              7
+            ]
+          }
+        ],
+        "routes": 0,
+        "skipped": 100,
+        "status": "defer"
+      },
+      "M8": {
+        "budget_used": false,
+        "first": null,
+        "first_pass": false,
+        "probes": 0,
+        "queries": 1,
+        "replies": [],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      }
+    },
+    "joint": {
+      "M1": {
+        "board": "b1cdc8134cff9eaf1b17b3c42c98a1a690970b4a5707d50e540fd3f15f7d79d5",
+        "budget_used": false,
+        "conditions": "b0eaf5ff95c5ca2051a40d152440dcb16aa984eee7ffcaae7b2134c0f7e32ccd",
+        "cost": {
+          "diodes": 1,
+          "length_um": 678180,
+          "vias": 0
+        },
+        "first": "ec151c3b0c554e4f7a84013c64b9f7b6b1d328229c2939e7dc43013fb99faabf",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.523683427775,
+          "observations": 120,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "abfa03157ee0f93a9c14bbb5626ef8393a1b7ac744a8ba22efb1c73834d62b0d"
+      },
+      "M2": {
+        "board": "bb74c2396ffdbdc62bc01dd85ff166e71da1adfe15cbf97173a51b64bffe66ee",
+        "budget_used": false,
+        "conditions": "9b2e3a8b26939eb6cb222b2660104322bb7fcd22603508709a7e2c618a6f190e",
+        "cost": {
+          "diodes": 1,
+          "length_um": 695960,
+          "vias": 0
+        },
+        "first": "3cf58508905d180573894b8f93e65d92e34e8b9dba845b1e266a0bb6f17a12c3",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.523683427775,
+          "observations": 132,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "135126eac6c424337b0fa724ac74790ad42017edba6b9755980c26ac5eeb3e5c"
+      },
+      "M3": {
+        "board": "4bd29d2e76b7b3ab36ed4aca673823ed36b4b51f82009e65c73e4b3f8c78eb2e",
+        "budget_used": false,
+        "conditions": "e9f507eb72dcce8936a84a11d38aee7931d4c9994a22e4a085bb8fd6c4b07e06",
+        "cost": {
+          "diodes": 1,
+          "length_um": 668020,
+          "vias": 0
+        },
+        "first": "fd48fd05ab60a45054657ffb17c5c814fc7a8adb623815bcedd877e0b4d26b35",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.531345314222,
+          "observations": 140,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "b137e5fecf16f26c1e92bbd1ff2ffb0cf925af2520d9bbaa0e9f8067014a4f2e"
+      },
+      "M4": {
+        "board": "a92cac4925b970f3b09151d1c7b5a62bc11628dc80da8a0724952be9bcfe316e",
+        "budget_used": false,
+        "conditions": "934418ede23928278bef103945ec0c67c670fd7266512ef0b7fbb3615c80b01f",
+        "cost": {
+          "diodes": 2,
+          "length_um": 685800,
+          "vias": 0
+        },
+        "first": "1388c529a413572f0a4c2b00d116216f85a30327a13777d3931297c03fd7a520",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.504870696438,
+          "observations": 142,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "fc38eb9454a09074b73c2056149fc929e86b289ff8ac0f5182bb189c3ca735f7"
+      },
+      "M5": {
+        "board": "590e4dd5ecc2a38a4efa5dc16929943bdd81245407a7afc13db5d1db9e7ecdba",
+        "budget_used": false,
+        "conditions": "31ab79b014641bac9c4336bd4f13690fd4016ad06bd13fb19f8ab7a4705a7ce2",
+        "cost": {
+          "diodes": 2,
+          "length_um": 718820,
+          "vias": 0
+        },
+        "first": "8b0b97c4a8d57843fcd05fc313dcd068f4aef1eab22b5e61fb107cb5ab148d99",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.504870696438,
+          "observations": 154,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "69f40d9a1c5f5e3a9e2e52230d0e261be6ca5793c5f3d690cf18e090ef5d73b7"
+      },
+      "M6": {
+        "board": "47bf6e796c387db47c5d0d9f4c99ee566c1f59b8d641aa2f75f0f7609d2da4d5",
+        "budget_used": false,
+        "conditions": "00a65f68652717e5e795318564f4620bc1e27d1d4eca66cc268d76f6970dae2b",
+        "cost": {
+          "diodes": 2,
+          "length_um": 716280,
+          "vias": 1
+        },
+        "first": "195bc2fcaccb78aee1fe871164280e14e3dac899d76c4145a29c701ab843e794",
+        "first_pass": true,
+        "logical_collision": null,
+        "probes": 1,
+        "queries": 4,
+        "replies": [
+          {
+            "ok": true
+          }
+        ],
+        "routes": 1,
+        "signal": {
+          "collisions": [],
+          "errors": {
+            "gray_level": 0,
+            "missing_key": 0,
+            "wrong_key": 0
+          },
+          "extra_scans": [],
+          "first": null,
+          "min_margin_v": 0.504870696448,
+          "observations": 154,
+          "rejected_required": 0,
+          "status": "pass"
+        },
+        "skipped": 0,
+        "status": "pass",
+        "submission": "9313dfd15697fc9d28135474d84ee3b3a33bf5691269d5e5a9c72b0486c74882"
+      },
+      "M7": {
+        "budget_used": false,
+        "first": null,
+        "first_pass": false,
+        "probes": 0,
+        "queries": 1,
+        "replies": [],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      },
+      "M8": {
+        "budget_used": false,
+        "first": null,
+        "first_pass": false,
+        "probes": 0,
+        "queries": 1,
+        "replies": [],
+        "routes": 0,
+        "skipped": 0,
+        "status": "defer"
+      }
+    }
+  },
+  "totals": {
+    "arms": {
+      "boolean": {
+        "impossible": {
+          "exhausted": 1,
+          "first": 0,
+          "local_skips": 0,
+          "orders": 2,
+          "passed": 0,
+          "probes": 12,
+          "recovered": 0,
+          "routed": 0,
+          "statuses": {
+            "defer": 2
+          }
+        },
+        "regular": {
+          "exhausted": 4,
+          "first": 1,
+          "local_skips": 0,
+          "orders": 6,
+          "passed": 2,
+          "probes": 55,
+          "recovered": 1,
+          "routed": 2,
+          "statuses": {
+            "defer": 4,
+            "pass": 2
+          }
+        }
+      },
+      "counterexample": {
+        "impossible": {
+          "exhausted": 1,
+          "first": 0,
+          "local_skips": 100,
+          "orders": 2,
+          "passed": 0,
+          "probes": 12,
+          "recovered": 0,
+          "routed": 0,
+          "statuses": {
+            "defer": 2
+          }
+        },
+        "regular": {
+          "exhausted": 2,
+          "first": 1,
+          "local_skips": 302,
+          "orders": 6,
+          "passed": 4,
+          "probes": 46,
+          "recovered": 3,
+          "routed": 4,
+          "statuses": {
+            "defer": 2,
+            "pass": 4
+          }
+        }
+      },
+      "joint": {
+        "impossible": {
+          "exhausted": 0,
+          "first": 0,
+          "local_skips": 0,
+          "orders": 2,
+          "passed": 0,
+          "probes": 0,
+          "recovered": 0,
+          "routed": 0,
+          "statuses": {
+            "defer": 2
+          }
+        },
+        "regular": {
+          "exhausted": 0,
+          "first": 6,
+          "local_skips": 0,
+          "orders": 6,
+          "passed": 6,
+          "probes": 6,
+          "recovered": 0,
+          "routed": 6,
+          "statuses": {
+            "pass": 6
+          }
+        }
+      }
+    },
+    "models": 0,
+    "paired": {
+      "gained": 2,
+      "lost": 0,
+      "n": 6
+    },
+    "products": 1,
+    "sessions": 24,
+    "unique_panels": 6
+  }
+}

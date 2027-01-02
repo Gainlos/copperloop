@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Receiver sessions · CopperLoop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172d31;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1160px,94%);margin:30px auto 68px}h1{font-size:clamp(26px,3.3vw,40px);line-height:1.2;letter-spacing:-.035em;margin:.45em 0 .35em}
+small,th,.mono,pre{font:13px/1.5 ui-monospace,monospace}small{color:#436369}p{max-width:80ch}
+summary{cursor:pointer}header,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #9bb5b5;padding-bottom:12px}.bar{margin:21px 0 10px}.bar h2{font-size:19px;margin:0}
+a{color:inherit}.tag{background:#d9e6e4;color:#143f47;padding:4px 9px;border-radius:4px;font-weight:600}
+.grid{display:grid;gap:4px;grid-template-columns:minmax(150px,1.25fr) repeat(4,1fr)}
+.grid>div{padding:5px 8px;align-self:center}.grid .head{font-weight:600;text-align:center}
+button{color:inherit;font:inherit;padding:8px 6px;border-radius:5px;background:white;cursor:pointer;border:1px solid transparent}
+button:hover{border-color:#1b6a69}button:focus-visible,summary:focus-visible{outline:3px solid #00709d}
+.pass{background:#dceee3;color:#135740}.fail{background:#fbebd6;color:#864512}.invalid{background:#e8e8ea;color:#484e58}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #142e33;font-weight:600}
+article{background:white;border:1px solid #cbd9da;border-radius:9px;padding:18px;min-width:0}
+.trace{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.6fr);gap:22px}
+#steps button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;margin:2px 0;padding:6px 9px}
+#steps button span:last-child{margin-left:auto}#steps{align-self:start}#info{overflow-wrap:anywhere}
+pre{max-height:25em;background:#f3f6f6;padding:10px;white-space:pre-wrap;overflow:auto;word-break:break-word;margin:5px 0}
+#note,#fact{border-left:3px solid #62978c;padding-left:12px}footer{margin-top:20px;color:#48636a;font-size:13px}
+@media(max-width:680px){.trace{grid-template-columns:1fr;gap:8px}.grid{grid-template-columns:1.5fr repeat(4,1fr);font-size:11px;gap:2px}.grid>div{padding:4px 0;overflow-wrap:anywhere}.grid button{padding:10px 1px}main{margin-top:16px}article{padding:9px}small{font-size:11px}}
+</style>
+<main>
+<header><strong>CopperLoop &nbsp; / &nbsp; Receiver lab</strong><small>DEVELOPMENT &nbsp; · &nbsp; OFFLINE REPLAY</small></header>
+<h1>Does a design survive renaming?</h1>
+<p id="counts"></p>
+<div id="matrix" class="grid" aria-label="Recorded outcomes by project, reference view and policy"></div>
+<p id="note">Select a session. Replay uses a known answer. Local optimizes each branch independently. Inspect queries the current wiring and optimizes jointly. Repair submits the local choice first and may act on a failed gate.</p>
+<div class="bar"><h2 id="identity"></h2><small id="totals"></small></div>
+<section class="trace">
+<article id="steps" aria-label="Ordered calls"></article>
+<article id="info" aria-live="polite"></article>
+</section>
+<footer>Two views of each board share the same physical design. No held-out projects, live models or causal claims. Elapsed time includes local tool execution. Values below the aggregate are recorded evidence, not fresh simulations.</footer>
+</main>
+<script type="application/json" id="data">__SESSION_DATA__</script>
+<script>
+const el=id=>document.getElementById(id), d=JSON.parse(el('data').textContent), s=d.summary
+const add=(parent,tag,text,cls='')=>{const node=document.createElement(tag); node.className=cls;node.textContent=text;parent.append(node);return node}
+el('counts').textContent=[s.projects+' projects',s.trials.length+' scripted sessions',s.native_submissions+' verified submissions',s.models+' model runs',s.accepted?'Archive matches controls':'Incomplete or unexpected controls'].join('   ·   ')
+const matrix=el('matrix'),steps=el('steps'),info=el('info')
+const press=(group,target)=>group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===target))
+const verdict=r=>r.passed?'pass':r.status==='invalid_artifact'?'invalid':r.passed===false?'fail':''
+function show(event,b){
+ press(steps,b);info.replaceChildren()
+ const r=event.reply
+ add(info,'strong',event.tool+'   /   '+(r.status||r.state),'mono')
+ add(info,'p',r.actions_left+' calls left   ·   '+r.submissions_left+' submissions left   ·   '+event.elapsed_s.toFixed(4)+' s','mono')
+ if(r.gates){const failed=Object.keys(r.gates).filter(k=>!r.gates[k]);add(info,'p',failed.length?'Failed gates — '+failed.join(', '):'All gates passed',verdict(r)).id='fact'}
+ add(info,'small','ARGUMENTS');add(info,'pre',JSON.stringify(event.args,null,2))
+ add(info,'small','OBSERVATION');add(info,'pre',JSON.stringify(r,null,2))
+ if(event.grade_sha256){const x=add(info,'details','');add(x,'summary','Grade SHA-256');add(x,'small',event.grade_sha256)}
+}
+function select(i,b){
+ press(matrix,b);steps.replaceChildren();info.replaceChildren()
+ const t=s.trials[i], row=d.records[i]
+ el('identity').textContent=[t.case,d.projects[t.case],t.view,t.policy].join('  /  ')
+ if(!row.events?.length){el('totals').textContent=t.status;add(info,'p',t.reason||'No recorded actions');return}
+ el('totals').textContent=t.actions+' calls   ·   '+t.submissions+' submissions   ·   '+row.summary.elapsed_s.toFixed(2)+' s'
+ row.events.forEach(e=>{const step=add(steps,'button','',verdict(e.reply)); add(step,'span',String(e.number).padStart(2,'0'),'mono'); add(step,'span',e.tool,'mono');add(step,'span',verdict(e.reply),'mono')
+ step.onclick=()=>show(e,step)})
+ steps.querySelector('button.fail,button.invalid')?.click()
+ if(!info.childElementCount)steps.lastChild.click()
+}
+add(matrix,'div','Board / view','mono')
+for(const arm of d.arms)add(matrix,'div',arm[0].toUpperCase()+arm.slice(1),'head')
+s.trials.forEach((t,i)=>{
+ if(t.policy===d.arms[0]){const label=add(matrix,'div',t.case+' · '+t.view);label.title=d.projects[t.case]}
+ const text=t.recovered?'Retry ✓':t.status==='passed'?'Pass':t.outcomes?.[0]==='invalid_artifact'?'Invalid':t.status==='stopped_early'?'Failed':'Review'
+ const b=add(matrix,'button',text,t.status==='passed'?'pass':text==='Failed'?'fail':'invalid')
+ b.setAttribute('aria-label',[t.case,t.view,t.policy,text].join(' ')); b.onclick=()=>select(i,b)
+})
+matrix.querySelectorAll('button')[d.arms.length*2-1].click()
+</script>
+</html>

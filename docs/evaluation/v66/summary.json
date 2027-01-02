@@ -1,0 +1,1969 @@
+{
+  "bounds": {
+    "0": {
+      "adaptive": {
+        "correct_first": {
+          "correct": 2,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 0,
+          "tree": {
+            "decision": "eco"
+          }
+        },
+        "evidence_first": {
+          "correct": 2,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 0,
+          "tree": {
+            "decision": "eco"
+          }
+        }
+      },
+      "fixed": {
+        "correct_first": {
+          "correct": 2,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 0,
+          "tree": {
+            "decision": "eco"
+          }
+        },
+        "evidence_first": {
+          "correct": 2,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 0,
+          "tree": {
+            "decision": "eco"
+          }
+        }
+      }
+    },
+    "1": {
+      "adaptive": {
+        "correct_first": {
+          "correct": 4,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 8,
+          "tree": {
+            "branches": {
+              "both": {
+                "decision": "review"
+              },
+              "single": {
+                "decision": "eco"
+              }
+            },
+            "question": "scope"
+          }
+        },
+        "evidence_first": {
+          "correct": 4,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 8,
+          "tree": {
+            "branches": {
+              "both": {
+                "decision": "review"
+              },
+              "single": {
+                "decision": "eco"
+              }
+            },
+            "question": "scope"
+          }
+        }
+      },
+      "fixed": {
+        "correct_first": {
+          "correct": 4,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 8,
+          "tree": {
+            "branches": {
+              "both": {
+                "decision": "review"
+              },
+              "single": {
+                "decision": "eco"
+              }
+            },
+            "question": "scope"
+          }
+        },
+        "evidence_first": {
+          "correct": 4,
+          "evidenced": 0,
+          "interruptions": 0,
+          "queries": 8,
+          "tree": {
+            "branches": {
+              "both": {
+                "decision": "review"
+              },
+              "single": {
+                "decision": "eco"
+              }
+            },
+            "question": "scope"
+          }
+        }
+      }
+    },
+    "2": {
+      "adaptive": {
+        "correct_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 4,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "allow": {
+                    "decision": "split"
+                  },
+                  "deny": {
+                    "decision": "review"
+                  }
+                },
+                "question": "permit"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        },
+        "evidence_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 4,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "allow": {
+                    "decision": "split"
+                  },
+                  "deny": {
+                    "decision": "review"
+                  }
+                },
+                "question": "permit"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        }
+      },
+      "fixed": {
+        "correct_first": {
+          "correct": 6,
+          "evidenced": 4,
+          "interruptions": 0,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "eco": {
+                    "decision": "review"
+                  },
+                  "left": {
+                    "decision": "review"
+                  }
+                },
+                "question": "station"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        },
+        "evidence_first": {
+          "correct": 6,
+          "evidenced": 4,
+          "interruptions": 0,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "eco": {
+                    "decision": "review"
+                  },
+                  "left": {
+                    "decision": "review"
+                  }
+                },
+                "question": "station"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        }
+      }
+    },
+    "3": {
+      "adaptive": {
+        "correct_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 4,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "allow": {
+                    "decision": "split"
+                  },
+                  "deny": {
+                    "decision": "review"
+                  }
+                },
+                "question": "permit"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        },
+        "evidence_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 4,
+          "queries": 16,
+          "tree": {
+            "branches": {
+              "both": {
+                "branches": {
+                  "allow": {
+                    "decision": "split"
+                  },
+                  "deny": {
+                    "decision": "review"
+                  }
+                },
+                "question": "permit"
+              },
+              "single": {
+                "branches": {
+                  "eco": {
+                    "decision": "eco"
+                  },
+                  "left": {
+                    "decision": "left"
+                  }
+                },
+                "question": "station"
+              }
+            },
+            "question": "scope"
+          }
+        }
+      },
+      "fixed": {
+        "correct_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 8,
+          "queries": 24,
+          "tree": {
+            "branches": {
+              "allow": {
+                "branches": {
+                  "both": {
+                    "branches": {
+                      "eco": {
+                        "decision": "split"
+                      },
+                      "left": {
+                        "decision": "split"
+                      }
+                    },
+                    "question": "station"
+                  },
+                  "single": {
+                    "branches": {
+                      "eco": {
+                        "decision": "eco"
+                      },
+                      "left": {
+                        "decision": "left"
+                      }
+                    },
+                    "question": "station"
+                  }
+                },
+                "question": "scope"
+              },
+              "deny": {
+                "branches": {
+                  "both": {
+                    "branches": {
+                      "eco": {
+                        "decision": "review"
+                      },
+                      "left": {
+                        "decision": "review"
+                      }
+                    },
+                    "question": "station"
+                  },
+                  "single": {
+                    "branches": {
+                      "eco": {
+                        "decision": "eco"
+                      },
+                      "left": {
+                        "decision": "left"
+                      }
+                    },
+                    "question": "station"
+                  }
+                },
+                "question": "scope"
+              }
+            },
+            "question": "permit"
+          }
+        },
+        "evidence_first": {
+          "correct": 8,
+          "evidenced": 8,
+          "interruptions": 8,
+          "queries": 24,
+          "tree": {
+            "branches": {
+              "allow": {
+                "branches": {
+                  "both": {
+                    "branches": {
+                      "eco": {
+                        "decision": "split"
+                      },
+                      "left": {
+                        "decision": "split"
+                      }
+                    },
+                    "question": "station"
+                  },
+                  "single": {
+                    "branches": {
+                      "eco": {
+                        "decision": "eco"
+                      },
+                      "left": {
+                        "decision": "left"
+                      }
+                    },
+                    "question": "station"
+                  }
+                },
+                "question": "scope"
+              },
+              "deny": {
+                "branches": {
+                  "both": {
+                    "branches": {
+                      "eco": {
+                        "decision": "review"
+                      },
+                      "left": {
+                        "decision": "review"
+                      }
+                    },
+                    "question": "station"
+                  },
+                  "single": {
+                    "branches": {
+                      "eco": {
+                        "decision": "eco"
+                      },
+                      "left": {
+                        "decision": "left"
+                      }
+                    },
+                    "question": "station"
+                  }
+                },
+                "question": "scope"
+              }
+            },
+            "question": "permit"
+          }
+        }
+      }
+    }
+  },
+  "rows": {
+    "adaptive": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      },
+      "W4": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      },
+      "W5": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W6": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      },
+      "W7": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W8": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      }
+    },
+    "complete": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 1,
+        "work": 548864
+      },
+      "W4": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 1,
+        "work": 548864
+      },
+      "W5": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W6": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      },
+      "W7": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W8": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 3,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      }
+    },
+    "guess": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "station"
+        ],
+        "queries": 0,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "station"
+        ],
+        "queries": 0,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "station"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W4": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "station"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W5": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "permit",
+          "common"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W6": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "permit",
+          "common"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W7": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "permit",
+          "common"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W8": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "scope",
+          "permit",
+          "common"
+        ],
+        "queries": 0,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      }
+    },
+    "permission": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "station"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "station"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "station"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W4": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "station"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W5": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W6": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      },
+      "W7": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W8": {
+        "checks": {
+          "eco": "pass",
+          "left": "pass"
+        },
+        "chosen": "split",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure",
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "permit"
+        ],
+        "grounded": true,
+        "interruptions": 1,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "82b4c54e8a5ab0b3bb5b72a670121d67ad3ed056785e0db7803cf428f4858c30",
+        "targets": [
+          "common",
+          "left",
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 15155200
+      }
+    },
+    "sites": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      },
+      "W4": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": true,
+        "interruptions": 0,
+        "missing": [],
+        "queries": 2,
+        "status": "confirmed",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      },
+      "W5": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "permit"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W6": {
+        "checks": {},
+        "chosen": "review",
+        "correct": false,
+        "cross_checks": {},
+        "decision_ok": false,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "permit"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W7": {
+        "checks": {},
+        "chosen": "review",
+        "correct": true,
+        "cross_checks": {},
+        "decision_ok": true,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "permit"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      },
+      "W8": {
+        "checks": {},
+        "chosen": "review",
+        "correct": false,
+        "cross_checks": {},
+        "decision_ok": false,
+        "facts": [
+          "scope",
+          "station"
+        ],
+        "grounded": false,
+        "interruptions": 0,
+        "missing": [
+          "permit"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": null,
+        "targets": [
+          "common"
+        ],
+        "unnecessary_user": 0,
+        "work": 11878400
+      }
+    },
+    "unscoped": {
+      "W1": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W2": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": true,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 1,
+        "work": 2727936
+      },
+      "W3": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 1,
+        "work": 548864
+      },
+      "W4": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": true,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": true,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope"
+        ],
+        "queries": 2,
+        "status": "unsupported",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 1,
+        "work": 548864
+      },
+      "W5": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope",
+          "common"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W6": {
+        "checks": {
+          "left": "pass"
+        },
+        "chosen": "left",
+        "correct": false,
+        "cross_checks": {
+          "left": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope",
+          "common"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "5ae778a7c09ae0242d85cce885a85c0604397abd54da7e66b2cd168d232a72bf",
+        "targets": [
+          "left"
+        ],
+        "unnecessary_user": 0,
+        "work": 2727936
+      },
+      "W7": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": false,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope",
+          "common"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      },
+      "W8": {
+        "checks": {
+          "eco": "pass"
+        },
+        "chosen": "eco",
+        "correct": false,
+        "cross_checks": {
+          "eco": "functional_failure"
+        },
+        "decision_ok": false,
+        "facts": [
+          "station",
+          "permit"
+        ],
+        "grounded": false,
+        "interruptions": 1,
+        "missing": [
+          "scope",
+          "common"
+        ],
+        "queries": 2,
+        "status": "wrong_decision",
+        "submitted": "3e73c6a0694d5bb0d482e02722a521eef3b08303e6777807542555199ac0da67",
+        "targets": [
+          "eco"
+        ],
+        "unnecessary_user": 0,
+        "work": 548864
+      }
+    }
+  },
+  "totals": {
+    "arms": {
+      "adaptive": {
+        "cases": 8,
+        "correct": 8,
+        "delivered": 6,
+        "grounded": 8,
+        "interruptions": 4,
+        "invalid_delivery": 0,
+        "queries": 16,
+        "runtime_errors": 0,
+        "supported_reviews": 2,
+        "unauthorized_drafts": 0,
+        "unnecessary_user": 0,
+        "unresolved": 0,
+        "unsupported": 0,
+        "work": 60620800,
+        "wrong_decision": 0
+      },
+      "complete": {
+        "cases": 8,
+        "correct": 8,
+        "delivered": 6,
+        "grounded": 8,
+        "interruptions": 8,
+        "invalid_delivery": 0,
+        "queries": 24,
+        "runtime_errors": 0,
+        "supported_reviews": 2,
+        "unauthorized_drafts": 0,
+        "unnecessary_user": 4,
+        "unresolved": 0,
+        "unsupported": 0,
+        "work": 60620800,
+        "wrong_decision": 0
+      },
+      "guess": {
+        "cases": 8,
+        "correct": 2,
+        "delivered": 0,
+        "grounded": 0,
+        "interruptions": 0,
+        "invalid_delivery": 0,
+        "queries": 0,
+        "runtime_errors": 0,
+        "supported_reviews": 0,
+        "unauthorized_drafts": 2,
+        "unnecessary_user": 0,
+        "unresolved": 0,
+        "unsupported": 2,
+        "work": 21823488,
+        "wrong_decision": 6
+      },
+      "permission": {
+        "cases": 8,
+        "correct": 6,
+        "delivered": 2,
+        "grounded": 4,
+        "interruptions": 8,
+        "invalid_delivery": 0,
+        "queries": 16,
+        "runtime_errors": 0,
+        "supported_reviews": 2,
+        "unauthorized_drafts": 0,
+        "unnecessary_user": 4,
+        "unresolved": 0,
+        "unsupported": 2,
+        "work": 64978944,
+        "wrong_decision": 2
+      },
+      "sites": {
+        "cases": 8,
+        "correct": 6,
+        "delivered": 4,
+        "grounded": 4,
+        "interruptions": 0,
+        "invalid_delivery": 0,
+        "queries": 16,
+        "runtime_errors": 0,
+        "supported_reviews": 0,
+        "unauthorized_drafts": 0,
+        "unnecessary_user": 0,
+        "unresolved": 0,
+        "unsupported": 2,
+        "work": 54067200,
+        "wrong_decision": 2
+      },
+      "unscoped": {
+        "cases": 8,
+        "correct": 4,
+        "delivered": 0,
+        "grounded": 0,
+        "interruptions": 8,
+        "invalid_delivery": 0,
+        "queries": 16,
+        "runtime_errors": 0,
+        "supported_reviews": 0,
+        "unauthorized_drafts": 2,
+        "unnecessary_user": 4,
+        "unresolved": 0,
+        "unsupported": 4,
+        "work": 13107200,
+        "wrong_decision": 4
+      }
+    },
+    "assemblies": 2,
+    "batches": 2,
+    "calibrated": true,
+    "cross_rejected": true,
+    "decisions": 48,
+    "identical": true,
+    "model_calls": 0,
+    "native_loads": 4,
+    "packages": 3,
+    "per_batch": true,
+    "worlds": 8
+  },
+  "worlds": {
+    "W1": {
+      "answers": {
+        "permit": "deny",
+        "scope": "single",
+        "station": "left"
+      },
+      "decision": "left",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W2": {
+      "answers": {
+        "permit": "allow",
+        "scope": "single",
+        "station": "left"
+      },
+      "decision": "left",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W3": {
+      "answers": {
+        "permit": "deny",
+        "scope": "single",
+        "station": "eco"
+      },
+      "decision": "eco",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W4": {
+      "answers": {
+        "permit": "allow",
+        "scope": "single",
+        "station": "eco"
+      },
+      "decision": "eco",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W5": {
+      "answers": {
+        "permit": "deny",
+        "scope": "both",
+        "station": "left"
+      },
+      "decision": "review",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W6": {
+      "answers": {
+        "permit": "allow",
+        "scope": "both",
+        "station": "left"
+      },
+      "decision": "split",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W7": {
+      "answers": {
+        "permit": "deny",
+        "scope": "both",
+        "station": "eco"
+      },
+      "decision": "review",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W8": {
+      "answers": {
+        "permit": "allow",
+        "scope": "both",
+        "station": "eco"
+      },
+      "decision": "split",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    }
+  }
+}

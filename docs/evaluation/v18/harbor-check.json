@@ -1,0 +1,27 @@
+{
+  "protocol": "copperloop-harbor-controls-1",
+  "verifier_environment_mode": "separate",
+  "trials": [
+    {
+      "track": "firmware",
+      "case": "W01",
+      "agent": "nop",
+      "task_checksum": "3c3e6bf8ef4b6b09af80dabec9106a3c59c4add5caa82d8618cb24c426b1b24f",
+      "reward": 0.0,
+      "status": "hardware_failure",
+      "measurements": 0,
+      "controller_ticks": 0
+    },
+    {
+      "track": "firmware",
+      "case": "W01",
+      "agent": "oracle",
+      "task_checksum": "3c3e6bf8ef4b6b09af80dabec9106a3c59c4add5caa82d8618cb24c426b1b24f",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 0,
+      "controller_ticks": 6400
+    }
+  ],
+  "measurements": 0
+}

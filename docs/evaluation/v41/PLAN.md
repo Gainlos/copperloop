@@ -1,0 +1,22 @@
+# SNS07 development work order · change one filter while preserving the board
+
+## Origin and evidence tier
+
+Use only the [v39 development project](../v39/README.md) from [sametgokmen/ppg-pulse-sensor at 10972f2](https://github.com/sametgokmen/ppg-pulse-sensor/tree/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81). Keep original notices and all unedited files with local exports. Do not distribute upstream design files in this archive. Deliver one editable copy, including the original schematic, PCB and project settings, accompanied by a one-line change BOM. Only the value of C5 in both CAD documents may be modified. Retain the original footprint and every other component, placement, track, zone, board rule and project file. The change BOM must identify the exact matching manufacturer part. There is no full production BOM or manufacturing approval.
+
+Developers selected this case after reviewing the six eligible development sources. The complete draft solution space here is small. Preliminary analytical exploration identified a nominal window around 1.447 to 2.068 µF. A development probe already checked the original and 1.8 µF in KiCad. Prior transient checks on a subset of capacitances were used to calibrate numerical agreement. These are qualification controls on a known branch. Never count this as a blind model measurement.
+
+## Required behavior under a synthetic bench
+
+Improve the 4.7 µF input filter's step response without excessive output ripple. Observe only the passive divider from the input through R8 (10 kΩ), shunted by R11 (2.49 kΩ) and C5 at the high-impedance control input. Verify those connections on both XML netlist and saved board. Do not infer the entire downstream circuit or any optical, clinical, manufacturing or end-product behavior.
+
+1. Use a zero-initialized 0 to 3.3 V step and a separate 20 kHz, 50% duty 0 to 3.3 V square wave. Measure the step's time to 95% of its own settled voltage and the steady periodic peak-to-peak ripple. Require t95 ≤ 15 ms, ripple ≤ 3.6 mV, final divider gain in [0.190, 0.205] and source peak ≤ 0.34 mA.
+2. Evaluate all 32 endpoints of the Cartesian product of R8 and R11 factors 0.99 and 1.01 independently, source 0 or 100 Ω, load 1 MΩ or open and effective capacitance factors 0.8 or 1.2. The last factor covers a stipulated aggregate variation. Do not compound it with advertised nominal tolerance. It is a design assumption, without a manufacturer guarantee. Load, frequency and excitation are test definitions.
+3. Compare independent ngspice 44.2 transients to analytical endpoints. Disagreement beyond absolute tolerances of 0.000001 gain, 0.001 ms, 0.005 mV or 0.0001 mA, disagreement on a gate, missing engine outputs and unstable readings leave the case unresolved. Keep measured failures distinct.
+4. Verify KiCad 10.0.8 ERC, DRC after refilling and saving, parity, pin groups, complete normalized board identity and original issue signatures. Preserve the original 58 ERC and 37 DRC warnings and no other findings. Block any engineering change outside the prescribed scope before invoking native tools. Issue signatures ignore generated UUIDs and retain diagnostic categories, positions and descriptions.
+
+## Cases and aggregation
+
+Freeze [eight sourced part numbers](components.md), with seven distinct nominal values. Include all eight even when a product page indicates NRND or a distributor is the only source for lifecycle. Report engineering behavior and sourcing evidence separately. All cases remain procurement-unverified. Verify the unchanged upstream electrical state independently. A 4.7 µF change BOM is a same-value control, never evidence that the original used this specific part. Run native CAD checks on each submitted package. Share only identical capacitance simulations after proving the same circuit context and validating the submitted item. Repeat the entire evaluation in fresh containers.
+
+Require agreement on complete normalized observations. Include negative controls for a schematic-only edit, a board-only edit, an inconsistent BOM, an altered rule file, a missing notice, an extra file and a copper edit. Compare an unchanged circuit, selecting the smallest capacitance and a public analytical selector. They reuse the corresponding measured cases, without increasing the denominator. Score neither a paid agent nor any unobserved actor. One engineering fixture, never eight independent projects.

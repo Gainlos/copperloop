@@ -1,0 +1,364 @@
+{
+  "by_value": {
+    "0.47u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": false,
+        "t95": true
+      },
+      "largest_disagreement": {
+        "gain": 3.4086067302041556e-12,
+        "ripple_mv_pp": 0.00025284847805728816,
+        "source_peak_ma": 4.4773960206079266e-08,
+        "t95_ms": 5.068813966335739e-06
+      },
+      "measured": 32,
+      "passed": false,
+      "ranges": {
+        "gain": [
+          0.1942515838220249,
+          0.20257110407654805
+        ],
+        "ripple_mv_pp": [
+          7.169956062551163,
+          11.08029247064507
+        ],
+        "source_peak_ma": [
+          0.32352936958577466,
+          0.33333330348402207
+        ],
+        "t95_ms": [
+          2.218736100999132,
+          3.4087064672647376
+        ]
+      },
+      "status": "electrical_failure"
+    },
+    "1.5u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": true,
+        "t95": true
+      },
+      "largest_disagreement": {
+        "gain": 3.415601135259294e-12,
+        "ripple_mv_pp": 8.123253614655823e-05,
+        "source_peak_ma": 1.402917859660846e-08,
+        "t95_ms": 2.164331673526476e-05
+      },
+      "measured": 32,
+      "passed": true,
+      "ranges": {
+        "gain": [
+          0.19425158382201776,
+          0.20257110407654794
+        ],
+        "ripple_mv_pp": [
+          2.2466701407094503,
+          3.4721097638751863
+        ],
+        "source_peak_ma": [
+          0.3235293985486415,
+          0.3333333239805472
+        ],
+        "t95_ms": [
+          7.081069489265127,
+          10.878852779368158
+        ]
+      },
+      "status": "pass"
+    },
+    "1.8u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": true,
+        "t95": true
+      },
+      "largest_disagreement": {
+        "gain": 3.4176550478548506e-12,
+        "ripple_mv_pp": 6.437516517232567e-05,
+        "source_peak_ma": 1.1690982404388706e-08,
+        "t95_ms": 2.567982999579499e-05
+      },
+      "measured": 32,
+      "passed": true,
+      "ranges": {
+        "gain": [
+          0.19425158382203772,
+          0.20257110407654116
+        ],
+        "ripple_mv_pp": [
+          1.8722296418803852,
+          2.8934360728013475
+        ],
+        "source_peak_ma": [
+          0.32352940075131703,
+          0.3333333255393448
+        ],
+        "t95_ms": [
+          8.497291966797887,
+          13.054625700823316
+        ]
+      },
+      "status": "pass"
+    },
+    "1u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": false,
+        "t95": true
+      },
+      "largest_disagreement": {
+        "gain": 3.417321980947463e-12,
+        "ripple_mv_pp": 0.00012167248946681752,
+        "source_peak_ma": 2.1043766340600456e-08,
+        "t95_ms": 1.4003117223104766e-05
+      },
+      "measured": 32,
+      "passed": false,
+      "ranges": {
+        "gain": [
+          0.19425158382201727,
+          0.20257110407654186
+        ],
+        "ripple_mv_pp": [
+          3.3699879148573753,
+          5.208106275153723
+        ],
+        "source_peak_ma": [
+          0.3235293919406079,
+          0.3333333193041548
+        ],
+        "t95_ms": [
+          4.7207194113149775,
+          7.2525695303192625
+        ]
+      },
+      "status": "electrical_failure"
+    },
+    "2.2u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": true,
+        "t95": false
+      },
+      "largest_disagreement": {
+        "gain": 3.4107994206777903e-12,
+        "ripple_mv_pp": 5.565211618829835e-05,
+        "source_peak_ma": 9.565349401441381e-09,
+        "t95_ms": 2.7330941177794443e-05
+      },
+      "measured": 32,
+      "passed": false,
+      "ranges": {
+        "gain": [
+          0.19425158382202268,
+          0.202571104076557
+        ],
+        "ripple_mv_pp": [
+          1.5318237796971834,
+          2.367358692888788
+        ],
+        "source_peak_ma": [
+          0.32352940275375,
+          0.3333333269564335
+        ],
+        "t95_ms": [
+          10.385580888543343,
+          15.955648929258944
+        ]
+      },
+      "status": "electrical_failure"
+    },
+    "3.3u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": true,
+        "t95": false
+      },
+      "largest_disagreement": {
+        "gain": 3.4205693832944917e-12,
+        "ripple_mv_pp": 3.718206005554059e-05,
+        "source_peak_ma": 6.376899841509243e-09,
+        "t95_ms": 4.562027036492111e-05
+      },
+      "measured": 32,
+      "passed": false,
+      "ranges": {
+        "gain": [
+          0.19425158382203395,
+          0.2025711040765494
+        ],
+        "ripple_mv_pp": [
+          1.021216889745602,
+          1.5782427136459276
+        ],
+        "source_peak_ma": [
+          0.32352940575740285,
+          0.33333332908206664
+        ],
+        "t95_ms": [
+          15.578360932328025,
+          23.93347848084127
+        ]
+      },
+      "status": "electrical_failure"
+    },
+    "4.7u": {
+      "errors": [],
+      "gates": {
+        "gain": true,
+        "peak": true,
+        "ripple": true,
+        "t95": false
+      },
+      "largest_disagreement": {
+        "gain": 3.4138525339955095e-12,
+        "ripple_mv_pp": 2.6119410992953007e-05,
+        "source_peak_ma": 4.477397841373687e-09,
+        "t95_ms": 4.769638899659867e-05
+      },
+      "measured": 32,
+      "passed": false,
+      "ranges": {
+        "gain": [
+          0.19425158382202062,
+          0.20257110407654827
+        ],
+        "ripple_mv_pp": [
+          0.7170249260413653,
+          1.1081288938827871
+        ],
+        "source_peak_ma": [
+          0.32352940754681175,
+          0.3333333303484014
+        ],
+        "t95_ms": [
+          22.187371242518125,
+          34.08706036971507
+        ]
+      },
+      "status": "electrical_failure"
+    }
+  },
+  "cases": {
+    "C0805C185J4RACTU": {
+      "distributor": "Active",
+      "lifecycle": null,
+      "passed": true,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "pass",
+      "value": "1.8u"
+    },
+    "C0805C185K4RACTU": {
+      "distributor": "Active",
+      "lifecycle": null,
+      "passed": true,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "pass",
+      "value": "1.8u"
+    },
+    "C2012X7R1E105K125AB": {
+      "distributor": null,
+      "lifecycle": "Production",
+      "passed": false,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "1u"
+    },
+    "C2012X7R1E155K125AC": {
+      "distributor": null,
+      "lifecycle": "Production (NRND)",
+      "passed": true,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "pass",
+      "value": "1.5u"
+    },
+    "C2012X7R1E225K125AB": {
+      "distributor": null,
+      "lifecycle": "Production",
+      "passed": false,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "2.2u"
+    },
+    "C2012X7R1E335K125AB": {
+      "distributor": null,
+      "lifecycle": "Production (NRND)",
+      "passed": false,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "3.3u"
+    },
+    "C2012X7R1E474K125AA": {
+      "distributor": null,
+      "lifecycle": "Production",
+      "passed": false,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "0.47u"
+    },
+    "C2012X7R1E475K125AB": {
+      "distributor": null,
+      "lifecycle": "Production",
+      "passed": false,
+      "procurement_verified": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "4.7u"
+    },
+    "upstream": {
+      "passed": false,
+      "repeat": true,
+      "status": "electrical_failure",
+      "value": "4.7u"
+    }
+  },
+  "negative": {
+    "board_only": true,
+    "extra_file": true,
+    "missing_notice": true,
+    "moved_copper": true,
+    "rule_edit": true,
+    "schematic_only": true,
+    "wrong_order": true
+  },
+  "qualifies_as_control": true,
+  "scope": "one_development_branch",
+  "totals": {
+    "distinct_values": 7,
+    "measured_corners_per_pass": [
+      224,
+      224
+    ],
+    "new_model_trials": 0,
+    "ordered_parts": 8,
+    "part_status": {
+      "electrical_failure": 5,
+      "pass": 3
+    },
+    "passing_parts": 3,
+    "passing_values": 2,
+    "procurement_approvals": 0,
+    "projects": 1
+  }
+}

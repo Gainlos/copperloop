@@ -1,0 +1,315 @@
+{
+  "policy": "d1761aa7e65653cb5ce7b196c49bf4fe1242b2f2fed76d8bd232fda671b254cd",
+  "previous": "c5a97936c0606dc01a1173344570334622af8e1cbb37ee60eba4264a70d9b557",
+  "proof": {
+    "sessions": 704,
+    "trace": "4960577fe2f8deaa7e62e7cde53fba0f72e2c36c22e3cbede59a80870cef5cb6"
+  },
+  "results": {
+    "joint": {
+      "estimates": 18,
+      "over": 19,
+      "targets": {
+        "0": {
+          "attained": 172467,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 172467,
+          "fingerprint": "36cbc610a798b355720d2cfcd303c323e321a92056fac8e881ee14bfac0cf802",
+          "first": [],
+          "mean_mm": 19.923569,
+          "median_mv": 153.178554,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "100": {
+          "attained": 152770,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 152770,
+          "fingerprint": "1058522c261e28f4e624818041d47372caceee8380a722fef07948debc280b8c",
+          "first": [],
+          "mean_mm": 41.468117,
+          "median_mv": 183.863843,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "150": {
+          "attained": 134963,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 134963,
+          "fingerprint": "a944eafb99d1887bfe6bfcbb5b0213a07ce9d7a72a92feb85c1f4f8d30856c7a",
+          "first": [],
+          "mean_mm": 35.837691,
+          "median_mv": 188.394102,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "200": {
+          "attained": 94695,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 94695,
+          "fingerprint": "92692a511cd934243e15720d1f32b986609da421f63659e26e447df2dea75237",
+          "first": [],
+          "mean_mm": 36.645637,
+          "median_mv": 203.444484,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "25": {
+          "attained": 172460,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 172460,
+          "fingerprint": "d00477360c3f33dca8a0d90481c4409a6274f30c708150f16d5e4cd5b250c28c",
+          "first": [],
+          "mean_mm": 22.42571,
+          "median_mv": 153.178554,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "250": {
+          "attained": 84054,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 84054,
+          "fingerprint": "8311231e79d7917bfb6cb0e685d737493c4d85b6fb19a7c9ac1f4a5cf4dc080b",
+          "first": [],
+          "mean_mm": 34.507407,
+          "median_mv": 203.444484,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "50": {
+          "attained": 171296,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 171296,
+          "fingerprint": "b4fa84ab74a984f2daf1f375de6ce72b823a820f528f48e9833e7a54bcdede2b",
+          "first": [],
+          "mean_mm": 26.926126,
+          "median_mv": 160.561034,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "75": {
+          "attained": 165374,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 165374,
+          "fingerprint": "5bcff25c626ba47d99de517444f0353942390abfa35c47e355725eede980178c",
+          "first": [],
+          "mean_mm": 34.960641,
+          "median_mv": 179.878686,
+          "missed": 0,
+          "predicted_only": 0
+        }
+      },
+      "under": 0,
+      "worst_error": 6.646717
+    },
+    "linear": {
+      "estimates": 10,
+      "over": 5422,
+      "targets": {
+        "0": {
+          "attained": 172467,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 172467,
+          "fingerprint": "cb0353da0c13ef3438a0901215ab76a48af41834435dd9d7904d5bc5bd3b88f3",
+          "first": [],
+          "mean_mm": 19.923569,
+          "median_mv": 153.178554,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "100": {
+          "attained": 152755,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 152770,
+          "fingerprint": "5a9fe52e734dce3e1af79d050f6a6d7b60be2b884c576ec83f22bf62c1f24abd",
+          "first": [
+            1131,
+            23083,
+            26219,
+            29355
+          ],
+          "mean_mm": 41.488496,
+          "median_mv": 183.863843,
+          "missed": 15,
+          "predicted_only": 0
+        },
+        "150": {
+          "attained": 134549,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 134963,
+          "fingerprint": "106e548c46cb1e8b52dcd9da0d50cc012556b3036f6e84c9222ce625acb7f57b",
+          "first": [
+            3261,
+            3295,
+            3299,
+            3541
+          ],
+          "mean_mm": 35.586712,
+          "median_mv": 188.394102,
+          "missed": 414,
+          "predicted_only": 0
+        },
+        "200": {
+          "attained": 93750,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 94695,
+          "fingerprint": "81e7005298a576ce993f0a9c041315b721d0593847be0a3b8b95d6396142b7db",
+          "first": [
+            3307,
+            3312,
+            3316,
+            3319
+          ],
+          "mean_mm": 35.970866,
+          "median_mv": 203.444484,
+          "missed": 945,
+          "predicted_only": 0
+        },
+        "25": {
+          "attained": 172460,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 172460,
+          "fingerprint": "8fa339196ce0aada755581b00aead0c2f7c81917ac65c103cbc898879290a598",
+          "first": [],
+          "mean_mm": 22.42571,
+          "median_mv": 153.178554,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "250": {
+          "attained": 84054,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 84054,
+          "fingerprint": "aaf2d836697de36784c7ed06c3903e69c93d4a0dfbb8a5319767729336e648f5",
+          "first": [],
+          "mean_mm": 34.507407,
+          "median_mv": 203.444484,
+          "missed": 0,
+          "predicted_only": 0
+        },
+        "50": {
+          "attained": 171295,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 171296,
+          "fingerprint": "fb0967bbae58d8de3379241060df2a184af477fd922bfae67a577d0e2e45576a",
+          "first": [
+            629
+          ],
+          "mean_mm": 26.938845,
+          "median_mv": 160.561034,
+          "missed": 1,
+          "predicted_only": 0
+        },
+        "75": {
+          "attained": 165374,
+          "calls": 1640375,
+          "delivered": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          },
+          "eligible": 165374,
+          "fingerprint": "5bcff25c626ba47d99de517444f0353942390abfa35c47e355725eede980178c",
+          "first": [],
+          "mean_mm": 34.960641,
+          "median_mv": 179.878686,
+          "missed": 0,
+          "predicted_only": 0
+        }
+      },
+      "under": 722,
+      "worst_error": 6.316995
+    }
+  }
+}

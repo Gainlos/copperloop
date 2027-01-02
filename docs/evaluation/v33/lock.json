@@ -1,0 +1,26 @@
+{
+  "implementation": "0a0ae4a224d352ea814e3f0d6b98fd860dad4839902ec53f4b467f3d2ea81fbc",
+  "products": {
+    "H01": {
+      "controls": {
+        "blank": "physical_failure",
+        "fault": "electrical_failure",
+        "first": "pass",
+        "second": "pass"
+      },
+      "evidence": "c8fd7c3bad006e430fcd01618a111d0e9ccbf69637153fb548c7a846761e1921",
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247"
+    },
+    "H02": {
+      "controls": {
+        "blank": "physical_failure",
+        "fault": "electrical_failure",
+        "first": "pass",
+        "second": "pass"
+      },
+      "evidence": "3397e0a8add312fd9cb9139346ed779f4865ecdcad3f7b4e38f50fe8b5f1112a",
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b"
+    }
+  },
+  "protocol": "copperloop-three-port-1"
+}

@@ -1,0 +1,114 @@
+{
+  "cases": {
+    "before_edit": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    },
+    "clean": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 0,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 5
+    },
+    "limit": {
+      "acknowledged": 1,
+      "charged_stale_errors": 0,
+      "committed": 2,
+      "losses": 3,
+      "outcome": "manual_reconciliation",
+      "probes": 1,
+      "sends": 4
+    },
+    "lost_edit": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    },
+    "lost_error": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    },
+    "lost_submission": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    },
+    "lost_test": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    },
+    "missing_test": {
+      "acknowledged": 4,
+      "charged_stale_errors": 1,
+      "committed": 4,
+      "losses": 1,
+      "outcome": "blocked",
+      "probes": 3,
+      "sends": 5
+    },
+    "mixed": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 2,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 7
+    },
+    "pending_edit": {
+      "acknowledged": 5,
+      "charged_stale_errors": 1,
+      "committed": 5,
+      "losses": 1,
+      "outcome": "pending",
+      "probes": 3,
+      "sends": 6
+    }
+  },
+  "totals": {
+    "acknowledged": 45,
+    "approved": 0,
+    "charged_stale_errors": 9,
+    "committed": 46,
+    "losses": 12,
+    "model_calls": 0,
+    "native_pass": 9,
+    "outcomes": {
+      "blocked": 1,
+      "manual_reconciliation": 1,
+      "pending": 8
+    },
+    "probes": 28,
+    "processes": 22,
+    "requests": 85,
+    "sends": 57,
+    "sessions": 10,
+    "unique_designs": 1
+  }
+}

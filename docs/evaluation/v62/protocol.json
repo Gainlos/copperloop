@@ -1,0 +1,712 @@
+{
+  "controls": {
+    "factory": "pass",
+    "left_only": "functional_failure",
+    "open_output": "functional_failure",
+    "removed_trace": "physical_failure",
+    "restore": "pass",
+    "right_only": "functional_failure",
+    "too_strong": "functional_failure",
+    "too_weak": "functional_failure",
+    "unchanged": "wrong_part",
+    "wrong_board_part": "physical_failure",
+    "wrong_bom": "physical_failure"
+  },
+  "docs": {
+    "BRIEF.md": "1db5a56dfba9f7a158cae90288290693e77d753bb271c65cce2918de5ff625e6",
+    "PLAN.md": "bb088f6ff078071881a6fcab348807ce0f485219cbbf5dde4dfc6c2d7652adde",
+    "SOURCES.md": "32b6f0f8afcba6e83fd601d955a5927d3dd9b979f50c4bf564abd26707113825",
+    "grid.json": "c185dcdae977978aac6b9788389c5d507ac8b4406e90d55b7cdf0645bb813c51"
+  },
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "d1d4ded1c1e57ebd14bed481d9abf7d5e7d5bfcbf0a4d317d0887d7eb48615ba"
+  },
+  "modules": {
+    "../blind/workorder.py": "0c69327da307b02c0c916fd75b21ff64c3892320756fce19766aaa371d1f5602",
+    "../board.py": "c16f9e61fd1baab818edd7dfff9b46cd027ed2da62bcfd99c8afc83675d2420b",
+    "../engineering/review.py": "05a4fb601bb321843fcb3b697f736b95449d985ba7dadd1cbd03de9f2bad9475",
+    "../filterbench/project.py": "53babe9e88120dcab5ac92647a7e47f47df0166ecf4b0a93e11433646384fc31",
+    "../intake/screen.py": "224ecbb4a798f7584785f5fdb05de9c8b2d1e1a5251e355701e0ac8617bc6813",
+    "../lineage/gateway.py": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime.py": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "../transferlab/isolation.py": "4c791ad5f81dd6d5db7a3218e0fe7848fd3d01275da0ae46427067e9fc183f01",
+    "../transferlab/native.py": "0b9a56a85419329f800c2db1bfd85d6657b4dc295f52bd5b481b92ac88512399",
+    "../transferlab/readback.py": "5097bd122ca9cdde5157522b7ed6b018d5764b223a476208fffef269ff672be8",
+    "assembly.py": "34fac809cb77a4b7821b8fdb7b9d1774b3851fca4a78fe0c7b741cdfc680017d",
+    "behavior.py": "3e41eb0def3ac2b0b0720970ab4097e6129daed34117a1448faa5adcc7451509",
+    "controls.py": "438743b60ac2d3b85a6a835a2102eb7f2ff032402d0ab1ee41b63e28ee1f980c",
+    "native.py": "0ae48cfa786eed5966f3acb48bd3afd6a6ca59116ddaad1f0c35ee5d73926ffc",
+    "orders.py": "7ff7bce28d84cd0371c6154cf8e9e3fadfa0468dfcbe3078888d95fd54e0b58f",
+    "physical.py": "8a0a944313e633feee2d2306edf4f0cb8620f32702c6027f489cd90d7c493e80",
+    "reference.py": "28a5d872241f4619d03521d71de5ab84e25c4d9643213a9fbb4689dc276a7999",
+    "simulation.py": "7d884404b929b285fb9906ab5194660321d1354eab26da5c241780190b95e250",
+    "study.py": "8042b50e3a9a236d1c3c7c1f7e77957dec5c7a6602bd024865255dcc2c0ff121"
+  },
+  "orders": {
+    "C1/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.5
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C1/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.5
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C1/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.5
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C1/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.5
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C2/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.5
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C2/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.5
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C2/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.5
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C2/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.5
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C3/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.22
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C3/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.22
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C3/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.22
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C3/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.22
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C4/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          68,
+          0.18
+        ],
+        [
+          220,
+          0.18
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C4/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          68,
+          0.18
+        ],
+        [
+          220,
+          0.18
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C4/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          68,
+          0.18
+        ],
+        [
+          220,
+          0.18
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C4/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          68,
+          0.18
+        ],
+        [
+          220,
+          0.18
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C5/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.25
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C5/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.25
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C5/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.25
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C5/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.25
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C6/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.18
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C6/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.18
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C6/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.18
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C6/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.18
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C7/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.15
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C7/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.15
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C7/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.15
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C7/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          47,
+          0.25
+        ],
+        [
+          220,
+          0.15
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C8/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.12
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C8/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.12
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C8/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.12
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C8/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          100,
+          0.12
+        ]
+      ],
+      "mode": "replace"
+    },
+    "C9/joint": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          220,
+          0.1
+        ]
+      ],
+      "mode": "joint"
+    },
+    "C9/nominal": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          220,
+          0.1
+        ]
+      ],
+      "mode": "nominal"
+    },
+    "C9/pull": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          220,
+          0.1
+        ]
+      ],
+      "mode": "pull"
+    },
+    "C9/replace": {
+      "budget": 12288000,
+      "initial": [
+        "TLV7031DBVR",
+        100,
+        100,
+        330,
+        0
+      ],
+      "loads": [
+        [
+          220,
+          0.1
+        ]
+      ],
+      "mode": "replace"
+    }
+  },
+  "runtime": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "schema": "active-replacement-development-1",
+  "source": "b43781ccf6936e6473107851f0c8d8dee4f8c353c9aa191cd8810e49df7da9a9"
+}

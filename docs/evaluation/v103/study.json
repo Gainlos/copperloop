@@ -1,0 +1,2123 @@
+{
+  "crosscheck": {
+    "count": 51570,
+    "digests": {
+      "diagnostic/0/26": "4656cd58ff41e1a213e1d5887f406f22961e9e618a5d0169adfd7b1793a7d518",
+      "diagnostic/0/27": "7209bfb4edce3c08260841bd561500ef12f1ef5d6a9cb2f8e99c6775777dcbd8",
+      "diagnostic/0/28": "4546115a57e45cbf14a520ed2285151868392770ca80ea8565510a8ef50ddba3",
+      "diagnostic/0/29": "1dfd38173a5db2d45862c148a773b34d9b6e415c42c70518dedfe7f5dc651e65",
+      "diagnostic/0/30": "0c0e78cc09f28a71de0143cdc97a9379008e99d6e034c1223e76c8442c4162bc",
+      "diagnostic/1/26": "ed4ae094dda08b87a5143888c8468285134aca0706aaa93b4bdc03ca802f6ddc",
+      "diagnostic/1/27": "46f0eda7bb20ac589790b8cfaafbf695752859d27554780e268d615d15f2ccf8",
+      "diagnostic/1/28": "746fa30f65f1951f39da31517365e67527f97fd78ffc54a98ac2553474a335f9",
+      "diagnostic/1/29": "d9e6b919ea6b2b63d465066af2e62d445e008050f6efe0afed5b081604bc969b",
+      "diagnostic/1/30": "7ced0e6868a69b055dd4515d6428b1f1bb1292e573a17c479b74d9280e2ac4fb",
+      "diagnostic/10080/26": "b8aea45ce89de287794e9b130c3c6934d3cba7d89f854c5e7404206dfbeb3048",
+      "diagnostic/10080/27": "143ad3d9d05ba90b2e16c0fbf45d3e229def338ce20b6cdadcfc057addc686db",
+      "diagnostic/10080/28": "3a8a4a40a6a918bdbbfebe2bb1cbd72cc7f6bd1e2aa574e3fb68b52b8981e599",
+      "diagnostic/10080/29": "82d3f5f170a0a9e237b3a2c8cbd37caf4fc3617524883fa842c28d7ae75c7fd9",
+      "diagnostic/10080/30": "68e8f713f4096dd14ec658eed90afbff92ef7b83533ee635f436442f241137fb",
+      "diagnostic/20159/26": "0f065a5a53da235237884448ec3446d1f369c14f9211ada3235ee6e4c68e3d13",
+      "diagnostic/20159/27": "8b6c2213a058e4c23fb5ca8c79ba1c81d45fae43f0fcfb5892c9a322fe5675f7",
+      "diagnostic/20159/28": "1b1290b9153c8e650322a86ac77b099e09524d9e4118c32865770baf468acc58",
+      "diagnostic/20159/29": "22376fa2f4762d4b8eb0b9921b4754b09b4012b9e6fc35032d98663ee2017774",
+      "diagnostic/20159/30": "82f0d4468c3582d90cc56266c2fff16e0e03b70dd2e22b60bf34be4963663005",
+      "diagnostic/26891/26": "076796d6113e1645add9f87d75cbbdaf594d1c97d2a13255034b9b2df776e34c",
+      "diagnostic/26891/27": "975535b83bfdf8fe83b2f6585d888a9d6885bec2ecc6a4969537bdaa67ad7f33",
+      "diagnostic/26891/28": "018fa5d219f529d91c8bc010cfb24f5fd123004ba39aaf3dd94b604b0818712c",
+      "diagnostic/26891/29": "aa5bb9b001dbdea01b121adcb7f91c280dae3e89b974ca1ae0daf1ddbce6f254",
+      "diagnostic/26891/30": "bacef6e24452af3ab5689616207cf7f0940d0640ac3bef73bc08b27f4cfc9503",
+      "diagnostic/36037/26": "43365a088b3ee8fd6cac96edcf22a36ba9aabefeabb26ea45273dd02557f4972",
+      "diagnostic/36037/27": "95efb182ca31f104aead4f41290bfbc6021f47303150618618a4b86ee82ba4b8",
+      "diagnostic/36037/28": "a5a15680be1e7d09e24d6e8c8fb37da7b681d5d36587e015199029abfb29f379",
+      "diagnostic/36037/29": "30ece3b19e575c6721fcc6fca19b1c13875a95f8f4310078774e8f4c7cdbdd7d",
+      "diagnostic/36037/30": "1ebdf6eb25a3ddfb692977fd34132372807dc15f16bb94dd663d342c604b4459",
+      "diagnostic/40319/26": "1982e456fbb6968ce2e25b734a5c69df8c393b6191e9b9ac4f71056674b9d356",
+      "diagnostic/40319/27": "6f7140505a5d764038a2c5f4e28433f1b47769bd41e3f0564d94fe16c075827f",
+      "diagnostic/40319/28": "dec042ecc6c98d5ed0cd48ce106ef71cf0f8da24f18c36278890b35c8eeb4df9",
+      "diagnostic/40319/29": "cc85c6fefda7f60ff3538b5c61b8ef945f6a24a1aa922c74e93dd21b47b259fd",
+      "diagnostic/40319/30": "101680fc9f1318b1da509517e80c318c86426491e134a555bb3c1bbe32f9584d",
+      "diagnostic/5040/26": "560c4c94292c85d02b108931133356cf2a2b409f117eef4332c2a4ef5302ab12",
+      "diagnostic/5040/27": "a4f74ada46f37a63e2e31dc8dccd292f4660544d98d2dae6e977f585e718b460",
+      "diagnostic/5040/28": "7837d365d35a4fb56cc3aa62376242f0caa177e9947aec4c3ac6a26b6a9f1b3d",
+      "diagnostic/5040/29": "fe3583ca77c12fe33ed8b2e5e5c7eb82497b8e2ab87a2d8d583a1ff9801cedbd",
+      "diagnostic/5040/30": "fb5f95d124dcd187ac9d1c7c0f80bfd22f23fc4cede2fc73d575b31c9e64a748",
+      "diagnostic/7128/26": "65064d3741ed056bde9aa3db99137eeaf1fe70d3187e8e083a95737e505953b8",
+      "diagnostic/7128/27": "9ea7ff79751df11f8b9cc6082d9831b0b6ddfe8a537a32b327eea9ab416367df",
+      "diagnostic/7128/28": "b537940b8f9b9a7c757aff42a12bdef5926c1dd904f09ab6c6155474e654d5c3",
+      "diagnostic/7128/29": "7843b9fcf0f844d78b21d6cdef0ea1e3df347b7dd682d04328c822b44fbcc5ed",
+      "diagnostic/7128/30": "ca9d4c822f3f86b625921552ce07898cf0a8c7b278702bdcb99ecc35df63d8a8",
+      "hub/0/26": "af59f84dcb16c4112542d81704ea219d1d98efbb7becc40b6682595d425744c6",
+      "hub/0/27": "4243f8064f5ba3d5e415df8b0161f3d4648d30ae3641deda257b5cda20a661a8",
+      "hub/0/28": "16d3597f67794b5ae98802f3ff3d5e98f9d9c472aa799c08def26caabdf7f87d",
+      "hub/0/29": "afa11c0a3e1207db59daaf7969b3a4ca0af91dda10ca0fe8ec3be37b24601047",
+      "hub/0/30": "00c4b75a9c1512e8b914764d8676cb003e44c7b582c9ccf3e50e109305e42292",
+      "hub/1/26": "8d5841f57a599d763cd268e5d1d40b4f7f7a0bf48c4331592ba8112f541319e7",
+      "hub/1/27": "d5af7ba7cee81f3e143f3fb0b87526b5f9475d17882c3047452be7de9b95dc27",
+      "hub/1/28": "d7f304c7aa78472ee9564db017053e1777be202110597cbfbb41c9296971cf51",
+      "hub/1/29": "17890efd71a9c81d23b5d7c87127390a3ecdb3397daca6cc07eb03e02cf936ab",
+      "hub/1/30": "99840768e57a9b0b838d7f6c41fa8ae87425e1807d3a067082bd4987cbd16d0b",
+      "hub/10080/26": "79a70cfb8287c08e8971653ae70f70c84fd5eaafe407bb3b2e566847941ab577",
+      "hub/10080/27": "31bd2a430d40eec63d1db9a04d040c16ca547fbc429d677e578ec89cd2cec8f4",
+      "hub/10080/28": "1e0e1fedac168c1b5d7c2da63427ca3f7f3765ec182218af0b0bd5eab3a3e14a",
+      "hub/10080/29": "e1eff49a65adb3d0acd8890f7e526df314307e8fec797cf7769122c35556f6e9",
+      "hub/10080/30": "823a1bdf336c4562408d0bafc45f59b43e65ac50158e673bc5e82df03b985180",
+      "hub/20159/26": "b9879b1897647c799882fd82dca3d52f1f88dfd46d0c3747dbdc86a0958c274c",
+      "hub/20159/27": "54bd1759efeba3ac5d2e482dad7347d1606df5f9686ffd593029cf9f4bafcfaf",
+      "hub/20159/28": "4db58120d3ad6390b87cec6449d38b9003d20c05998c936f96f3a5efe80e1c67",
+      "hub/20159/29": "053cbb48a9de745f96378d3f39af20e8c35ad0fca55ed7c33d2381ee9cc34632",
+      "hub/20159/30": "16658ab03539568e73b2b59863da3f20a93ff9095a0e7f7930e198a66d0b72a1",
+      "hub/26891/26": "f42b36ad3df453c3f9f4785399bda19fd6ae5a9e6559f635f7f3e7be72533162",
+      "hub/26891/27": "dc8774d3b2c1bb152d60a234b4579a517940f9b34fc15396e635fa79aef4f6a3",
+      "hub/26891/28": "aa8fd8f26c63ff314f8ef4b896bfc8892889618d311f8d6f183ddc75f93a67f4",
+      "hub/26891/29": "b8c3ad512f0ac69cbc1f554216de4f64cb943b20e511a14ac9c5b8037b154c48",
+      "hub/26891/30": "0241dcd93b2d3a6298efbcab9454520780e3887646da65dc0cc57fe4d10595a2",
+      "hub/36037/26": "4f998a501b3b3546af33d950fc8e497b7152be7ebf2296b8a835630da896a5f6",
+      "hub/36037/27": "ba4e62304925822b4093ccf765a555108f9a69babff10ee834d07d2f0607e13d",
+      "hub/36037/28": "2d995af8ba293467b67453ede25e84741aa6017489881add39ecf4976f8c4c99",
+      "hub/36037/29": "d5d32fb2f44d2140f93a834335c0114afbc5fe3aa4499596cffa69881e88a84f",
+      "hub/36037/30": "856f5a29648863e424b35d70f48b5a56d1602863fa8244cc75cb6be4cefa86e0",
+      "hub/40319/26": "a3124c36446fe978516e9523d1cb6549ec9d87d955534af4a9328c422a62776a",
+      "hub/40319/27": "4c7a7c31021bbefc80f2d78184d0ba58d21b13d9f3342e0774eddc2028dc8c61",
+      "hub/40319/28": "a7e227bec2f2484127ee83d10ba7ef0530923f334ac99dc33c747cf17957db69",
+      "hub/40319/29": "711d560e8681bdacc030c219295f70329c41fb36816b19340f83caed87ee1f99",
+      "hub/40319/30": "d2675269e30276681c70106f67291ef99ea1cf71909562016a317c1837aed2fa",
+      "hub/5040/26": "d87f518c4f3605cc1fb5490b7ffc734569a39a1105fd3b92833e22c9ae891c82",
+      "hub/5040/27": "9979bec91c67befd8dcdde406c9eab22289fc627e910a0c96193facf02b3b8bc",
+      "hub/5040/28": "3b6428ce9797642915cb99d7b0d204e281fb1d363c25686854d822b6d03a0bcf",
+      "hub/5040/29": "8031b0c715091fcef7b650ada0ca4c74960e11a8ff46fe7364092346bdd1b641",
+      "hub/5040/30": "fa905e4b453cf08a53c568ae4a46d63ea1961e45544e93f55657a1f8b440d6af",
+      "hub/7128/26": "16c1de4594e163d6940518dbcbce088dafd2a171a3773895edb21a7aa0bb4515",
+      "hub/7128/27": "f1e1cf7aca90c5b10d66d88b3c70ddb39a4e993ee9875eec431b1482f3d10f6b",
+      "hub/7128/28": "8c0b2c3ccb45d3a51f2eacc5309c72b78d20b72dea5d3c8a8b7180bc1e07d194",
+      "hub/7128/29": "7bfa4a80756167d087fc40eba08a1e44f082870c3ff04c38d9bb315b3336676b",
+      "hub/7128/30": "e0a1fbbabc2829753c7b8f9e5250c5197b753065744d3ff84d8b9ecea08f703f",
+      "lever/0/26": "9ac7b71d011a0535bf2546c1ae6ced1e0b35ef4b6ceb683bffdb425b6784229c",
+      "lever/0/27": "c7b8fe4ddb9cc35edf57854776207af5557415343086697a80aa6d86274dcf09",
+      "lever/0/28": "67626cfb42721df7196cdd7c17d9e71b525263f35cb1a1ab1f52c45d49a97439",
+      "lever/0/29": "bc0935bb8083b9359630b8f0c986349ed6418957ea3179404487c71cb51f7f14",
+      "lever/0/30": "3d07a8b03c941f0e2891f72796a7631772fa0d082082c6c71b11ecaa78f9a98b",
+      "lever/1/26": "4b5d84be71c401c59e854308d66c2753b6f83e9726759436ae55109e3792d3ac",
+      "lever/1/27": "e7d6f9caef160fda4d18aa7fc39e34126b116ec54de3876044d43f3450175d5f",
+      "lever/1/28": "76e11bc3a70a9fc5d3e11198a7308cd331338175874cb01022c6c2caecbfa7d0",
+      "lever/1/29": "79592ba19a0cabc7f7ccb01b47faf7cf383f8c271ccb54db211d85d3e405d2c3",
+      "lever/1/30": "a88bbde6d40ab247dfd9417c64240f8570f3610fc84dd601f69a6ff96954af18",
+      "lever/10080/26": "2daea695e54ae1e459cf378859c28edec1272ea66b70472b63d392b8a41a26a8",
+      "lever/10080/27": "700ff1e701a7d5186cf55cdc68a1ba563d1c608fabd1cd2b9d82139807e2f334",
+      "lever/10080/28": "c60bd182ba30623d6e590adcdc2010d847dddc572398cf1cca415f269db67850",
+      "lever/10080/29": "89d17b3c2ba5920c154d82ca4d14b84a24024b7e4b6c95ba4a944f6c7ae32445",
+      "lever/10080/30": "b56d2677cf85bc8a4409b80fdf0ab700f2d04f6b5c420e43da8cc74e0d3b23ce",
+      "lever/20159/26": "61eeb47b1e9b8000dd62ba96b9184a1725cb583d3688c31645f8648e20ac5497",
+      "lever/20159/27": "0c26bd40c49cd1210d5fa88ec2fefe506eb4ef10b8227f17929ec695aea00050",
+      "lever/20159/28": "1b45b4ec02f673e7ecd2f34619e32ba3b74495bd69042c310937c07f9ffe7ba3",
+      "lever/20159/29": "1e1cc2dd4019b8a2ddb99aadd98c0d9c8a046fe0bdbf41ca81e2dde16ba103d3",
+      "lever/20159/30": "6a907fb1737e165e58cca630bcc74a771a27c97e39ff9557f5569dfb126ae0c2",
+      "lever/26891/26": "e335f2e8184b21b37f42f38b6d7073f23b4a3a406e4f618c24db414eca908c3c",
+      "lever/26891/27": "85a3d5b79a208c4132ac67ca5afa380ee895f52f4d520132c9306970f0a90d24",
+      "lever/26891/28": "b03b959799fb3035dd7df36ef6688e1c83cee6361aac7eba4c99dea5056b763a",
+      "lever/26891/29": "b012d6c23ffd4c93d2e813fa761a4aaf673d39a898397639e12b9763dae6240d",
+      "lever/26891/30": "7c216685a4c35675a3724ee50277fa71dfb050fe2413e9a7bc0271b564abe9f5",
+      "lever/36037/26": "2a038e097121a21080ec1992e9a960efb04d655d7056b92156077dda804d9bd0",
+      "lever/36037/27": "a411970d89d5c82703dcc442ac3994c36965e2cefe4e69f7f770254cfca2919e",
+      "lever/36037/28": "6fea8f7bef3bdc0c93f279039d2be4e4a7396a5949eb3a729dea6fa5ed39f6ac",
+      "lever/36037/29": "6d4196042db9184ba4cbf2be81ab3d6c34d2ab910cfc1a0dc71302dcac3a4b6b",
+      "lever/36037/30": "72f72b47b79e6470c6c9470e7eab67f1dbaf538baa329d09e402e3e8db34f284",
+      "lever/40319/26": "39da3967173991ef64bdd092c16eaf26a4e3dd907982b257e456464be36cc209",
+      "lever/40319/27": "831417db5eafe40d217a6e15e51c7e8a8b9350117124d6bdcf0d1e0105465345",
+      "lever/40319/28": "0525b8a4abd326c4ffc632127a80fffe17d1797cf395683732afc801765ad487",
+      "lever/40319/29": "0fb697e329b55ae96d7355e5723ccdc28ddac3c7c6b4ed2f5df7682b19a84b5f",
+      "lever/40319/30": "f1ad4b084a45d5fc95e3e88b70b1b90eb00792a1913888cc1bb35824682c0991",
+      "lever/5040/26": "e488874933c2264464761364fedacd0044089839a2098aa5257dc76466c7a066",
+      "lever/5040/27": "2cd078ac78d3e1d4a7c9ced301922ab216505329d273b3b39074347b41d69e70",
+      "lever/5040/28": "3668a57c6512a0000bf515a8ae6d20f0ad694b1ad32f3b186e208582019a8885",
+      "lever/5040/29": "804d84464077aa7ca3be842a3a5ca0688eec77f8a067c312a6e22f865d47b6e0",
+      "lever/5040/30": "fa0a06b7a5422c7e6243b735fee7cb60873fc7a3a4c1a76346a46c5b26dd0e66",
+      "lever/7128/26": "30594522dfda8993dd5d1200daca8ff73bad9a0c1717619676efab57868d9d00",
+      "lever/7128/27": "2047f3b4441f628b9df889d953b0940d13300ead92380af850365f98a0b7a159",
+      "lever/7128/28": "f684498d82c45100c1fc400bbbabc3ac03a29a4824066c6b12d208efe70f8aee",
+      "lever/7128/29": "75e5fa72e5e0dcb24c084e89115d46994f191d48366b1776aecfc86c426b14c9",
+      "lever/7128/30": "8d754803b85a8015ab0a8e643b754d4b3e76622497e20968164b0815c2129218"
+    },
+    "protocol": "26c5667300c717785901b177c0caf2ec8e69f7947c8584357c3c546ee09701c0"
+  },
+  "payload": "0851c22459ff43b6dd067d593e0d17c828ca7fab3485ab218806bc672bfd5456",
+  "protocol": {
+    "arms": [
+      "screen8",
+      "reuse8"
+    ],
+    "budgets": [
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "checks": [
+      0,
+      1,
+      5040,
+      7128,
+      10080,
+      20159,
+      26891,
+      36037,
+      40319
+    ],
+    "client": "eb5289579d1e32ae68763dfc143a1ac0c8bd5f070c6fad03ffbe9dcdd9702901",
+    "modules": {
+      "copperloop.orderaudit.compute": "3e46ea0cca9f6ebd075acdcf55fbc8d9b048a34d453ef3a6c11c17187ddb1b1a",
+      "copperloop.orderaudit.direct": "eca05ee8838143adc8401df33f3fad90d9cfc94a6f25d29c3ba809acb4b48fae",
+      "copperloop.orderaudit.model": "d47a66c59eb2c5035056170fe2ad5fee89bb6578c0892623e00f03fc6580df6f",
+      "copperloop.testrepair.witness": "e4913a7bf3c1f0afe66936116d67b8604edd82e3cac0bea36c2f548fd3d408ed"
+    },
+    "orders": "59939d03f11192c2a19385e80b302576f949a0e972e87d539fbf0245964d9aa7",
+    "plan": "a726a67719263b3df34dfb26da249a58fb15b7a7d2453744ffd17ba72e62ea8f",
+    "points": "f67ffaf34bc82d657a46d6c4fc2a34243258d9830cb294710b6f213296b00645",
+    "previous": "c30e5f6f10b34b68a80704a20cb32ef3aebe5078d9714fce300450dcd05f77f6"
+  },
+  "summary": {
+    "diagnostic": {
+      "cases": 49,
+      "patterns": 12,
+      "results": {
+        "26": {
+          "after": {
+            "histogram": {
+              "30": 576,
+              "31": 5184,
+              "32": 2880,
+              "41": 14400,
+              "42": 17280
+            },
+            "max": 42,
+            "mean": 39.342857,
+            "median": 41.0,
+            "min": 30,
+            "original": 31
+          },
+          "before": {
+            "histogram": {
+              "26": 144,
+              "30": 576,
+              "31": 9360,
+              "32": 8640,
+              "33": 1440,
+              "36": 96,
+              "41": 8544,
+              "42": 11520
+            },
+            "max": 42,
+            "mean": 36.527381,
+            "median": 34.5,
+            "min": 26,
+            "original": 31
+          },
+          "delta": {
+            "histogram": {
+              "0": 28632,
+              "10": 8568,
+              "15": 72,
+              "5": 168,
+              "9": 2880
+            },
+            "max": 15,
+            "mean": 2.815476,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 11688,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 28632,
+              "10": 8568,
+              "15": 72,
+              "5": 168,
+              "9": 2880
+            },
+            "max": 15,
+            "mean": 2.815476,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "17": 2880,
+              "18": 5184,
+              "19": 576,
+              "7": 17280,
+              "8": 14400
+            },
+            "max": 19,
+            "mean": 9.657143,
+            "median": 8.0,
+            "min": 7,
+            "original": 18
+          },
+          "review_before": {
+            "histogram": {
+              "13": 96,
+              "16": 1440,
+              "17": 8640,
+              "18": 9360,
+              "19": 576,
+              "23": 144,
+              "7": 11520,
+              "8": 8544
+            },
+            "max": 23,
+            "mean": 12.472619,
+            "median": 14.5,
+            "min": 7,
+            "original": 18
+          },
+          "tied": 28632,
+          "worse": 0
+        },
+        "27": {
+          "after": {
+            "histogram": {
+              "31": 1728,
+              "32": 1152,
+              "40": 648,
+              "41": 13536,
+              "42": 23256
+            },
+            "max": 42,
+            "mean": 40.875,
+            "median": 42.0,
+            "min": 31,
+            "original": 41
+          },
+          "before": {
+            "histogram": {
+              "31": 3672,
+              "32": 4176,
+              "33": 792,
+              "41": 10800,
+              "42": 20880
+            },
+            "max": 42,
+            "mean": 39.517857,
+            "median": 42.0,
+            "min": 31,
+            "original": 31
+          },
+          "delta": {
+            "histogram": {
+              "0": 34560,
+              "10": 2880,
+              "9": 2880
+            },
+            "max": 10,
+            "mean": 1.357143,
+            "median": 0.0,
+            "min": 0,
+            "original": 10
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 5760,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 34560,
+              "10": 2880,
+              "9": 2880
+            },
+            "max": 10,
+            "mean": 1.357143,
+            "median": 0.0,
+            "min": 0,
+            "original": 10
+          },
+          "review_after": {
+            "histogram": {
+              "17": 1152,
+              "18": 1728,
+              "7": 23256,
+              "8": 13536,
+              "9": 648
+            },
+            "max": 18,
+            "mean": 8.125,
+            "median": 7.0,
+            "min": 7,
+            "original": 8
+          },
+          "review_before": {
+            "histogram": {
+              "16": 792,
+              "17": 4176,
+              "18": 3672,
+              "7": 20880,
+              "8": 10800
+            },
+            "max": 18,
+            "mean": 9.482143,
+            "median": 7.0,
+            "min": 7,
+            "original": 18
+          },
+          "tied": 34560,
+          "worse": 0
+        },
+        "28": {
+          "after": {
+            "histogram": {
+              "31": 288,
+              "32": 288,
+              "40": 432,
+              "41": 10080,
+              "42": 29232
+            },
+            "max": 42,
+            "mean": 41.578571,
+            "median": 42.0,
+            "min": 31,
+            "original": 41
+          },
+          "before": {
+            "histogram": {
+              "31": 1800,
+              "32": 4464,
+              "33": 2376,
+              "41": 7200,
+              "42": 24480
+            },
+            "max": 42,
+            "mean": 39.692857,
+            "median": 42.0,
+            "min": 31,
+            "original": 31
+          },
+          "delta": {
+            "histogram": {
+              "0": 32256,
+              "10": 3456,
+              "9": 4608
+            },
+            "max": 10,
+            "mean": 1.885714,
+            "median": 0.0,
+            "min": 0,
+            "original": 10
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 8064,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 32256,
+              "10": 3456,
+              "9": 4608
+            },
+            "max": 10,
+            "mean": 1.885714,
+            "median": 0.0,
+            "min": 0,
+            "original": 10
+          },
+          "review_after": {
+            "histogram": {
+              "17": 288,
+              "18": 288,
+              "7": 29232,
+              "8": 10080,
+              "9": 432
+            },
+            "max": 18,
+            "mean": 7.421429,
+            "median": 7.0,
+            "min": 7,
+            "original": 8
+          },
+          "review_before": {
+            "histogram": {
+              "16": 2376,
+              "17": 4464,
+              "18": 1800,
+              "7": 24480,
+              "8": 7200
+            },
+            "max": 18,
+            "mean": 9.307143,
+            "median": 7.0,
+            "min": 7,
+            "original": 18
+          },
+          "tied": 32256,
+          "worse": 0
+        },
+        "29": {
+          "after": {
+            "histogram": {
+              "40": 216,
+              "41": 5616,
+              "42": 34488
+            },
+            "max": 42,
+            "mean": 41.85,
+            "median": 42.0,
+            "min": 40,
+            "original": 42
+          },
+          "before": {
+            "histogram": {
+              "31": 324,
+              "32": 1512,
+              "33": 1044,
+              "41": 4464,
+              "42": 32976
+            },
+            "max": 42,
+            "mean": 41.192857,
+            "median": 42.0,
+            "min": 31,
+            "original": 42
+          },
+          "delta": {
+            "histogram": {
+              "0": 37440,
+              "10": 576,
+              "9": 2304
+            },
+            "max": 10,
+            "mean": 0.657143,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 2880,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 37440,
+              "10": 576,
+              "9": 2304
+            },
+            "max": 10,
+            "mean": 0.657143,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "7": 34488,
+              "8": 5616,
+              "9": 216
+            },
+            "max": 9,
+            "mean": 7.15,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "review_before": {
+            "histogram": {
+              "16": 1044,
+              "17": 1512,
+              "18": 324,
+              "7": 32976,
+              "8": 4464
+            },
+            "max": 18,
+            "mean": 7.807143,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "tied": 37440,
+          "worse": 0
+        },
+        "30": {
+          "after": {
+            "histogram": {
+              "41": 288,
+              "42": 40032
+            },
+            "max": 42,
+            "mean": 41.992857,
+            "median": 42.0,
+            "min": 41,
+            "original": 42
+          },
+          "before": {
+            "histogram": {
+              "32": 864,
+              "33": 2016,
+              "42": 37440
+            },
+            "max": 42,
+            "mean": 41.335714,
+            "median": 42.0,
+            "min": 32,
+            "original": 42
+          },
+          "delta": {
+            "histogram": {
+              "0": 37440,
+              "10": 576,
+              "9": 2304
+            },
+            "max": 10,
+            "mean": 0.657143,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 2880,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 37440,
+              "10": 576,
+              "9": 2304
+            },
+            "max": 10,
+            "mean": 0.657143,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "7": 40032,
+              "8": 288
+            },
+            "max": 8,
+            "mean": 7.007143,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "review_before": {
+            "histogram": {
+              "16": 2016,
+              "17": 864,
+              "7": 37440
+            },
+            "max": 17,
+            "mean": 7.664286,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "tied": 37440,
+          "worse": 0
+        }
+      },
+      "tables": "66650843a4900191a5f11f054b8402f8288ae208c02c9f1ca0a880a8a210f3f0"
+    },
+    "hub": {
+      "cases": 12,
+      "patterns": 7,
+      "results": {
+        "26": {
+          "after": {
+            "histogram": {
+              "5": 576,
+              "6": 39744
+            },
+            "max": 6,
+            "mean": 5.985714,
+            "median": 6.0,
+            "min": 5,
+            "original": 6
+          },
+          "before": {
+            "histogram": {
+              "5": 576,
+              "6": 39744
+            },
+            "max": 6,
+            "mean": 5.985714,
+            "median": 6.0,
+            "min": 5,
+            "original": 6
+          },
+          "delta": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 0,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "6": 39744,
+              "7": 576
+            },
+            "max": 7,
+            "mean": 6.014286,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "review_before": {
+            "histogram": {
+              "6": 39744,
+              "7": 576
+            },
+            "max": 7,
+            "mean": 6.014286,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "tied": 40320,
+          "worse": 0
+        },
+        "27": {
+          "after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "delta": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 0,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "review_before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "tied": 40320,
+          "worse": 0
+        },
+        "28": {
+          "after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "delta": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 0,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "review_before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "tied": 40320,
+          "worse": 0
+        },
+        "29": {
+          "after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "delta": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 0,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "review_before": {
+            "histogram": {
+              "6": 40320
+            },
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6,
+            "original": 6
+          },
+          "tied": 40320,
+          "worse": 0
+        },
+        "30": {
+          "after": {
+            "histogram": {
+              "7": 40320
+            },
+            "max": 7,
+            "mean": 7.0,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "before": {
+            "histogram": {
+              "7": 40320
+            },
+            "max": 7,
+            "mean": 7.0,
+            "median": 7.0,
+            "min": 7,
+            "original": 7
+          },
+          "delta": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_before": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "improved": 0,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "5": 40320
+            },
+            "max": 5,
+            "mean": 5.0,
+            "median": 5.0,
+            "min": 5,
+            "original": 5
+          },
+          "review_before": {
+            "histogram": {
+              "5": 40320
+            },
+            "max": 5,
+            "mean": 5.0,
+            "median": 5.0,
+            "min": 5,
+            "original": 5
+          },
+          "tied": 40320,
+          "worse": 0
+        }
+      },
+      "tables": "30a0a6b31cd48c7204718109ba8fd54c2a660fe5a5e048b6a985a42d79a5e18b"
+    },
+    "lever": {
+      "cases": 512,
+      "patterns": 75,
+      "results": {
+        "26": {
+          "after": {
+            "histogram": {
+              "346": 576,
+              "348": 2304,
+              "350": 17280,
+              "351": 20160
+            },
+            "max": 351,
+            "mean": 350.328571,
+            "median": 350.5,
+            "min": 346,
+            "original": 350
+          },
+          "before": {
+            "histogram": {
+              "328": 576,
+              "333": 2304,
+              "339": 5760,
+              "350": 11520,
+              "351": 20160
+            },
+            "max": 351,
+            "mean": 347.642857,
+            "median": 350.5,
+            "min": 328,
+            "original": 350
+          },
+          "delta": {
+            "histogram": {
+              "0": 31680,
+              "11": 5760,
+              "15": 2304,
+              "18": 576
+            },
+            "max": 18,
+            "mean": 2.685714,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "47": 40320
+            },
+            "max": 47,
+            "mean": 47.0,
+            "median": 47.0,
+            "min": 47,
+            "original": 47
+          },
+          "errors_before": {
+            "histogram": {
+              "47": 40320
+            },
+            "max": 47,
+            "mean": 47.0,
+            "median": 47.0,
+            "min": 47,
+            "original": 47
+          },
+          "improved": 8640,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 31680,
+              "11": 5760,
+              "15": 2304,
+              "18": 576
+            },
+            "max": 18,
+            "mean": 2.685714,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "114": 20160,
+              "115": 17280,
+              "117": 2304,
+              "119": 576
+            },
+            "max": 119,
+            "mean": 114.671429,
+            "median": 114.5,
+            "min": 114,
+            "original": 115
+          },
+          "review_before": {
+            "histogram": {
+              "114": 20160,
+              "115": 11520,
+              "126": 5760,
+              "132": 2304,
+              "137": 576
+            },
+            "max": 137,
+            "mean": 117.357143,
+            "median": 114.5,
+            "min": 114,
+            "original": 115
+          },
+          "tied": 31680,
+          "worse": 0
+        },
+        "27": {
+          "after": {
+            "histogram": {
+              "349": 576,
+              "351": 8064,
+              "352": 11520,
+              "353": 20160
+            },
+            "max": 353,
+            "mean": 352.257143,
+            "median": 352.5,
+            "min": 349,
+            "original": 352
+          },
+          "before": {
+            "histogram": {
+              "333": 576,
+              "336": 2304,
+              "343": 5760,
+              "351": 11520,
+              "353": 20160
+            },
+            "max": 353,
+            "mean": 349.742857,
+            "median": 352.0,
+            "min": 333,
+            "original": 351
+          },
+          "delta": {
+            "histogram": {
+              "0": 20160,
+              "1": 11520,
+              "15": 2304,
+              "16": 576,
+              "8": 5760
+            },
+            "max": 16,
+            "mean": 2.514286,
+            "median": 0.5,
+            "min": 0,
+            "original": 1
+          },
+          "errors_after": {
+            "histogram": {
+              "49": 40320
+            },
+            "max": 49,
+            "mean": 49.0,
+            "median": 49.0,
+            "min": 49,
+            "original": 49
+          },
+          "errors_before": {
+            "histogram": {
+              "49": 40320
+            },
+            "max": 49,
+            "mean": 49.0,
+            "median": 49.0,
+            "min": 49,
+            "original": 49
+          },
+          "improved": 20160,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 20160,
+              "1": 11520,
+              "15": 2304,
+              "16": 576,
+              "8": 5760
+            },
+            "max": 16,
+            "mean": 2.514286,
+            "median": 0.5,
+            "min": 0,
+            "original": 1
+          },
+          "review_after": {
+            "histogram": {
+              "110": 20160,
+              "111": 11520,
+              "112": 8064,
+              "114": 576
+            },
+            "max": 114,
+            "mean": 110.742857,
+            "median": 110.5,
+            "min": 110,
+            "original": 111
+          },
+          "review_before": {
+            "histogram": {
+              "110": 20160,
+              "112": 11520,
+              "120": 5760,
+              "127": 2304,
+              "130": 576
+            },
+            "max": 130,
+            "mean": 113.257143,
+            "median": 111.0,
+            "min": 110,
+            "original": 112
+          },
+          "tied": 20160,
+          "worse": 0
+        },
+        "28": {
+          "after": {
+            "histogram": {
+              "356": 2880,
+              "357": 5760,
+              "358": 31680
+            },
+            "max": 358,
+            "mean": 357.714286,
+            "median": 358.0,
+            "min": 356,
+            "original": 358
+          },
+          "before": {
+            "histogram": {
+              "339": 576,
+              "344": 2304,
+              "356": 5760,
+              "357": 11520,
+              "358": 20160
+            },
+            "max": 358,
+            "mean": 356.357143,
+            "median": 357.5,
+            "min": 339,
+            "original": 357
+          },
+          "delta": {
+            "histogram": {
+              "0": 20160,
+              "1": 17280,
+              "12": 2304,
+              "17": 576
+            },
+            "max": 17,
+            "mean": 1.357143,
+            "median": 0.5,
+            "min": 0,
+            "original": 1
+          },
+          "errors_after": {
+            "histogram": {
+              "55": 40320
+            },
+            "max": 55,
+            "mean": 55.0,
+            "median": 55.0,
+            "min": 55,
+            "original": 55
+          },
+          "errors_before": {
+            "histogram": {
+              "55": 40320
+            },
+            "max": 55,
+            "mean": 55.0,
+            "median": 55.0,
+            "min": 55,
+            "original": 55
+          },
+          "improved": 20160,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 20160,
+              "1": 17280,
+              "12": 2304,
+              "17": 576
+            },
+            "max": 17,
+            "mean": 1.357143,
+            "median": 0.5,
+            "min": 0,
+            "original": 1
+          },
+          "review_after": {
+            "histogram": {
+              "100": 5760,
+              "101": 2880,
+              "99": 31680
+            },
+            "max": 101,
+            "mean": 99.285714,
+            "median": 99.0,
+            "min": 99,
+            "original": 99
+          },
+          "review_before": {
+            "histogram": {
+              "100": 11520,
+              "101": 5760,
+              "113": 2304,
+              "118": 576,
+              "99": 20160
+            },
+            "max": 118,
+            "mean": 100.642857,
+            "median": 99.5,
+            "min": 99,
+            "original": 100
+          },
+          "tied": 20160,
+          "worse": 0
+        },
+        "29": {
+          "after": {
+            "histogram": {
+              "356": 576,
+              "357": 2304,
+              "358": 17280,
+              "360": 20160
+            },
+            "max": 360,
+            "mean": 358.914286,
+            "median": 359.0,
+            "min": 356,
+            "original": 358
+          },
+          "before": {
+            "histogram": {
+              "341": 576,
+              "347": 2304,
+              "357": 5760,
+              "358": 11520,
+              "360": 20160
+            },
+            "max": 360,
+            "mean": 357.985714,
+            "median": 359.0,
+            "min": 341,
+            "original": 358
+          },
+          "delta": {
+            "histogram": {
+              "0": 31680,
+              "1": 5760,
+              "10": 2304,
+              "15": 576
+            },
+            "max": 15,
+            "mean": 0.928571,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "58": 40320
+            },
+            "max": 58,
+            "mean": 58.0,
+            "median": 58.0,
+            "min": 58,
+            "original": 58
+          },
+          "errors_before": {
+            "histogram": {
+              "58": 40320
+            },
+            "max": 58,
+            "mean": 58.0,
+            "median": 58.0,
+            "min": 58,
+            "original": 58
+          },
+          "improved": 8640,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 31680,
+              "1": 5760,
+              "10": 2304,
+              "15": 576
+            },
+            "max": 15,
+            "mean": 0.928571,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "94": 20160,
+              "96": 17280,
+              "97": 2304,
+              "98": 576
+            },
+            "max": 98,
+            "mean": 95.085714,
+            "median": 95.0,
+            "min": 94,
+            "original": 96
+          },
+          "review_before": {
+            "histogram": {
+              "107": 2304,
+              "113": 576,
+              "94": 20160,
+              "96": 11520,
+              "97": 5760
+            },
+            "max": 113,
+            "mean": 96.014286,
+            "median": 95.0,
+            "min": 94,
+            "original": 96
+          },
+          "tied": 31680,
+          "worse": 0
+        },
+        "30": {
+          "after": {
+            "histogram": {
+              "360": 576,
+              "361": 8064,
+              "363": 31680
+            },
+            "max": 363,
+            "mean": 362.557143,
+            "median": 363.0,
+            "min": 360,
+            "original": 363
+          },
+          "before": {
+            "histogram": {
+              "347": 576,
+              "354": 2304,
+              "360": 5760,
+              "363": 31680
+            },
+            "max": 363,
+            "mean": 361.828571,
+            "median": 363.0,
+            "min": 347,
+            "original": 363
+          },
+          "delta": {
+            "histogram": {
+              "0": 31680,
+              "1": 5760,
+              "13": 576,
+              "7": 2304
+            },
+            "max": 13,
+            "mean": 0.728571,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "errors_after": {
+            "histogram": {
+              "60": 40320
+            },
+            "max": 60,
+            "mean": 60.0,
+            "median": 60.0,
+            "min": 60,
+            "original": 60
+          },
+          "errors_before": {
+            "histogram": {
+              "60": 40320
+            },
+            "max": 60,
+            "mean": 60.0,
+            "median": 60.0,
+            "min": 60,
+            "original": 60
+          },
+          "improved": 8640,
+          "lost": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "new_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "removed_errors": {
+            "histogram": {
+              "0": 40320
+            },
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "rescued": {
+            "histogram": {
+              "0": 31680,
+              "1": 5760,
+              "13": 576,
+              "7": 2304
+            },
+            "max": 13,
+            "mean": 0.728571,
+            "median": 0.0,
+            "min": 0,
+            "original": 0
+          },
+          "review_after": {
+            "histogram": {
+              "89": 31680,
+              "91": 8064,
+              "92": 576
+            },
+            "max": 92,
+            "mean": 89.442857,
+            "median": 89.0,
+            "min": 89,
+            "original": 89
+          },
+          "review_before": {
+            "histogram": {
+              "105": 576,
+              "89": 31680,
+              "92": 5760,
+              "98": 2304
+            },
+            "max": 105,
+            "mean": 90.171429,
+            "median": 89.0,
+            "min": 89,
+            "original": 89
+          },
+          "tied": 31680,
+          "worse": 0
+        }
+      },
+      "tables": "f7ea689f89d78b158d97bbb72892d32fc757627be7e436569b4ce454781daf5e"
+    }
+  }
+}

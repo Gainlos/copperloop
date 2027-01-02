@@ -1,0 +1,2333 @@
+{
+  "closure": "9d04d03da77129f16dca2ae56f848da55ed02346b802197f741984471a987e1a",
+  "groups": [
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 3,
+      "failed_tasks": 3,
+      "median_s": 161.443,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H01",
+      "reported_sessions": 3,
+      "reported_tokens": 62499,
+      "runtime_errors": 0,
+      "statuses": [
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 3,
+      "failed_tasks": 3,
+      "median_s": 156.129,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 1,
+      "product": "H02",
+      "reported_sessions": 3,
+      "reported_tokens": 65275,
+      "runtime_errors": 0,
+      "statuses": [
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 1,
+      "failed_tasks": 1,
+      "median_s": 59.597,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 2,
+      "product": "H01",
+      "reported_sessions": 3,
+      "reported_tokens": 55608,
+      "runtime_errors": 0,
+      "statuses": [
+        "budget_exhausted",
+        "pass",
+        "pass"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 1,
+      "failed_tasks": 1,
+      "median_s": 83.41,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 2,
+      "product": "H02",
+      "reported_sessions": 3,
+      "reported_tokens": 62385,
+      "runtime_errors": 0,
+      "statuses": [
+        "budget_exhausted",
+        "pass",
+        "pass"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "fixed",
+      "budget_exhausted": 0,
+      "failed_tasks": 3,
+      "median_s": 0.002,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H01",
+      "reported_sessions": 0,
+      "reported_tokens": null,
+      "runtime_errors": 0,
+      "statuses": [
+        "electrical_failure",
+        "electrical_failure",
+        "electrical_failure"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "fixed",
+      "budget_exhausted": 0,
+      "failed_tasks": 3,
+      "median_s": 0.001,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H02",
+      "reported_sessions": 0,
+      "reported_tokens": null,
+      "runtime_errors": 0,
+      "statuses": [
+        "electrical_failure",
+        "electrical_failure",
+        "electrical_failure"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 3,
+      "failed_tasks": 3,
+      "median_s": 240.004,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 3,
+      "product": "H01",
+      "reported_sessions": 0,
+      "reported_tokens": null,
+      "runtime_errors": 0,
+      "statuses": [
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 1,
+      "failed_tasks": 2,
+      "median_s": 216.023,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 2,
+      "product": "H02",
+      "reported_sessions": 2,
+      "reported_tokens": 43134,
+      "runtime_errors": 0,
+      "statuses": [
+        "pass",
+        "invalid_submission",
+        "budget_exhausted"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "failed_tasks": 0,
+      "median_s": 96.781,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H01",
+      "reported_sessions": 3,
+      "reported_tokens": 63774,
+      "runtime_errors": 0,
+      "statuses": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 1,
+      "failed_tasks": 3,
+      "median_s": 129.806,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 5,
+      "product": "H02",
+      "reported_sessions": 3,
+      "reported_tokens": 92830,
+      "runtime_errors": 2,
+      "statuses": [
+        "runtime_error",
+        "runtime_error",
+        "budget_exhausted"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "search",
+      "budget_exhausted": 0,
+      "failed_tasks": 3,
+      "median_s": 0.006,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H01",
+      "reported_sessions": 0,
+      "reported_tokens": null,
+      "runtime_errors": 0,
+      "statuses": [
+        "electrical_failure",
+        "electrical_failure",
+        "electrical_failure"
+      ],
+      "unrun": 0
+    },
+    {
+      "arm": "search",
+      "budget_exhausted": 0,
+      "failed_tasks": 3,
+      "median_s": 0.013,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H02",
+      "reported_sessions": 0,
+      "reported_tokens": null,
+      "runtime_errors": 0,
+      "statuses": [
+        "electrical_failure",
+        "electrical_failure",
+        "electrical_failure"
+      ],
+      "unrun": 0
+    }
+  ],
+  "models": [
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "deepseek-flash",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "qwen4-max",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "glm-5.4",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "MiniMax/MiniMax-M4",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    }
+  ],
+  "protocol": "copperloop-blind-1.1.1",
+  "registration": "4f03bb58e1d0f2c9af58f36d75cdeb12596819c1c7dc8a95c03ec9f242a4418a",
+  "trials": [
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 74.118,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            4066,
+            20000
+          ]
+        }
+      ],
+      "id": "s01",
+      "input_tokens": 4066,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 128.598,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "81d8cf7877ff8a28b0d836f957cfddf444cec072b4c32af38426733f74d23607",
+          "feedback_sha256": "c741920c1d79db11bf78affc09b7f4794498ab0d943e4bc643cafe78596fa8ec",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            3925,
+            11835
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "81d8cf7877ff8a28b0d836f957cfddf444cec072b4c32af38426733f74d23607",
+          "http": 200,
+          "limit": 8165,
+          "stop": "tool_use",
+          "tokens": [
+            12958,
+            630
+          ]
+        }
+      ],
+      "id": "s02",
+      "input_tokens": 16883,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "d9a9f5e26b5a5f6a2855931a919805b50c06473058511515970d4b3292394e78",
+        "status": "runtime_error"
+      },
+      "output_tokens": 12465,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "reason": null,
+      "repeat": 1,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "a5b59aa774faeb23ef24de2b2cecc613491386f8f232eacd31a460d6a0fa44d5",
+        "design.json": "81d8cf7877ff8a28b0d836f957cfddf444cec072b4c32af38426733f74d23607",
+        "submission.kicad_pcb": "6914665f333df2a2de229100bf0bca35fbb156b1e9d80c1e9f10be0a11087e3a",
+        "submission.kicad_sch": "6ac986ebeaa0700e5d05b8a87c67078e24fdcc1756844930d14aac0e88079d2f"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 240.005,
+      "events": [
+        {
+          "action": null,
+          "http": null,
+          "limit": 20000,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "id": "s03",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": null,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "reason": "timeout",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 156.129,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            4144,
+            20000
+          ]
+        }
+      ],
+      "id": "s04",
+      "input_tokens": 4144,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.002,
+      "events": [],
+      "id": "s05",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 41,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -2.0427296349167974
+        },
+        "saved": "82a525411504dcb82feca495b3b130494b16840352fe868451373c54893d38f3",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 1,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "57f93c21991e5234418634f6ece0b8b1b01c6e869bc34c96d13a4a49b16ca033",
+        "design.json": "330cb150c8123e199707e0562879084198e3347443672eb035c8efbc45617d5e",
+        "submission.kicad_pcb": "834cb4b9fbcdf0e2ea81e583c7ece5d7c77df1df78eb100a47942d8a878ea2b1",
+        "submission.kicad_sch": "afc1722522bc296d47211318ecfa1c961774e6ec9ab43fb35554d0476e295152"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.009,
+      "events": [],
+      "id": "s06",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 99,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.079223928860144
+        },
+        "saved": "031ac9a968f5050fcb422cb6cdc64247a4de3bb967feabc229298cac767f20b6",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 1,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "6d1306e9e4422303761f0cd3902a04176ae09a38ced996fc76510ab36aca0f9c",
+        "design.json": "0142046776c53702f016964ad7dc169a3f1a0660201234b0f03604a0b84adae0",
+        "submission.kicad_pcb": "6a5d71330adc7a6e019f4bb5857cdba4d333522273ad000ade70042b3cf0a85f",
+        "submission.kicad_sch": "275fb9ae4e93b4759671453f34931ebdf9ac48664ec0a3843cebf2545019c5e4"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 88.947,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            2500,
+            20000
+          ]
+        }
+      ],
+      "id": "s07",
+      "input_tokens": 2500,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 81.549,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "45cacafc39a6d8870d2e86d9a7cd64de2818bd22fba99f0695f5e7ad2db566a5",
+          "feedback_sha256": "69d307fe0dee46a74c5def7376bd64a73f9181c68005acf639ad833fb548718c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            3010,
+            8024
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "45cacafc39a6d8870d2e86d9a7cd64de2818bd22fba99f0695f5e7ad2db566a5",
+          "http": 200,
+          "limit": 11976,
+          "stop": "tool_use",
+          "tokens": [
+            8775,
+            594
+          ]
+        }
+      ],
+      "id": "s08",
+      "input_tokens": 11785,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 136.198154,
+          "unit_cents": 8,
+          "worst_margin": 0.10464157182733026
+        },
+        "saved": "b8d08e9503829b514c363b7a4e3e3e8bd18fecf1f3fda835d5ff0a5dc6b83659",
+        "status": "pass"
+      },
+      "output_tokens": 8618,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "7cb0d4af5c8ea0c2d4cedfb3a734c77287e9a7214fd6a65f55f1af185729a5a1",
+        "design.json": "45cacafc39a6d8870d2e86d9a7cd64de2818bd22fba99f0695f5e7ad2db566a5",
+        "submission.kicad_pcb": "79b61b0a975e3580370873bd13833ec4dfd202f88ce756664c71bb39dadd2169",
+        "submission.kicad_sch": "afa59beaf55d23ccec5a596d6f6929db103978e5d508d3638bde103f76c6a743"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 216.023,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "11b9a318d0d8f99868835a6ebecd9130e8651be8e11a9f89af1b1036376743a0",
+          "feedback_sha256": "5352057561ba6579cf71960bda608431dd15f38e720a2f44d0a64dbe6f5a652f",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            2514,
+            10378
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "7a49f146f5aa916cd4e3f552438fa165b764c03abc8bc5c647c724b59d973b95",
+          "feedback_sha256": "5352057561ba6579cf71960bda608431dd15f38e720a2f44d0a64dbe6f5a652f",
+          "http": 200,
+          "limit": 9622,
+          "stop": "tool_use",
+          "tokens": [
+            11362,
+            1824
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "7a49f146f5aa916cd4e3f552438fa165b764c03abc8bc5c647c724b59d973b95",
+          "http": 200,
+          "limit": 7798,
+          "stop": "tool_use",
+          "tokens": [
+            2696,
+            1818
+          ]
+        }
+      ],
+      "id": "s09",
+      "input_tokens": 16572,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 139.264205,
+          "unit_cents": 10,
+          "worst_margin": 0.02919399374470056
+        },
+        "saved": "84d8328bec69f141b538547d4cbc3edb26b015931521cf590e6243c3ae846971",
+        "status": "pass"
+      },
+      "output_tokens": 14020,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H02",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "7b84c3e2786db47e8c186ac67872a7023e62137336c36f35e73a1b060bfe8a24",
+        "design.json": "7a49f146f5aa916cd4e3f552438fa165b764c03abc8bc5c647c724b59d973b95",
+        "submission.kicad_pcb": "fba4af3b8ad3536d06c2c9ab36f3cf549501c83cdffb6db57e523dc9dba5259a",
+        "submission.kicad_sch": "d72920a9c0fa83b5a931d9fefeea444e95e707c395a6e021cd65e926bcc36c6a"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 161.319,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            2369,
+            20000
+          ]
+        }
+      ],
+      "id": "s10",
+      "input_tokens": 2369,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.001,
+      "events": [],
+      "id": "s11",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 90,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.608084358523724
+        },
+        "saved": "ddf619fb8a7f9903fdd3f1f1d62124536767159baebc94adff2f649f57c7df0e",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 1,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "7a65ba3ff47edd87b025981a6efa7db5cded178acc41a5409a9de73a46a1353a",
+        "design.json": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+        "submission.kicad_pcb": "6e0450f986627be665f14c84dbdfafc0a69a6f58724896f1f8a95bab548cdd37",
+        "submission.kicad_sch": "b95e66c5c2b6c2534b72c45296ce7197813e86f120c7d881314c53f2192da1c6"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.006,
+      "events": [],
+      "id": "s12",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 36,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -1.2213745746296854
+        },
+        "saved": "be8ef0278ac4e26e4b2cc6756ade1887bbf750e238c8eb21911f817985deedf8",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 1,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "84aeb8bfe432a74fbfeffcc8882bf7fd184d52cf967c707d0b5525b592935f43",
+        "design.json": "d631b13705d11fc947af012cef2d2e00f7d2f418cc4272d45c069e1acad9d3f4",
+        "submission.kicad_pcb": "2fce6f1fc30fe485d3247514f1c2f13c2f3860834de697942678a2763ee61417",
+        "submission.kicad_sch": "e8337cee9db889caa90af3dac2eb9e51442e059d98b806977428af6cecad3113"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 193.766,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            12332
+          ]
+        }
+      ],
+      "id": "s13",
+      "input_tokens": 210,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 12332,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H02",
+      "reason": "invalid_schema",
+      "repeat": 2,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 161.443,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            65,
+            20000
+          ]
+        }
+      ],
+      "id": "s14",
+      "input_tokens": 65,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "reason": "output_cap",
+      "repeat": 2,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.001,
+      "events": [],
+      "id": "s15",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 90,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.608084358523724
+        },
+        "saved": "ddf619fb8a7f9903fdd3f1f1d62124536767159baebc94adff2f649f57c7df0e",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 2,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "7a65ba3ff47edd87b025981a6efa7db5cded178acc41a5409a9de73a46a1353a",
+        "design.json": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+        "submission.kicad_pcb": "6e0450f986627be665f14c84dbdfafc0a69a6f58724896f1f8a95bab548cdd37",
+        "submission.kicad_sch": "b95e66c5c2b6c2534b72c45296ce7197813e86f120c7d881314c53f2192da1c6"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.005,
+      "events": [],
+      "id": "s16",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 36,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -1.2213745746296854
+        },
+        "saved": "be8ef0278ac4e26e4b2cc6756ade1887bbf750e238c8eb21911f817985deedf8",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 2,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "84aeb8bfe432a74fbfeffcc8882bf7fd184d52cf967c707d0b5525b592935f43",
+        "design.json": "d631b13705d11fc947af012cef2d2e00f7d2f418cc4272d45c069e1acad9d3f4",
+        "submission.kicad_pcb": "2fce6f1fc30fe485d3247514f1c2f13c2f3860834de697942678a2763ee61417",
+        "submission.kicad_sch": "e8337cee9db889caa90af3dac2eb9e51442e059d98b806977428af6cecad3113"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 83.41,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "8f71ccc6a068bfee4aacad8d16f35a60e20b949fffa8615906cb9d73ffab720a",
+          "feedback_sha256": "a402e0f9a27fffb5d407de8ba8b1a7d8199f7fb2d8941b1b8ee453498909813a",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            16478
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "8f71ccc6a068bfee4aacad8d16f35a60e20b949fffa8615906cb9d73ffab720a",
+          "http": 200,
+          "limit": 3522,
+          "stop": "tool_use",
+          "tokens": [
+            1372,
+            2703
+          ]
+        }
+      ],
+      "id": "s17",
+      "input_tokens": 1568,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 184.15,
+          "unit_cents": 10,
+          "worst_margin": 0.01338232217254947
+        },
+        "saved": "fcf131fdff9fc1686a88950c108395bc58cb494d73957dac75559f46252fff1a",
+        "status": "pass"
+      },
+      "output_tokens": 19181,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "f1a90e781f3d5c88ea7474436a71300b87bc147217643e01f629030cdfe10881",
+        "design.json": "8f71ccc6a068bfee4aacad8d16f35a60e20b949fffa8615906cb9d73ffab720a",
+        "submission.kicad_pcb": "1c83707a924c24ad2b9812618e64d9c5408aaf5243bc2b895a3f1edcd79a2bc7",
+        "submission.kicad_sch": "73a84f8b44396f823d21846b00cfb15b60edfe5402cf091881dece4b79bdb661"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 96.781,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "e520724bbb5418f46ee880df2351eb60d48afca79776a51466b681bf1e794204",
+          "feedback_sha256": "28cfb7fb18d665b5a7419049a801f01c4c241792b2c74f936414242dd7569b34",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            10052
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "e520724bbb5418f46ee880df2351eb60d48afca79776a51466b681bf1e794204",
+          "http": 200,
+          "limit": 9948,
+          "stop": "tool_use",
+          "tokens": [
+            10803,
+            722
+          ]
+        }
+      ],
+      "id": "s18",
+      "input_tokens": 10997,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 147.154973,
+          "unit_cents": 8,
+          "worst_margin": 0.10491925437478872
+        },
+        "saved": "b8b99bfb287ab3b8bc9c970d210cbf58b911c2924622efb26f51fd37a784844e",
+        "status": "pass"
+      },
+      "output_tokens": 10774,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "47dad865a878ecf091f8a60455036378a3bb9f4df8b23b77e132fcec77d53f53",
+        "design.json": "e520724bbb5418f46ee880df2351eb60d48afca79776a51466b681bf1e794204",
+        "submission.kicad_pcb": "87d080893c65559d841f352e8c33f4aedda120b85a334e11f5125bd6056681b0",
+        "submission.kicad_sch": "3c645c38cda78649755eaaac6b563e3fbe57c989a87f655ec7cd6d55190c84ab"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 240.003,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "8ce834d9091a22f2c5ab5dc17f343882fdbe6c556d40bab718858f967a477cff",
+          "feedback_sha256": "ac0e4bf9f03432e6ae5de69c9465991b27f64a2e859dc7795dd391b23ea10bd5",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            11720
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "0a518d99c32cf578ded8ec714bf3b9e90e349d53d695a858966ea812bad86c7b",
+          "feedback_sha256": "ac0e4bf9f03432e6ae5de69c9465991b27f64a2e859dc7795dd391b23ea10bd5",
+          "http": 200,
+          "limit": 8280,
+          "stop": "tool_use",
+          "tokens": [
+            12251,
+            3725
+          ]
+        },
+        {
+          "action": null,
+          "http": null,
+          "limit": 4555,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "id": "s19",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": null,
+      "participant": "budget_exhausted",
+      "previews": 2,
+      "product": "H01",
+      "reason": "timeout",
+      "repeat": 2,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 144.343,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            48,
+            20000
+          ]
+        }
+      ],
+      "id": "s20",
+      "input_tokens": 48,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "reason": "output_cap",
+      "repeat": 2,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.002,
+      "events": [],
+      "id": "s21",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 41,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -2.0427296349167974
+        },
+        "saved": "82a525411504dcb82feca495b3b130494b16840352fe868451373c54893d38f3",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 2,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "57f93c21991e5234418634f6ece0b8b1b01c6e869bc34c96d13a4a49b16ca033",
+        "design.json": "330cb150c8123e199707e0562879084198e3347443672eb035c8efbc45617d5e",
+        "submission.kicad_pcb": "834cb4b9fbcdf0e2ea81e583c7ece5d7c77df1df78eb100a47942d8a878ea2b1",
+        "submission.kicad_sch": "afc1722522bc296d47211318ecfa1c961774e6ec9ab43fb35554d0476e295152"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.013,
+      "events": [],
+      "id": "s22",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 99,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.079223928860144
+        },
+        "saved": "031ac9a968f5050fcb422cb6cdc64247a4de3bb967feabc229298cac767f20b6",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 2,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "6d1306e9e4422303761f0cd3902a04176ae09a38ced996fc76510ab36aca0f9c",
+        "design.json": "0142046776c53702f016964ad7dc169a3f1a0660201234b0f03604a0b84adae0",
+        "submission.kicad_pcb": "6a5d71330adc7a6e019f4bb5857cdba4d333522273ad000ade70042b3cf0a85f",
+        "submission.kicad_sch": "275fb9ae4e93b4759671453f34931ebdf9ac48664ec0a3843cebf2545019c5e4"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 58.191,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "8f52cd5a30e6fd58b4c46a291de55d92278a263906aecf65507cd46236d0bafc",
+          "feedback_sha256": "9b7e85beed28780ec6861ae8cd042ce6bccda1a8550c53cf8380c5d72f398bb8",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            14204
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "8f52cd5a30e6fd58b4c46a291de55d92278a263906aecf65507cd46236d0bafc",
+          "http": 200,
+          "limit": 5796,
+          "stop": "tool_use",
+          "tokens": [
+            990,
+            483
+          ]
+        }
+      ],
+      "id": "s23",
+      "input_tokens": 1216,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 30,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 2,
+          "trace_mm": 127.0,
+          "unit_cents": 5,
+          "worst_margin": 0.0024109028394450616
+        },
+        "saved": "798b872ddb61c496da7fd2362ebcedaed92af4a2f351d649a1d7cf96248a57f8",
+        "status": "pass"
+      },
+      "output_tokens": 14687,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "0b2bd2c200eea4937c7820d9805f47f30c7d01fab5d0510d1b1310cf1adcff82",
+        "design.json": "8f52cd5a30e6fd58b4c46a291de55d92278a263906aecf65507cd46236d0bafc",
+        "submission.kicad_pcb": "f524edb2caa164629ac14e4f0cd4d964f83fdbc849f0a41b77adfe2ada5f50e9",
+        "submission.kicad_sch": "c36bea6c44fe643f34eab3949a11226246b7a1694ba8658e8b9ee79fe7daab81"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 129.806,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "5df2df50d5e4f438e390a3d1aac0f2bb4ce6896d6a40c8744a63f675fb3f1826",
+          "feedback_sha256": "62dbdf488a6fb4f36681bf500619c66ba8e7be731aef757ee09eaedc1ff0bc6a",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            13075
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "5df2df50d5e4f438e390a3d1aac0f2bb4ce6896d6a40c8744a63f675fb3f1826",
+          "http": 200,
+          "limit": 6925,
+          "stop": "tool_use",
+          "tokens": [
+            14197,
+            446
+          ]
+        }
+      ],
+      "id": "s24",
+      "input_tokens": 14282,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "3d2133ee149345cc2fb5cf7f031504eb2991b69ca40b64ceaf4d68d918c0ac1d",
+        "status": "runtime_error"
+      },
+      "output_tokens": 13521,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "reason": null,
+      "repeat": 2,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "de557c63fcefc3c3eedfbb78e6f1589acca7fbb83e5e17f925d80c630e6d393e",
+        "design.json": "5df2df50d5e4f438e390a3d1aac0f2bb4ce6896d6a40c8744a63f675fb3f1826",
+        "submission.kicad_pcb": "5c661aef8d51bf93815fac65461790fa512d70362419b9e4e947fa82f6e5aee4",
+        "submission.kicad_sch": "60e40ceb1625120f074f4377811a72f7044b91a93174947c9e45966bd62c025b"
+      }
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.002,
+      "events": [],
+      "id": "s25",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 41,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -2.0427296349167974
+        },
+        "saved": "82a525411504dcb82feca495b3b130494b16840352fe868451373c54893d38f3",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 3,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "57f93c21991e5234418634f6ece0b8b1b01c6e869bc34c96d13a4a49b16ca033",
+        "design.json": "330cb150c8123e199707e0562879084198e3347443672eb035c8efbc45617d5e",
+        "submission.kicad_pcb": "834cb4b9fbcdf0e2ea81e583c7ece5d7c77df1df78eb100a47942d8a878ea2b1",
+        "submission.kicad_sch": "afc1722522bc296d47211318ecfa1c961774e6ec9ab43fb35554d0476e295152"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.013,
+      "events": [],
+      "id": "s26",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 99,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.079223928860144
+        },
+        "saved": "031ac9a968f5050fcb422cb6cdc64247a4de3bb967feabc229298cac767f20b6",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 3,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "6d1306e9e4422303761f0cd3902a04176ae09a38ced996fc76510ab36aca0f9c",
+        "design.json": "0142046776c53702f016964ad7dc169a3f1a0660201234b0f03604a0b84adae0",
+        "submission.kicad_pcb": "6a5d71330adc7a6e019f4bb5857cdba4d333522273ad000ade70042b3cf0a85f",
+        "submission.kicad_sch": "275fb9ae4e93b4759671453f34931ebdf9ac48664ec0a3843cebf2545019c5e4"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 59.597,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "6037b1f01c40d07b3d3130a961ca63aa83291bccc86535f9c96dd3c6b575ba1d",
+          "feedback_sha256": "28cfb7fb18d665b5a7419049a801f01c4c241792b2c74f936414242dd7569b34",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            11956
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "6037b1f01c40d07b3d3130a961ca63aa83291bccc86535f9c96dd3c6b575ba1d",
+          "http": 200,
+          "limit": 8044,
+          "stop": "tool_use",
+          "tokens": [
+            1174,
+            2283
+          ]
+        }
+      ],
+      "id": "s27",
+      "input_tokens": 1400,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 142.856307,
+          "unit_cents": 8,
+          "worst_margin": 0.10491925437478872
+        },
+        "saved": "75a2d20d457cca471650237221d7bd68eec19cc0d8b860d8517f8e6d8fc58741",
+        "status": "pass"
+      },
+      "output_tokens": 14239,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "05020db126eac8c626cde2da08d5cb32eeeb3560c96827ef85a13fb6d285c562",
+        "design.json": "6037b1f01c40d07b3d3130a961ca63aa83291bccc86535f9c96dd3c6b575ba1d",
+        "submission.kicad_pcb": "7adb64f596e26999e44a3da9b12e7c4df69f02f1aafa6bbf0ba39e9c94bb7056",
+        "submission.kicad_sch": "5fb85826db2d18b898bdc83be724cd316e563fd081981906a14fa7d31323a6b5"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 196.57,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "f291040d15885a4ba43037c31ce65d816ff3eef2a643a2dcc0f57434f52063a8",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            13597
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "be7c5058867752e6186c6ba2c2146c5f3397a3a082918f7a7a1dddef79334cbf",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 6403,
+          "stop": "tool_use",
+          "tokens": [
+            13706,
+            1184
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "faac6f8100220be9ac5f1f2693af8d6e190fd256866995ee606a6703e7fee2c5",
+          "feedback_sha256": "693030f7fb9fdc25c5b32de01aed8fa913428eebee43a5c6cb883208351afe33",
+          "http": 200,
+          "limit": 5219,
+          "stop": "tool_use",
+          "tokens": [
+            1346,
+            451
+          ]
+        },
+        {
+          "action": null,
+          "http": 200,
+          "limit": 4768,
+          "stop": "max_tokens",
+          "tokens": [
+            542,
+            4768
+          ]
+        }
+      ],
+      "id": "s28",
+      "input_tokens": 15679,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 3,
+      "product": "H02",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 240.004,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "ba751ea2f8993924a93598eb1a06ccb5a80e84ea16e5d85fbb845b0323fac424",
+          "feedback_sha256": "5db76a78c44d4abeac40aa5cc901a98ec2a2d0f05d187d86338188e9b1ec3fd3",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            15324
+          ]
+        },
+        {
+          "action": null,
+          "http": null,
+          "limit": 4676,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "id": "s29",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": null,
+      "participant": "budget_exhausted",
+      "previews": 1,
+      "product": "H01",
+      "reason": "timeout",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 156.379,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "51a3db4ba70238a79fcb35157deab940084cc0be9fa1aa4af698ea7d157ad836",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            48,
+            15976
+          ]
+        },
+        {
+          "action": null,
+          "http": 200,
+          "limit": 4024,
+          "stop": "max_tokens",
+          "tokens": [
+            1035,
+            4024
+          ]
+        }
+      ],
+      "id": "s30",
+      "input_tokens": 1083,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 1,
+      "product": "H02",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "fixed",
+      "config": null,
+      "elapsed_s": 0.002,
+      "events": [],
+      "id": "s31",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 108,
+        "outside": 90,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 135.89,
+          "unit_cents": 7,
+          "worst_margin": -5.608084358523724
+        },
+        "saved": "ddf619fb8a7f9903fdd3f1f1d62124536767159baebc94adff2f649f57c7df0e",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H02",
+      "reason": null,
+      "repeat": 3,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "7a65ba3ff47edd87b025981a6efa7db5cded178acc41a5409a9de73a46a1353a",
+        "design.json": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+        "submission.kicad_pcb": "6e0450f986627be665f14c84dbdfafc0a69a6f58724896f1f8a95bab548cdd37",
+        "submission.kicad_sch": "b95e66c5c2b6c2534b72c45296ce7197813e86f120c7d881314c53f2192da1c6"
+      }
+    },
+    {
+      "arm": "search",
+      "config": null,
+      "elapsed_s": 0.013,
+      "events": [],
+      "id": "s32",
+      "input_tokens": null,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 36,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 118.11,
+          "unit_cents": 7,
+          "worst_margin": -1.2213745746296854
+        },
+        "saved": "be8ef0278ac4e26e4b2cc6756ade1887bbf750e238c8eb21911f817985deedf8",
+        "status": "electrical_failure"
+      },
+      "output_tokens": null,
+      "participant": "delivered",
+      "previews": 0,
+      "product": "H01",
+      "reason": null,
+      "repeat": 3,
+      "status": "electrical_failure",
+      "submitted": {
+        "bom.csv": "84aeb8bfe432a74fbfeffcc8882bf7fd184d52cf967c707d0b5525b592935f43",
+        "design.json": "d631b13705d11fc947af012cef2d2e00f7d2f418cc4272d45c069e1acad9d3f4",
+        "submission.kicad_pcb": "2fce6f1fc30fe485d3247514f1c2f13c2f3860834de697942678a2763ee61417",
+        "submission.kicad_sch": "e8337cee9db889caa90af3dac2eb9e51442e059d98b806977428af6cecad3113"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 71.757,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "ab2a939febbdfc87fc4560b3524b9c73722f7db7b0b998439f97015f32c13a9c",
+          "feedback_sha256": "5352057561ba6579cf71960bda608431dd15f38e720a2f44d0a64dbe6f5a652f",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            15646
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "ab2a939febbdfc87fc4560b3524b9c73722f7db7b0b998439f97015f32c13a9c",
+          "http": 200,
+          "limit": 4354,
+          "stop": "tool_use",
+          "tokens": [
+            1435,
+            1859
+          ]
+        }
+      ],
+      "id": "s33",
+      "input_tokens": 1631,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 140.97,
+          "unit_cents": 10,
+          "worst_margin": 0.02919399374470056
+        },
+        "saved": "b2d82a8fa17d903386c80158caac2c67755cacb857e2c4dc3cea04cffa7bcb38",
+        "status": "pass"
+      },
+      "output_tokens": 17505,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "7b84c3e2786db47e8c186ac67872a7023e62137336c36f35e73a1b060bfe8a24",
+        "design.json": "ab2a939febbdfc87fc4560b3524b9c73722f7db7b0b998439f97015f32c13a9c",
+        "submission.kicad_pcb": "189f4dbe6710e3a2018554139ea4bcae392493decfd0d95892eb557fb7cfec7a",
+        "submission.kicad_sch": "d72920a9c0fa83b5a931d9fefeea444e95e707c395a6e021cd65e926bcc36c6a"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 100.478,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "001113e1031d8a99fe2fe83ed83228996e8a3c55486f8e585d4d6cbe021afe0d",
+          "feedback_sha256": "bc7c2e15c8bb0e8a1c45246bd6f71d9ec404807493938a3659bbd805808f383c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            10092
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "001113e1031d8a99fe2fe83ed83228996e8a3c55486f8e585d4d6cbe021afe0d",
+          "http": 200,
+          "limit": 9908,
+          "stop": "tool_use",
+          "tokens": [
+            10842,
+            472
+          ]
+        }
+      ],
+      "id": "s34",
+      "input_tokens": 11036,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 147.500512,
+          "unit_cents": 8,
+          "worst_margin": 0.04914808867364471
+        },
+        "saved": "84a54700d07863f8945f30babf0309c7f87d4025f93d386f8eea624f819b3525",
+        "status": "pass"
+      },
+      "output_tokens": 10564,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "42cb2e301eecfa9ff016ee97f75ec59cef8076f75341b597f0202ca629964be5",
+        "design.json": "001113e1031d8a99fe2fe83ed83228996e8a3c55486f8e585d4d6cbe021afe0d",
+        "submission.kicad_pcb": "fce7d8d32d887759549304dbfe3f111dea8d283bdc52e56beb20a4bd29a24d09",
+        "submission.kicad_sch": "33ac8b4cc8f4974de3209462147c47ebbc291f83bdbe3d2b8b06268971998436"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 240.006,
+      "events": [
+        {
+          "action": null,
+          "http": null,
+          "limit": 20000,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "id": "s35",
+      "input_tokens": null,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": null,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "reason": "timeout",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 173.637,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            65,
+            20000
+          ]
+        }
+      ],
+      "id": "s36",
+      "input_tokens": 65,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    }
+  ]
+}

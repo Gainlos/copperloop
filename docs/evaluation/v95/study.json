@@ -1,0 +1,250 @@
+{
+  "batches": [
+    "6a9497a1d01df8108230a278669f33ebfe17c2db0a421bfeb4a8b363cdef4686",
+    "6a9497a1d01df8108230a278669f33ebfe17c2db0a421bfeb4a8b363cdef4686"
+  ],
+  "catalog": "cade0afc9d8fe1c53e9574e3d9ac9fd64ababe0ed52679d66c6ce6ac48b2b353",
+  "code": {
+    "copperloop.surgelab.deck": "430f0a7e1c54ff05fb4288d8a570af337999bbc1f46b6b3083ad40b1361a83e8",
+    "copperloop.surgelab.guest": "11d02fe3f3134b733317033d33b708c2a03531987388cd4be86afcb30526ae6d",
+    "copperloop.surgelab.judge": "aeec0f0149340358787b6802953a1e460d4349230f63b5712f8db5004d5897eb",
+    "copperloop.surgelab.measure": "3de6d4769acaca3d37d7e193aa18c33323aa18f9363ab004010b98963281edaa",
+    "copperloop.surgelab.network": "301824d81ee260f1b2f7c06d374db3f69622c327350f7be8f0e56e8da68719d0"
+  },
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "payload": "22c9ec5c305aed2556425c5ad8e36acff98f2bd280566513a3201c43b2316324",
+  "plan": "7c71a6f2c0a51d1a534c1d2f96723e0a8d32856c7ac2f96b583425f6fbb628c6",
+  "result": {
+    "count": 400,
+    "groups": {
+      "bias10": {
+        "pulse": {
+          "cases": 80,
+          "common": 48,
+          "diagnostic": 80,
+          "energy_mj": {
+            "bias": 3.569368949,
+            "bleed": 9.816558161,
+            "clamp": 11.139833715,
+            "gs": 0.0,
+            "harness": 0.713197378,
+            "inlet": 1.916683716,
+            "load": 74.999999601,
+            "pass_device": 36.375311903
+          },
+          "failures": [],
+          "passed": 80,
+          "peak": 63.352262377,
+          "peak_input_a": 0.223751318,
+          "peak_w": {
+            "bias": 0.344638525,
+            "bleed": 0.793438436,
+            "clamp": 0.911924036,
+            "gs": 0.0,
+            "harness": 0.124927682,
+            "inlet": 0.218467048,
+            "load": 6.0,
+            "pass_device": 4.579803755
+          },
+          "range_ma": [
+            5.348774128,
+            17.02525107
+          ]
+        },
+        "reverse": {
+          "cases": 16,
+          "failures": [],
+          "max_ma": 0.05,
+          "max_voltage": -7.9373e-05,
+          "min_voltage": -0.041400636,
+          "passed": 16
+        }
+      },
+      "bias14": {
+        "pulse": {
+          "cases": 80,
+          "common": 48,
+          "diagnostic": 56,
+          "energy_mj": {
+            "bias": 2.732771258,
+            "bleed": 9.741810026,
+            "clamp": 8.194215661,
+            "gs": 0.0,
+            "harness": 0.683251496,
+            "inlet": 1.875726776,
+            "load": 74.999999617,
+            "pass_device": 37.553098233
+          },
+          "failures": [],
+          "passed": 80,
+          "peak": 63.174214001,
+          "peak_input_a": 0.198326918,
+          "peak_w": {
+            "bias": 0.25270477,
+            "bleed": 0.788984865,
+            "clamp": 0.670854131,
+            "gs": 0.0,
+            "harness": 0.098333916,
+            "inlet": 0.197149672,
+            "load": 6.0,
+            "pass_device": 4.244699416
+          },
+          "range_ma": [
+            3.911688991,
+            12.648596499
+          ]
+        },
+        "reverse": {
+          "cases": 16,
+          "failures": [],
+          "max_ma": 0.05,
+          "max_voltage": -7.9607e-05,
+          "min_voltage": -0.054785174,
+          "passed": 16
+        }
+      },
+      "clamp": {
+        "pulse": {
+          "cases": 80,
+          "common": 48,
+          "diagnostic": 0,
+          "energy_mj": {
+            "bias": 0.872104497,
+            "bleed": 9.491849128,
+            "clamp": 2.417773191,
+            "gs": 0.0,
+            "harness": 0.625821565,
+            "inlet": 1.794140057,
+            "load": 74.999999832,
+            "pass_device": 40.001224836
+          },
+          "failures": [],
+          "passed": 80,
+          "peak": 62.850399596,
+          "peak_input_a": 0.154525623,
+          "peak_w": {
+            "bias": 0.074132561,
+            "bleed": 0.780917336,
+            "clamp": 0.197971507,
+            "gs": 0.0,
+            "harness": 0.059633545,
+            "inlet": 0.15691344,
+            "load": 6.0,
+            "pass_device": 3.600031974
+          },
+          "range_ma": [
+            1.296840989,
+            3.808824717
+          ]
+        },
+        "reverse": {
+          "cases": 16,
+          "failures": [],
+          "max_ma": 0.05,
+          "max_voltage": -8.1694e-05,
+          "min_voltage": -0.118580209,
+          "passed": 16
+        }
+      },
+      "delay": {
+        "pulse": {
+          "cases": 48,
+          "common": 24,
+          "diagnostic": 0,
+          "energy_mj": {
+            "bias": 0.177188466,
+            "bleed": 10.767019878,
+            "clamp": 5.9e-08,
+            "gs": 0.007815787,
+            "harness": 0.478277732,
+            "inlet": 1.548490601,
+            "load": 74.99999489,
+            "pass_device": 18.471071007
+          },
+          "failures": [
+            "vin_peak"
+          ],
+          "passed": 24,
+          "peak": 68.717176042,
+          "peak_input_a": 0.155143601,
+          "peak_w": {
+            "bias": 0.07018572,
+            "bleed": 0.933511312,
+            "clamp": 9.29e-07,
+            "gs": 0.252813807,
+            "harness": 0.060173842,
+            "inlet": 0.157550555,
+            "load": 6.0,
+            "pass_device": 3.421665901
+          },
+          "range_ma": [
+            6.6e-08,
+            7.1e-08
+          ]
+        }
+      },
+      "diode": {
+        "pulse": {
+          "cases": 48,
+          "common": 0,
+          "diagnostic": 0,
+          "energy_mj": {
+            "bias": 0.0,
+            "bleed": 13.959012446,
+            "clamp": 0.0,
+            "gs": 6.3e-08,
+            "harness": 0.643235039,
+            "inlet": 1.341185876,
+            "load": 74.999999981,
+            "pass_device": 0.000270676
+          },
+          "failures": [
+            "vin_peak"
+          ],
+          "passed": 0,
+          "peak": 71.292946004,
+          "peak_input_a": 1.847703408,
+          "peak_w": {
+            "bias": 0.0,
+            "bleed": 1.123907629,
+            "clamp": 0.0,
+            "gs": 5e-09,
+            "harness": 8.310836198,
+            "inlet": 2.189104196,
+            "load": 6.0,
+            "pass_device": 0.003414008
+          },
+          "range_ma": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "missing": {
+        "reverse": {
+          "cases": 16,
+          "failures": [
+            "reverse_bus",
+            "reverse_current",
+            "switch_rating"
+          ],
+          "max_ma": 1904.551371394,
+          "max_voltage": -48.667165106,
+          "min_voltage": -50.35223018,
+          "passed": 0
+        }
+      }
+    },
+    "max_residual_uj": 8.058668014,
+    "samples": 4472880,
+    "selected": "bias10",
+    "unknown": [
+      "zener_duration_temperature",
+      "pass_soa_thermal",
+      "bias_capacitance",
+      "startup",
+      "converter_rails",
+      "lamp_recovery"
+    ]
+  }
+}

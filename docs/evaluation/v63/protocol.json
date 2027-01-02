@@ -1,0 +1,32 @@
+{
+  "external": {
+    "additional-seven.json": "6c0c676e58e5844138e347b2601d1ed0e796417d8589c5a248afad64c7492079",
+    "diagnostics.json": "d7a56f6a654a526735da2255c29911556d05f42aa6160e324fb9a546620bcd74",
+    "first-three.json": "c1cf386b0c80890910fcc8a2e266e5311bb245a41e7dce09b4aa3b95cd9c9cd6",
+    "ht-fer-setup.json": "fd757d091bc61429b78c913d6dc4abc05eb5a1d1ccb0bf91219e69a60ef5d8e9",
+    "inventory.json": "103162cb9d59ab044b82b030e9a2934cab1e2dcd544f9f09365ae0deda16cdf5",
+    "runtime.json": "65bffd9749b82015357b33b712253b35be34466f5c814e655fcfbdeed55d7f6b"
+  },
+  "fixture": "4dec22264722def9387d7cd04eebc4d2b52f65bc2a6189923ccbe414910e424e",
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "ledger": "06a0e3c213563f5e2fbef45c4bcf40392756247fbb3845cf87757986f406eeeb",
+  "modules": {
+    "../lineage/runtime.py": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "handoff.py": "221a19216f96e26924f7519e7c5da3256fa5042824bda6a8a65d47b39ee11090",
+    "receipts.py": "a9acdae31f6fb87c216ff1829527cc33bcdc493b49870d074aee382ec5980aba",
+    "study.py": "9fdaad4c670d8b242dd0d42fe412adeb0df556197f96432424b51953857b0b5b"
+  },
+  "schema": "pcba-transport-1",
+  "targets": {
+    "ac-mx-v1-design": "/app/submission",
+    "dw-hub-v2.0-upgrade": "/app/submission",
+    "ht-fer-v0.2-change": "/app/submission",
+    "ht-ktl-v2.0-upgrade": "/app/submission",
+    "lw-dim-v1-change-b": "/app/submission",
+    "pf-desk-v2.0-upgrade": "/app/submission",
+    "rf-dock-v0.1-design": "/app/output",
+    "rf-tab-v0.9-change": "/app/submission",
+    "sf-spk-v1.0.1-design": "/app/submission",
+    "vp-aux-v0.1-design": "/app/submission"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "inspection": {
+        "changes": {
+          "C2": {
+            "after": "CL31A107MQHNNNE",
+            "before": "CL31A226KPHNNNE"
+          }
+        },
+        "copper_sha256": "8e20eb7c1da63951021dcddd9e0bbe1c30f093b7bb1d063ca98fddd8dc0b5ceb",
+        "note_removed": true,
+        "passed": true
+      },
+      "policy": "cd81edc146c4d5eedfd851695281abd784dfb3ff7d315846bbfb937a3594816e",
+      "runs": [
+        {
+          "elapsed_ms": 1182,
+          "hints": [],
+          "key": "noop",
+          "pair": [
+            0.0,
+            0.0
+          ],
+          "reward": 0.0,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 16677,
+          "hints": [],
+          "key": "reference",
+          "pair": [
+            1.0,
+            1.0
+          ],
+          "reward": 1.0,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 123062,
+          "hints": [],
+          "key": "original",
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 121230,
+          "hints": [],
+          "key": "modified",
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        }
+      ],
+      "tools": [
+        "9.0.8",
+        "ngspice-44.2",
+        "absent",
+        "Python 3.13.5",
+        "-1 38 65532"
+      ]
+    },
+    {
+      "batch": 2,
+      "inspection": {
+        "changes": {
+          "C2": {
+            "after": "CL31A107MQHNNNE",
+            "before": "CL31A226KPHNNNE"
+          }
+        },
+        "copper_sha256": "8e20eb7c1da63951021dcddd9e0bbe1c30f093b7bb1d063ca98fddd8dc0b5ceb",
+        "note_removed": true,
+        "passed": true
+      },
+      "policy": "cd81edc146c4d5eedfd851695281abd784dfb3ff7d315846bbfb937a3594816e",
+      "runs": [
+        {
+          "elapsed_ms": 1288,
+          "hints": [],
+          "key": "noop",
+          "pair": [
+            0.0,
+            0.0
+          ],
+          "reward": 0.0,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 16668,
+          "hints": [],
+          "key": "reference",
+          "pair": [
+            1.0,
+            1.0
+          ],
+          "reward": 1.0,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 102726,
+          "hints": [],
+          "key": "modified",
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        },
+        {
+          "elapsed_ms": 100247,
+          "hints": [],
+          "key": "original",
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        }
+      ],
+      "tools": [
+        "9.0.8",
+        "ngspice-44.2",
+        "absent",
+        "Python 3.13.5",
+        "-1 38 65532"
+      ]
+    }
+  ],
+  "curves": {
+    "CL10A105KO8NNNC": {
+      "hz": 1000,
+      "pct": [
+        -5.6846,
+        -6.4127,
+        -7.178
+      ],
+      "points": 101,
+      "series_sha256": "542c36dcbc40476405da0a91ec4ca845a0f3728bda717fc40970e7c004230384",
+      "signal": 1.0,
+      "temp_c": 25,
+      "url": "https://product.samsungsem.com/mlcc/CL10A105KO8NNN.do"
+    },
+    "CL31A107MQHNNNE": {
+      "hz": 120,
+      "pct": [
+        -52.9049,
+        -55.2664,
+        -57.3835
+      ],
+      "points": 71,
+      "series_sha256": "142b8f98597946cbf668715d65972527e65dfd2b6a865f01a5c28b38b423ea9b",
+      "signal": 0.5,
+      "temp_c": 25,
+      "url": "https://product.samsungsem.com/mlcc/CL31A107MQHNNN.do"
+    },
+    "CL31A226KPHNNNE": {
+      "hz": 120,
+      "pct": [
+        -32.935,
+        -35.2511,
+        -37.4937
+      ],
+      "points": 91,
+      "series_sha256": "d2ef462343bf2ad997cd5a4e10b976163de5bf1a1a0dcba9d2da976ed9989b4f",
+      "signal": 0.5,
+      "temp_c": 25,
+      "url": "https://product.samsungsem.com/mlcc/CL31A226KPHNNN.do"
+    }
+  },
+  "estimates": [
+    {
+      "mv": 3135,
+      "old_uf": 45.206054,
+      "revised_uf": 77.546854,
+      "revised_with_tolerance_uf": 65.082659,
+      "substituted_uf": 47.0951
+    },
+    {
+      "mv": 3300,
+      "old_uf": 43.670147,
+      "revised_uf": 74.158989,
+      "revised_with_tolerance_uf": 62.26973,
+      "substituted_uf": 44.7336
+    },
+    {
+      "mv": 3465,
+      "old_uf": 42.182378,
+      "revised_uf": 71.047492,
+      "revised_with_tolerance_uf": 59.681093,
+      "substituted_uf": 42.6165
+    }
+  ],
+  "reducer": "c4bde1bee4ba3737b229cb1538793660b719b55f08220a1c4571fb8f0073f1d2",
+  "summary": {
+    "agent_trials": 0,
+    "changes": {
+      "C2": "CL31A107MQHNNNE"
+    },
+    "decisions": {
+      "combinations": 4495,
+      "eligible": 29,
+      "feasible": 55,
+      "histogram": {
+        "1": 1,
+        "2": 10,
+        "3": 44
+      },
+      "original": {
+        "high_pf": 73700000,
+        "limit_ns": 5041.638,
+        "low_pf": 60300000,
+        "nominal_pf": 67000000,
+        "within": false
+      },
+      "outside": 36,
+      "rejected": {
+        "pattern_or_family": 158
+      },
+      "rows": 187
+    },
+    "repeated_scores": true,
+    "single_public_product": true,
+    "trials": [
+      {
+        "batch": 1,
+        "calibrated": true,
+        "delta": 0.0,
+        "observed": 4,
+        "scores": {
+          "modified": 0.29,
+          "noop": 0.0,
+          "original": 0.29,
+          "reference": 1.0
+        },
+        "valid": true
+      },
+      {
+        "batch": 2,
+        "calibrated": true,
+        "delta": 0.0,
+        "observed": 4,
+        "scores": {
+          "modified": 0.29,
+          "noop": 0.0,
+          "original": 0.29,
+          "reference": 1.0
+        },
+        "valid": true
+      }
+    ],
+    "unique_layouts": 1,
+    "valid": true,
+    "voltage": {
+      "after": 204,
+      "before": 168,
+      "c2_percent_if_rest_at_half_20us": 43.94666,
+      "c2_percent_if_rest_at_quarter": 21.97333,
+      "constant_uf": 45,
+      "count": 216,
+      "failures": [
+        {
+          "delay": 20,
+          "direction": "rise",
+          "n": 12,
+          "pct": 25
+        }
+      ],
+      "gained": 36,
+      "lost": 0,
+      "max_error_uv": 1,
+      "required_uf": 33.22333,
+      "threshold_us_at_quarter": 10.911008
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "code": {
+    "analysis.py": "89dfdd754b13c781daeaca92c4f904df74ca00525125d381f35c6604afaa473f",
+    "receipts.py": "a3224b766640d86f8d89a0503d88483ad84568d57ce4cea5fbbd751c7b639afe"
+  },
+  "drivers": {
+    "crossmeter.py": "a9069678bf679ea14049b6b247de07702feb120668a34d184c4187c5b4a6b5ca",
+    "leverboard.py": "a0359f0f8bc9ecc4393af9e8513e322ba20ca9c5a9f1dc97ecfe60f881f30a91"
+  },
+  "payload": "a3ea9f995d42f644e1ef3cddaf74ba2b109f80e204f8912bf8bae4d677949cec",
+  "scores": "6b2cfc62fae53e581fee15162294946f60d9f8ed16f60f96fc05c352db8a8b4d",
+  "summary": {
+    "engineering": {
+      "checks": 54,
+      "versions": 27
+    },
+    "mcp": {
+      "changed": [],
+      "mismatches": [],
+      "runtime": 0,
+      "sessions": 96,
+      "timeout": 0
+    },
+    "paired": {
+      "both": 209,
+      "linear": 138,
+      "neither": 133,
+      "walk": 32
+    },
+    "strata": {
+      "hold": {
+        "by_count": [
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 27,
+            "median_first": 0,
+            "minimal": 27,
+            "probes": 0,
+            "targets": 27,
+            "total": 27,
+            "unresolved": 0
+          },
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 0,
+            "median_first": null,
+            "minimal": 0,
+            "probes": 0,
+            "targets": 0,
+            "total": 174,
+            "unresolved": 174
+          },
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 0,
+            "median_first": null,
+            "minimal": 0,
+            "probes": 0,
+            "targets": 0,
+            "total": 251,
+            "unresolved": 251
+          },
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 0,
+            "median_first": null,
+            "minimal": 0,
+            "probes": 0,
+            "targets": 0,
+            "total": 60,
+            "unresolved": 60
+          }
+        ],
+        "overall": {
+          "excess": 0,
+          "exhausted": 0,
+          "functional": 27,
+          "median_first": 0,
+          "minimal": 27,
+          "probes": 0,
+          "targets": 27,
+          "total": 512,
+          "unresolved": 485
+        }
+      },
+      "linear": {
+        "by_count": [
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 27,
+            "median_first": 0,
+            "minimal": 27,
+            "probes": 0,
+            "targets": 27,
+            "total": 27,
+            "unresolved": 0
+          },
+          {
+            "excess": 4,
+            "exhausted": 23,
+            "functional": 151,
+            "median_first": 6,
+            "minimal": 147,
+            "probes": 1433,
+            "targets": 27,
+            "total": 174,
+            "unresolved": 23
+          },
+          {
+            "excess": 26,
+            "exhausted": 88,
+            "functional": 163,
+            "median_first": 8,
+            "minimal": 137,
+            "probes": 4016,
+            "targets": 23,
+            "total": 251,
+            "unresolved": 88
+          },
+          {
+            "excess": 0,
+            "exhausted": 24,
+            "functional": 36,
+            "median_first": 9.0,
+            "minimal": 36,
+            "probes": 960,
+            "targets": 14,
+            "total": 60,
+            "unresolved": 24
+          }
+        ],
+        "overall": {
+          "excess": 30,
+          "exhausted": 135,
+          "functional": 377,
+          "median_first": 7,
+          "minimal": 347,
+          "probes": 6409,
+          "targets": 27,
+          "total": 512,
+          "unresolved": 135
+        }
+      },
+      "sample": {
+        "by_count": [
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 27,
+            "median_first": 0,
+            "minimal": 27,
+            "probes": 0,
+            "targets": 27,
+            "total": 27,
+            "unresolved": 0
+          },
+          {
+            "excess": 0,
+            "exhausted": 139,
+            "functional": 35,
+            "median_first": 2,
+            "minimal": 35,
+            "probes": 2294,
+            "targets": 7,
+            "total": 174,
+            "unresolved": 139
+          },
+          {
+            "excess": 0,
+            "exhausted": 251,
+            "functional": 0,
+            "median_first": null,
+            "minimal": 0,
+            "probes": 4016,
+            "targets": 0,
+            "total": 251,
+            "unresolved": 251
+          },
+          {
+            "excess": 0,
+            "exhausted": 60,
+            "functional": 0,
+            "median_first": null,
+            "minimal": 0,
+            "probes": 960,
+            "targets": 0,
+            "total": 60,
+            "unresolved": 60
+          }
+        ],
+        "overall": {
+          "excess": 0,
+          "exhausted": 450,
+          "functional": 62,
+          "median_first": 2.0,
+          "minimal": 62,
+          "probes": 7270,
+          "targets": 27,
+          "total": 512,
+          "unresolved": 450
+        }
+      },
+      "walk": {
+        "by_count": [
+          {
+            "excess": 0,
+            "exhausted": 0,
+            "functional": 27,
+            "median_first": 0,
+            "minimal": 27,
+            "probes": 0,
+            "targets": 27,
+            "total": 27,
+            "unresolved": 0
+          },
+          {
+            "excess": 8,
+            "exhausted": 32,
+            "functional": 142,
+            "median_first": 5.5,
+            "minimal": 134,
+            "probes": 1496,
+            "targets": 25,
+            "total": 174,
+            "unresolved": 32
+          },
+          {
+            "excess": 4,
+            "exhausted": 169,
+            "functional": 82,
+            "median_first": 12.0,
+            "minimal": 78,
+            "probes": 4016,
+            "targets": 12,
+            "total": 251,
+            "unresolved": 169
+          },
+          {
+            "excess": 0,
+            "exhausted": 58,
+            "functional": 2,
+            "median_first": 14.0,
+            "minimal": 2,
+            "probes": 960,
+            "targets": 1,
+            "total": 60,
+            "unresolved": 58
+          }
+        ],
+        "overall": {
+          "excess": 12,
+          "exhausted": 259,
+          "functional": 253,
+          "median_first": 8,
+          "minimal": 241,
+          "probes": 6472,
+          "targets": 27,
+          "total": 512,
+          "unresolved": 259
+        }
+      }
+    }
+  }
+}

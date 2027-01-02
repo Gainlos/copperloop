@@ -6,7 +6,7 @@ permissions:
 jobs:
   agent-and-verifier:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,7 +24,7 @@ jobs:
 
   kicad-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +50,7 @@ jobs:
           opts=(--rm --platform linux/amd64 --cap-drop ALL
                 --security-opt no-new-privileges:true
                 --user "$(id -u):$(id -g)"
+                -e XDG_CACHE_HOME=/tmp/kicad-cache -e XDG_CONFIG_HOME=/tmp/kicad-config
                 --entrypoint /opt/venv/bin/copperloop)
           docker run "${opts[@]}" -v "$cache:/cache" copperloop-kicad-smoke:ci \
             eval fetch --cache /cache
@@ -59,8 +60,26 @@ jobs:
             eval replay docs/evaluation/summary.json --cache /cache --out /tmp/report.html
           docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
             eval replay docs/evaluation/v092/summary.json --cache /cache --out /tmp/report-20k.html
-          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
-            eval audit --cache /cache --check docs/evaluation/v093/audit.json --out /tmp/graded.json
+          reports="$(mktemp -d)"
+          audit_status=0
+          docker run "${opts[@]}" --network none -v "$cache:/cache:ro" -v "$reports:/reports" copperloop-kicad-smoke:ci \
+            eval audit --cache /cache --check docs/evaluation/v093/audit.json --out /reports/graded.json || audit_status=$?
+          diff_status=0
+          docker run "${opts[@]}" --network none -v "$reports:/reports" copperloop-kicad-smoke:ci \
+            eval audit-diff docs/evaluation/v093/audit.json /reports/graded.json --out /reports/diff || diff_status=$?
+          if (( audit_status || diff_status )); then
+            if [[ -f "$reports/diff/evidence.json" ]]; then
+              python3 - "$reports/diff/evidence.json" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              report = json.load(f)
+          for case in report["entries"]:
+              if case["changes"] or not case["after"]["matches_current_policy"]:
+                  print(json.dumps(case))
+          PYTHON
+            fi
+            exit 1
+          fi
           docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \
             eval replay docs/evaluation/v093/controls.json --cache /cache --out /tmp/report-open.html
           docker run "${opts[@]}" --network none -v "$cache:/cache:ro" copperloop-kicad-smoke:ci \

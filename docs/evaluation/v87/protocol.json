@@ -1,0 +1,114 @@
+{
+  "adapter": "ec49c451178c5c9c3019a847b6a9266a4e0abed99f7b26a58e13f0509737878a",
+  "client": {
+    "arms": [
+      "hold",
+      "sample",
+      "walk",
+      "linear"
+    ],
+    "calls": 32,
+    "code": {
+      "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+      "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+      "instrument": "af55bd7157e5c2aa133a00dbbb4f2028ad867f87140321c54decc9c0a2769751",
+      "participant": "c7ac4a87e7c45494b95e2b53ed148ccbd7111a757641222a1169860223f04f6d",
+      "transfer": "33805ee76a4b0f3ffcd871644ace4b43e8fee3e621707cc7855d52b02924d551"
+    },
+    "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+    "limit": 16,
+    "modules": {
+      "hold": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "cf02c69dbc6b4d8972f97e3beba013de3da79d89912e4c6d12db2932cc2819c0"
+      },
+      "linear": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "d18540ffcd5d0d26e08767b1d16e0cd0d6b61eb77bbfe0ea95d816868c2658ee"
+      },
+      "sample": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "0ae7c896d26712dd4825633e6de244efda91a954cb2a837fbf050a36f48ff26b"
+      },
+      "walk": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "f4b87ff9bfc14b72486fa95eac4eabb34a2bb366caa0587e595aad0525afbd61"
+      }
+    },
+    "timeout": 120,
+    "tools": {
+      "accept": {
+        "additionalProperties": false,
+        "properties": {
+          "levels": {
+            "items": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "levels"
+        ],
+        "type": "object"
+      },
+      "defer": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "open_order": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "probe": {
+        "additionalProperties": false,
+        "properties": {
+          "levels": {
+            "items": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "levels"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "image": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "orders": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "plan": "42f53a108cb5656d983e770b69bfefeb8472ab57575838dc081c83a861f24f7c",
+  "source": "0d20a9cc87ca48ae6b0ea936e86ff60c54882e6afbfd0036ca08900ca8b11a9c",
+  "stock": "1b05bd98b8ec0549796d8af4b8808a1cf734da08c18e7fa7455d6c4a8a4beef4"
+}

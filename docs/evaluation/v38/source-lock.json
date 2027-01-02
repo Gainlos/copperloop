@@ -1,0 +1,543 @@
+{
+  "schema": "copperloop.source-lock.v1",
+  "manifest_sha256": "2999fef2d1d53e22ee97c4fa9613d4c79867986a95290636e73b0a34710ea06e",
+  "sources": [
+    {
+      "id": "LED01",
+      "repo": "WuaLeds/LMX1-7x9-Led-Matrix",
+      "commit": "b3bcbd9ff51907f95582976a6680b2abf5744d63",
+      "files": [
+        {
+          "path": "LMX1-7x9-Led-Matrix.kicad_pcb",
+          "bytes": 942097,
+          "git_blob_sha1": "5d3a4a8014d62e7bfc3133d5e250e8403bf2af08",
+          "sha256": "20ca89f938bff20d3605d4ade1022824c1cb2496c2d04433be02a558d2c88ccf"
+        },
+        {
+          "path": "LMX1-7x9-Led-Matrix.kicad_sch",
+          "bytes": 400107,
+          "git_blob_sha1": "07b96dff77b639b2f4fb0d2908b7ff7bad528d65",
+          "sha256": "563c61b6ee656b965516641eff2eeaba2e3af65b5be1335c3b6f4efa294d76f5"
+        },
+        {
+          "path": "LMX1-7x9-Led-Matrix.kicad_pro",
+          "bytes": 18622,
+          "git_blob_sha1": "072750ca6009865398e287a42166d40d56142073",
+          "sha256": "3ec88d1832e5c926d071e3e3b4ff0a7056b31719b8aaacaab30432cbe33b59ea"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 13419,
+          "git_blob_sha1": "0f1092207caa645ff426e0cc40b7eaad69caecb1",
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        },
+        {
+          "path": "README.md",
+          "bytes": 6638,
+          "git_blob_sha1": "32cf8ae51478f2a4219d160876223e626ea914f7",
+          "sha256": "a4a4fd44961b2a7885143df10a7397a56c83f3564b51687ddcc7f00796d4158c"
+        },
+        {
+          "path": "LMX1-7x9-Led-Matrix.kicad_dru",
+          "bytes": 144,
+          "git_blob_sha1": "62ccf248d5c106af0dc0f8d73cfaaf503fdb5531",
+          "sha256": "e37297727e8fea49a4307a860863bd05eb6560b115fcfd7348a1e96a4340b6f4"
+        },
+        {
+          "path": "Library/Symbols/led-matrix.kicad_sym",
+          "bytes": 18393,
+          "git_blob_sha1": "919d44187061a10592fd202965fd24949177d8d1",
+          "sha256": "43fa6c82defbcc11abfecb6d32f62023fb207a16f175ef6ea43ea65df344aeec"
+        },
+        {
+          "path": "fp-lib-table",
+          "bytes": 139,
+          "git_blob_sha1": "6d8e295c19dfd8d6114fe148b24778c2f1a34eed",
+          "sha256": "1ebcfa754d5a175fbdb4e9ff02da5ecd26f15af45a65300a4888fe405b7697f3"
+        },
+        {
+          "path": "sym-lib-table",
+          "bytes": 151,
+          "git_blob_sha1": "b93d277de81bc3a66c27bc7ec203cc4f1df23819",
+          "sha256": "06120c058a45fb749b11b6e8503e3bbad672e67fecca708c26949ce574fe1f73"
+        }
+      ]
+    },
+    {
+      "id": "LED02",
+      "repo": "tomunderwood99/PixelBonnet",
+      "commit": "697fb21a504af15694b9c5975ca5be6b65b7e810",
+      "files": [
+        {
+          "path": "pixelbonnet.kicad_pcb",
+          "bytes": 594177,
+          "git_blob_sha1": "3bd6e2a41f8b131e7fcec075edb907994a3ca0d2",
+          "sha256": "4437434254722b6a0cbc4163f9f52ae0dd689fe5edfcced1904e5a853ae64f1f"
+        },
+        {
+          "path": "pixelbonnet.kicad_sch",
+          "bytes": 164158,
+          "git_blob_sha1": "a8d0b570487d3e5648fd193aaf1e1c528d87a6a4",
+          "sha256": "f9934fd2d5ea054e5f46fef3dd3642f740f4ae3f83d813d8516b04acc973f1cc"
+        },
+        {
+          "path": "pixelbonnet.kicad_pro",
+          "bytes": 13777,
+          "git_blob_sha1": "341598a5f3d78ad89648e1f63b31604cb2f5a6ee",
+          "sha256": "25353950269f2947efc28605fd3bc42e366fbb88945a857c7205a7c0cd220b86"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 13419,
+          "git_blob_sha1": "114486fd9446c39da1b69101597e25e33877fca6",
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4008,
+          "git_blob_sha1": "bc2b6859b7bc6d213c98c9004cb300ea97f00be6",
+          "sha256": "ad9f4277d49115eb9f8c77e181982bf45199087555740de18341c9cf74e314ec"
+        },
+        {
+          "path": "pixelbonnet.kicad_dru",
+          "bytes": 127,
+          "git_blob_sha1": "1f5327d3f5e65e298f9dc4725727790d63b699ce",
+          "sha256": "eba169f68164ad4b6aaacc98935866e098ec7716b208d621cfe70df77ae47858"
+        }
+      ]
+    },
+    {
+      "id": "PWR01",
+      "repo": "M4a1x/TPS5430",
+      "commit": "0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7",
+      "files": [
+        {
+          "path": "TPS5430.kicad_pcb",
+          "bytes": 952496,
+          "git_blob_sha1": "7325e1d8a806faa75fd8f62589529524188cec3e",
+          "sha256": "b82521b3bb0ab769cd442775d4c771e4655899b7a982507bf92b9d4d9adf2480"
+        },
+        {
+          "path": "TPS5430.kicad_sch",
+          "bytes": 157594,
+          "git_blob_sha1": "d9781584d55df2e5b4a5b4f3923e9a90eca8ba9c",
+          "sha256": "7060032fd5cdb173f68f8927b1d4508cdd70e3a86e8027b5e7a3de944f61dde3"
+        },
+        {
+          "path": "TPS5430.kicad_pro",
+          "bytes": 14014,
+          "git_blob_sha1": "c8f921bd536c4e65aced8ae3b48fc3c71f8d7dc2",
+          "sha256": "26f68736c6f724f5a0729f67fcbd17efd2bdd819519c57f05b6294089f781f42"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 13419,
+          "git_blob_sha1": "0f1092207caa645ff426e0cc40b7eaad69caecb1",
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        },
+        {
+          "path": "README.md",
+          "bytes": 2197,
+          "git_blob_sha1": "b244e6acdb69d7608cefc5f84e4c957bd6bbc403",
+          "sha256": "873e0f59b420016b7fa85dbc32e6bea1d72c73f62cfb56f4e7680f1d2c6f54fc"
+        },
+        {
+          "path": "fp-lib-table",
+          "bytes": 118,
+          "git_blob_sha1": "3b505b5496cfccc54e04a6024da746f3c2ee8980",
+          "sha256": "15a6224c7c00ce20bb7d7cee9453dba96468c7fa3f4c9e8bcbffcb9a3c8aee4e"
+        }
+      ]
+    },
+    {
+      "id": "PWR02",
+      "repo": "zeroerrata/buck-converter-12v-5v",
+      "commit": "6b3162fd9f318763bcaba2b0697a13a0082358cc",
+      "files": [
+        {
+          "path": "kicad/buck_12v_5v.kicad_pcb",
+          "bytes": 257310,
+          "git_blob_sha1": "85a7d472924a249c2ff88a9ad9783bb385b12b61",
+          "sha256": "ec480c3a22f0768bd1daefee4440dbbd67df2a4b25dc908b1180dcdcda0dc73a"
+        },
+        {
+          "path": "kicad/buck_12v_5v.kicad_sch",
+          "bytes": 21461,
+          "git_blob_sha1": "f9960d6e539315af025e70d06d5938ab96ec4496",
+          "sha256": "a0e0653ed1a5f2ba3f16f0ac4f5ccbb07b41874a31681765090971ae00572881"
+        },
+        {
+          "path": "kicad/buck_12v_5v.kicad_pro",
+          "bytes": 20246,
+          "git_blob_sha1": "835e7462e295eed3de0a8e85284aac16316d725f",
+          "sha256": "e428d719e034a0d71a642f286356a23bc90c2200e89d5bd1d49d65d7868b9996"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 8855,
+          "git_blob_sha1": "f19d2b7adcbe2744d36889dd75dd0bdc5c280701",
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        {
+          "path": "README.md",
+          "bytes": 5926,
+          "git_blob_sha1": "dcd1e1da5050bc04d39bf05a1782e38c142026a5",
+          "sha256": "df6db67b92aab35c7a15ac8a7a4eab867d3868a294d47f0b872afa65acd02eac"
+        },
+        {
+          "path": "kicad/buck.kicad_sch",
+          "bytes": 39513,
+          "git_blob_sha1": "ddd738a66fd11c866d91f225d6fa2c89ed1974dc",
+          "sha256": "1f61bcdfcce3359c3238ddc156e6fe4475330dc0a1fb2034b8111cc526381c58"
+        },
+        {
+          "path": "kicad/input.kicad_sch",
+          "bytes": 40750,
+          "git_blob_sha1": "94ade55010674822f1189e3301a9135b38d20957",
+          "sha256": "87344626b8248cc85ea1633abbb7889133e5913acc4c52ab6dd57f6823fe06c6"
+        },
+        {
+          "path": "kicad/output.kicad_sch",
+          "bytes": 38401,
+          "git_blob_sha1": "e3d10763691609973325f1c9c4d28c730f6b72e7",
+          "sha256": "e36042ad16ca9ec1f70a22be703456efce74e0f14753ce39c5689659b92fae0e"
+        },
+        {
+          "path": "kicad/buck_12v_5v.kicad_dru",
+          "bytes": 1975,
+          "git_blob_sha1": "9dabafbd54d0a2b00d3abc1629d0fff356f34f8c",
+          "sha256": "db0ca7bc6d36d0ea12fcab8bd3984cbfcd793412e74dabaa72d8be8d7e89bd7f"
+        },
+        {
+          "path": "kicad/fp-lib-table",
+          "bytes": 945,
+          "git_blob_sha1": "393c7a9c721371cc93e308022039d9700505f453",
+          "sha256": "39a378365cce5f4db3d48bf50296b063330f765b03b1ca997e0a8720325db39f"
+        }
+      ]
+    },
+    {
+      "id": "SNS01",
+      "repo": "MbFredys/PCB-Mini-Environmental-Sensor",
+      "commit": "2066cfccaf9175812ac58f30f8d5b0e9ccc67c56",
+      "files": [
+        {
+          "path": "Kicad Files/Mini_Environmental_Sensor.kicad_pcb",
+          "bytes": 344163,
+          "git_blob_sha1": "722ad41461dba7d4fa2d67ed16da64f0e26426f4",
+          "sha256": "07f918f3006656ff3e27ddd94a5af7f67274ef681329ad069306866bd9c0085a"
+        },
+        {
+          "path": "Kicad Files/Mini_Environmental_Sensor.kicad_sch",
+          "bytes": 168753,
+          "git_blob_sha1": "cc6b5dca60739e8149cf9243b4ec50bf34c3b1dd",
+          "sha256": "4e7c4fadf04b6fcf80f04d8ee60133557d2407004ddd0d4e77c26e34ea3019a4"
+        },
+        {
+          "path": "Kicad Files/Mini_Environmental_Sensor.kicad_pro",
+          "bytes": 15271,
+          "git_blob_sha1": "7adf9c06ffd00fbd18c96d4694974b5d2e05cc50",
+          "sha256": "951979c1ce41ebbfc9a953d0d9e77f74d3c5e26835a5f4dad8f19d6ccafd7b28"
+        },
+        {
+          "path": "COPYING",
+          "bytes": 14540,
+          "git_blob_sha1": "7c981754e29e51563b50b0553bb819415aa2c2c8",
+          "sha256": "9682f98d4fe43f33e618a14da9b324f7b4c170fdc811ea261041898e4e0744ce"
+        },
+        {
+          "path": "README.md",
+          "bytes": 2168,
+          "git_blob_sha1": "5f045d14f2f1ff1b17fc6a8f8e88bb4a5e71906d",
+          "sha256": "1c3036553f2f5744a355c3dc508b1d3e14c6d97d4c740ed822fd762763d2370b"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 809,
+          "git_blob_sha1": "b3e33a845f8525bbc07b6dc338be032bc4c46ae8",
+          "sha256": "2a3f05a7cf1f0b181cb83a25fcb05c5a1cc3a91ef648df656ae8da831596a0eb"
+        }
+      ]
+    },
+    {
+      "id": "SNS02",
+      "repo": "Freya-Vivariums/Freya-Terra-Sensor",
+      "commit": "2cfd1336cca915309418387d4d580f529078c4ae",
+      "files": [
+        {
+          "path": "Hardware/Freya-sensor.kicad_pcb",
+          "bytes": 564237,
+          "git_blob_sha1": "97e18871dec8bb523202ccc2749563c5a01e92d2",
+          "sha256": "32d05fa9711a70d6f2883d9a92daefd5e6da0a2a88ec1e81267cab58dd58cccc"
+        },
+        {
+          "path": "Hardware/Freya-sensor.kicad_sch",
+          "bytes": 125334,
+          "git_blob_sha1": "983b40001b3e030dfdd646b9a17f2cf07aeee80b",
+          "sha256": "4f4672b848bd0fdf9069513da5436b509147118bae4047b930d6fa39d4761c83"
+        },
+        {
+          "path": "Hardware/Freya-sensor.kicad_pro",
+          "bytes": 16919,
+          "git_blob_sha1": "2af192ab69e51abfc50b7879cb6c2bdd90385143",
+          "sha256": "801f9ce96505eef137bc7b6819d8d786148e5bbba3fb320e600799a689fe44e4"
+        },
+        {
+          "path": "Hardware/LICENSE.txt",
+          "bytes": 14391,
+          "git_blob_sha1": "f6f7d9168135ab0104d9a4d4f24a4f10f5e3bc3c",
+          "sha256": "f5186926887dbe1be6dea1db4cd27ec57a20cce34d630d18179db9e0c70f302a"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4490,
+          "git_blob_sha1": "0d06189519c2c8a6826db48523d7ae09a0537478",
+          "sha256": "59b7efd559e7120c76eb1e1607f57065697448357c09b2c480a0eb9b58239737"
+        },
+        {
+          "path": "LICENSE.txt",
+          "bytes": 2003,
+          "git_blob_sha1": "57c46497cbab5bb3a59eccb0e1c0357902789498",
+          "sha256": "3e16d92ed10e83a9e55e62c3e47c8173258bd13c91a723a032fffd046662b02b"
+        }
+      ]
+    },
+    {
+      "id": "LED03",
+      "repo": "shieldled/reference-board",
+      "commit": "f603049f3af4d93c1d146bc574ac2d74af441e09",
+      "files": [
+        {
+          "path": "esp32controller.kicad_pcb",
+          "bytes": 1795927,
+          "git_blob_sha1": "fb07a0e43e27d850851488976324799947dabbff",
+          "sha256": "55c1fc1f453485b43c2d115d0e3ec56e018be78b7f13ff09d548a43625d5ecdd"
+        },
+        {
+          "path": "esp32controller.kicad_sch",
+          "bytes": 517393,
+          "git_blob_sha1": "829c0bdc02dd526480f154b681545b5bf20cb1d8",
+          "sha256": "1e0b8cdac259a074d89cf2099ee1f04f4975e733acb0465590abb7186374baee"
+        },
+        {
+          "path": "esp32controller.kicad_pro",
+          "bytes": 21745,
+          "git_blob_sha1": "ae67f3908c8e9c1b0d5109a1fa12533dec0fb27b",
+          "sha256": "99436bba73622b0a3fa26f4b16eb5cf78cdb4de3bb960052f63e290f768635b6"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 8855,
+          "git_blob_sha1": "f19d2b7adcbe2744d36889dd75dd0bdc5c280701",
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4280,
+          "git_blob_sha1": "767ef58ceab74145e078cf252f7ef50b6d441251",
+          "sha256": "4439a18dcfc8aff7cb36c2710165d6e1f847c53ce41dd5b51d0d7abf5053be74"
+        },
+        {
+          "path": "Libraries/footprints/ATTRIBUTION.txt",
+          "bytes": 8743,
+          "git_blob_sha1": "fcbd6648be0bd5d005e1f46d28570582cbe1b27a",
+          "sha256": "77facf47bdba97a59678b9d7dc0f6c2013f153c4f9f5725d641b1ed57be15aa6"
+        },
+        {
+          "path": "Libraries/symbols/74xx.kicad_sym",
+          "bytes": 13761,
+          "git_blob_sha1": "73fc699b1c33aea24f6656ddf74bd4a4551c59dd",
+          "sha256": "6bbbf55d1ffcf6315a608377e8d71e0418ef8bce5a9b73590c79b3501e573dd3"
+        },
+        {
+          "path": "Libraries/symbols/Connector.kicad_sym",
+          "bytes": 18190,
+          "git_blob_sha1": "88d22f85d5a358cee958ff5be004932665fd30b4",
+          "sha256": "837d72610563e0a4894ec20275580b3ea782246806ac7894c1a50a76f7bc8f0a"
+        },
+        {
+          "path": "Libraries/symbols/Device.kicad_sym",
+          "bytes": 31920,
+          "git_blob_sha1": "92c0939116e21c24692aa8fd480390394efd125f",
+          "sha256": "28e7931009aa918e512e6ef0f088f8f21ad4d8bd449c96af9ad94f760ccd3e87"
+        },
+        {
+          "path": "Libraries/symbols/Diode.kicad_sym",
+          "bytes": 1775,
+          "git_blob_sha1": "419867f59066c8870224ed70d690a21cb3c6dd46",
+          "sha256": "af82551a3924dcc5ff0311cfbac48094f7ae8cecd74d31ab0cf506cd1d0247af"
+        },
+        {
+          "path": "Libraries/symbols/Power_Protection.kicad_sym",
+          "bytes": 8299,
+          "git_blob_sha1": "e21ac0c3b74bb24746b869d7f66ebca684568ebe",
+          "sha256": "1a8b3b852a0f78bb204ce6ca20b5a0801aa3ff00aeecd0495b68bf402b736f9e"
+        },
+        {
+          "path": "Libraries/symbols/RF_Module.kicad_sym",
+          "bytes": 8921,
+          "git_blob_sha1": "165673313d94311a906d8dafedbf5287ed979b18",
+          "sha256": "17c131834d51e1a62170349f0d84267ace1e2470ca65052a8e756d2c5beb3f1e"
+        },
+        {
+          "path": "Libraries/symbols/Regulator_Linear.kicad_sym",
+          "bytes": 1712,
+          "git_blob_sha1": "08ffba7f0a83b89513a184bf5c6328a17f777b0a",
+          "sha256": "05ff75afdcff138e44a45f4588955950649b3451489a83a0f230756bc917004e"
+        },
+        {
+          "path": "Libraries/symbols/Regulator_Switching.kicad_sym",
+          "bytes": 2161,
+          "git_blob_sha1": "f182f061d255e63dca4bfa7fabc3c18fa71194d3",
+          "sha256": "ba34f4063339e1c036dcc55539b926aa062735d4c345ae809c4e4e6c710763b2"
+        },
+        {
+          "path": "Libraries/symbols/Switch.kicad_sym",
+          "bytes": 6258,
+          "git_blob_sha1": "039ab629bf90af09aa7ee2e79bc6ebd3f6dbc6d5",
+          "sha256": "da8f1d3bb79c8341caf52efbf8a722d6a402c2a72b3dcd72e1d902dec1a5bc49"
+        },
+        {
+          "path": "Libraries/symbols/Transistor_BJT.kicad_sym",
+          "bytes": 2494,
+          "git_blob_sha1": "74718e034cfd662e0522b26a8bb54baac6c38705",
+          "sha256": "f979cadf0a74648d0079781a6c0a0ac5159661c537dfe5388fc493b3d620d61a"
+        },
+        {
+          "path": "Libraries/symbols/Transistor_FET.kicad_sym",
+          "bytes": 11026,
+          "git_blob_sha1": "49beaa6028bdc8a8b8a1d1dd94884eccc432085b",
+          "sha256": "6316bbaa613f3517d9ae47beb5b6eb030addb02d255b88bb4b38f458c194a828"
+        },
+        {
+          "path": "Libraries/symbols/power.kicad_sym",
+          "bytes": 6142,
+          "git_blob_sha1": "3c8c5648374681dcbb60188d61b4d1755047c370",
+          "sha256": "4bbd5361b37981fba110fb389b09f79d7d817030d9b00e811ed53c3ef53de102"
+        },
+        {
+          "path": "fp-lib-table",
+          "bytes": 2164,
+          "git_blob_sha1": "c9d0960385cfeb924bfad6bbd3f36dbb3eb69fe5",
+          "sha256": "f715eb186ee5712476656878e9d8b549d1e6fa5bde136a3e69833089d586686b"
+        },
+        {
+          "path": "sym-lib-table",
+          "bytes": 1488,
+          "git_blob_sha1": "660eaac3cf24d94d635cf3fabd379e425045c2d9",
+          "sha256": "3bb2ef367fb222e774512048033a4de677d0c21ad7a863cf3bb0cb717800a4a0"
+        }
+      ]
+    },
+    {
+      "id": "PWR03",
+      "repo": "jvedder/Biploar-power-supply-KiCAD",
+      "commit": "dbc2c6033f98b8297a6a8a4374471db937e0404e",
+      "files": [
+        {
+          "path": "Bipolar power supply.kicad_pcb",
+          "bytes": 300775,
+          "git_blob_sha1": "bdbf4ac53b468f23f04b49af5cbcf37140ae90a8",
+          "sha256": "09304caa120a681e38fb71b4ef037b406eb675e3345a28d3bf5ba4c20bcb3128"
+        },
+        {
+          "path": "Bipolar power supply.kicad_sch",
+          "bytes": 89885,
+          "git_blob_sha1": "e5e215ef7ef26813da4972b9f42df7c96ed62478",
+          "sha256": "ab757a119926e909c379246f15d0105ce4b77b0472caa680aafdfd41cf5cf421"
+        },
+        {
+          "path": "Bipolar power supply.kicad_pro",
+          "bytes": 11892,
+          "git_blob_sha1": "f721f7db8d6283039920fa84918ddde68a680719",
+          "sha256": "9651c1a87b1f266dbffb2acca07cf9eba87fc5276f29642ea35518530b593f8f"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 8852,
+          "git_blob_sha1": "4fe041e077a8179e50d8d068fb5803cf1f80abba",
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1321,
+          "git_blob_sha1": "b484a9c5ac4e7ce25571eedc161ffd93484c0d25",
+          "sha256": "c2b2f18e3164d4a4c38bb6bda1284dc7f17a7890333b5c6c15a84ad19e0b464b"
+        },
+        {
+          "path": "Bipolar power supply.kicad_sym",
+          "bytes": 73,
+          "git_blob_sha1": "871c0b99067bb5f97f41ee1c3e097bbfc6075965",
+          "sha256": "247609451c32d19aaec2bc24eaf6a9e5f2d9dab36df573d812ac0508c611be9b"
+        },
+        {
+          "path": "fp-lib-table",
+          "bytes": 126,
+          "git_blob_sha1": "ca2ed2857cf8bde744d5639a4d8217f8d21403fa",
+          "sha256": "345ea2d13e0d0b9f976e5aa49b93229cc5b0a97453dc07793964e3101037d9e0"
+        },
+        {
+          "path": "sym-lib-table",
+          "bytes": 182,
+          "git_blob_sha1": "9dfd494f8672e2275ae2c39adb1cf60fc1cadf22",
+          "sha256": "131d26252006a804e80f6ce75d2877847bdae25398f339e817e082ea345ab890"
+        }
+      ]
+    },
+    {
+      "id": "SNS03",
+      "repo": "siderakb/pmw3360-pcb",
+      "commit": "cd8874d863a454403262b8525a7f16351b66f0b8",
+      "files": [
+        {
+          "path": "pmw3360_pcb_pinheader/pmw3360_pcb_pinheader.kicad_pcb",
+          "bytes": 213512,
+          "git_blob_sha1": "d47263a75b4ac6d94284984015154121b6316d6b",
+          "sha256": "56c7a113917d4d297be0cb4a6144e8bb95bb30093b92d2271df48db1526e0a71"
+        },
+        {
+          "path": "pmw3360_pcb_pinheader/pmw3360_pcb_pinheader.kicad_sch",
+          "bytes": 72236,
+          "git_blob_sha1": "a3c774a1fc1d0fdbc34ec2eb061d8e2efb93c59d",
+          "sha256": "2421bfc074bdc5cf4a14b7b6e6ea46e99e85f63d85469ba60361c7b7db0f06df"
+        },
+        {
+          "path": "pmw3360_pcb_pinheader/pmw3360_pcb_pinheader.kicad_pro",
+          "bytes": 11659,
+          "git_blob_sha1": "63e4ce2d49dd46c669da35ff5182b59df2064dab",
+          "sha256": "f0dcce17a6fd6904365a93dc56ac1c8f0d3772b34715c482552f121bb8af1973"
+        },
+        {
+          "path": "LICENSE-CERN-OHL-P",
+          "bytes": 8852,
+          "git_blob_sha1": "4fe041e077a8179e50d8d068fb5803cf1f80abba",
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        },
+        {
+          "path": "README.md",
+          "bytes": 5097,
+          "git_blob_sha1": "a1e48297d87ec1604c7c2a1d2a2afbbade66721e",
+          "sha256": "5cfb10f7810459764ad01411ecf5063978d6d1e378ba74e4adab5a8b9cce3e71"
+        },
+        {
+          "path": "pmw3360_pcb.kicad_sym",
+          "bytes": 12871,
+          "git_blob_sha1": "6d89f419be8849dcc395a66e3d0aa40d490561d2",
+          "sha256": "d3b49d67243ce7d4c76cbece90ecd10d748aa2326a3f55f3926c3c2df4d90237"
+        },
+        {
+          "path": "pmw3360_pcb_pinheader/fp-lib-table",
+          "bytes": 122,
+          "git_blob_sha1": "ff5c331a245f845f6bc16e6fe6190293508342dd",
+          "sha256": "a29104d141e55ab92421605d66748f208fa91a39e30a7fda5aaa2bc2290e0653"
+        },
+        {
+          "path": "pmw3360_pcb_pinheader/sym-lib-table",
+          "bytes": 140,
+          "git_blob_sha1": "9a8efd8303ac9bf7c48c62fd668f226ddca50f95",
+          "sha256": "fcb9c91d18dc53e59a6e43fcfa18b7d39c6b6c33147f9832af2a82f78118dca7"
+        }
+      ]
+    }
+  ]
+}

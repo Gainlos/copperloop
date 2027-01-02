@@ -1,0 +1,755 @@
+{
+  "protocol": "copperloop-delivery-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "trials": [
+    {
+      "task": "F01",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "47k",
+        "R2": "22k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-47k-A",
+        "R2": "R-V-22k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "e152519ea9cb52354acee5183a9b0de764831206e64ed5cf87c7136dd3c850c8",
+        "submission.kicad_sch": "64784bfe18ca152b353e81fc2073042c31cdbc848acc6433f3a77d7abc5c8759",
+        "bom.csv": "8b42821773dcf51fdc15c961cde2cf26a8d870fed8943a00383627b0e30b28d0"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": false
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 16,
+        "lot_cents": 800,
+        "lines": 3
+      },
+      "worst_margin": -0.9086000000000007
+    },
+    {
+      "task": "F01",
+      "arm": "minimal",
+      "choices": {
+        "R1": "10k",
+        "R2": "5.1k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-10k-A",
+        "R2": "R-V-5.1k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "9e8007df3202737f875a6321396bc43ae5b07f874b0acedfb2cc91f865592da5",
+        "submission.kicad_sch": "38ac60fa2766e9271e5b5bfe8816a8b2a5ce02f7ccbee3d61f517711c903ccb1",
+        "bom.csv": "ee19988a11f455535ce169397a376b562e991ea7eaca4e069c9d70a0f781e98a"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 16,
+        "lot_cents": 800,
+        "lines": 3
+      },
+      "worst_margin": 0.22298000000000046
+    },
+    {
+      "task": "F01",
+      "arm": "electrical_first",
+      "choices": {
+        "R1": "10k",
+        "R2": "5.1k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-10k-A",
+        "R2": "R-V-5.1k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "9e8007df3202737f875a6321396bc43ae5b07f874b0acedfb2cc91f865592da5",
+        "submission.kicad_sch": "38ac60fa2766e9271e5b5bfe8816a8b2a5ce02f7ccbee3d61f517711c903ccb1",
+        "bom.csv": "ee19988a11f455535ce169397a376b562e991ea7eaca4e069c9d70a0f781e98a"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 16,
+        "lot_cents": 800,
+        "lines": 3
+      },
+      "worst_margin": 0.22298000000000046
+    },
+    {
+      "task": "F01",
+      "arm": "joint",
+      "choices": {
+        "R1": "10k",
+        "R2": "5.1k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-10k-A",
+        "R2": "R-V-5.1k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "9e8007df3202737f875a6321396bc43ae5b07f874b0acedfb2cc91f865592da5",
+        "submission.kicad_sch": "38ac60fa2766e9271e5b5bfe8816a8b2a5ce02f7ccbee3d61f517711c903ccb1",
+        "bom.csv": "ee19988a11f455535ce169397a376b562e991ea7eaca4e069c9d70a0f781e98a"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 16,
+        "lot_cents": 800,
+        "lines": 3
+      },
+      "worst_margin": 0.22298000000000046
+    },
+    {
+      "task": "F01",
+      "arm": "alternate",
+      "choices": {
+        "R1": "6.8k",
+        "R2": "3.3k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-6.8k-A",
+        "R2": "R-V-3.3k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "214b42488a9e0ed9664a0b734f6696dfc513a9f6824030477439d69e2642fb0a",
+        "submission.kicad_sch": "ba9865850595d6f8318a615d1df5442755027b16bccf5df751b4f4575d8fdbba",
+        "bom.csv": "6dc11fc3410e6373ac1329dc1308c14ddac3d97da60d486d2668238c1a9db6c7"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 16,
+        "lot_cents": 800,
+        "lines": 3
+      },
+      "worst_margin": 0.08132218181818182
+    },
+    {
+      "task": "F02",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "10k",
+        "C1": "10n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-10k-A",
+        "C1": "C-V-10n-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "ddb5406e865897931e4c7e3a2bc644ac8b91ac6f3ca2860455ba5fa4cbd3b388",
+        "submission.kicad_sch": "0c03182095b386b2ac1f37c1ab414d9b1a540e8ca704a57c63457ff190fce3db",
+        "bom.csv": "c3e98f925dae3f53740263826badf99645491d70471dc289ec5d11f111e7c3c1"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": false
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": -3.59592
+    },
+    {
+      "task": "F02",
+      "arm": "minimal",
+      "choices": {
+        "R1": "10k",
+        "C1": "100n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-10k-A",
+        "C1": "C-V-100n-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "38a86dbe294f2be6b5fe8973afb5e691c182c576eb794a1f11839c31d262d897",
+        "submission.kicad_sch": "2c879f9fbaff68718c31900d19a3619dedd5100a8819fb4e331d2881ac4bc5e1",
+        "bom.csv": "0f8e9214810be036ef292fe16453b5570528b55b1172badba13abc32b6c76044"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": 0.08063545454545462
+    },
+    {
+      "task": "F02",
+      "arm": "electrical_first",
+      "choices": {
+        "R1": "4.7k",
+        "C1": "220n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-4.7k-A",
+        "C1": "C-V-220n-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "88a1645d77f0204897c07ce751d9e871e48f6e198bb059dd1bd564761fbe6089",
+        "submission.kicad_sch": "3f022f13d5b6aadeb9904721c00052689a79f0b5fcfff03fd766145374254dd1",
+        "bom.csv": "435af949db4da5c1792d60e475309cf8c074db19d1bc6af14ce06ca8250cc6bf"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 20,
+        "lot_cents": 1000,
+        "lines": 3
+      },
+      "worst_margin": 0.10455400000000002
+    },
+    {
+      "task": "F02",
+      "arm": "joint",
+      "choices": {
+        "R1": "4.7k",
+        "C1": "220n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-4.7k-A",
+        "C1": "C-V-220n-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "88a1645d77f0204897c07ce751d9e871e48f6e198bb059dd1bd564761fbe6089",
+        "submission.kicad_sch": "3f022f13d5b6aadeb9904721c00052689a79f0b5fcfff03fd766145374254dd1",
+        "bom.csv": "435af949db4da5c1792d60e475309cf8c074db19d1bc6af14ce06ca8250cc6bf"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 20,
+        "lot_cents": 1000,
+        "lines": 3
+      },
+      "worst_margin": 0.10455400000000002
+    },
+    {
+      "task": "F02",
+      "arm": "alternate",
+      "choices": {
+        "R1": "2.2k",
+        "C1": "470n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-2.2k-A",
+        "C1": "C-V-470n-B"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "124d8e98ffba70d67b2e2562d0f44ba99cc723998359f93acec708484c295c53",
+        "submission.kicad_sch": "d95a1d16ae74b980752b148f28dbd4f377f775392078635d45f8c4ed3b30d1a4",
+        "bom.csv": "06bc818b3a485f6e47c702686fc762b7de72e846e19cd86c2965e8d366f64752"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 22,
+        "lot_cents": 1100,
+        "lines": 3
+      },
+      "worst_margin": 0.10280436363636372
+    },
+    {
+      "task": "F03",
+      "arm": "unchanged",
+      "choices": {
+        "C1": "100n",
+        "R1": "10k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "C1": "C-H-100n-A",
+        "R1": "R-V-10k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "252cfbe1bb04f682d60f0bf06a26d38269a6be4f704cc56050979b04650f9e3b",
+        "submission.kicad_sch": "5c8a698a0182b2b34e07fd69a8daf691b4a5a4c611878a160ea135806126c1b3",
+        "bom.csv": "2ce682d5ac57fbc770a326d73fa08cb853408dd3bd522633ba4eb13d219cd2e8"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": false
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": -12.0192975
+    },
+    {
+      "task": "F03",
+      "arm": "minimal",
+      "choices": {
+        "C1": "27n",
+        "R1": "10k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "C1": "C-H-27n-A",
+        "R1": "R-V-10k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "194c04b1650e6f3a70ecfadd3882f05aa7680dce0efbfc92923d18594ad95cca",
+        "submission.kicad_sch": "886b2b49bc943dd7dafc4dc1da8d3853475d4d1804ed193180eff2ccfe0f2190",
+        "bom.csv": "f6976c764121c9084894ba3cc1d38117cf2bf249c6cdd350d7663ba31f9a6543"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": false,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [
+          {
+            "rule": "rating",
+            "ref": "C1"
+          }
+        ],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": 0.142202325581395
+    },
+    {
+      "task": "F03",
+      "arm": "electrical_first",
+      "choices": {
+        "C1": "56n",
+        "R1": "4.7k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "C1": "C-H-56n-A",
+        "R1": "R-V-4.7k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "2d7e991ba6cc11d83ada77465c415e31472a237844220f0fdcd006591aba9637",
+        "submission.kicad_sch": "6fa98001545bc0466dd63d711772247f1ed1993e757ff37f1b2684345a4a249a",
+        "bom.csv": "5faf771fe66dcd81012c890ae9e7ce8d82665bbbae8a85b2d028e72429cc6944"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": 0.19387790697674379
+    },
+    {
+      "task": "F03",
+      "arm": "joint",
+      "choices": {
+        "C1": "56n",
+        "R1": "4.7k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "C1": "C-H-56n-A",
+        "R1": "R-V-4.7k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "2d7e991ba6cc11d83ada77465c415e31472a237844220f0fdcd006591aba9637",
+        "submission.kicad_sch": "6fa98001545bc0466dd63d711772247f1ed1993e757ff37f1b2684345a4a249a",
+        "bom.csv": "5faf771fe66dcd81012c890ae9e7ce8d82665bbbae8a85b2d028e72429cc6944"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 18,
+        "lot_cents": 900,
+        "lines": 3
+      },
+      "worst_margin": 0.19387790697674379
+    },
+    {
+      "task": "F03",
+      "arm": "alternate",
+      "choices": {
+        "C1": "27n",
+        "R1": "10k"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "C1": "C-H-27n-B",
+        "R1": "R-V-10k-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "194c04b1650e6f3a70ecfadd3882f05aa7680dce0efbfc92923d18594ad95cca",
+        "submission.kicad_sch": "886b2b49bc943dd7dafc4dc1da8d3853475d4d1804ed193180eff2ccfe0f2190",
+        "bom.csv": "07e3ed7d656a40acf1a22366c0e420de520e25b46325cdcfa3efd2a8eb596b64"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 20,
+        "lot_cents": 1000,
+        "lines": 3
+      },
+      "worst_margin": 0.142202325581395
+    },
+    {
+      "task": "F04",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "100R",
+        "C1": "100n",
+        "R2": "100R",
+        "C2": "100n"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-100R-A",
+        "C1": "C-V-100n-A",
+        "R2": "R-H-100R-A",
+        "C2": "C-V-100n-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "c9534ce04f04053281f96ddb25f70aac38c7c46367ab1ca57cdbb2bbd7c84963",
+        "submission.kicad_sch": "f46f88146f25bc40a0d0d16246b7041ce89583ed9e8ea084529a30fc6fd3710d",
+        "bom.csv": "a3a931045bc05370fb608df2087f214b1dd914c3c4f017d4fcff41a5f713cd19"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": false,
+        "behavior": false
+      },
+      "purchase": {
+        "issues": [
+          {
+            "rule": "stock",
+            "sku": "C-V-100n-A",
+            "required": 100,
+            "available": 80
+          },
+          {
+            "rule": "stock",
+            "sku": "R-H-100R-A",
+            "required": 100,
+            "available": 80
+          }
+        ],
+        "cents": 24,
+        "lot_cents": 1200,
+        "lines": 3
+      },
+      "worst_margin": -6.174580952380953
+    },
+    {
+      "task": "F04",
+      "arm": "minimal",
+      "choices": {
+        "R1": "330R",
+        "C1": "100n",
+        "R2": "100R",
+        "C2": "4.7u"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-330R-A",
+        "C1": "C-V-100n-A",
+        "R2": "R-H-100R-A",
+        "C2": "C-V-4.7u-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "11ff1adf144569f60e5d2087a9a3d4aa129d97578e55a349c7c6a332cbc83757",
+        "submission.kicad_sch": "09600158f9ea1ad400b0dfc820a82b2e105609fc2043da8c8d1532d377d957d7",
+        "bom.csv": "d6e2c192102f3df8c35f98587f3325cffb25993549e4600ee6bb34427f9a3017"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 35,
+        "lot_cents": 1750,
+        "lines": 5
+      },
+      "worst_margin": 0.1827285714285714
+    },
+    {
+      "task": "F04",
+      "arm": "electrical_first",
+      "choices": {
+        "R1": "100R",
+        "C1": "1u",
+        "R2": "330R",
+        "C2": "4.7u"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-100R-A",
+        "C1": "C-V-1u-A",
+        "R2": "R-H-330R-A",
+        "C2": "C-V-4.7u-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "a0362e216fa5f7161bbc49acbe7bfa4d7a531dcd0c93d41916be5717bf8ea6fb",
+        "submission.kicad_sch": "7f97eb47a09ad2903543cd691d4889304f5b551d1b426cb169d885f2fecd2adc",
+        "bom.csv": "2607c11cdd727972092d8aff05e9a9145b5243bf6dde1b506615617a86494b9b"
+      },
+      "status": "delivery_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": false,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [
+          {
+            "rule": "cost",
+            "limit": 36
+          }
+        ],
+        "cents": 41,
+        "lot_cents": 2050,
+        "lines": 5
+      },
+      "worst_margin": 0.3414714285714368
+    },
+    {
+      "task": "F04",
+      "arm": "joint",
+      "choices": {
+        "R1": "220R",
+        "C1": "100n",
+        "R2": "330R",
+        "C2": "4.7u"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-220R-A",
+        "C1": "C-V-100n-A",
+        "R2": "R-H-330R-A",
+        "C2": "C-V-4.7u-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "b7db0f6f8b00783adbcbc0615befc84619de15be2efe5e2fdbab8a12eff333cf",
+        "submission.kicad_sch": "c84c6dd9581963fc9beff4af8f93eed6dc864cb6aeca139e16b828c0543d1279",
+        "bom.csv": "a8877a21dd04e75f12a9591be7655d8c2f7928cf03c84ec16957ced93558f691"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 35,
+        "lot_cents": 1750,
+        "lines": 5
+      },
+      "worst_margin": 0.22192857142856845
+    },
+    {
+      "task": "F04",
+      "arm": "alternate",
+      "choices": {
+        "R1": "330R",
+        "C1": "100n",
+        "R2": "220R",
+        "C2": "4.7u"
+      },
+      "order": {
+        "J1": "J-V-PORT",
+        "J2": "J-V-PORT",
+        "R1": "R-H-330R-A",
+        "C1": "C-V-100n-A",
+        "R2": "R-H-220R-A",
+        "C2": "C-V-4.7u-A"
+      },
+      "submitted_sha256": {
+        "submission.kicad_pcb": "9a9ea4b7c8846168194ce224ec9152b30e5f122619d832577820024f7abe0829",
+        "submission.kicad_sch": "f88ac37e12ebc5ebc2739c858e7eb5a686cc9f129bd80ecfd65540ca64afa77d",
+        "bom.csv": "bb0c1d818c26cc6fbb934f3b123314760995c89c1309da2740f5d7d639166f58"
+      },
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "bom": true,
+        "behavior": true
+      },
+      "purchase": {
+        "issues": [],
+        "cents": 35,
+        "lot_cents": 1750,
+        "lines": 5
+      },
+      "worst_margin": 0.22135714285714883
+    }
+  ],
+  "submissions_per_trial": 1,
+  "agent": "not_run",
+  "accepted": true
+}

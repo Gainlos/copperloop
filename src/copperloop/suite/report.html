@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CopperLoop · PCB 工程评测</title>
+<style>
+:root{
+ --paper:#f3f5f4;--ink:#132b31;--muted:#536970;--line:#dce3e1;
+ --teal:#007464;--pass:#008a72;--yes:#dbf3eb;--no:#fde6de;--fail:#b23919;
+ --copper:#ffac77;--dark:#112e34;--code:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,select,a{cursor:pointer;touch-action:manipulation}
+a{color:var(--teal);text-decoration:none}
+button,select,input{border-radius:7px;background:white;border:1px solid #c9d7d5;padding:7px 12px;min-height:38px}
+button:hover,a.action:hover{background:#f1f8f6;border-color:#8db5ac}
+:focus-visible{outline:3px solid #d57833;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1340px;width:94%;margin:auto}
+.top,.brand,nav,.between,.row,.pill,.legend,.filters,.pillbox{display:flex;align-items:center}
+.between,.top{justify-content:space-between}
+.brand{letter-spacing:-.75px;font-size:21px;font-weight:750;gap:9px;line-height:1;color:var(--ink)}
+.logo{width:34px;height:34px}
+.brand small{letter-spacing:1px;font:11px var(--code);color:#557274;margin-left:4px;border-left:1px solid var(--line);padding:4px 0 4px 11px}
+nav{gap:25px;font-size:14px}
+nav a{color:var(--muted);padding:21px 1px 17px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--teal);border-color:var(--teal);font-weight:700}
+.local{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.local:before{content:"";background:var(--pass);width:7px;height:7px;border-radius:50%}
+main{padding:24px 0;min-height:80vh}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(25px,2.2vw,34px);line-height:1.32;letter-spacing:-.75px}
+h2{font-size:19px;line-height:1.5;letter-spacing:-.25px}
+h3{font-size:16px;line-height:1.5}
+small,.small,.label{font-size:12px;color:var(--muted)}
+code,.mono,.kicker{font-family:var(--code);overflow-wrap:anywhere}
+.kicker{font-size:11px;color:var(--teal);letter-spacing:1.25px;text-transform:uppercase;font-weight:650}
+.hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:1.15fr 1fr;gap:34px;padding:28px 34px;border-radius:14px;align-items:center;position:relative;overflow:hidden}
+.hero h1{margin:8px 0 12px}
+.hero .kicker{color:var(--copper)}
+.hero p{color:#c9dcda;max-width:570px;font-size:14px;line-height:1.8}
+.hero b{font-family:var(--code);color:#fff}
+.hero .aside{background:#1b3c42;border:1px solid #345358;padding:18px 21px;border-radius:10px}
+.hero .aside strong{font:600 26px/1.2 var(--code);letter-spacing:-.9px}
+.hero .aside small{color:#c3d6d6}
+.split{display:flex;gap:18px;align-items:center}
+.split>div{flex:1}
+.dotstrip{display:grid;grid-template-columns:repeat(35,1fr);gap:4px;margin:12px 0 10px}
+.dotstrip span{height:28px;background:#8d9e9e;border-radius:2px}
+.dotstrip .good{background:#67dcbd}.dotstrip .warning{background:#ffab77}.dotstrip .none{border:1px dashed #b9cccc;background:none}
+.legend{gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.hero .legend{color:#ccdcda;gap:13px}
+.legend i{display:inline-block;margin-right:5px;width:9px;height:9px;border-radius:2px;background:var(--color)}
+.heading{margin:25px 0 13px;gap:10px;flex-wrap:wrap}
+.heading h2{font-size:21px}
+.row{gap:9px;flex-wrap:wrap}
+.subtle{color:var(--muted);font-size:13px;line-height:1.7}
+.space{margin-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.pad{padding:21px}
+.paneltop{border-bottom:1px solid var(--line);padding:16px 20px}
+.paneltop p{margin-top:4px}
+.filters{gap:8px;flex-wrap:wrap;padding:15px 16px 12px}
+.filters select,.filters input{padding:7px 9px;font-size:13px;min-width:0}
+.filters input{flex:1;min-width:105px;width:120px}
+.listhead,.trial{display:grid;align-items:center;grid-template-columns:62px 1.15fr 1fr 52px;gap:9px}
+.listhead{padding:10px 18px;background:#f6f8f7;color:var(--muted);font-size:12px;border-block:1px solid var(--line)}
+.trial{width:100%;border:0;border-bottom:1px solid #ecf0ef;border-radius:0;padding:12px 18px;text-align:left;min-height:49px;transition:background .12s}
+.trial:last-child{border-bottom:0}
+.trial[aria-pressed=true]{background:#e9f6f1;box-shadow:inset 4px 0 var(--teal)}
+.trial .key{font:600 13px var(--code);color:#35515b}
+.trial .name{font-size:13px;overflow-wrap:anywhere}
+.trial .count,.listhead>:last-child{text-align:right}
+.count{font:600 13px var(--code)}
+.met{color:var(--teal)}.failed{color:var(--fail)}.blocked{color:#67767b}
+.meter{height:15px;display:flex;gap:2px;max-width:178px}
+.meter span{flex:1;border-radius:2px;min-width:2px;max-width:16px}
+.meter .met{background:#60bba4}.meter .failed{background:#da6541}.meter .blocked{background:repeating-linear-gradient(-45deg,#c6d2d3 0 2px,#e8eeed 2px 4px)}
+.list{max-height:510px;overflow-y:auto;scrollbar-color:#bdccca transparent}
+.panelbottom{padding:11px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:#fcfdfc}
+.pill{display:inline-flex;gap:6px;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.met{background:var(--yes)}.pill.failed{background:var(--no)}.pill.blocked{background:#edf1f1}
+.pillbox{gap:5px;flex-wrap:wrap}
+.pillbox button{border-color:transparent;color:var(--muted);font-size:12px;border-radius:6px;min-height:31px;padding:5px 8px}
+.pillbox button.active{background:var(--dark);color:#fff}
+.detail .summary{background:#fff4ed;border-left:3px solid #eb8257;padding:11px 14px;color:#81401f;border-radius:3px 7px 7px 3px;font-size:13px;overflow-wrap:anywhere}
+.detail .summary.ok{background:#edf8f4;color:#116756;border-color:#43b299}
+.detail .titleline{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.detail .points{font:600 24px var(--code);color:var(--ink)}
+.requirements{padding:0 20px 12px}
+details{border-bottom:1px solid #e6ece9}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:11px 0;font-size:13px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;color:#627a7c}
+details[open]>summary:after{content:"−"}
+details[open]>summary{font-weight:600}
+.excerpt{padding:0 0 13px;font-size:12px;line-height:1.65;overflow-wrap:anywhere;color:var(--muted)}
+.excerpt blockquote{margin:6px 0 10px;background:#f3f6f5;border-radius:6px;padding:10px 12px;color:var(--ink)}
+.excerpt code{font-size:11px;display:block;white-space:pre-wrap}
+.empty{padding:48px 8px;text-align:center;color:var(--muted);font-size:13px}
+.note{margin:14px 0;color:var(--muted);font-size:13px}
+.pre{font:12px/1.7 var(--code);max-height:310px;white-space:pre-wrap;overflow:auto;background:#f1f5f3;border-radius:6px;padding:12px;overflow-wrap:anywhere}
+.metric{font:600 27px/1.2 var(--code);letter-spacing:-1px;margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.cards .panel{padding:18px 20px}
+.action{border-radius:7px;border:1px solid #c8d7d5;color:var(--teal);display:inline-block;padding:6px 13px;background:#fff;font-weight:600;font-size:13px}
+label{display:block;color:var(--muted);font-size:12px}
+label select{display:block;margin-top:5px;width:100%;color:var(--ink);font:14px var(--code)}
+.fitted{background:var(--yes);color:var(--teal);padding:11px;border-radius:7px;font-size:13px;font-weight:600}
+.fitted.fail{background:var(--no);color:var(--fail)}
+.land{margin:12px auto 10px;display:block;width:100%;height:144px;background:#f2f6f4;border-radius:8px}
+.grayline{height:7px;background:#e4edeb;border-radius:7px;overflow:hidden;margin:9px 0}
+.grayline>div{background:var(--pass);height:100%}
+.grayline.over>div{background:#d25e3e}
+.board-details{margin:10px 0 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.board-details code{display:block;font-size:14px;color:var(--ink)}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:12px}
+tr:last-child td{border-bottom:0}
+th{font-weight:550;background:#f5f8f7;color:var(--muted);white-space:nowrap}
+td{font-variant-numeric:tabular-nums}
+.mapwrap{overflow:auto;padding-bottom:4px}
+#choosePair{display:none}.matrix{display:grid;grid-template-columns:48px repeat(14,minmax(28px,1fr));min-width:526px;gap:4px;text-align:center;align-items:center;font:11px var(--code)}
+.matrix>span{color:var(--muted);font-size:10px}
+.matrix button{padding:0;height:24px;min-height:24px;font-size:12px;border-radius:4px;border:1px solid transparent}
+.matrix button:hover,.matrix button.chosen{outline:2px solid var(--ink);outline-offset:0}
+.matrix button[data-s="pass"]{background:#008770;color:#fff}
+.matrix button[data-s="nominal"]{background:#ed9a59;color:#53260c}
+.matrix button[data-s="fail"]{background:#e1e9e7;color:#697e82}
+.matrix button[data-s="stock"]{background:#f8f9f8;color:#68787a;border:1px dashed #bbc8c6}
+.checkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e6ecea;padding:10px 0;font-size:13px}
+.chart-label{font:12px var(--code)}
+footer{padding:18px 0 30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.range{height:6px;background:#e1eae7;border-radius:4px;overflow:hidden;margin:7px 0}
+.range>span{display:block;height:100%;background:var(--pass)}
+#plotDesign,#plotFault{max-width:100%;font-size:13px}
+#plotDesign{scroll-margin-top:20px}
+@media(max-width:1120px){nav{gap:15px}.local{display:none}}
+@media(max-width:1020px){
+ .hero{padding:24px;gap:18px;grid-template-columns:1fr 1fr}.hero .aside{padding:14px}.legend{gap:8px}
+ .brand small,.local{display:none}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .listhead,.trial{grid-template-columns:44px 1fr .85fr 39px;padding-inline:13px}.filters select{max-width:154px}
+ .cards .panel{padding:14px}.cards{gap:10px}
+}
+@media(max-width:800px){
+ #choosePair{display:grid} .mapwrap{max-height:232px}
+ .matrix>span:first-child,.matrix>span:nth-child(15n+1){position:sticky;left:0;background:white;z-index:1;padding:7px 0}
+ .matrix>span:nth-child(-n+15){position:sticky;top:0;background:white;z-index:2;padding:5px 0}
+ .matrix>span:first-child{z-index:3}
+ .hero .aside p{line-height:1.6;text-wrap:pretty}
+ .meter{gap:1px}.meter span{min-width:1px}
+ .top{display:block}.brand{padding:14px 0 4px}.brand small{display:block}
+ nav{gap:21px;overflow:auto}nav a{padding:10px 0;font-size:13px}.hero,.grid,.cards{grid-template-columns:1fr}
+ .hero{padding:22px 19px}.wrap{width:92%}main{padding:15px 0}
+ .hero p{font-size:13px}.hero .legend{font-size:11px}.hero .aside strong{font-size:21px}
+ .heading{margin-top:21px}h2,.heading h2{font-size:18px}
+ .dotstrip{gap:3px}.dotstrip span{height:20px}
+ .list{max-height:254px}.listhead,.trial{grid-template-columns:41px 1.08fr .8fr 38px;gap:7px}
+ .listhead{font-size:11px}.trial .name{font-size:12px}.filters{padding:12px;gap:7px}
+ .filters input{flex-basis:95%}.filters select{flex:1;max-width:none;font-size:12px}
+ .paneltop,.pad{padding:16px}.requirements{padding:0 16px 10px}.panelbottom{padding:10px 16px}
+ .hero .aside{padding:13px}.split{gap:12px}.cards .panel{padding:18px}.cards{gap:14px}
+ .metric{font-size:24px}.legend{gap:10px}.board-details{grid-template-columns:1fr 1fr}.row{gap:7px}
+ .cardview{scroll-margin-top:12px}td,th{padding:9px;font-size:12px}.small{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#evidence" class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12393d"/><g fill="none" stroke="#ffb67e" stroke-width="2.4" stroke-linecap="round"><path d="M25 9H14l-5 5v8l5 5h9"/><circle cx="25" cy="9" r="2.5"/><path d="M23 18h-6l-2 2v1"/><circle cx="25" cy="18" r="2.5"/></g><circle cx="24" cy="27" r="2.7" fill="#63d3b3"/></svg>CopperLoop <small>PCB EVAL</small></a>
+<nav aria-label="报告章节"><a href="#evidence">需求追踪</a><a href="#power">双口供电</a><a href="#lots">联合选型</a><a href="#pairs">跨板对照</a><a href="#audit">评分审计</a><a href="#readback">提交自检</a><a href="#cam">制造复核</a></nav>
+<div class="local">离线档案 · 1.1 开发版</div>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap between"><span>本地开发数据 · 确定性对照 · 未运行新模型</span><span class="mono">KiCad 10.0.8 · ngspice 44.2 · Harbor 0.32.0</span></footer>
+<script id="data" type="application/json">__BENCHMARK_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=selector=>document.querySelector(selector);
+const root=$("#main");
+const escapeHTML=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const n=value=>Number(value).toLocaleString("en-US");
+const pct=x=>(100*x).toFixed(1)+"%";
+const names={design:"空板设计",firmware:"软硬件联调",indicator:"新增指示灯",expansion:"双口供电",replacement:"缺货替代"};
+const states={met:"通过",blocked:"受阻",failed:"失败"};
+const bands={full:"全部通过",basic:"基础门槛",unusable:"无法交付",critical:"关键失效",major:"主要失效",minor:"次要失效"};
+const lotLabels={L01:"PIC",L02:"ColdFire",L03:"Video"};
+const stateTag=state=>`<span class="pill ${state}">${states[state]}</span>`;
+const heading=(title,extra="")=>`<div class="between heading"><h2>${title}</h2>${extra}</div>`;
+const hero=(kicker,title,body,right)=>`<section class="hero"><div><div class="kicker">${kicker}</div><h1>${title}</h1><p>${body}</p></div><div class="aside">${right}</div></section>`;
+const link=(id,label)=>`<a class="action" href="#evidence/${encodeURIComponent(id)}">${label} ↗</a>`;
+const item=(label,value)=>`<div class="checkrow"><span>${label}</span><b>${value}</b></div>`;
+const option=(key,label,selected)=>`<option value="${escapeHTML(key)}" ${selected===key?"selected":""}>${escapeHTML(label)}</option>`;
+const dots=items=>`<div class="legend">${items.map(([color,text])=>`<span><i style="--color:${color}"></i>${text}</span>`).join("")}</div>`;
+const group=(a,labels)=>`<div class="split">${a.map((v,i)=>`<div><strong>${v}</strong><br><small>${labels[i]}</small></div>`).join("")}</div>`;
+const table=(head,rows)=>`<div class="scroll"><table><thead><tr>${head.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+
+const records=data.ledger.records;
+const idLabel={blank:"空白起点",link:"直接连接",divider:"分压方案",joint:"联合求解",alternate:"备选方案",open:"断路",short:"短接",collision:"器件重叠",unknown:"目录外元件",stock:"库存不足",unchanged:"保留原样",one_k:"固定 1 kΩ",crossed:"引脚错接",reverse:"极性反向",supply:"缺货",margin:"容差不足",short_current:"短接电流",isolated:"只看新端口",nominal:"联合标称值",tap_a:"中间节点取电",tap_out:"传感器端取电",gap:"新增走线断开",shortage:"物料短缺",fault:"端口故障",cheapest:"只看单价",local:"逐板选型",sequential:"依次预留库存",perpendicular:"朝向垂直",backwards:"极性反向",height:"高度超限",rating:"额定电流",contacts:"接触不足",scarce:"缺货替代件",over_budget:"超预算",dim:"点亮不足",unlinked:"文件不一致",prior_joint:"原方案",prior_alternate:"原备选方案",nearest_1:"临界方案 1",nearest_2:"临界方案 2",nearest_3:"临界方案 3"};
+function label(r){
+ if(r.track==="firmware"){
+   const front={joint:"双元件",alternate:"三元件",blank:"空板",link:"直连"}[r.observed.board];
+   const fn={constant:"恒低",threshold:"单阈值",hysteresis:"双阈值",persistent:"连续确认",unsupported:"未知指令",loop:"死循环"}[r.observed.controller];
+   return front+" · "+fn;
+ }
+ return idLabel[r.arm]||escapeHTML(r.arm);
+}
+function reason(r){
+ const failed=r.checks.filter(c=>c.state==="failed"),blocked=r.checks.filter(c=>c.state==="blocked");
+ const msg=failed.length?`未通过 · ${failed.map(c=>c.id.includes("/")?lotLabels[c.id.slice(0,3)]+" "+c.title:c.title).join("、")}${blocked.length?"。另有 "+blocked.length+" 项受阻。":""}`:`全部 ${r.checks.length} 项通过。`;
+ const o=r.observed;
+ if(o.limiting&&failed.length){
+   const l=o.limiting[failed[0].id];
+   if(l)return `${msg}<br>${l.us} µs 时测得 ${l.measured} ${l.signal==="isupply"?"A":"V"}，要求在 ${l.low} 至 ${l.high} 之间。`;
+ }
+ if(o.behavior)return `${msg}<br>${o.behavior.episodes} 组工况中有 ${o.behavior.failed_episodes} 组未达要求。`;
+ if(o.purchase)return `${msg}<br>总价 ${n(o.purchase.total_cents)} 分。${Object.entries(o.purchase.shortage).map(([name,x])=>name+" 缺 "+x+" 颗。").join("")}`;
+ if(r.id==="D05/nearest_1"&&o.worst)return msg+"。早期电压跌破工单下限。";
+ return msg;
+}
+function card(r){
+ const p=data.ledger.sources[r.archive],brief=data.ledger.briefs[r.task];
+ const order={failed:0,blocked:1,met:2};
+ const checks=[...r.checks].sort((a,b)=>order[a.state]-order[b.state]);
+ const linkable=r.task==="K01"&&r.arm!=="unlinked";
+ const selected=checks.find(c=>c.state==="failed")||checks[0];
+ $("#detail").innerHTML=`<div class="paneltop">
+   <div class="between"><div class="kicker">${r.task} / ${names[r.track]}</div><span class="small mono">${escapeHTML(r.id)}</span></div>
+   <div class="between space"><div class="titleline"><h2>${label(r)}</h2>${stateTag(r.passed?"met":"failed")}</div>
+   <div style="text-align:right"><span class="points">${r.score.toFixed(2)}</span><div class="small">${bands[r.severity]} · 辅助分</div></div></div>
+   <div class="summary space ${r.passed?"ok":""}">${reason(r)}</div>
+   ${linkable?`<div class="space"><a href="#lots/${r.arm}">在选型页检查此方案 →</a></div>`:""}
+ </div>
+ <div class="requirements">
+ <div class="between space row"><b>逐项验收</b><div class="pillbox" id="checkfilter">
+ ${[["all","全部"],["failed","失败"],["blocked","受阻"]].map(([key,txt],i)=>`<button class="${!i?"active":""}" data-filter="${key}">${txt}</button>`).join("")}
+ </div></div>
+ <div id="checks"></div>
+ <details><summary>查看原始评分记录</summary><div class="excerpt"><code>${p.path}#${r.pointer}</code><pre class="pre">${escapeHTML(JSON.stringify(r.observed,null,2))}</pre><code>SHA-256 · ${p.sha256}</code></div></details>
+ </div>`;
+ function show(mode){
+   const subset=checks.filter(c=>mode==="all"||mode===c.state);
+   $("#checks").innerHTML=subset.map((c,i)=>{
+     const lot=c.id.includes("/")?lotLabels[c.id.slice(0,3)]+" · ":"";
+     const why=c.blocked_by.map(k=>checks.find(a=>a.id===k).title).join("、");
+     const source=brief.text.split("\n")[c.line-1];
+     return `<details ${(!i&&mode!=="all")||(mode==="all"&&c===selected)?"open":""}>
+     <summary>${stateTag(c.state)}<span>${lot}${c.title}</span></summary><div class="excerpt">
+     ${why?`<p class="failed">前置条件未满足 · ${why}</p>`:""}
+     <p>交付物　${c.files.map(escapeHTML).join(" · ")}</p>
+     <p>公开工单　${brief.file} 第 ${c.line} 行</p>
+     <blockquote lang="en">${escapeHTML(source)}</blockquote>
+     <code>${p.path}#${c.source}</code></div></details>`;
+   }).join("")||'<div class="empty">本条记录没有符合条件的检查项</div>';
+   document.querySelectorAll("#checkfilter button").forEach(b=>b.classList.toggle("active",b.dataset.filter===mode));
+ }
+ $("#checkfilter").onclick=e=>{if(e.target.dataset.filter)show(e.target.dataset.filter)};
+ show("all");
+}
+function evidence(request){
+ const t=data.totals,d=t.drc;
+ const counts=[d.passed,d.incomplete.length,d.failed,d.excluded.length];
+ const chips=counts.map((v,i)=>`<span class="${["good","warning","","none"][i]}"></span>`.repeat(v)).join("");
+ root.innerHTML=hero("01 / REQUIREMENT REVIEW","通过 DRC，就能交付吗？",
+ `在 35 份空板设计对照中，<b>${d.met}</b> 份通过布线规则与连通性检查。继续验证器件间距、库存和电气行为后，只有 <b>${d.passed}</b> 份通过全部要求。`,
+ group([d.met,d.passed,d.incomplete.length],["通过 DRC","完整通过","后续验收失败"])+`<div class="dotstrip" aria-hidden="true">${chips}</div>`+
+ dots([["#67dcbd","完整通过 11"],["#ffab77","后续失败 16"],["#8d9e9e","DRC 失败 7"],["#dde6e5","未测 1"]]))+
+ heading("逐项验收记录",dots([["#60bba4","通过 "+t.states.met],["#da6541","失败 "+t.states.failed],["#becccd","前置受阻 "+t.states.blocked]]))+
+ `<div class="grid"><section class="panel">
+ <div class="filters"><select id="track" aria-label="选择任务类型">${option("","全部任务类型","")}${Object.entries(names).map(([k,v])=>option(k,v,"")).join("")}</select>
+ <select id="state" aria-label="筛选验收结果"><option value="">全部结果</option><option value="failed">未通过</option><option value="passed">通过</option><option value="blocked">含受阻项</option><option value="missed">DRC 通过且最终失败</option></select>
+ <input id="query" type="search" placeholder="搜索工单或方案" aria-label="搜索工单或方案"></div>
+ <div class="listhead"><span>工单</span><span>方案</span><span>检查项</span><span>分数</span></div>
+ <div class="list" id="list"></div><div class="panelbottom between"><span id="resultCount"></span><button id="reset" style="padding:3px 8px;min-height:26px">重置筛选</button></div>
+ </section><section class="panel detail cardview" id="detail" aria-label="验收记录"></section></div>
+ <p class="note">这里展示 ${t.tasks} 道开发工单的 ${t.trials} 份定向对照。全部条件满足才算通过，辅助分用于区分失效严重度。受阻项不重复扣分。查看<a href="#audit">评分口径与审计记录</a>。</p>`;
+ let chosen=records.find(r=>r.id===request)||records.find(r=>r.id==="D01/collision");
+ const order=[...records];
+ function activate(r,scroll){
+   chosen=r;
+   for(const b of document.querySelectorAll(".trial"))b.setAttribute("aria-pressed",b.dataset.id===r.id);
+   card(r);
+   if(scroll){
+    history.replaceState(null,"","#evidence/"+encodeURIComponent(r.id));
+    if(innerWidth<=800)$("#detail").scrollIntoView({block:"start"});
+   }
+ }
+ function update(){
+   const field=$("#track").value,state=$("#state").value,term=$("#query").value.trim().toLowerCase();
+   const shown=order.filter(r=>(!field||r.track===field)&&
+     (!state||state==="passed"&&r.passed||state==="failed"&&!r.passed||state==="blocked"&&r.checks.some(c=>c.state==="blocked")||state==="missed"&&d.incomplete.includes(r.id))&&
+     [r.id,label(r),names[r.track],r.status,...r.checks.map(c=>c.title)].join(" ").toLowerCase().includes(term));
+   $("#list").innerHTML=shown.map(r=>`<button class="trial" data-id="${r.id}" aria-pressed="false">
+    <span class="key">${r.task}</span><span class="name">${label(r)}</span><span class="meter" aria-hidden="true">${r.checks.map(c=>`<span title="${c.title} · ${states[c.state]}" class="${c.state}"></span>`).join("")}</span><span class="count ${r.passed?"met":"failed"}">${r.score.toFixed(2)}</span></button>`).join("")||'<div class="empty">没有符合条件的记录</div>';
+   $("#resultCount").textContent=`显示 ${shown.length} / ${t.trials} 份 · ${shown.filter(r=>r.passed).length} 份通过`;
+   if(shown.length){
+    activate(shown.includes(chosen)?chosen:shown[0],false);
+    const b=$(".trial[aria-pressed=true]"),list=$("#list");
+    const y=b.getBoundingClientRect().top-list.getBoundingClientRect().top;
+    if(y<0||y>list.clientHeight-48)list.scrollTop+=y-list.clientHeight/2;
+   }else $("#detail").innerHTML='<div class="empty">请修改筛选条件</div>';
+ }
+ $("#list").onclick=e=>{const b=e.target.closest(".trial");if(b)activate(records.find(r=>r.id===b.dataset.id),true)};
+ $("#track").onchange=$("#state").onchange=$("#query").oninput=update;
+ $("#reset").onclick=()=>{$("#track").value=$("#state").value=$("#query").value="";chosen=records[0];update()};
+ update();
+}
+const powerNames={existing:"原传感器功能",addition:"新端口工作电压",startup:"冷启动",near_short:"原端口短路",accessory_fault:"新端口短路"};
+function omissions(){
+ const s=data.supply.sensitivity;
+ const labels={...powerNames,purchase:"库存和成本"};
+ const keys=Object.keys(s.omissions);
+ $("#omitPanel").innerHTML=heading("少检查一项，会放过多少错误？",'<button id="resetGates">恢复全部检查</button>')+
+ `<section class="panel pad">
+ <div class="grid"><div><h3>选择保留的验收条件</h3>
+ <p class="subtle space">勾选的条件必须全部通过。取消勾选可查看漏判情况。右列统计单独移除该条件时新增的错误放行数。</p>
+ <div id="gateList">${keys.map(k=>`<div class="checkrow"><label class="row"><input style="min-height:18px;width:17px;accent-color:#007464" type="checkbox" checked value="${k}">${labels[k]}</label><b class="mono">${s.omissions[k].sole_failure}</b></div>`).join("")}</div></div>
+ <div><h3>在同一批设计上重新判定</h3><div id="gateResult" class="space" aria-live="polite"></div>
+ <p class="note">64 种组合有 8 种得到相同的通过名单。有些条件在本批样本中总与其他条件同时失败，仍需保留，并补充能单独触发的反例。</p></div></div>
+ <p class="note">只接受参考设计 0149 的取电点和两个器件值，会误拒 ${s.reference.false_rejects} 个合格设计。其中 ${s.reference.matching_values["0"]} 个连一个元件值都不相同。此处仅回算已记录的判定，原始验收标准和上方矩阵保持不变。</p>
+ </section>`;
+ function show(){
+  const retain=Array.from(document.querySelectorAll("#gateList input:checked"),e=>e.value);
+  const match=s.subsets.find(t=>t.retain.length===retain.length&&retain.every(k=>t.retain.includes(k)));
+  const first=data.supply.options.find(x=>x.id===match.witness);
+  const omitted=first?keys.filter(k=>k==="purchase"?!first.eligible:!first.gates[k]).map(k=>labels[k]):[];
+  $("#gateResult").innerHTML=item("原始合格数",s.accepted+" / "+s.designs)+item("按所选条件合格",s.accepted+match.false_accepts+" / "+s.designs)+
+   item("错误放行",`<span class="${match.false_accepts?"failed":"met"}">${match.false_accepts} 个</span>`)+
+   (first?`<p class="space">例如，${first.id} 号的以下条件不合格。</p><p class="note">${omitted.join("、")}</p><a class="action" href="#power/${first.id}">定位 ${first.id} ↗</a>`:'<p class="note">所选条件暂未放过错误设计。</p>');
+ }
+ $("#gateList").onchange=show;
+ $("#resetGates").onclick=()=>{for(const input of document.querySelectorAll("#gateList input"))input.checked=true;show()};
+ show();
+}
+
+
+function power(request){
+ const d=data.supply,q=d.summary,c=q.reviewed;
+ let focus=d.options.find(x=>x.id===request)||d.options.find(x=>x.tap==="VIN"&&x.r==="1.1k"&&x.c==="1.5u");
+ root.innerHTML=hero("02 / SHARED SUPPLY · P01","给传感器再加一个供电口",
+ `新端口与原传感器共用 4 Ω 供电引线。满足新端口工作电压、且可采购的 <b>${c.accessory_only}</b> 种设计中，有 <b>${c.co_failures}</b> 种破坏了原传感器功能。`,
+ group([c.count,c.nominal,c.passes],["原生验证","标称通过","全工况通过"])+`<p class="space" style="font-size:12px">可采购 624 种 · 3 个取电点 · 16 种电阻 × 14 种电容</p>`)+
+ heading("选择电阻与电容",`<div class="pillbox" id="taps">${d.taps.map(k=>`<button data-tap="${k}">${k} 取电 · ${c.by_tap[k].robust}/224</button>`).join("")}</div>`)+
+ `<div class="grid"><section class="panel pad">
+ <div id="choosePair" class="board-details"></div><div id="map" class="mapwrap"></div>
+ <div class="space">${dots([["#008770","全工况通过"],["#ed9a59","仅标称通过"],["#ccd9d6","电气失败"],["#eee","采购不满足"]])}</div>
+ <p class="note">纵轴为 R3 电阻，横轴为 C3 电容。每格对应一份保存的 PCB 和 3,965 个电气读数。点击格子查看验收明细。</p>
+ </section><section id="probe" class="panel pad"></section></div>
+ <div class="panel pad space"><h3>一次读数舍入怎样改变了结论</h3>
+ <p class="subtle space">常规输出把第 0400 号方案的一个读数显示为 4.200000 V，恰好等于下限。对 ${q.cases} 个设计的 ${q.probes} 个临界读数重新导出波形后，只有这一项改变判定。最细步长结果为 4.199999970 V。该方案同时存在其他不合格项。原始记录保留 1 个未决设计，二次复核后共有 ${c.failed_tasks} 个失败。</p>
+ <div class="row space"><a class="action" href="#power/0400">定位 0400 ↗</a>${link("P01/nominal","查看仅标称通过的方案")}</div></div>`;
+ root.insertAdjacentHTML("beforeend",'<div id="omitPanel"></div>');
+ omissions();
+ function refresh(){
+   document.querySelectorAll("#taps button").forEach(b=>b.classList.toggle("active",b.dataset.tap===focus.tap));
+   const cells=d.options.filter(v=>v.tap===focus.tap);
+   $("#map").innerHTML=`<div class="matrix"><span>Ω / F</span>${d.capacitors.map(a=>`<span>${a.replace("u","µ")}</span>`).join("")}
+   ${d.resistors.map(r=>`<span>${r}</span>`+d.capacitors.map(c=>{
+    const v=cells.find(o=>o.r===r&&o.c===c);
+    const s=!v.eligible?"stock":v.passed?"pass":v.nominal?"nominal":"fail";
+    const title=`${v.id} · ${v.tap} / ${r} / ${c} · ${({pass:"通过",stock:"采购不满足",nominal:"标称通过",fail:"失败"})[s]}`;
+    return `<button data-key="${v.id}" data-s="${s}" title="${title}" aria-label="${title}" class="${v===focus?"chosen":""}">${s==="pass"?"✓":s==="nominal"?"△":s==="stock"?"×":"·"}</button>`;
+   }).join("")).join("")}</div>`;
+   highlight(false);
+ }
+ function highlight(changed){
+   const v=focus;
+   $("#choosePair").innerHTML=`<label>R3 电阻<select id="pickR">${d.resistors.map(k=>option(k,k.replace("R","")+"Ω",v.r)).join("")}</select></label>
+   <label>C3 电容<select id="pickC">${d.capacitors.map(k=>option(k,k.replace("u","µ")+"F",v.c)).join("")}</select></label>`;
+   if(changed)history.replaceState(null,"","#power/"+v.id);
+   document.querySelectorAll("[data-key]").forEach(b=>{b.classList.toggle("chosen",b.dataset.key===v.id);b.setAttribute("aria-pressed",b.dataset.key===v.id)});
+   const sel=$(".matrix .chosen"), scroller=$(".mapwrap");
+   if(scroller.scrollWidth>scroller.clientWidth||scroller.scrollHeight>scroller.clientHeight){
+     const rect=sel.getBoundingClientRect(),view=scroller.getBoundingClientRect();
+     if(rect.left<view.left+48||rect.right>view.right)scroller.scrollLeft+=rect.left-view.left-view.width/2;
+     if(rect.top<view.top+24||rect.bottom>view.bottom)scroller.scrollTop+=rect.top-view.top-view.height/2;
+   }
+   $("#probe").innerHTML=`<div class="between"><span class="kicker">P01 / ${v.id}</span>${stateTag(v.passed?"met":"failed")}</div>
+   <h2 class="space">${v.tap}　${v.r.replace("R","")}Ω　${v.c.replace("u","µ")}F</h2>
+   <div class="board-details"><div><small>未满足的读数</small><code>${n(v.failed_points)} / 3,965</code></div><div><small>单板成本</small><code>${v.unit_cents} / 26 分</code></div></div>
+   ${item("库存和成本",stateTag(v.eligible?"met":"failed"))}${item("标称电气条件",stateTag(v.nominal?"met":"failed"))}
+   ${Object.keys(powerNames).map(k=>item(powerNames[k],stateTag(v.gates[k]?"met":"failed"))).join("")}
+   <p class="note">同一块合成开发板，每个取电点固定一种布局和布线。结果只覆盖给定负载、事件和元件容差。采样点不等于独立板卡。</p>`;
+ }
+ $("#taps").onclick=e=>{
+  const t=e.target.dataset.tap;
+  if(t){focus=d.options.find(v=>v.tap===t&&v.r===focus.r&&v.c===focus.c);refresh();highlight(true)}
+ };
+ $("#choosePair").onchange=e=>{
+  const id=e.target.id;
+  focus=d.options.find(o=>o.tap===focus.tap&&o.r===$("#pickR").value&&o.c===$("#pickC").value);
+  highlight(true);
+  $("#"+id).focus({preventScroll:true});
+ };
+ $("#map").onclick=e=>{if(e.target.dataset.key){focus=d.options.find(v=>v.id===e.target.dataset.key);highlight(true)}};
+ refresh();
+}
+
+
+function contactPlot(board,deg,part){
+ const pad=data.production.controls.unchanged[board][1];
+ const point=(angle,distance)=>[Math.round(Math.cos(angle*Math.PI/180)*distance),Math.round(Math.sin(angle*Math.PI/180)*distance)];
+ const [x,y]=point(pad,1000);
+ const [u,v]=point(deg,part.cathode_side*part.spacing/2);
+ const rect=(x,y,w,h,fill,stroke,opacity)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="30" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="25"/>`;
+ const vertical=deg%180!==0;
+ const [w,h]=vertical?[part.contact_width,part.contact_length]:[part.contact_length,part.contact_width];
+ return `<svg class="land" role="img" aria-label="D910 顶视图，十字为器件中心，K 是阴极，A 是阳极" viewBox="-2700 -1830 5400 3660">
+ <path d="M-2200 0H2200M0 -1550V1550" fill="none" stroke="#adc5be" stroke-dasharray="55 45" stroke-width="18"/>
+ ${[1,-1].map(sign=>rect(sign*x,sign*y,900,900,"#efb578","#ae713a",.7)).join("")}
+ <path d="M${u} ${v}L${-u} ${-v}" stroke="#4c7772" stroke-width="55"/>
+ ${[1,-1].map(sign=>rect(sign*u,sign*v,w,h,sign===1?"#086858":"#38586b","#fff",.94)).join("")}
+ <g text-anchor="middle" dominant-baseline="central" font-size="298" font-family="monospace" font-weight="bold" fill="#ffffff">
+ <text x="${u}" y="${v}">K</text><text x="${-u}" y="${-v}">A</text></g>
+ <g text-anchor="middle" dominant-baseline="central" font-size="247" font-family="monospace" fill="#745122">
+ <text x="${x?x*1.94:0}" y="${y*1.62}">GND</text><text x="${x?-x*1.94:0}" y="${-y*1.62}">R910</text></g></svg>`
+}
+const failureNames={contacts:"接触不足",height:"器件超高",polarity:"极性反向",on:"点亮电流",off:"关断电流",short:"短路电流",rating:"电阻功耗",led_rating:"LED 超额定电流"};
+function lots(request){
+ const d=data.production,c=d.contract,keys=Object.keys(c.boards);
+ const selected=Object.hasOwn(d.controls,request)&&request!=="unlinked"?request:"sequential";
+ let assignment=JSON.parse(JSON.stringify(d.controls[selected]));
+ root.innerHTML=hero("03 / ASSEMBLY CHANGE · K01","缺货后，三批订单怎么交付？",
+ "原指示灯停供。为三种板卡各配 200 颗新 LED，保持现有焊盘和走线。可调整型号与旋转角度，查验电极接触、极性、电流、库存和总价。",
+ group([n(d.census.combinations),d.census.local,d.census.solutions.length],["组合总数","单板均合格","同时满足采购要求"])+
+ '<p class="space" style="font-size:12px">解析模型即时预测 · 仅整单命中实测对照时标注原生结果</p>')+
+ heading("安排替代件",`<div class="pillbox" id="plans">${["unchanged","local","sequential","joint"].map(a=>`<button data-arm="${a}">${idLabel[a]}</button>`).join("")}</div>`)+
+ `<div class="cards" id="boards"></div><div class="grid half">
+ <section class="panel pad" id="bill" aria-live="polite"></section>
+ <section class="panel pad"><h3>怎样看焊盘图</h3><p class="subtle space">顶视图中，铜色方块表示两块 0.9 mm 焊盘核心。绿色 K 是阴极，应接 GND。蓝色 A 是阳极，应接 R910。每颗 LED 取中心位置，顺时针旋转。</p>
+ <p class="subtle space">最小接触覆盖率考虑横纵各 ±0.1 mm 的贴装误差。未达到 85% 时，该支路电气测试受阻。接触充分但极性反向时，继续计算反接电流。</p>
+ <p class="note">单价、器件特性和外壳限高为假设条件。更改选择只影响页面内的计算，不会修改 PCB 或调用外部工具。</p></section></div>`;
+ function update(){
+   let cost=0,qty={},issues=[];
+   const same=Object.keys(d.controls).filter(k=>k!=="unlinked").find(k=>keys.every(z=>String(d.controls[k][z])===String(assignment[z])));
+   for(const b of document.querySelectorAll("#plans button"))b.classList.toggle("active",b.dataset.arm===same);
+   $("#boards").innerHTML=keys.map(key=>{
+    const [sku,deg]=assignment[key],part=c.catalogue[sku],lot=c.boards[key];
+    qty[sku]=(qty[sku]||0)+lot.quantity;
+    cost+=part.cents*lot.quantity;
+    const row=d.options[key].find(v=>v.angle===deg&&v.sku===sku);
+    const faults=Object.keys(row.gates).filter(k=>!row.gates[k]).map(k=>failureNames[k]);
+    if(faults.length)issues.push(lotLabels[key]+" 未通过");
+    return `<section class="panel"><div class="between"><h3>${lotLabels[key]}</h3><span class="small mono">${key} · ${lot.rail_v} V</span></div>
+    <div class="board-details"><label>替代型号<select data-board="${key}" data-key="0" aria-label="${key} 替代型号">${Object.keys(c.catalogue).map(k=>option(k,k,sku)).join("")}</select></label>
+    <label>顺时针旋转<select data-board="${key}" data-key="1" aria-label="${key} 旋转">${c.angles.map(a=>option(a,a+"°",deg)).join("")}</select></label></div>
+    ${contactPlot(key,deg,part)}
+    <div class="fitted ${faults.length?"fail":""}">${faults.length?faults.join(" · "):"✓ 单板检查通过"}</div>
+    <div class="board-details"><div><small>最小接触覆盖率</small><code>${pct(row.coverage)}</code></div><div><small>器件高度 / 限高</small><code>${part.height} / ${lot.height_limit} µm</code></div><div><small>最坏点亮 / 额定电流</small><code>${row.peak_a==null?"受阻":(row.peak_a*1e3).toFixed(3)+" / "+(part.rating_ua/1000).toFixed(1)+" mA"}</code></div><div><small>批次成本</small><code>${n(part.cents*lot.quantity)} 分</code></div></div>
+    </section>`;
+   }).join("");
+   const inventory=Object.entries(qty).map(([k,x])=>{
+     const stock=c.catalogue[k].stock,extra=x-stock;
+     if(extra>0)issues.push(k+" 缺 "+extra+" 颗");
+     return item(k+" 需求 / 库存",`<span class="${extra>0?"failed":"met"}">${x} / ${stock} 颗</span>`);
+   }).join("");
+   if(cost>c.budget_cents)issues.push("超出预算 "+(cost-c.budget_cents)+" 分");
+   const native=records.find(r=>r.id==="K01/"+same);
+   $("#bill").innerHTML=`<div class="between"><h2>合并采购</h2>${stateTag(issues.length?"failed":"met")}</div>
+   <div class="space"><span class="metric">${n(cost)}</span> / ${n(c.budget_cents)} 分</div>
+   <div class="grayline ${cost>c.budget_cents?"over":""}"><div style="width:${Math.min(100,cost*100/c.budget_cents)}%"></div></div>
+   ${inventory}<p class="space ${issues.length?"failed":"met"}">${issues.join("，")||"三批全部满足库存、预算及单板要求。"}</p>
+   <div class="row space">${native?link(native.id,"查看原生"+(native.passed?"通过":"失败")+"记录"):'<span class="small">此组合仅有解析预测</span>'}</div>`;
+ }
+ $("#plans").onclick=e=>{if(e.target.dataset.arm){assignment=JSON.parse(JSON.stringify(d.controls[e.target.dataset.arm]));update()}};
+ $("#boards").onchange=e=>{
+  const b=e.target;
+  assignment[b.dataset.board][Number(b.dataset.key)]=b.dataset.key==="1"?Number(b.value):b.value;
+  update();$(`[data-board="${b.dataset.board}"][data-key="${b.dataset.key}"]`).focus({preventScroll:true});
+ };
+ update();
+}
+function pedigree(){
+ const d=data.lineage, sample=d.files.filter(f=>f.mixed);
+ const map=d.without_starters;
+ const groupName=t=>t.mixed_programs?"更换控制程序":t.members.some(m=>m.task==="P01")?"要求新增端口":"提前到 20 µs 检查";
+ const program={constant:"常量",threshold:"单阈值",hysteresis:"双阈值",persistent:"连续确认",loop:"执行超限"};
+ const rows=sample.map(t=>{
+  const m=t.members;
+  const first=m.find(x=>x.direct&&x.passed);
+  const href="#cam/"+encodeURIComponent(first.id);
+  const comparison=m.map(x=>{
+   const c=records.find(r=>r.id===x.id);
+   const name=x.task==="W01"?program[x.arm.split("-").at(-1)]:idLabel[x.arm]||x.arm;
+   return `<div class="checkrow"><a href="#evidence/${encodeURIComponent(x.id)}">${x.task} · ${name} ↗</a>${stateTag(c.passed?"met":"failed")}</div>`;
+  }).join("");
+  const info=t.mixed_programs
+    ?"相同的模拟前端，控制程序不同。点击各项查看计时结果。"
+    :m.some(x=>x.task==="P01")?"原板功能正常，尚未提供新端口。":(()=>{
+       const after=records.find(r=>r.id===m.find(x=>!x.passed).id).observed.worst.early;
+       return `${after.us} µs 时最差电压为 ${after.value.toFixed(6)} V，低于新增的 ${after.low} V 要求。`;
+    })();
+  return {task:first.id,card:`<section class="panel pad"><div class="between"><h3>${groupName(t)}</h3><a href="${href}">看板图 ↗</a></div>
+   <p class="small mono space">PCB · ${t.saved.slice(0,18)}</p>${comparison}<p class="note">${info}</p></section>`};
+ }).sort((a,b)=>a.task.localeCompare(b.task));
+ return `${heading("同一个 PCB 文件，为什么结论不同？")}
+ <section class="panel pad"><p>按 KiCad 保存后的完整文件逐字节核对。${d.submissions} 份对照中有 ${d.matched} 份留存了板文件指纹，包括 ${d.direct} 份制造复核和 ${d.matched-d.direct} 份控制程序试验。合并相同文件后共 ${d.distinct} 块，其中 ${d.mixed} 块在不同需求或程序下同时出现通过和失败。</p>
+ <p class="note">未纳入的两份对照分别因物料无效和指令不支持，缺少可核验的板文件。不同指纹仍可能属于同一电路家族。</p></section>
+ <div class="cards">${rows.map(x=>x.card).join("")}
+ <section class="panel pad"><div class="kicker">BOARD REUSE</div>
+ <h3 class="space">按工单随机切分会泄漏吗？</h3>
+ ${item("全部对照，零重叠切分",d.splits.valid+" / "+d.splits.possible)}
+ ${item("去除空板和简单直连",map.valid+" / "+map.possible)}
+ <p class="note">同时保留训练和测试两侧时，七个工单的全部切法都共享至少一份板文件。去掉公共起点后，以下各组仍需放在同一侧。</p><p class="mono space">${map.components.map(g=>g.join(" + ")).join("　·　")}</p>
+ <p class="note">所有样本均已用于开发。即使没有相同文件，也需要新的独立项目做盲测。</p></section></div>`;
+}
+
+function pairs(){
+ const d=data.paired,t=data.transport;
+ const labels={"receivers-n01":"StickHub","receivers-n03":"ColdFire","receivers-n04":"PIC","receivers-n05":"Video"};
+ const a=d.arms.nominal,b=d.arms.envelope;
+ const format=x=>`<span class="mono ${x.passes===d.k?"met":"failed"}">${x.passes} / ${d.k}</span>`;
+ const margin=x=>`<span class="mono ${x.worst_margin>=0?"met":"failed"}">${x.worst_margin.toFixed(4)}</span>`;
+ root.innerHTML=hero("04 / PAIRED PROJECTS","三次重复，差异来自哪块板？",
+ "两种确定性程序只读公开文件，各自在四个已知项目上运行三轮。所有差异都来自 ColdFire。相同输入下重复得到相同设计，可验证流程复现性。",
+ group([d.planned,d.paired_projects.length,n(a.probes+b.probes)],["独立容器试验","配对板卡","电气读数"])+
+ '<p class="space" style="font-size:12px">单次提交 · 每轮 300 秒上限 · 无重试 · 无模型调用</p>')+
+ heading("配对项目",'<span class="small">最小归一化裕量小于零表示越界</span>')+
+ `<section class="panel">${table(["项目","标称值选型","最小裕量","容差选型","最小裕量","通过率变化"],Object.keys(labels).map(k=>{
+   const x=d.by_task.nominal[k],y=d.by_task.envelope[k];
+   return [labels[k],format(x),margin(x),format(y),margin(y),x.passes===y.passes?"—":"+100 个百分点"];
+ }))}</section>
+ <div class="grid half space"><section class="panel pad"><h3>三种统计口径</h3>
+ <div class="space">${table(["指标","标称值","考虑容差"],[["单次平均 pass@1","pass@1"],["至少一次 pass@3","pass@k"],["三次全过 pass^3","pass^k"]].map(([name,k])=>[name,pct(a.paired[k]),pct(b.paired[k])]))}</div>
+ <p class="note">四块板等权。相同策略在同一块板上的三次提交内容一致，因此三种统计结果相同。无法据此推断模型在陌生板上的成功率。</p></section>
+ <section class="panel pad"><h3>运行与结算</h3>
+ ${item("标称选型 / 容差选型",a.passed+" / 12　·　"+b.passed+" / 12")}
+ ${item("参与者耗时中位数",a.participant_ms.median+" / "+b.participant_ms.median+" ms")}
+ ${item("运行错误 / 超时 / 缺测","0 / 0 / 0")}
+ ${item("Token 与费用","未采集")}
+ <p class="note">任务调度与独立评分耗时计入容器试验总时间。参与者时间单独计量。</p>
+ </section></div>
+ ${pedigree()}
+ ${heading("独立性与覆盖范围")}
+ <section class="panel pad"><div class="kicker">HARBOR · LOCKED COLLECTION</div><p class="space">锁定的任务集包含 ${t.coverage.variants} 个变体，其中 ${t.coverage.project_variants} 个变体使用 ${t.coverage.source_projects} 个真实 KiCad 示例工程，另有 14 个变体来自 4 组自建电路需求，盲测项目数为 0。P01 和 K01 是单独的试点任务。</p>
+ <p class="note">全部 ${t.trials} 次传输对照与直接评分一致。23 个未修改起点均失败，23 个已知答案均通过。这只能验证交付与评分流程。它们和上方的 24 次试验分开统计。</p></section>`;
+}
+function audits(){
+ const x=data.trace,g=data.grid,t=data.totals;
+ const flips=x.trials.filter(r=>r.before!==r.after);
+ const rej=g.trials.filter(r=>r.initial!==r.current);
+ root.innerHTML=hero("05 / GRADER AUDIT","同一份文件，为什么改判？",
+ "把提交内容固定，分别检查禁止的重复走线，以及恰好达到长度下限的合法走线。前者检验误接受，后者检验误拒绝。",
+ group([x.comparisons,g.submissions,"0"],["走线对照","边界文件","修复后标签冲突"])+
+ '<p class="space" style="font-size:12px">两组定向反例分别报告，未估计总体误判率。</p>')+
+ heading("两组定向回归")+
+ `<div class="grid half"><section class="panel pad">
+ <div class="kicker">A / 重复走线</div><div class="metric">${x.before.false_accepts} → ${x.after.false_accepts}</div>
+ <h3>30 份禁止方案中的误接受</h3>
+ <p class="note">仅检查端点会放过来回折返的线段。新评分器把同层中心线投影到共同轴上，累加重复覆盖长度。35 份合法文件均保持通过。</p>
+ ${table(["工单","重复长度","修复前","修复后"],flips.map(v=>[v.task,v.repeated_mm.toFixed(2)+" mm","通过","拒绝"]))}</section>
+ <section class="panel pad"><div class="kicker">B / 精确长度下限</div>
+ <div class="metric">${g.prior.false_rejects} → ${g.revised.false_rejects}</div>
+ <h3>21 份合法方案中的误拒绝</h3>
+ <p class="note">浮点相减可能将 0.01 mm 读成更短的线段。改为整数纳米比较后，全部合法方案通过原生复核。9 份短 1 nm 的文件仍被拒绝。</p>
+ ${table(["工单","路径","修复前","修复后"],rej.map(v=>[v.task,v.example.split("-")[0],"拒绝","通过"]))}</section></div>
+ ${heading("如何理解分数")}
+ <div class="panel pad">
+ <p>主要判据是全部要求通过。辅助分参考 PCBA-Bench 附录 B 的分档方式，按本项目的工单解释严重度。最严重的失败决定起始分，每多一项失败减 0.03，最低降到该档下限。前置受阻项不额外扣分。</p>
+ <div class="space">${table(["状态","辅助分范围","对照数"],[["full","1.00"],["minor","0.65 – 0.90"],["major","0.40 – 0.60"],["critical","0.15 – 0.35"],["unusable","0.05 – 0.10"],["basic","0.00"]].map(([key,v])=>[bands[key],v,t.severity[key]]))}</div>
+ <p class="note">例如 K01 中，触点不匹配和器件超高同为 0.10 分。前者让一个批次的电气验证受阻，后者仍有三个批次的电气读数。</p>
+ <div class="row">${link("K01/perpendicular","触点不匹配") }${link("K01/height","器件超高")}</div></div>
+ ${heading("复核边界")}
+ <div class="panel pad"><p>报告从本地归档重算分项和对照结果。原生报告与波形来自已保存的验证运行。打开本页不会重新运行 KiCad 或仿真器。证据页可展开查看来源文件、原文行号和 JSON 指针。</p>
+ <p class="note">本批记录使用合成元件参数、局部电路模型和公开开发板。它不覆盖实际生产验证、完整产品的信号完整性或独立盲测，不能用于给大模型排名。</p>
+ <div class="small mono">copperloop suite report docs/evaluation --out runs/benchmark.html</div></div>`;
+}
+const caseNames={"receivers-n01":"StickHub","receivers-n03":"ColdFire","receivers-n04":"PIC","receivers-n05":"Video"};
+function readback(request){
+ const {paired:d,report:r}=data.selfcheck;
+ const labels={typical:"只查标称值",observe:"完整检查，原样提交",respond:"发现问题后修订"};
+ const keys=Object.keys(labels);
+ const initial=Object.hasOwn(caseNames,request)?request:"receivers-n03";
+ root.innerHTML=hero("06 / SELF-CHECK","测出问题之后，设计改了吗？",
+ "三组程序先写出同一份设计，再由新进程读取文件并计算。只看标称值和测完后原样提交，得到相同成绩。第三组在检查失败后修改元件并复验。",
+ group(keys.map(k=>d.arms[k].passed+" / "+d.arms[k].planned),["只查标称","完整检查","修订复验"])+
+ '<p class="space" style="font-size:12px">四个已知项目 · 三轮脚本复现 · 每轮只交付最后一份文件</p>')+
+ heading("同一项目上的三个选择",`<div class="row">
+ <select id="readProject" aria-label="自检项目">${Object.entries(caseNames).map(([k,v])=>option(k,v,initial)).join("")}</select>
+ <select id="readRep" aria-label="自检轮次">${[1,2,3].map(v=>option(v,"第 "+v+" 轮",1)).join("")}</select></div>`)+
+ '<div id="checkDetails"></div>';
+ const reading=(m,x)=>x===null?"未检查":m.signal==="isupply"?(x*1e6).toFixed(4)+" µA":x.toFixed(6)+" V";
+ const stimulus={bounce:"触点抖动",assert:"信号置位",release:"信号释放",quiescent:"静态电流与电压",glitch:"毛刺",monitor:"监测状态",loaded:"负载状态"};
+ const scene=m=>escapeHTML(stimulus[m.scenario]||m.scenario);
+ function update(){
+  const task=$("#readProject").value;
+  const round=Number($("#readRep").value);
+  const sessions=keys.map(k=>r.sessions.find(s=>s.actor===k&&s.task===task&&s.repeat===round));
+  if(sessions.some(s=>!s?.checks.length||!s.checks[0])){
+   $("#checkDetails").textContent="本轮缺少可比记录。";return;
+  }
+  const a=sessions[0].checks[0],b=sessions[1].checks[0],rev=sessions[2].checks.length===2,c=sessions[2].checks.at(-1);
+  const cards=sessions.map(s=>{
+   const first=s.checks[0],last=s.checks.at(-1),ok=s.status==="pass";
+   const desc=first.warned?(s.revised?"已修改并复验":"发现越界，保留原文件"):(first.checked<first.total?"未查容差端点":"自检未发现越界");
+   const fraction=first.checked/first.total;
+   return `<article class="panel pad"><div class="between"><h3>${labels[s.actor]}</h3>${stateTag(ok?"met":"failed")}</div>
+    <div class="space small">首次自检覆盖</div><div class="metric mono">${first.checked} <span class="subtle">/ ${first.total}</span></div>
+    <div class="range"><span style="width:${pct(fraction)}"></span></div>
+    ${item("首次发现越界",first.warned+" 个检查点")}
+    ${item("修订次数",s.revised?"1 次":"0 次")}
+    ${item("交付文件越界",((last.categories.detected||0)+(last.categories.missed||0)+(last.categories.uncovered_failure||0))+" 个检查点")}
+    <p class="note">${desc}</p><p class="mono small space">SHA-256 · ${last.checked_file.slice(0,14)}</p></article>`
+  }).join("");
+  const limit=(m,kind)=>`<div class="checkrow"><span>${kind} · ${scene(m)} ${m.us} µs</span><b class="${m.passed?"met":"failed"}">${reading(m,m.value)}</b></div>`;
+  $("#checkDetails").innerHTML=`<div class="cards">${cards}</div>
+   ${heading(rev?"修订前后对照":"首次提交即满足全部工况")}
+   <div class="grid half">
+    <section class="panel pad"><h3>器件实际取值</h3><div class="space">
+    ${table(["位号","第一版","最终版"],a.order.map(ref=>[escapeHTML(ref),escapeHTML(a.choices[ref]),`<span class="${c.choices[ref]!==a.choices[ref]?"met":""}">${escapeHTML(c.choices[ref])}</span>`]))}</div></section>
+    <section class="panel pad"><h3>独立仿真中裕量最小的检查点</h3>
+    ${limit(a.limiting,"第一版")}${limit(c.limiting,"最终版")}
+    <p class="note">${rev?"第一版使用同一轮、同一项目中提交内容完全相同的对照组原生结果。修订版重新交给独立容器评分。":"三个策略的交付文件内容一致。第一版在完整工况下已通过，没有触发修订。"}</p></section>
+   </div>
+   ${heading("第一版的越界点",`<span class="small">容差符号依次对应 ${a.order.join("、")}，− 为下限，+ 为上限</span>`)}
+   <section class="panel">${!b.exceptions.length?'<p class="pad">完整容差检查未发现越界，独立仿真也全部通过。</p>':table(["测试条件","信号","容差","采样时间","标称自检","完整自检","ngspice","允许范围"],b.exceptions.map(m=>[
+    scene(m),m.signal,`<code>${m.corner}</code>`,m.us+" µs",m.corner==="nominal"?"已覆盖":"未覆盖",reading(m,m.forecast),`<b class="failed">${reading(m,m.value)}</b>`,reading(m,m.low)+" – "+reading(m,m.high)
+   ]))}</section><p class="note">自检数据由参与程序计算，独立评分使用保存后的工程和 ngspice。每个容差点是同一设计的测量值，重复运行只检验脚本能否复现。</p>`;
+  history.replaceState(null,"","#readback/"+task);
+ }
+ $("#readProject").onchange=update;$("#readRep").onchange=update;update();
+}
+const faultLabels={original:"原始制造文件",drop_segment:"漏画一段走线",bridge:"跨网络搭桥",width:"线宽变化",mask:"阻焊开窗偏移",missing_drill:"少钻一个孔",size:"孔径放大",outline:"板框偏移",swap:"上下铜层互换",unsupported:"不支持的镜像指令",annotation:"仅更改网络标注"};
+function artwork(view,active){
+ const src=view.layers;
+ const xy=p=>[(p[0]/1e6-90).toFixed(4),(p[1]/1e6-80).toFixed(4)];
+ function lines(key,color,opacity=1){
+  return src[key][1].map(([a,b,width])=>{
+   const [x,y]=xy(a),[u,v]=xy(b);
+   return `<path d="M${x} ${y} L${u} ${v}" fill="none" stroke="${color}" stroke-width="${width/1e6}" stroke-linecap="round" opacity="${opacity}"/>`;
+  }).join("");
+ }
+ const circles=(key,fill,color,thick)=>src[key][0].map(([p,d])=>{
+   const [x,y]=xy(p);
+   return `<circle cx="${x}" cy="${y}" r="${d/2e6}" fill="${fill}" stroke="${color}" stroke-width="${thick}"/>`;
+ }).join("");
+ const graph=view.outcome.graph;
+ const letters=Object.entries(view.pins).map(([id,[p,net]])=>{
+  const [x,y]=xy(p);
+  const flagged=graph&&(graph.opens.includes(net)||graph.merged.flat().includes(net));
+  return `<g><title>${escapeHTML(id)} · ${escapeHTML(net)}</title>${flagged?`<circle cx="${x}" cy="${y}" r="1.35" fill="none" stroke="#fa8464" stroke-width=".2"/>`:""}<text x="${x}" y="${Number(y)-1.7}" text-anchor="middle" font-weight="600" font-family="monospace" font-size=".82" fill="${flagged?"#ffb197":"#d6e7e1"}">${escapeHTML(id)}</text></g>`;
+ }).join("");
+ return `<svg viewBox="-2 -2 60 37.5" width="100%" role="img" aria-label="从导出制造文件解析的焊盘、钻孔和铜线" style="display:block;background:#102f34">
+ <rect x="0" y="0" width="55.88" height="33.02" fill="#1b4146"/>
+ ${lines("Edge_Cuts","#acccc5")}
+ ${active!=="F"?lines("B_Cu","#70b5ff",.92):""}
+ ${active!=="B"?lines("F_Cu","#ffb577"):""}
+ ${circles(active==="B"?"B_Cu":"F_Cu","#efbf86","none",0)}
+ ${active==="mask"?circles("B_Mask","none","#66ffd0",.19):""}
+ ${circles("PTH-drl","#0d2027","#081f23",.06)}${letters}
+ </svg>`;
+}
+
+function cam(request){
+ const c=data.cam,s=c.summary;
+ const initial=Object.hasOwn(c.designs,request)?request:"P01/joint";
+ root.innerHTML=hero("07 / GERBER READBACK","铜线导出后，还能接通吗？",
+ "44 个设计实际导出了双面铜层、阻焊、板框和钻孔图。根据图中的物理位置重建连接，发现 7 份开路和 1 份短路，和 KiCad 的检查结论一致。另有 1 份输入因物料不在目录中被拒。",
+ group([s.passed+" / "+s.plotted,s.holes,s.traces],["制造图复核通过","镀通孔","铜线段"])+
+ '<p class="space" style="font-size:12px">限双层圆形通孔板 · 未覆盖任意 Gerber 指令或工厂制程</p>')+
+ heading("制造图复核",`<div class="row"><select id="plotDesign" aria-label="制造设计">${Object.keys(c.designs).map(k=>option(k,k.split("/")[0]+" · "+(idLabel[k.split("/")[1]]||k.split("/")[1]),initial)).join("")}</select>
+ <select id="plotFault" aria-label="制造文件改动">${Object.entries(faultLabels).map(([v,label])=>option(v,label,"original")).join("")}</select></div>`)+
+ `<div class="grid"><section class="panel">
+ <div class="paneltop between" style="gap:10px;flex-wrap:wrap"><h3 id="plotTitle"></h3><div class="pillbox" id="layers">${[["both","双面铜"],["F","正面"],["B","背面"],["mask","背面开窗"]].map(([k,v])=>`<button data-layer="${k}">${v}</button>`).join("")}</div></div>
+ <div id="camSvg"></div><div class="pad">${dots([["#e08a37","正面铜线"],["#5799db","背面铜线"],["#f3ba79","焊盘"],["#112f34","钻孔"],["#ec664a","异常网络"],["#27b292","阻焊开窗"]])}
+ <p class="note" id="plotCaption"></p></div></section>
+ <section id="camResult" class="panel pad" aria-live="polite"></section></div>
+ ${heading("同一块板，修改交付文件")}
+ <div class="panel">${table(["对照","改动内容","判定","定位"],Object.entries(s.mutations).map(([k,v],i)=>[
+  String(i+1).padStart(2,"0"),`<button class="action" data-fault="${k}">${faultLabels[k]} ↗</button>`,
+  v.status==="unsupported"?"无法解析":stateTag(v.status==="pass"?"met":"failed"),
+  v.status==="unsupported"?"超出支持范围":v.failed.map(t=>gateName(t)).join("、")||"几何未改变"
+ ]))}</div><p class="note">点击任一对照，回到 P01 联合设计查看改动。故障仅施加在已导出的图中，不改变原始板。整体验收仍需机械、电气和采购检查。</p>`;
+ function gateName(k){return {outline:"板框",lands:"焊盘",drill:"钻孔",mask:"阻焊开窗",F_Cu:"正面铜线",B_Cu:"背面铜线",connections:"连接关系"}[k]}
+ const title=$("#plotTitle"),design=$("#plotDesign"),fault=$("#plotFault");
+ let active="both";
+ function update(){
+  if(fault.value!=="original")design.value="P01/joint";
+  history.replaceState(null,"","#cam/"+encodeURIComponent(design.value));
+  const source=c.designs[design.value],view=fault.value==="original"?source:c.alterations[fault.value];
+  const status=faultLabels[fault.value];
+  title.textContent=design.value+" · "+status;
+  for(const b of document.querySelectorAll("#layers button")){
+   b.classList.toggle("active",b.dataset.layer===active);b.disabled=!view;
+  }
+  $("#plotCaption").textContent=fault.value==="original"?"从六份制造图按坐标重建，焊盘标识来自设计文件。红圈标出受影响网络的所有焊盘。":"对照保持源板不变。顶部统计只包含未经修改的制造图。";
+  const brief=item("原板 DRC",stateTag(source.drc_clean?"met":"failed"));
+  if(!view){
+   $("#camSvg").innerHTML='<div class="pad" style="background:#112e34;color:#fff">无法按固定输出格式解码，未生成图形。</div>';
+   $("#camResult").innerHTML=brief+'<p class="note">图层身份或绘图指令不在当前支持范围内，停止检查。该结果不计为开路或短路。</p>';
+   return;
+  }
+  $("#camSvg").innerHTML=artwork(view,active);
+  const r=view.outcome,g=r.graph;
+  const reason=g?[
+    ...(g.opens.length?["开路 · "+g.opens.join("、")]:[]),
+    ...g.merged.map(group=>"短接 · "+group.join(" 与 ")),
+    ...(g.floating?["悬空铜区 · "+g.floating]:[])
+  ].join("　")||"各网络连接正确":"焊盘或孔位异常，未判定连通性";
+  $("#camResult").innerHTML=`<div class="between"><h3>制造图检查结果</h3>${stateTag(r.passed?"met":"failed")}</div>
+  ${brief}${Object.entries(r.gates).map(([k,v])=>item(gateName(k),stateTag(v===null?"blocked":v?"met":"failed"))).join("")}
+  <p class="note">${escapeHTML(reason)}</p><p class="small mono space">PCB · ${source.saved.slice(0,18)}</p>`;
+ }
+ design.onchange=()=>{fault.value="original";active="both";update()};
+ fault.onchange=()=>{active=fault.value==="mask"?"mask":"both";update()};
+ for(const b of document.querySelectorAll("#layers button"))b.onclick=()=>{active=b.dataset.layer;update()};
+ for(const b of document.querySelectorAll("[data-fault]"))b.onclick=()=>{
+  fault.value=b.dataset.fault;fault.onchange();design.scrollIntoView({block:"start"});
+ };
+ update();
+}
+
+function route(){
+ const [key,arg]=location.hash.slice(1).split("/");
+ const pages={evidence,power,lots,pairs,audit:audits,readback,cam};
+ const view=Object.hasOwn(pages,key)?key:"evidence";
+ for(const a of document.querySelectorAll("nav a")){
+  if(a.hash==="#"+view){a.setAttribute("aria-current","page"); if(innerWidth<=800)a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current");
+ }
+ let param="";
+ try{param=decodeURIComponent(arg||"")}catch{}
+ pages[view](param);
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

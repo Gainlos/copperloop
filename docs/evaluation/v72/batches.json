@@ -1,0 +1,347 @@
+{
+  "aggregate": {
+    "attempts": 6,
+    "batches": [
+      {
+        "calibrated": true,
+        "elapsed_ms": 120119,
+        "example": 0.29,
+        "measured": 3,
+        "scores": [
+          0.0,
+          1.0,
+          0.29
+        ],
+        "statuses": [
+          "scored",
+          "scored",
+          "scored"
+        ],
+        "valid": true
+      },
+      {
+        "calibrated": true,
+        "elapsed_ms": 124737,
+        "example": 0.29,
+        "measured": 3,
+        "scores": [
+          0.0,
+          1.0,
+          0.29
+        ],
+        "statuses": [
+          "scored",
+          "scored",
+          "scored"
+        ],
+        "valid": true
+      }
+    ],
+    "blind_tasks": 0,
+    "calibrations": 2,
+    "complete": true,
+    "model_calls": 0,
+    "observed": 6,
+    "products": 1,
+    "repeat_agreement": true,
+    "unique_designs": 1
+  },
+  "readback": {
+    "adc": {
+      "address": 72,
+      "bits": 12,
+      "config": 2755,
+      "fs_mv": 256,
+      "lsb_ua": 625,
+      "lsb_uv": 125,
+      "mux": "ain0-ain1",
+      "polarity": 1,
+      "shunt_mohm": 200
+    },
+    "contacts_um": {
+      "j1": [
+        [
+          5000,
+          10730
+        ],
+        [
+          5000,
+          13270
+        ]
+      ],
+      "j2": [
+        [
+          45000,
+          10730
+        ],
+        [
+          45000,
+          13270
+        ]
+      ],
+      "j3": [
+        [
+          19500,
+          15160
+        ],
+        [
+          19500,
+          17700
+        ],
+        [
+          19500,
+          20240
+        ]
+      ]
+    },
+    "copper_sha256": "8e20eb7c1da63951021dcddd9e0bbe1c30f093b7bb1d063ca98fddd8dc0b5ceb",
+    "parts": 13,
+    "passed": true,
+    "pins": {
+      "c1": [
+        "VIN",
+        "GND"
+      ],
+      "c2": [
+        "VOUT",
+        "GND"
+      ],
+      "c3": [
+        "VOUT",
+        "GND"
+      ],
+      "c4": [
+        "VOUT",
+        "GND"
+      ],
+      "c5": [
+        "VOUT",
+        "GND"
+      ],
+      "j1": [
+        "VIN",
+        "GND"
+      ],
+      "j2": [
+        "VOUT",
+        "SENSE"
+      ],
+      "j3": [
+        "SDA",
+        "SCL",
+        "GND"
+      ],
+      "r1": [
+        "SENSE",
+        "GND"
+      ],
+      "r2": [
+        "SDA",
+        "VOUT"
+      ],
+      "r3": [
+        "SCL",
+        "VOUT"
+      ],
+      "u1": [
+        "VIN",
+        "GND",
+        "VIN",
+        null,
+        "VOUT"
+      ],
+      "u2": [
+        "GND",
+        null,
+        "GND",
+        "SENSE",
+        "GND",
+        null,
+        null,
+        "VOUT",
+        "SDA",
+        "SCL"
+      ]
+    },
+    "segments": 44,
+    "size_um": [
+      50000,
+      24000
+    ],
+    "stack_um": [
+      35,
+      200,
+      18,
+      1094,
+      18,
+      200,
+      35
+    ],
+    "thickness_um": 1600,
+    "vias": 18
+  },
+  "records": [
+    {
+      "policy": "a14ffb4724d3749fb2ac9e3314a602faa50be514b04fa5fa14a38c067b3f8009",
+      "runs": [
+        {
+          "arm": "noop",
+          "elapsed_ms": 2906,
+          "hints": [],
+          "pair": [
+            0.0,
+            0.0
+          ],
+          "reward": 0.0,
+          "status": "scored"
+        },
+        {
+          "arm": "reference",
+          "elapsed_ms": 14638,
+          "hints": [],
+          "pair": [
+            1.0,
+            1.0
+          ],
+          "reward": 1.0,
+          "status": "scored"
+        },
+        {
+          "arm": "independent",
+          "binding": "0148bda37b5bb65e4a09620fde98d986ddf7ecf824b76337101f4ebe71f9c9e7",
+          "checks": [
+            {
+              "drc": {
+                "error": {},
+                "warning": {}
+              },
+              "erc": {
+                "error": {},
+                "warning": {}
+              },
+              "parity": 0,
+              "refilled": true,
+              "unconnected": 0,
+              "version": "9.0.8"
+            },
+            {
+              "drc": {
+                "error": {},
+                "warning": {
+                  "lib_footprint_mismatch": 13
+                }
+              },
+              "erc": {
+                "error": {},
+                "warning": {}
+              },
+              "parity": 0,
+              "refilled": true,
+              "unconnected": 0,
+              "version": "10.0.8"
+            }
+          ],
+          "elapsed_ms": 102575,
+          "hints": [
+            "read-only file system",
+            "no such file"
+          ],
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        }
+      ],
+      "tools": [
+        "9.0.8",
+        "ngspice-44.2",
+        "absent",
+        "Python 3.13.5",
+        "-1 38 65532"
+      ]
+    },
+    {
+      "policy": "a14ffb4724d3749fb2ac9e3314a602faa50be514b04fa5fa14a38c067b3f8009",
+      "runs": [
+        {
+          "arm": "noop",
+          "elapsed_ms": 1024,
+          "hints": [],
+          "pair": [
+            0.0,
+            0.0
+          ],
+          "reward": 0.0,
+          "status": "scored"
+        },
+        {
+          "arm": "reference",
+          "elapsed_ms": 15420,
+          "hints": [],
+          "pair": [
+            1.0,
+            1.0
+          ],
+          "reward": 1.0,
+          "status": "scored"
+        },
+        {
+          "arm": "independent",
+          "binding": "0148bda37b5bb65e4a09620fde98d986ddf7ecf824b76337101f4ebe71f9c9e7",
+          "checks": [
+            {
+              "drc": {
+                "error": {},
+                "warning": {}
+              },
+              "erc": {
+                "error": {},
+                "warning": {}
+              },
+              "parity": 0,
+              "refilled": true,
+              "unconnected": 0,
+              "version": "9.0.8"
+            },
+            {
+              "drc": {
+                "error": {},
+                "warning": {
+                  "lib_footprint_mismatch": 13
+                }
+              },
+              "erc": {
+                "error": {},
+                "warning": {}
+              },
+              "parity": 0,
+              "refilled": true,
+              "unconnected": 0,
+              "version": "10.0.8"
+            }
+          ],
+          "elapsed_ms": 108293,
+          "hints": [
+            "read-only file system",
+            "no such file"
+          ],
+          "pair": [
+            0.29,
+            0.29
+          ],
+          "reward": 0.29,
+          "status": "scored"
+        }
+      ],
+      "tools": [
+        "9.0.8",
+        "ngspice-44.2",
+        "absent",
+        "Python 3.13.5",
+        "-1 38 65532"
+      ]
+    }
+  ]
+}

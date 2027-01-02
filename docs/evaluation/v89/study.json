@@ -1,0 +1,883 @@
+{
+  "captures": [
+    "1af0dca0b26d8f1ad90e75e5c86fbf9f4744c60cd71bdac7ffa703b49ed3716e",
+    "1af0dca0b26d8f1ad90e75e5c86fbf9f4744c60cd71bdac7ffa703b49ed3716e"
+  ],
+  "controls": {
+    "count": "file set or rules",
+    "cut_trace": "protected content",
+    "incorrect_value": "field",
+    "inventory": "BOM items",
+    "library": "protected content",
+    "manufacturer": "field",
+    "opposite_inputs": "wiring",
+    "rule": "file set or rules",
+    "schematic": "field",
+    "wrong_stock": "field"
+  },
+  "driver": "a0359f0f8bc9ecc4393af9e8513e322ba20ca9c5a9f1dc97ecfe60f881f30a91",
+  "images": [
+    "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+    "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c"
+  ],
+  "lab": "0d55de386d77b6cbef90ef505b2e90687cee68de8c3f3286586f5e082104a834",
+  "measured": {
+    "deliveries": {
+      "9f732e8c6ec4549a624d527d914d2f5599bee12abf837e283ed4976125e53f32": {
+        "checked": {
+          "files": {
+            "Sense.kicad_sym": "ec2b754bd869f6035ac15abe20622abb6dfa0bb7c9430f6d865b3dd7197ec496",
+            "board.kicad_pcb": "6aa7b0c54721131ccfd112cbff8a254d4634add4bbb3c8cd7594b21679c41057",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "80fda81a91dd649cf71a396c4cdc87e6890ea57f000b55320b6e8a16ee32ada0",
+            "bom.csv": "bdcfdb195580fb2d7f22d91bb667d0f145936631894ff7169c08e4b8ce2a0cba",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "segments": 79,
+          "selection": {
+            "design": [
+              22000,
+              6040,
+              82000
+            ],
+            "failures": [
+              "pressed_low"
+            ],
+            "parts": [
+              "RC0603FR-0722KL",
+              "CRCW060311K5FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "CRCW06036K04FKED",
+              "CRCW06036K04FKED",
+              "CRCW060382K0FKEAHP",
+              "CRCW06036K04FKED"
+            ],
+            "reserves": {
+              "bridge": 2333.331122,
+              "common": 3367.468414,
+              "contact": 4421.487603,
+              "injected": 5531.106251,
+              "open": 2488.22314,
+              "power": 92.710744,
+              "pressed_high": 24.421959,
+              "pressed_low": -2443.695268,
+              "released": 430.866383,
+              "short": 2336.25
+            }
+          },
+          "vias": 11
+        },
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "ac78fec4b100dd29450820d91f03dc308dd34e843ae73f7b9d143d83ce4c11dd": {
+        "checked": {
+          "files": {
+            "Sense.kicad_sym": "2c780c658b9d9ca5b031427d8c364ae7e0d168b7b65bd3b4d4159ab8ce2b3eb1",
+            "board.kicad_pcb": "cc80178c149a58ec7304c945377a0460467a1916a1ac4c044920f91661e0ea87",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "5e29ed9c4e083730939d4a2028c16b163e7a80b6abe55b5673614ae17c8e27b0",
+            "bom.csv": "1c54a3b6235a2ef679bb926f80df2dbef96967e388ab1f5f2d602dbe386b9742",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "segments": 79,
+          "selection": {
+            "design": [
+              2230,
+              22000,
+              6040
+            ],
+            "failures": [
+              "contact"
+            ],
+            "parts": [
+              "TNPW06032K23BEEA",
+              "CRCW060311K5FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "RC0603FR-0722KL",
+              "CRCW06036K04FKED",
+              "CRCW06036K04FKED",
+              "CRCW06036K04FKED"
+            ],
+            "reserves": {
+              "bridge": 963.53694,
+              "common": 3377.95076,
+              "contact": -707.297187,
+              "injected": 3236.328733,
+              "open": 2473.440246,
+              "power": 28.088055,
+              "pressed_high": 346.916296,
+              "pressed_low": 463.070553,
+              "released": 855.429252,
+              "short": 992.216414
+            }
+          },
+          "vias": 11
+        },
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "bfb5fbeb407185f310a871a89c6ac0a9ac424cf38a502b52061e7f9858ea2364": {
+        "checked": {
+          "files": {
+            "Sense.kicad_sym": "1e11ca7d1d08384707aa2c8cd92034b02322242728b686f7f9097ac12f13e95d",
+            "board.kicad_pcb": "7a7e4c9a3ed097704a6af021d63f0d0034a9624cfb44f945373a0717c5c8ca9b",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "670b9241588581468296e09b4fd08567a4ab0e56bf8b8de164380b959eae0f7a",
+            "bom.csv": "afe3aeabed8ef6b167f10d589f0f2d28ee814cf32ed63d09d3a301d9e3e000ca",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "segments": 79,
+          "selection": {
+            "design": [
+              1600,
+              51000,
+              10700
+            ],
+            "failures": [
+              "pressed_high",
+              "contact",
+              "power"
+            ],
+            "parts": [
+              "CRCW06031K60FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "RC0603FR-0751KL",
+              "CRCW06036K04FKED",
+              "RC0603FR-0710K7L",
+              "CRCW06036K04FKED"
+            ],
+            "reserves": {
+              "bridge": 439.155112,
+              "common": 3382.296566,
+              "contact": -2954.545455,
+              "injected": 3964.693077,
+              "open": 3338.997663,
+              "power": -0.227273,
+              "pressed_high": -791.717415,
+              "pressed_low": 1455.272751,
+              "released": 2006.579388,
+              "short": 479.056316
+            }
+          },
+          "vias": 11
+        },
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "e3647c2fae2b710b8ae82ced278c7d6589d8b9bc864f122fc7513c1796f0020d": {
+        "checked": {
+          "files": {
+            "Sense.kicad_sym": "1c5aafc1eda1140dd5aa46c432a32a65364327750c48a6a2b4cf75cd7d2028ce",
+            "board.kicad_pcb": "34f6be6bf8e1c17e726ceac214e4cf5021f86f8bf79be7f4661b37c4e2237bdc",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "65b22d3b9cd7aef29a904fdb7154c12caf0313f15881a12453c39d4934661d47",
+            "bom.csv": "d5cb360d0fed53a7613460438dec0b2fbdfc66abdd198b0757540da46a3d4afc",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "segments": 79,
+          "selection": {
+            "design": [
+              4930,
+              51000,
+              10700
+            ],
+            "failures": [],
+            "parts": [
+              "TNPW06034K93BEEA",
+              "CRCW060311K5FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "RC0603FR-0751KL",
+              "CRCW06036K04FKED",
+              "RC0603FR-0710K7L",
+              "CRCW06036K04FKED"
+            ],
+            "reserves": {
+              "bridge": 466.051551,
+              "common": 3371.659545,
+              "contact": 2418.403098,
+              "injected": 3975.313435,
+              "open": 2705.202143,
+              "power": 67.471879,
+              "pressed_high": 591.264916,
+              "pressed_low": 292.873104,
+              "released": 486.598842,
+              "short": 479.056316
+            }
+          },
+          "vias": 11
+        },
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "eb4364807231f9c275b92bf4be276b53b95290683b2c29f7b79df68295eb1398": {
+        "checked": {
+          "files": {
+            "Sense.kicad_sym": "069d7e6145722507d6b65141b12af27a77523a557e7e105a385bf98146f3c8b9",
+            "board.kicad_pcb": "1b7e16c08850d69e37dd5d059cbe117b43d47eb6ef25b7ce9ec9e7b36406646a",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "bfc50dd115c978aeecb7f771758e97625ec1e98471f4f26fe53bf18262a20ccc",
+            "bom.csv": "98ef2ade72a0d8770d27a727943256cc73d7fa670b8fea3abbe23dda902430f3",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "segments": 79,
+          "selection": {
+            "design": [
+              6040,
+              51000,
+              11500
+            ],
+            "failures": [],
+            "parts": [
+              "CRCW06036K04FKED",
+              "CRCW060311K5FKEAHP",
+              "CRCW060311K5FKEAHP",
+              "RC0603FR-0751KL",
+              "CRCW06036K04FKED",
+              "CRCW060311K5FKEAHP",
+              "CRCW06036K04FKED"
+            ],
+            "reserves": {
+              "bridge": 468.437512,
+              "common": 3370.678437,
+              "contact": 2892.835641,
+              "injected": 4063.194367,
+              "open": 2613.393669,
+              "power": 73.449729,
+              "pressed_high": 684.405339,
+              "pressed_low": 153.178554,
+              "released": 297.751505,
+              "short": 479.056316
+            }
+          },
+          "vias": 11
+        },
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      }
+    },
+    "routing": {
+      "board": "34f6be6bf8e1c17e726ceac214e4cf5021f86f8bf79be7f4661b37c4e2237bdc",
+      "paths": [
+        [
+          "LOW",
+          "R4.2",
+          "R5.1",
+          2
+        ],
+        [
+          "LOW",
+          "R5.1",
+          "U1.2",
+          3
+        ],
+        [
+          "SENSE",
+          "R2.2",
+          "R3.1",
+          2
+        ],
+        [
+          "SENSE",
+          "R3.1",
+          "U1.3",
+          3
+        ],
+        [
+          "SENSE",
+          "U1.3",
+          "U1.6",
+          2
+        ],
+        [
+          "HIGH",
+          "R6.2",
+          "R7.1",
+          2
+        ],
+        [
+          "HIGH",
+          "R6.2",
+          "U1.5",
+          3
+        ],
+        [
+          "LEVER",
+          "J3.1",
+          "R1.2",
+          2
+        ],
+        [
+          "LEVER",
+          "R1.2",
+          "R2.1",
+          3
+        ],
+        [
+          "BRAKE",
+          "J5.3",
+          "U1.7",
+          9
+        ],
+        [
+          "BRAKE",
+          "U1.7",
+          "U1.1",
+          4
+        ],
+        [
+          "BRAKE",
+          "U1.7",
+          "R8.2",
+          3
+        ],
+        [
+          "V12",
+          "C1.1",
+          "U1.8",
+          9
+        ],
+        [
+          "V12",
+          "C1.1",
+          "J5.1",
+          7
+        ],
+        [
+          "V12",
+          "J5.1",
+          "R1.1",
+          6
+        ],
+        [
+          "V5",
+          "C2.1",
+          "R6.1",
+          4
+        ],
+        [
+          "V5",
+          "R6.1",
+          "R8.1",
+          10
+        ],
+        [
+          "V5",
+          "R6.1",
+          "J5.2",
+          3
+        ],
+        [
+          "V5",
+          "R8.1",
+          "R4.1",
+          6
+        ],
+        [
+          "GND",
+          "C1.2",
+          "R7.2",
+          4
+        ],
+        [
+          "GND",
+          "R7.2",
+          "C2.2",
+          3
+        ],
+        [
+          "GND",
+          "C2.2",
+          "J5.4",
+          3
+        ],
+        [
+          "GND",
+          "C1.2",
+          "U1.4",
+          8
+        ],
+        [
+          "GND",
+          "U1.4",
+          "R3.2",
+          3
+        ],
+        [
+          "GND",
+          "R3.2",
+          "R5.2",
+          7
+        ],
+        [
+          "GND",
+          "R3.2",
+          "J3.2",
+          5
+        ]
+      ]
+    }
+  },
+  "plan": "964ac2394fa18e3cbed5c8dd49f50bd219a56adf9ad711c22455322a0036bef6",
+  "program": {
+    "copperloop.hubeco.native": "9b87f9f2b0d4e8bf851d60fe19488c17b1adff3424645e7bdda9f14c46993a09",
+    "copperloop.hubeco.traces": "3e06634f0742ff88612457a2c2f240097da5655a6170c5b4825df0b846ca4903",
+    "copperloop.leverboard.build": "6d2e9db82281818b41de3b2a584c6cebfedda6cac2632fbb5e11b3745596d06f",
+    "copperloop.leverboard.controls": "c90a595a9befe4611072cbdcddde209f90240d25985737c32c63b26f13afbc84",
+    "copperloop.leverboard.parts": "21e38a9605ee33952ae94c6f964abe0516e0017ba190869f119e7c7515d368c3",
+    "copperloop.leverboard.readback": "464f31672e47bb6f206ea9ccd307408590564db819b69661f6726ed80fae124d",
+    "copperloop.leverboard.sheet": "3eb0739a75bcceb64c9a4b820cb07862952f3f85e9ea2e938c5ea68405351f7a",
+    "copperloop.leverboard.template": "b3ce53272b2d123d663a86765a28f528ef0736456a6a9c347d37d5fdf2ad29ad"
+  },
+  "stock": {
+    "1715721": {
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "manufacturer": "Phoenix Contact",
+      "pins": [
+        "CONTACT_1",
+        "CONTACT_2"
+      ]
+    },
+    "1715747": {
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
+      "manufacturer": "Phoenix Contact",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "CL10B104KB8NNNC": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "CRCW060311K5FKEAHP": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "CRCW060319K1FKEA": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "CRCW06031K60FKEAHP": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "CRCW06036K04FKED": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "CRCW060382K0FKEAHP": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "LM393BDR": {
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "manufacturer": "Texas Instruments",
+      "pins": [
+        "OUTA",
+        "INA-",
+        "INA+",
+        "VSS",
+        "INB+",
+        "INB-",
+        "OUTB",
+        "VDD"
+      ]
+    },
+    "RC0603FR-0710K7L": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Yageo",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "RC0603FR-0722KL": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Yageo",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "RC0603FR-0743K2L": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Yageo",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "RC0603FR-0751KL": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Yageo",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "TNPW06032K23BEEA": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    },
+    "TNPW06034K93BEEA": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "Vishay",
+      "pins": [
+        "T1",
+        "T2"
+      ]
+    }
+  }
+}

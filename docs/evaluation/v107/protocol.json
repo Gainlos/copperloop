@@ -1,0 +1,47 @@
+{
+  "clients": {
+    "first": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "240e5eed1c9378263fd726a99463e3db70b28b2e9bc216989af64b1794dbf37d",
+      "tests.py": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    },
+    "fixed12": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "74c8c0d25d70fc3a788c913140de62f209897c5ca772cd2ea2a37bd2042cf7d8",
+      "tests.py": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    },
+    "fixed8": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "1f2315bdde82815c64d5f6d45a48ab98907ba17b1e7e439ac626e8808c9b1246",
+      "tests.py": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    },
+    "free12": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "b47351cb6a20dbc27e8f3355c313f69d4eae215a161979604d29e472f942fb7c",
+      "tests.py": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    },
+    "free8": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "0064190c6553a225db79ba944eaf3744e780377ce2ab976be09e1546590263d8",
+      "tests.py": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    }
+  },
+  "code": {
+    "copperloop.lineage.gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "copperloop.lineage.runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "copperloop.netboard.build": "3413c9eb00cc2a11565b2f029a5051844b839ac13c3e42b79af34cccc0d53110",
+    "copperloop.netboard.recover": "a7ed0ccbc995585c123cc3146a620c0203e7be9ea20a615fe51a92f6e8c86c32"
+  },
+  "driver": "a3c1d9745d310fef58366d876c4a4d75a91bb40f6d66f6d36100d4141d60148f",
+  "image": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "jobs": "15e4f1b8b5912dc447d6868b6407d8bd2bd23e5c5c9bda5ab5991c1af1b0bf7d",
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "plan": "37245cf1840305f5d2a39076f8271fddd681d019c377d878ff4dd83b04ccadd1",
+  "prior": "af99b62a0693d9140782fce2de1e939b0ec6b4ba83d98a4f4e63ae092fe1ea24",
+  "timeout": 120
+}

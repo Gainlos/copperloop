@@ -1,0 +1,75 @@
+{
+  "protocol": "copperloop-repeated-receivers-1",
+  "created_at": "2026-12-31T20:51:37.835089+00:00",
+  "track": "receivers",
+  "scope": "development",
+  "harbor": "0.32.0",
+  "verifier_image": "copperloop-local:overnight-020",
+  "oracle": false,
+  "registry_sha256": "16a9c209626622186414b7e7afe1bb28cd2f6e3697c8ae7dcb6f16a1a2b18493",
+  "task_digests": {
+    "receivers-n01": "sha256:59667bcaa8fdb294116969b6cc2951062a59cb712f3d42274cdaa703e3fe445e",
+    "receivers-n03": "sha256:29bce72d95b6bab2e661c279583eee99aade3a5e6aab19d5fb6a94479e6528b9",
+    "receivers-n04": "sha256:8459897f5f1b77785c03ba0dd3e8d8e09391ce4813fa2be94bc16d8fd42d61f4",
+    "receivers-n05": "sha256:92e106bcf1cdd80dc411a6340acdf81a1bdafc8915b951f3ed63546f2c36edf5"
+  },
+  "actors": {
+    "nominal": {
+      "name": "cl-nominal",
+      "version": "3d34d2dcf55e0b53d8ab6e296b66965f57f47cda57e4f6f0151f635df6f095db",
+      "agent": "participants.actors:Nominal",
+      "kind": "script",
+      "provider": null,
+      "model": null,
+      "api_protocol": null,
+      "reasoning_effort": null
+    },
+    "envelope": {
+      "name": "cl-envelope",
+      "version": "3d34d2dcf55e0b53d8ab6e296b66965f57f47cda57e4f6f0151f635df6f095db",
+      "agent": "participants.actors:Envelope",
+      "kind": "script",
+      "provider": null,
+      "model": null,
+      "api_protocol": null,
+      "reasoning_effort": null
+    }
+  },
+  "repeats": 3,
+  "batches": [
+    {
+      "actor": "nominal",
+      "repeat": 1
+    },
+    {
+      "actor": "envelope",
+      "repeat": 1
+    },
+    {
+      "actor": "envelope",
+      "repeat": 2
+    },
+    {
+      "actor": "nominal",
+      "repeat": 2
+    },
+    {
+      "actor": "nominal",
+      "repeat": 3
+    },
+    {
+      "actor": "envelope",
+      "repeat": 3
+    }
+  ],
+  "limits": {
+    "submissions": 1,
+    "timeout_sec": 300,
+    "verifier_sec": 180,
+    "cpus": 2,
+    "memory_mb": 2048,
+    "retries": 0,
+    "concurrency": 1
+  },
+  "planned_trials": 24
+}

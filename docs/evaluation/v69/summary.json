@@ -1,0 +1,3052 @@
+{
+  "bound": {
+    "classes": [
+      {
+        "histogram": {
+          "0": 126
+        },
+        "maximum": 0,
+        "multiplicity": 1,
+        "sites": []
+      },
+      {
+        "histogram": {
+          "2": 20,
+          "3": 40,
+          "4": 45,
+          "5": 20,
+          "8": 1
+        },
+        "maximum": 8,
+        "multiplicity": 9,
+        "sites": [
+          0
+        ]
+      },
+      {
+        "histogram": {
+          "3": 3,
+          "5": 3,
+          "6": 48,
+          "7": 54,
+          "8": 12,
+          "9": 6
+        },
+        "maximum": 9,
+        "multiplicity": 9,
+        "sites": [
+          0,
+          1
+        ]
+      },
+      {
+        "histogram": {
+          "3": 3,
+          "5": 3,
+          "6": 48,
+          "7": 54,
+          "8": 12,
+          "9": 6
+        },
+        "maximum": 9,
+        "multiplicity": 9,
+        "sites": [
+          0,
+          3
+        ]
+      },
+      {
+        "histogram": {
+          "10": 4,
+          "11": 2,
+          "4": 6,
+          "5": 20,
+          "6": 34,
+          "7": 34,
+          "8": 22,
+          "9": 4
+        },
+        "maximum": 11,
+        "multiplicity": 18,
+        "sites": [
+          0,
+          4
+        ]
+      }
+    ],
+    "hardware": 59149440,
+    "histogram": {
+      "0": 42819840,
+      "10": 207360,
+      "11": 103680,
+      "2": 518400,
+      "3": 1192320,
+      "4": 1477440,
+      "5": 1710720,
+      "6": 4250880,
+      "7": 4561920,
+      "8": 1788480,
+      "9": 518400
+    },
+    "maximum": 11,
+    "reversed": 42456960,
+    "tasks": 16,
+    "witness": {
+      "diodes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "failed": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "passed": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "slots": [
+        0,
+        2,
+        6,
+        8,
+        1,
+        3,
+        4,
+        5,
+        7
+      ]
+    }
+  },
+  "designs": {
+    "0cc0cd38824c97733b3c1c359dc9929cbf61213dd56ebbac66ba862112dc8b2f": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 619760,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "max_delta_v": 0.000174491275,
+      "min_margin_v": 0.504870697859,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd": {
+      "cost": {
+        "diodes": 2,
+        "length_um": 683260,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "max_delta_v": 0.000155175352,
+      "min_margin_v": 0.070279228836,
+      "slots": [
+        0,
+        1,
+        4,
+        3,
+        2,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "323e1450c94ed37a0d885e2109f0cc8d98acddd8f0366bd26200dc5c502268d5": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 622300,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000129585303,
+      "min_margin_v": 0.504870696438,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "34108995a950234442a816e80e55a28ae3882cf75fec135e5fba662e6d8af82f": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 629920,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.0001741375,
+      "min_margin_v": 0.504870696448,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 622300,
+        "vias": 0
+      },
+      "diodes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000129585303,
+      "min_margin_v": 0.504870696438,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "526dab28f5f1aea9a9ab14221a30302a04806c3e81ee020f7bb1978a7a7e9f30": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 619760,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000174491276,
+      "min_margin_v": 0.504870697859,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37": {
+      "cost": {
+        "diodes": 2,
+        "length_um": 695960,
+        "vias": 1
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "max_delta_v": 0.000186125677,
+      "min_margin_v": 0.504870696448,
+      "slots": [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2": {
+      "cost": {
+        "diodes": 0,
+        "length_um": 607060,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000175514263,
+      "min_margin_v": 0.965976173712,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "be7611a88f607b6141ec4f9c2b7618cad4c9660f1567428e85df35247baa0555": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 629920,
+        "vias": 0
+      },
+      "diodes": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000120099808,
+      "min_margin_v": 0.529665974826,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7": {
+      "cost": {
+        "diodes": 2,
+        "length_um": 635000,
+        "vias": 0
+      },
+      "diodes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "max_delta_v": 0.00010427914,
+      "min_margin_v": 0.070279226636,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "daaea00eb76314093c267e791a3db348cdaf80cbaabf047a5fe8f84542c629fb": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 629920,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000174137501,
+      "min_margin_v": 0.504870696448,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "fe4c2764870d342372be086c1263bb759f6773a8ef42d1755da7291f51744ceb": {
+      "cost": {
+        "diodes": 1,
+        "length_um": 627380,
+        "vias": 0
+      },
+      "diodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "max_delta_v": 0.000175557715,
+      "min_margin_v": 0.504870696448,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "negative": {
+    "decoder": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 106,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111111111",
+        "corner": "fast",
+        "keys": [],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.523683427775,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 106,
+      "status": "decoder_failure",
+      "submission": "7b4f3347d52b59d878d02d4205a6d0d30105c804dde5bc1ea4172cdad3e81821",
+      "valid_ideal": true
+    },
+    "reversed": {
+      "arm": "single",
+      "board": "be7611a88f607b6141ec4f9c2b7618cad4c9660f1567428e85df35247baa0555",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "scan": 319
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "scan": 367
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "scan": 375
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              7
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "scan": 381
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "scan": 382
+        },
+        {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "scan": 383
+        },
+        {
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "scan": 447
+        },
+        {
+          "keys": [
+            [
+              0,
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "scan": 479
+        },
+        {
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "scan": 495
+        },
+        {
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "scan": 503
+        },
+        {
+          "keys": [
+            [
+              0,
+              6
+            ],
+            [
+              6
+            ]
+          ],
+          "scan": 507
+        },
+        {
+          "keys": [
+            [
+              0,
+              7
+            ],
+            [
+              7
+            ]
+          ],
+          "scan": 509
+        },
+        {
+          "keys": [
+            [
+              0,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "scan": 510
+        },
+        {
+          "keys": [
+            [],
+            [
+              0
+            ]
+          ],
+          "scan": 511
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 28
+      },
+      "extra_scans": [
+        63,
+        79,
+        95,
+        119,
+        121,
+        123,
+        126,
+        127,
+        191,
+        223,
+        239,
+        247,
+        251,
+        253,
+        254,
+        255
+      ],
+      "first": {
+        "bits": "111111111",
+        "corner": "fast",
+        "keys": [
+          0
+        ],
+        "output": 0,
+        "reason": "wrong_key"
+      },
+      "min_margin_v": 0.529665974826,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 32,
+      "status": "collision",
+      "submission": "32ac7a585458c9878ad0f6c5679b105173e556b624157195e9d116aff4cc921b",
+      "valid_ideal": false
+    }
+  },
+  "outcomes": {
+    "01-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "scan": 79
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              6
+            ],
+            [
+              0,
+              1,
+              7
+            ]
+          ],
+          "scan": 121
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976173712,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "334619da96a1958265a84a10f2d0d0f2cb9c90ccc6eedffa1a55cd3564feed51",
+      "valid_ideal": false
+    },
+    "01-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683427775,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "eef235a120aa19a2cf9bd73ee694e306082ec23c7d48511eba36ba57b010719a",
+      "valid_ideal": true
+    },
+    "01-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ],
+          "scan": 79
+        },
+        {
+          "keys": [
+            [
+              0,
+              1,
+              6
+            ],
+            [
+              0,
+              1,
+              7
+            ]
+          ],
+          "scan": 121
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          2
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.504870696448,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "8c0d7184d29a1e9d51ce57217e61af6f252b4f861b98a8b69448bedab25620f8",
+      "valid_ideal": false
+    },
+    "01-single": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683427775,
+      "observations": 106,
+      "pair": [
+        0,
+        1
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "7110d82482d23ba21ba2a7c32c2617684f7d7dc417673e9f0fac282b879fa478",
+      "valid_ideal": true
+    },
+    "02-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              5
+            ]
+          ],
+          "scan": 151
+        },
+        {
+          "keys": [
+            [
+              0,
+              2,
+              6
+            ],
+            [
+              0,
+              2,
+              8
+            ]
+          ],
+          "scan": 186
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "010010111",
+        "corner": "fast",
+        "keys": [
+          0,
+          2,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976173712,
+      "observations": 106,
+      "pair": [
+        0,
+        2
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "dc07943a15ddcbf2b134e06d15c9c472fa8d812af66daf51cb3ff83c9312e5c9",
+      "valid_ideal": false
+    },
+    "02-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.070279228836,
+      "observations": 106,
+      "pair": [
+        0,
+        2
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "e307699b5c582e07b9bbb71cdb8eb9ed46a8363522d331a476606b8e90728a65",
+      "valid_ideal": true
+    },
+    "02-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        0,
+        2
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "e6b118e48542e61a24d41e8143567c2b9201ff8549cf56c045ab82aae3b0021e",
+      "valid_ideal": true
+    },
+    "02-single": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683427775,
+      "observations": 106,
+      "pair": [
+        0,
+        2
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "3ec080644d366395b6f0203494dbd32e3c6e723b531a5aff12f465f33eb09c64",
+      "valid_ideal": true
+    },
+    "03-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              3,
+              4
+            ]
+          ],
+          "scan": 79
+        },
+        {
+          "keys": [
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              3,
+              5
+            ]
+          ],
+          "scan": 151
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.970885447346,
+      "observations": 106,
+      "pair": [
+        0,
+        3
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "fcc78a512feb26eb75510713d3acd8cab484ea1451d961f63faee6c60cde7eb2",
+      "valid_ideal": false
+    },
+    "03-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870696438,
+      "observations": 106,
+      "pair": [
+        0,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "4a727b14c939d89460ed87cfb1f8d9eab1f56f511780380c88e48359c63e0c1e",
+      "valid_ideal": true
+    },
+    "03-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870696448,
+      "observations": 106,
+      "pair": [
+        0,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "631db523c767a2007b86a222649cb739b6e1a627e230b9a018234da9fdad2623",
+      "valid_ideal": true
+    },
+    "03-single": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870696438,
+      "observations": 106,
+      "pair": [
+        0,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "d194d9b4dd763e5de983d87ac76145cb73698691a1221df1426805207bf68706",
+      "valid_ideal": true
+    },
+    "12-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "scan": 295
+        },
+        {
+          "keys": [
+            [
+              1,
+              2,
+              7
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ],
+          "scan": 316
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "100100111",
+        "corner": "fast",
+        "keys": [
+          1,
+          2,
+          4
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976173712,
+      "observations": 106,
+      "pair": [
+        1,
+        2
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "af52d3f049fac4d2b2386180b7af42520e3db5b86396fd8d7104151d803e56b7",
+      "valid_ideal": false
+    },
+    "12-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        1,
+        2
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "21630707b88c591e587c684d9487cb98234bd3b154ca3c4ef9f62420862b77d6",
+      "valid_ideal": true
+    },
+    "12-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "scan": 79
+        },
+        {
+          "keys": [
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "scan": 295
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          2
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.52966597106,
+      "observations": 106,
+      "pair": [
+        1,
+        2
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "ed3a997e3389f9ff408dee44a94982b598db4d325e6990bd156e9d6ff7bfadc0",
+      "valid_ideal": false
+    },
+    "12-single": {
+      "arm": "single",
+      "board": "323e1450c94ed37a0d885e2109f0cc8d98acddd8f0366bd26200dc5c502268d5",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683427775,
+      "observations": 106,
+      "pair": [
+        1,
+        2
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "f1e4d78332e35217d7fb6195a0ea826e1c5e38b5e4f8473328241fac2c39f136",
+      "valid_ideal": true
+    },
+    "13-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "scan": 79
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.97088561116,
+      "observations": 106,
+      "pair": [
+        1,
+        3
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "c6f78e991bf1a2c22448d36ad8621aed8639b3ef6cff7822c811b614a2b60c92",
+      "valid_ideal": false
+    },
+    "13-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        1,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "e847b69fbfc44a27166fbd49cf2b1a46a4b8436e5b6a8ced0895593fdf8f5d7d",
+      "valid_ideal": true
+    },
+    "13-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "scan": 79
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001001111",
+        "corner": "fast",
+        "keys": [
+          0,
+          1,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.504870696448,
+      "observations": 106,
+      "pair": [
+        1,
+        3
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "4f9b09975b72e21e6279a0623f6bf5ffff05564653ef21600560cd0d5f65a87f",
+      "valid_ideal": false
+    },
+    "13-single": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        1,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "db2a078ee5afb61e42ba76f8132875a50839e6777a4065ab670c07dac7466321",
+      "valid_ideal": true
+    },
+    "23-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "scan": 151
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "010010111",
+        "corner": "fast",
+        "keys": [
+          0,
+          2,
+          3
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.97088561116,
+      "observations": 106,
+      "pair": [
+        2,
+        3
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "23e37793103e23d7c35f55142bd6a58b5af93af43cfbc1c2f7b0849b1c27f7a7",
+      "valid_ideal": false
+    },
+    "23-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        2,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "14d443fd63ec5010c47b0c77b35919866f09079d5340ad96ade466b5f45a12ca",
+      "valid_ideal": true
+    },
+    "23-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683429315,
+      "observations": 106,
+      "pair": [
+        2,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "27dda45710b72344877789e6eda4c500f44fbc5e79ccec06a59e95a407b43c39",
+      "valid_ideal": true
+    },
+    "23-single": {
+      "arm": "single",
+      "board": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        2,
+        3
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "a445987d3bb88b11c46483a1045cc693ceaf2f79f76df6d722e81eddc6d60d8e",
+      "valid_ideal": true
+    },
+    "45-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "scan": 295
+        },
+        {
+          "keys": [
+            [
+              4,
+              5,
+              7
+            ],
+            [
+              4,
+              5,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "100100111",
+        "corner": "fast",
+        "keys": [
+          1,
+          4,
+          5
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976174263,
+      "observations": 106,
+      "pair": [
+        4,
+        5
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "d94faddeed0c71068a04fa335062090e1a8ec1720db7a4f17dd9e836a23abcad",
+      "valid_ideal": false
+    },
+    "45-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683429315,
+      "observations": 106,
+      "pair": [
+        4,
+        5
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "733eb5ce63fdc76fae8e8e5a6e00f2580e62b79b4ae7c8d48b52da2459539c85",
+      "valid_ideal": true
+    },
+    "45-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "scan": 151
+        },
+        {
+          "keys": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "scan": 295
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "010010111",
+        "corner": "fast",
+        "keys": [
+          0,
+          4,
+          5
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.52966597106,
+      "observations": 106,
+      "pair": [
+        4,
+        5
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "de73d1943381133112b2b1aee449909cf9defd2b35d92d9d30fdfa7978f1446d",
+      "valid_ideal": false
+    },
+    "45-single": {
+      "arm": "single",
+      "board": "34108995a950234442a816e80e55a28ae3882cf75fec135e5fba662e6d8af82f",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683429315,
+      "observations": 106,
+      "pair": [
+        4,
+        5
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "1c4d1891a28cdcd8db5e484a0606a73b2c5da231b278d8d53f6ce600c4ae55e6",
+      "valid_ideal": true
+    },
+    "46-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              3,
+              4,
+              6
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
+          "scan": 457
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111001001",
+        "corner": "fast",
+        "keys": [
+          3,
+          4,
+          6
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.970885447348,
+      "observations": 106,
+      "pair": [
+        4,
+        6
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "2cb3550349739f734f4e96fb198bcb7781f8b8a7e2dbb1c5843470ecb5ac5cac",
+      "valid_ideal": false
+    },
+    "46-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.529665972475,
+      "observations": 106,
+      "pair": [
+        4,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "6c7fc691b79709c16c6c36273a67d85113dd231d9373b096826f54eb240cef0e",
+      "valid_ideal": true
+    },
+    "46-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        4,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "7cbacccaad2897fc5f25f2593d5eb215df0ca6987138df229f7931853e0662e6",
+      "valid_ideal": true
+    },
+    "46-single": {
+      "arm": "single",
+      "board": "daaea00eb76314093c267e791a3db348cdaf80cbaabf047a5fe8f84542c629fb",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        4,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "c072b3d1b792feb792848af03d47e4c8fcce4f4d28b90bd46cf3644ef565985f",
+      "valid_ideal": true
+    },
+    "47-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              3,
+              4,
+              7
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
+          "scan": 457
+        },
+        {
+          "keys": [
+            [
+              4,
+              5,
+              7
+            ],
+            [
+              4,
+              7,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111001001",
+        "corner": "fast",
+        "keys": [
+          3,
+          4,
+          7
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.971100063693,
+      "observations": 106,
+      "pair": [
+        4,
+        7
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "1a4086aaa84bf130f02c196eb26a8004441c09d0fba939ea1b143b13a9eeb7e9",
+      "valid_ideal": false
+    },
+    "47-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.53134499443,
+      "observations": 106,
+      "pair": [
+        4,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "ae024fb6b70ecae92e744c7a4e05e15b2efdefe1fbac39e898f26d4c53312d3c",
+      "valid_ideal": true
+    },
+    "47-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        4,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "c8e0b83e0525bb3615f417fda241f2fdf68785ca79e8bbd6984797ccd30e1b84",
+      "valid_ideal": true
+    },
+    "47-single": {
+      "arm": "single",
+      "board": "34108995a950234442a816e80e55a28ae3882cf75fec135e5fba662e6d8af82f",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870697859,
+      "observations": 106,
+      "pair": [
+        4,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "94c3219d84e9de574ae712d27c482645780dd81eaa12934f790ced1e83f78b28",
+      "valid_ideal": true
+    },
+    "48-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              4,
+              5,
+              8
+            ],
+            [
+              4,
+              7,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111100100",
+        "corner": "fast",
+        "keys": [
+          4,
+          5,
+          8
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.970885447348,
+      "observations": 106,
+      "pair": [
+        4,
+        8
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "1557c42bc250df134e87055c7070c7ceb6fcf42320282ac040fb7db3379fb32a",
+      "valid_ideal": false
+    },
+    "48-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.529665972475,
+      "observations": 106,
+      "pair": [
+        4,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "ca241873784f413ab22f30e009032c9d07298cb43ca01411364033672966bf90",
+      "valid_ideal": true
+    },
+    "48-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870697859,
+      "observations": 106,
+      "pair": [
+        4,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "8054426cfc6e28c642546ecd9b8be14cadae0610c3f2e31f4b2ddc3cd94ef436",
+      "valid_ideal": true
+    },
+    "48-single": {
+      "arm": "single",
+      "board": "fe4c2764870d342372be086c1263bb759f6773a8ef42d1755da7291f51744ceb",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        4,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "9a8b5c2f58b3d7a3472baada4de7dfbcfd13cd47683a23a85b98936242db75d3",
+      "valid_ideal": true
+    },
+    "56-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              3,
+              5,
+              6
+            ],
+            [
+              5,
+              6,
+              8
+            ]
+          ],
+          "scan": 466
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111010010",
+        "corner": "fast",
+        "keys": [
+          3,
+          5,
+          6
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.970885447345,
+      "observations": 106,
+      "pair": [
+        5,
+        6
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "ecd8b31262665aa06d4baf1e0f148d7bcc5b4e3e54476fbd402d2015f3d7bc96",
+      "valid_ideal": false
+    },
+    "56-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        5,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "d3cea6fee5f052eea4ddc387d2cdcf72ea5c1bc334dde4cd3a9cd20a998cd415",
+      "valid_ideal": true
+    },
+    "56-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        5,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "9dbaac903f6a10f8d93960305362f58565eea942d5a13554f666df512da75f91",
+      "valid_ideal": true
+    },
+    "56-single": {
+      "arm": "single",
+      "board": "daaea00eb76314093c267e791a3db348cdaf80cbaabf047a5fe8f84542c629fb",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        5,
+        6
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "7c1e66829e42b508e821f91d8cf536d83fff08c4c750c1d27db45b00d4d1fe7d",
+      "valid_ideal": true
+    },
+    "57-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              4,
+              5,
+              7
+            ],
+            [
+              5,
+              7,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 4,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111100100",
+        "corner": "fast",
+        "keys": [
+          4,
+          5,
+          7
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.970885447349,
+      "observations": 106,
+      "pair": [
+        5,
+        7
+      ],
+      "rejected_required": 4,
+      "status": "collision",
+      "submission": "7196bfaa9ea5e23b0b8f1375f176fee90032fd1314bf6c4e647ef7f32db8ddac",
+      "valid_ideal": false
+    },
+    "57-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345314222,
+      "observations": 106,
+      "pair": [
+        5,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "2c58e1dad2ab172533559b353b49507f1006a4db4bc4b04a36b680896408af45",
+      "valid_ideal": true
+    },
+    "57-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345308488,
+      "observations": 106,
+      "pair": [
+        5,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "752d8f1f9ac9de23ae801681fb1dea377b6ef3ff3e633936294ca2d081cdfd31",
+      "valid_ideal": true
+    },
+    "57-single": {
+      "arm": "single",
+      "board": "34108995a950234442a816e80e55a28ae3882cf75fec135e5fba662e6d8af82f",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.531345315584,
+      "observations": 106,
+      "pair": [
+        5,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "8d6a9f44c8d0eb7850d6ee331a4afbefc76e4c455012b669528fbc71d52611b8",
+      "valid_ideal": true
+    },
+    "58-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              3,
+              5,
+              8
+            ],
+            [
+              5,
+              6,
+              8
+            ]
+          ],
+          "scan": 466
+        },
+        {
+          "keys": [
+            [
+              4,
+              5,
+              8
+            ],
+            [
+              5,
+              7,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "111010010",
+        "corner": "fast",
+        "keys": [
+          3,
+          5,
+          8
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.971100063693,
+      "observations": 106,
+      "pair": [
+        5,
+        8
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "d20f205fd38eee81764765de743561a20b4ae3e41df95849b81898486c336b3d",
+      "valid_ideal": false
+    },
+    "58-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870697868,
+      "observations": 106,
+      "pair": [
+        5,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "4031753dd06bdd44c24d78c2a11def547beef05cfa9425b87a825d97612fa7ff",
+      "valid_ideal": true
+    },
+    "58-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.070279228836,
+      "observations": 106,
+      "pair": [
+        5,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "d6a635798d1c18dd7bd4b58e61085349fe437cceceb7415d634949753b16a98f",
+      "valid_ideal": true
+    },
+    "58-single": {
+      "arm": "single",
+      "board": "fe4c2764870d342372be086c1263bb759f6773a8ef42d1755da7291f51744ceb",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.504870697859,
+      "observations": 106,
+      "pair": [
+        5,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "2f65f4c3e7b95c0e26e46dc7adefe32b147abd1f4c602c618e9c5f12a2310ad1",
+      "valid_ideal": true
+    },
+    "67-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              6,
+              7
+            ],
+            [
+              1,
+              6,
+              7
+            ]
+          ],
+          "scan": 121
+        },
+        {
+          "keys": [
+            [
+              3,
+              6,
+              7
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
+          "scan": 457
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001111001",
+        "corner": "fast",
+        "keys": [
+          0,
+          6,
+          7
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976174814,
+      "observations": 106,
+      "pair": [
+        6,
+        7
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "de9dcafee94d493df5c3e396ef23c9970a842e07bdd5236bacc7ef8be509d106",
+      "valid_ideal": false
+    },
+    "67-dual": {
+      "arm": "dual",
+      "board": "5a4042754590adbffd98b230f13f9d69a62423d93787bd8788fef6d64fcabf37",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        6,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "50b2ce0a894af0b04f865703e378b9ea6ea4ce7fb56fad22b4622caa25fe5982",
+      "valid_ideal": true
+    },
+    "67-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              6,
+              7
+            ],
+            [
+              1,
+              6,
+              7
+            ]
+          ],
+          "scan": 121
+        },
+        {
+          "keys": [
+            [
+              2,
+              6,
+              7
+            ],
+            [
+              3,
+              6,
+              7
+            ]
+          ],
+          "scan": 457
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "001111001",
+        "corner": "fast",
+        "keys": [
+          0,
+          6,
+          7
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.504870697859,
+      "observations": 106,
+      "pair": [
+        6,
+        7
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "8b40ad31e0aeda512b1517f7cd70338f05089d2ce4c03ad831204460138ea876",
+      "valid_ideal": false
+    },
+    "67-single": {
+      "arm": "single",
+      "board": "526dab28f5f1aea9a9ab14221a30302a04806c3e81ee020f7bb1978a7a7e9f30",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        6,
+        7
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "002ab7abf14b10d248faad7098da706578c821670299c191463cb02287560007",
+      "valid_ideal": true
+    },
+    "68-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              0,
+              6,
+              8
+            ],
+            [
+              2,
+              6,
+              8
+            ]
+          ],
+          "scan": 186
+        },
+        {
+          "keys": [
+            [
+              3,
+              6,
+              8
+            ],
+            [
+              5,
+              6,
+              8
+            ]
+          ],
+          "scan": 466
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "010111010",
+        "corner": "fast",
+        "keys": [
+          0,
+          6,
+          8
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976174814,
+      "observations": 106,
+      "pair": [
+        6,
+        8
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "b7f7218da99f98167104b86517479f68b38218ba03446d7dc0a18752f2055fa1",
+      "valid_ideal": false
+    },
+    "68-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.070279226636,
+      "observations": 106,
+      "pair": [
+        6,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "a00ed78db973dfae01430849a50be06f320527d0b9b039ab38a691b43d4f346a",
+      "valid_ideal": true
+    },
+    "68-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.070279228836,
+      "observations": 106,
+      "pair": [
+        6,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "4eedc2824cbe0891f0e76c629e44f127aa82efc18abecc17cfe1c20b86b71f9f",
+      "valid_ideal": true
+    },
+    "68-single": {
+      "arm": "single",
+      "board": "526dab28f5f1aea9a9ab14221a30302a04806c3e81ee020f7bb1978a7a7e9f30",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        6,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "b6a6e9c54002b6646e02c1083852efb3f9b2ac81e049067553423e1e9767addf",
+      "valid_ideal": true
+    },
+    "78-bare": {
+      "arm": "bare",
+      "board": "84073d712c4f5c00b0d4b75304c609cdc4f7e53383d347929433580034a220a2",
+      "collisions": [
+        {
+          "keys": [
+            [
+              1,
+              7,
+              8
+            ],
+            [
+              2,
+              7,
+              8
+            ]
+          ],
+          "scan": 316
+        },
+        {
+          "keys": [
+            [
+              4,
+              7,
+              8
+            ],
+            [
+              5,
+              7,
+              8
+            ]
+          ],
+          "scan": 484
+        }
+      ],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 8,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": {
+        "bits": "100111100",
+        "corner": "fast",
+        "keys": [
+          1,
+          7,
+          8
+        ],
+        "output": 65535,
+        "reason": "missing_key"
+      },
+      "min_margin_v": 0.965976174814,
+      "observations": 106,
+      "pair": [
+        7,
+        8
+      ],
+      "rejected_required": 8,
+      "status": "collision",
+      "submission": "e12e86b35fcc2ef6cc87b3c92070993bd4a9db655ce1fe714d7a552c64ecbfab",
+      "valid_ideal": false
+    },
+    "78-dual": {
+      "arm": "dual",
+      "board": "d8c1c7e27bb1c62c9d176818722364309bcd337e933c54ffcafb90a8b25382d7",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        7,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "76fd75630e95e96a770563cf0e144c887c130b600ddbafc86c81a04760bedf7e",
+      "valid_ideal": true
+    },
+    "78-fixed": {
+      "arm": "fixed",
+      "board": "14cc9ab72e491b791d09fddcea02df1a9dee0a10ec44567ff3222ca3678f7ccd",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        7,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "7a393646cf1e59b00b60c7e50fb7d42f0ff69192eac802f198a447ee6e816111",
+      "valid_ideal": true
+    },
+    "78-single": {
+      "arm": "single",
+      "board": "0cc0cd38824c97733b3c1c359dc9929cbf61213dd56ebbac66ba862112dc8b2f",
+      "collisions": [],
+      "errors": {
+        "gray_level": 0,
+        "missing_key": 0,
+        "wrong_key": 0
+      },
+      "extra_scans": [],
+      "first": null,
+      "min_margin_v": 0.523683430856,
+      "observations": 106,
+      "pair": [
+        7,
+        8
+      ],
+      "rejected_required": 0,
+      "status": "pass",
+      "submission": "cfd5d083a7a5849865c2aa062e2433eb187b2183896e679aae21b5ff4095258e",
+      "valid_ideal": true
+    }
+  },
+  "rejected": {
+    "1f6cb85ee924df7ebfbbd1250089e5c7b6906d90ac18efdd3b231fd19e9c1fd9": "diagnostics",
+    "71a7f5a202bb389f8182d472c8faaf4198ff1a52167aac701967b5a9ccfae1b3": "project_profile"
+  },
+  "totals": {
+    "arms": {
+      "bare": {
+        "diodes": 0,
+        "ideal": 0,
+        "length_um": 9712960,
+        "min_margin_v": 0.965976173712,
+        "panels": 1,
+        "passed": 0,
+        "reasons": {
+          "collision": 16
+        },
+        "tasks": 16,
+        "vias": 0
+      },
+      "dual": {
+        "diodes": 32,
+        "ideal": 16,
+        "length_um": 10525760,
+        "min_margin_v": 0.070279226636,
+        "panels": 2,
+        "passed": 16,
+        "reasons": {
+          "pass": 16
+        },
+        "tasks": 16,
+        "vias": 6
+      },
+      "fixed": {
+        "diodes": 32,
+        "ideal": 11,
+        "length_um": 10932160,
+        "min_margin_v": 0.070279228836,
+        "panels": 1,
+        "passed": 11,
+        "reasons": {
+          "collision": 5,
+          "pass": 11
+        },
+        "tasks": 16,
+        "vias": 0
+      },
+      "single": {
+        "diodes": 16,
+        "ideal": 16,
+        "length_um": 9997440,
+        "min_margin_v": 0.504870696438,
+        "panels": 7,
+        "passed": 16,
+        "reasons": {
+          "pass": 16
+        },
+        "tasks": 16,
+        "vias": 0
+      }
+    },
+    "distinct_products": 1,
+    "electrical_actions": 130,
+    "eligible_orders": 16,
+    "fixed_ceiling": 11,
+    "fixed_space": 59149440,
+    "max_step_delta_v": 0.000186125677,
+    "models": 0,
+    "native_jobs": 14,
+    "normal_designs": 11,
+    "tested_panels": 12,
+    "unresolved": 0
+  }
+}

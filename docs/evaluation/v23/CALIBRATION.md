@@ -1,0 +1,9 @@
+# P01 verification plan before the catalogue run
+
+D05 had 2.562 mV of worst-case headroom at 20 µs. The new fixture puts 4 Ω in the common lead and a 10 kΩ peripheral load behind a new two-part branch. The six declared events keep all 47 D05 limits, add auxiliary checks, and include cold start and both short directions. Six independent tolerances produce nominal and 64 corner cases. The component labels, loads, step durations, stock and required thresholds are fixed in [the contract](../../../src/copperloop/expansion/spec.py).
+
+Initial feasibility analysis predicted 31 nominal and 27 robust choices out of 672 including procurement. The remaining 645 are expected to have at least one failure. This prior is for comparison only. The native score uses measured currents and voltages. Any gate disagreement or prediction error exceeding 0.5 mV or 0.5 µA is a verification conflict, unscored pending review. One preliminary simulation of the leading design checked probe coverage and numerical precision.
+
+The first placement needed 92.71 mm of new copper to connect OUT. With the 80 mm limit unchanged, shift the new footprints to grid columns 21 and 34 across all three taps. Native prechecks now use 71.12, 63.50 and 67.31 mm from VIN, A and OUT respectively. The census covers fixed placements and one route per tap, all 16 by 14 part pairs and 3 taps. This tests the component and connection choices on three layouts of one previously used synthetic board.
+
+Run unchanged, selection by peripheral operating margin only, selection by joint nominal margin, selection by joint tolerance margin, an alternative location with distinct part labels and isolated probes for wrong taps, missing supply routing, shortage and fault current. The shortage may also fail electrically. Keep any co-failures. Each control gets one submission. No live trials.

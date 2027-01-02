@@ -1,0 +1,209 @@
+{
+  "protocol": "copperloop-corpus-screen-1",
+  "kicad": "10.0.8",
+  "split": "development",
+  "rows": [
+    {
+      "board": "caldera/2676d8d55ad5af841f4b7cc96bdcaa75f8723952/left_finished.kicad_pcb",
+      "family": "caldera",
+      "hashes": {
+        ".kicad_pcb": "3ce2cc9a48824cf4906ee9bec9a85262534fc241f22aaee30ea111f26d283b9a"
+      },
+      "format": 20221018,
+      "status": "missing_project"
+    },
+    {
+      "board": "flight/d6dfbbb90a5bd5004c119a9a1ffc37b7ca904f28/flight_controller_rev2.kicad_pcb",
+      "family": "flight",
+      "hashes": {
+        ".kicad_pcb": "3037e55623d61e58d3b73a73d017a89485bbea39819eb76cae2fa8c66919d090",
+        ".kicad_pro": "659ecdf5e57b090917ae2c67030129a4a212ae23e8d82bdb99d9786e3704e336"
+      },
+      "format": 20240108,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 65,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "84d7bf95901e6bb02c926715664ed46d4dd431bd1c85cc624fc308a58c9c510c",
+      "footprints": 65,
+      "status": "layer_count"
+    },
+    {
+      "board": "midi/ec68313e4b5a2be382f41cdfd56340fd08b3e9e6/MIDI_4_MiSTer.kicad_pcb",
+      "family": "midi",
+      "hashes": {
+        ".kicad_pcb": "279a9e437719641dd8e98f224b432d716d9d2ed66ce6165d07f32f2cc34ef07b",
+        ".kicad_pro": "23b3da5d8dfcfdf2152ab461938ea633ed18a887febb9f7bab858748ad0428f7"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 28,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "609897fda623c818923a2a5791237ee787d74379df502e5710aef8a72d9f8551",
+      "footprints": 40,
+      "status": "no_reference"
+    },
+    {
+      "board": "nixie-2db3777a/7160764c7d431814ee690964101013c6735b3e89/retro_clock_rev_002.kicad_pcb",
+      "family": "nixie-2db3777a",
+      "hashes": {
+        ".kicad_pcb": "c10d968ea85b0b1cf5830fbe3d825213a0a7e0b266781c838b624c782e605ed4",
+        ".kicad_pro": "6f29f4e12a6ff5029ca3bf4b33c342648a80d87ada805e88a117936f3eee76f4"
+      },
+      "format": 20260206,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 88,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "e8341747830b18a3351da4939cc646d3bb572f09db3f67924be38d5c84533745",
+      "footprints": 88,
+      "signals": 21,
+      "status": "candidate"
+    },
+    {
+      "board": "orbit/a33a81c9199174a9116dfb75a76a126d2341667e/ORBIT.kicad_pcb",
+      "family": "orbit",
+      "hashes": {
+        ".kicad_pcb": "964e8adcbc3988f1fcb8c7414a0a1073a978ca6928575f66743efc769057c061",
+        ".kicad_pro": "ebe70c5bc3bcdbc92a2d1422dc40f6c9b88e91b05a60ee7005b367dc11a9c96b"
+      },
+      "format": 20221018,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 52,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "20a8624671eac467e696ae194211dcab4b1eca9df31a06e7f2dbed8c06a15247",
+      "footprints": 53,
+      "signals": 12,
+      "status": "candidate"
+    },
+    {
+      "board": "rp2040/d3a2dacaa035f87893e38a03540c358adf7cc497/fake_keyboard_mouse.kicad_pcb",
+      "family": "rp2040",
+      "hashes": {
+        ".kicad_pcb": "f19dab3912b612dc6eeaa71e0cae94d7e4380e92df7ae2f989157aa50fee07f2",
+        ".kicad_pro": "25af137663861ed1694bcb563db42de25bf7acec431c75a4de752b82b885b504"
+      },
+      "format": 20260206,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 35,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "geometry": "6db0228277d9d842abbfb67015a764759698718db06b26ef1a223363ab2212e1",
+      "footprints": 35,
+      "status": "layer_count"
+    },
+    {
+      "board": "stm32/e0d1d8de53d43a6b82d834afdee54867cc44e89b/STM32F4_REV2.kicad_pcb",
+      "family": "stm32",
+      "hashes": {
+        ".kicad_pcb": "2ea95580a42cf9b917a8d2fee8f18bfa3f69e32837296c0ce9fe6c3b1a72a197"
+      },
+      "format": 20171130,
+      "status": "missing_project"
+    },
+    {
+      "board": "thermo/0a238078bbd2c32b7ad64ea541808fe56f7a8fc9/vaillant-789.kicad_pcb",
+      "family": "thermo",
+      "hashes": {
+        ".kicad_pcb": "9c8732b4218e74bfb66373a02176b83ba20903c8accadcd0eb2e0288cd632a6f",
+        ".kicad_pro": "b507b76113539c7bc69533fa358669273231fefd00d3e0024c6a6770335c47de"
+      },
+      "format": 20260206,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 29,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "2fa8f6dad99ec1e22186205ecb66b1edc7b79ef8d3ba3af1e46c6722b717b38a",
+      "footprints": 29,
+      "signals": 0,
+      "status": "no_signal"
+    },
+    {
+      "board": "vibrationmonitor-mpu-a4de5046/0edf33bf9471e0d2fac4fc01c4155b11b4801392/STM32_Vibrations_Monitor.kicad_pcb",
+      "family": "vibrationmonitor-mpu-a4de5046",
+      "hashes": {
+        ".kicad_pcb": "69603336ff84580ee623e2fdea481b76ef7eaead317414e9dfa37aaf7291bef2",
+        ".kicad_pro": "25b2756a20d7009078011ad02fc441358e240861b76a94795449adf92b3fe5dc"
+      },
+      "format": 20260206,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 75,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "86f14952a89b7f9589bdbdb40ddda60a8a8b931d3724756252013fb4e7853ab1",
+      "footprints": 44,
+      "signals": 8,
+      "status": "candidate"
+    }
+  ],
+  "counts": {
+    "candidate": 3,
+    "layer_count": 2,
+    "missing_project": 2,
+    "no_reference": 1,
+    "no_signal": 1
+  },
+  "groups": [
+    [
+      "caldera/2676d8d55ad5af841f4b7cc96bdcaa75f8723952/left_finished.kicad_pcb"
+    ],
+    [
+      "flight/d6dfbbb90a5bd5004c119a9a1ffc37b7ca904f28/flight_controller_rev2.kicad_pcb"
+    ],
+    [
+      "midi/ec68313e4b5a2be382f41cdfd56340fd08b3e9e6/MIDI_4_MiSTer.kicad_pcb"
+    ],
+    [
+      "nixie-2db3777a/7160764c7d431814ee690964101013c6735b3e89/retro_clock_rev_002.kicad_pcb"
+    ],
+    [
+      "orbit/a33a81c9199174a9116dfb75a76a126d2341667e/ORBIT.kicad_pcb"
+    ],
+    [
+      "rp2040/d3a2dacaa035f87893e38a03540c358adf7cc497/fake_keyboard_mouse.kicad_pcb"
+    ],
+    [
+      "stm32/e0d1d8de53d43a6b82d834afdee54867cc44e89b/STM32F4_REV2.kicad_pcb"
+    ],
+    [
+      "thermo/0a238078bbd2c32b7ad64ea541808fe56f7a8fc9/vaillant-789.kicad_pcb"
+    ],
+    [
+      "vibrationmonitor-mpu-a4de5046/0edf33bf9471e0d2fac4fc01c4155b11b4801392/STM32_Vibrations_Monitor.kicad_pcb"
+    ]
+  ]
+}

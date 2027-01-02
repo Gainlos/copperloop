@@ -1,0 +1,1919 @@
+{
+  "amendment": {
+    "changed_payloads": [],
+    "interrupted_payload_reproduced": true,
+    "prior_completed": 5
+  },
+  "by_task": {
+    "K01": {
+      "combined": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 6,
+            "unchanged": 2
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 8,
+          "recovered": 6,
+          "regressions": 0,
+          "repairs": 6,
+          "restore_seconds": 0.24,
+          "review_seconds": 30.058,
+          "strict_passes": 8,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 8
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 2,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 2,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 3,
+          "decisions": {
+            "adopted": 6,
+            "blocked": 2
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 8,
+          "recovered": 6,
+          "regressions": 0,
+          "repairs": 6,
+          "restore_seconds": 0.257,
+          "review_seconds": 39.201,
+          "strict_passes": 5,
+          "unresolved": 0
+        }
+      },
+      "legacy": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 3,
+            "unchanged": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 3,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.117,
+          "review_seconds": 15.347,
+          "strict_passes": 4,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 4
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 1,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 1,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 3,
+            "blocked": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 3,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.129,
+          "review_seconds": 19.792,
+          "strict_passes": 4,
+          "unresolved": 0
+        }
+      },
+      "stress": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 3,
+            "unchanged": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 3,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.123,
+          "review_seconds": 14.711,
+          "strict_passes": 4,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 4
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 1,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 1,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 3,
+          "decisions": {
+            "adopted": 3,
+            "blocked": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 3,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.128,
+          "review_seconds": 19.409,
+          "strict_passes": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    "P01": {
+      "combined": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 4,
+            "manual": 2,
+            "unchanged": 2
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 6,
+          "recovered": 4,
+          "regressions": 0,
+          "repairs": 4,
+          "restore_seconds": 0.012,
+          "review_seconds": 28.432,
+          "strict_passes": 6,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 8
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 2,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 2,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 4,
+          "decisions": {
+            "adopted": 7,
+            "blocked": 1
+          },
+          "drafts": 8,
+          "first_failures": 6,
+          "passes": 8,
+          "recovered": 7,
+          "regressions": 0,
+          "repairs": 6,
+          "restore_seconds": 0.021,
+          "review_seconds": 55.185,
+          "strict_passes": 4,
+          "unresolved": 0
+        }
+      },
+      "legacy": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 2,
+            "manual": 1,
+            "unchanged": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 3,
+          "recovered": 2,
+          "regressions": 0,
+          "repairs": 2,
+          "restore_seconds": 0.006,
+          "review_seconds": 15.825,
+          "strict_passes": 3,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 4
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 1,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 1,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 3,
+            "blocked": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 3,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.011,
+          "review_seconds": 29.626,
+          "strict_passes": 4,
+          "unresolved": 0
+        }
+      },
+      "stress": {
+        "local": {
+          "changed_preference": 0,
+          "decisions": {
+            "adopted": 2,
+            "manual": 1,
+            "unchanged": 1
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 3,
+          "recovered": 2,
+          "regressions": 0,
+          "repairs": 2,
+          "restore_seconds": 0.006,
+          "review_seconds": 12.607,
+          "strict_passes": 3,
+          "unresolved": 0
+        },
+        "original": {
+          "changed_preference": 0,
+          "decisions": {
+            "original": 4
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 1,
+          "recovered": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "restore_seconds": 0,
+          "review_seconds": 0,
+          "strict_passes": 1,
+          "unresolved": 0
+        },
+        "replace": {
+          "changed_preference": 4,
+          "decisions": {
+            "adopted": 4
+          },
+          "drafts": 4,
+          "first_failures": 3,
+          "passes": 4,
+          "recovered": 4,
+          "regressions": 0,
+          "repairs": 3,
+          "restore_seconds": 0.01,
+          "review_seconds": 25.559,
+          "strict_passes": 0,
+          "unresolved": 0
+        }
+      }
+    }
+  },
+  "grades": {
+    "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500": {
+      "failed": [],
+      "measurements": 57,
+      "passed": true,
+      "status": "pass"
+    },
+    "K01/2323371da9b89875b6689fb6c003fcd4deb9b9f3ac7c4b2b1acccdf4d545589e": {
+      "failed": [
+        "L01/on",
+        "L01/polarity"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "electrical_failure"
+    },
+    "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6": {
+      "failed": [],
+      "measurements": 57,
+      "passed": true,
+      "status": "pass"
+    },
+    "K01/4de537d0d8158ee940a7f9780b2e25e3bc1a4e8917f38317a7050f204a2388a0": {
+      "failed": [
+        "stock"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "procurement_failure"
+    },
+    "K01/5451cc48f19e2318e53f94116f6ed0cfc73fac8c93a127166409716c193d417d": {
+      "failed": [
+        "L03/on",
+        "L03/polarity"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "electrical_failure"
+    },
+    "K01/5d02ae8a5d6794384909c266ef3dde79b5019a47d6ca41eca84de196a9d4cab1": {
+      "failed": [
+        "L01/on",
+        "L01/polarity",
+        "L03/on",
+        "L03/polarity"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "electrical_failure"
+    },
+    "K01/c6f9234d8816c8000c57b9a1cebc267ffaf1b4ffa5778235b3bd1ca0631e2409": {
+      "failed": [
+        "stock"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "procurement_failure"
+    },
+    "K01/ed628c97b5dad5959356d8d0260d9bc6851decb9de8de514284f576e23c8c90f": {
+      "failed": [
+        "L02/on",
+        "L02/polarity"
+      ],
+      "measurements": 57,
+      "passed": false,
+      "status": "electrical_failure"
+    },
+    "P01/11ec56d83c4f2e917b303ee3cff7ce07238a25d54451ff91b57a5d2a4be96477": {
+      "failed": [
+        "drc"
+      ],
+      "measurements": 0,
+      "passed": false,
+      "status": "physical_failure"
+    },
+    "P01/19eb73355332cc588c8205afbe4bfa05afcd3d15fd47b717a0da859e5500cf5a": {
+      "failed": [
+        "drc"
+      ],
+      "measurements": 0,
+      "passed": false,
+      "status": "physical_failure"
+    },
+    "P01/33a681e82657d5e639992cde2780ddbca1f8fc8bf7bd696ea1dea50013c8c6d7": {
+      "failed": [
+        "drc"
+      ],
+      "measurements": 0,
+      "passed": false,
+      "status": "physical_failure"
+    },
+    "P01/7164dc904c1a4848452e6175694cbfe4bc2915ccf0b110459bbc8a624537ce38": {
+      "failed": [
+        "added"
+      ],
+      "measurements": 0,
+      "passed": false,
+      "status": "missing_feature"
+    },
+    "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4": {
+      "failed": [],
+      "measurements": 3965,
+      "passed": true,
+      "status": "pass"
+    },
+    "P01/852f5170c9d6217538f0b1b752efee6dffcf174d9d401e2a834c3b76cff7f127": {
+      "failed": [
+        "addition",
+        "accessory_fault"
+      ],
+      "measurements": 3965,
+      "passed": false,
+      "status": "electrical_failure"
+    },
+    "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0": {
+      "failed": [],
+      "measurements": 3965,
+      "passed": true,
+      "status": "pass"
+    },
+    "P01/fddd97beb50734b53bd2154140571f595762dcd63c1a875429231cbc74568810": {
+      "failed": [
+        "addition"
+      ],
+      "measurements": 3965,
+      "passed": false,
+      "status": "electrical_failure"
+    }
+  },
+  "local_checks": 10,
+  "local_rejected": 0,
+  "local_seconds": 82.85,
+  "native_seconds": 261.948,
+  "replacement_search_seconds": {
+    "K01": 1.648,
+    "P01": 0.051
+  },
+  "rows": [
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L01.clockwise_deg",
+              "placements.csv/L03.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "restore_seconds": 0.041,
+          "review_seconds": 4.768,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "L01/on",
+            "L01/polarity",
+            "L03/on",
+            "L03/polarity"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/5d02ae8a5d6794384909c266ef3dde79b5019a47d6ca41eca84de196a9d4cab1",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L01.clockwise_deg",
+              "placements.csv/L03.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.04,
+          "review_seconds": 4.792,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [
+        {
+          "after": 90,
+          "before": 270,
+          "path": "L01.clockwise_deg"
+        },
+        {
+          "after": 270,
+          "before": 90,
+          "path": "L03.clockwise_deg"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 2,
+        "changed_fields": 2,
+        "changed_lots": 2,
+        "delta_cents": 0,
+        "eligible_lots": [
+          "L01",
+          "L03"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 64,
+        "order_cents": 3000,
+        "orders_tested": 30,
+        "original_cents": 3000,
+        "rotation_degrees": 360
+      },
+      "draft": "both_lots",
+      "issues": [
+        "L01.polarity",
+        "L03.polarity"
+      ],
+      "local_seconds": 6.038,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "stress",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "unchanged",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "replace": {
+          "decision": "blocked",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": null,
+          "review_seconds": 4.836,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "complete",
+      "issues": [],
+      "local_seconds": 2.477,
+      "method": "inspect",
+      "reason": "clean_draft",
+      "stratum": "legacy",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L01.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "restore_seconds": 0.042,
+          "review_seconds": 4.972,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "L01/on",
+            "L01/polarity"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/2323371da9b89875b6689fb6c003fcd4deb9b9f3ac7c4b2b1acccdf4d545589e",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L01.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.038,
+          "review_seconds": 4.813,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [
+        {
+          "after": 90,
+          "before": 270,
+          "path": "L01.clockwise_deg"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 1,
+        "changed_fields": 1,
+        "changed_lots": 1,
+        "delta_cents": 0,
+        "eligible_lots": [
+          "L01"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 32,
+        "order_cents": 3000,
+        "orders_tested": 5,
+        "original_cents": 3000,
+        "rotation_degrees": 180
+      },
+      "draft": "first_lot",
+      "issues": [
+        "L01.polarity"
+      ],
+      "local_seconds": 5.851,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "stress",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "unchanged",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "replace": {
+          "decision": "blocked",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": null,
+          "review_seconds": 4.979,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "format",
+      "issues": [],
+      "local_seconds": 2.36,
+      "method": "inspect",
+      "reason": "clean_draft",
+      "stratum": "stress",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L03.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "restore_seconds": 0.04,
+          "review_seconds": 4.971,
+          "selected": "K01/3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "L03/on",
+            "L03/polarity"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/5451cc48f19e2318e53f94116f6ed0cfc73fac8c93a127166409716c193d417d",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L03.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.05,
+          "review_seconds": 4.825,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [
+        {
+          "after": 270,
+          "before": 90,
+          "path": "L03.clockwise_deg"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 1,
+        "changed_fields": 1,
+        "changed_lots": 1,
+        "delta_cents": 0,
+        "eligible_lots": [
+          "L03"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 32,
+        "order_cents": 3000,
+        "orders_tested": 6,
+        "original_cents": 3000,
+        "rotation_degrees": 180
+      },
+      "draft": "last_lot",
+      "issues": [
+        "L03.polarity"
+      ],
+      "local_seconds": 5.916,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "stress",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L02.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.037,
+          "review_seconds": 5.479,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "L02/on",
+            "L02/polarity"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/ed628c97b5dad5959356d8d0260d9bc6851decb9de8de514284f576e23c8c90f",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "placements.csv/L02.clockwise_deg"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.04,
+          "review_seconds": 4.803,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [
+        {
+          "after": 180,
+          "before": 0,
+          "path": "L02.clockwise_deg"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 1,
+        "changed_fields": 1,
+        "changed_lots": 1,
+        "delta_cents": 0,
+        "eligible_lots": [
+          "L02"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 32,
+        "order_cents": 3000,
+        "orders_tested": 4,
+        "original_cents": 3000,
+        "rotation_degrees": 180
+      },
+      "draft": "reversed",
+      "issues": [
+        "L02.polarity"
+      ],
+      "local_seconds": 6.166,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "legacy",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom.csv/L01.sku",
+              "placements.csv/L01.sku"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.041,
+          "review_seconds": 5.005,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "stock"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/4de537d0d8158ee940a7f9780b2e25e3bc1a4e8917f38317a7050f204a2388a0",
+          "status": "procurement_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom.csv/L01.sku",
+              "placements.csv/L01.sku"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.042,
+          "review_seconds": 5.09,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [
+        {
+          "after": "BX3",
+          "before": "BX7",
+          "path": "L01.sku"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 2,
+        "changed_fields": 1,
+        "changed_lots": 1,
+        "delta_cents": 200,
+        "eligible_lots": [
+          "L01"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 32,
+        "order_cents": 3000,
+        "orders_tested": 5,
+        "original_cents": 2800,
+        "rotation_degrees": 0
+      },
+      "draft": "shortage",
+      "issues": [
+        "stock.BX7"
+      ],
+      "local_seconds": 5.96,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "legacy",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom.csv/L01.sku",
+              "bom.csv/L02.sku",
+              "bom.csv/L03.sku",
+              "placements.csv/L01.sku",
+              "placements.csv/L02.clockwise_deg",
+              "placements.csv/L02.sku",
+              "placements.csv/L03.sku"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.039,
+          "review_seconds": 4.863,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "stock"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "K01/c6f9234d8816c8000c57b9a1cebc267ffaf1b4ffa5778235b3bd1ca0631e2409",
+          "status": "procurement_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom.csv/L01.sku",
+              "bom.csv/L02.sku",
+              "bom.csv/L03.sku",
+              "placements.csv/L01.sku",
+              "placements.csv/L02.clockwise_deg",
+              "placements.csv/L02.sku",
+              "placements.csv/L03.sku"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "restore_seconds": 0.047,
+          "review_seconds": 5.063,
+          "selected": "K01/1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [
+        {
+          "after": "BX3",
+          "before": "ORIG",
+          "path": "L01.sku"
+        },
+        {
+          "after": "BX1",
+          "before": "ORIG",
+          "path": "L02.sku"
+        },
+        {
+          "after": 180,
+          "before": 0,
+          "path": "L02.clockwise_deg"
+        },
+        {
+          "after": "BX2",
+          "before": "ORIG",
+          "path": "L03.sku"
+        }
+      ],
+      "cost": {
+        "candidate_checks": 1,
+        "changed_csv_cells": 7,
+        "changed_fields": 4,
+        "changed_lots": 3,
+        "delta_cents": 0,
+        "eligible_lots": [
+          "L01",
+          "L02",
+          "L03"
+        ],
+        "feasible_orders": 1,
+        "options_tested": 96,
+        "order_cents": 3000,
+        "orders_tested": 120,
+        "original_cents": 3000,
+        "rotation_degrees": 180
+      },
+      "draft": "unchanged",
+      "issues": [
+        "stock.ORIG"
+      ],
+      "local_seconds": 5.842,
+      "method": "revise_order",
+      "reason": "minimum_change_feasible_order",
+      "stratum": "legacy",
+      "task": "K01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "unchanged",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.003,
+          "review_seconds": 6.116,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "bend",
+      "issues": [],
+      "local_seconds": 3.276,
+      "method": "inspect",
+      "reason": "clean_draft",
+      "stratum": "stress",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "restore_seconds": 0.003,
+          "review_seconds": 5.974,
+          "selected": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "addition"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/fddd97beb50734b53bd2154140571f595762dcd63c1a875429231cbc74568810",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom",
+              "tracks"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.003,
+          "review_seconds": 6.604,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [
+        {
+          "after": "1.5u",
+          "before": "100n",
+          "path": "bom.C3"
+        }
+      ],
+      "cost": {
+        "affordable_in_stock": 207,
+        "candidate_checks": 1,
+        "changed_parts": 1,
+        "considered": 223,
+        "delta_cents": 1,
+        "full_screened": 3,
+        "lot": 50,
+        "nominal_screened": 27,
+        "original_cents": 23,
+        "reserve": 0.023026033,
+        "robust_options": 2,
+        "tap": "VIN",
+        "unit_cents": 24
+      },
+      "draft": "capacitor",
+      "issues": [
+        "sag.vaux.200us",
+        "combined.vaux.100us",
+        "combined.vaux.200us",
+        "combined.vaux.250us"
+      ],
+      "local_seconds": 6.367,
+      "method": "retune_passives",
+      "reason": "public_window_or_purchase_failure",
+      "stratum": "stress",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "unchanged",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "replace": {
+          "decision": "blocked",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": null,
+          "review_seconds": 6.942,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "complete",
+      "issues": [],
+      "local_seconds": 3.45,
+      "method": "inspect",
+      "reason": "clean_draft",
+      "stratum": "legacy",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "restore_seconds": 0.003,
+          "review_seconds": 6.633,
+          "selected": "P01/74de1cc70d591511dc9b975956a1a8115a3930967568637c336568e013f9dbd4",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "drc"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/19eb73355332cc588c8205afbe4bfa05afcd3d15fd47b717a0da859e5500cf5a",
+          "status": "physical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.002,
+          "review_seconds": 6.316,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [
+        {
+          "after": {
+            "layer": "F.Cu",
+            "net": "GND",
+            "points": [
+              [
+                32,
+                24
+              ],
+              [
+                41,
+                24
+              ]
+            ]
+          },
+          "before": null,
+          "path": "tracks[3]"
+        }
+      ],
+      "cost": {
+        "added_mm": 11.43,
+        "candidate_checks": 1,
+        "endpoints": [
+          "C3.2",
+          "J3.2"
+        ],
+        "islands": [
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J3.2"
+          ]
+        ],
+        "net": "GND",
+        "original_mm": 64.77,
+        "paths_examined": 16,
+        "paths_feasible": 1
+      },
+      "draft": "missing",
+      "issues": [
+        "opens"
+      ],
+      "local_seconds": 6.575,
+      "method": "bridge_open",
+      "reason": "one_disconnected_net",
+      "stratum": "stress",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.003,
+          "review_seconds": 7.251,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "drc"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/11ec56d83c4f2e917b303ee3cff7ce07238a25d54451ff91b57a5d2a4be96477",
+          "status": "physical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.003,
+          "review_seconds": 7.751,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [
+        {
+          "after": {
+            "layer": "F.Cu",
+            "net": "GND",
+            "points": [
+              [
+                32,
+                24
+              ],
+              [
+                41,
+                24
+              ]
+            ]
+          },
+          "before": null,
+          "path": "tracks[3]"
+        }
+      ],
+      "cost": {
+        "added_mm": 11.43,
+        "candidate_checks": 1,
+        "endpoints": [
+          "C3.2",
+          "J3.2"
+        ],
+        "islands": [
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J3.2"
+          ]
+        ],
+        "net": "GND",
+        "original_mm": 64.77,
+        "paths_examined": 16,
+        "paths_feasible": 1
+      },
+      "draft": "open",
+      "issues": [
+        "opens"
+      ],
+      "local_seconds": 7.695,
+      "method": "bridge_open",
+      "reason": "one_disconnected_net",
+      "stratum": "legacy",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "manual",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "drc"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/33a681e82657d5e639992cde2780ddbca1f8fc8bf7bd696ea1dea50013c8c6d7",
+          "status": "physical_failure",
+          "strict_passed": false
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "drc"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/33a681e82657d5e639992cde2780ddbca1f8fc8bf7bd696ea1dea50013c8c6d7",
+          "status": "physical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "tracks"
+            ],
+            "identical": false,
+            "retained": false
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.002,
+          "review_seconds": 6.523,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": false
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "two_gaps",
+      "issues": [
+        "opens"
+      ],
+      "local_seconds": 3.323,
+      "method": "inspect",
+      "reason": "unsupported_project_fault",
+      "stratum": "stress",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "manual",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "added"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/7164dc904c1a4848452e6175694cbfe4bc2915ccf0b110459bbc8a624537ce38",
+          "status": "missing_feature",
+          "strict_passed": false
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "added"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/7164dc904c1a4848452e6175694cbfe4bc2915ccf0b110459bbc8a624537ce38",
+          "status": "missing_feature",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom",
+              "netlist",
+              "place",
+              "tracks"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.004,
+          "review_seconds": 7.385,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [],
+      "cost": {
+        "candidate_checks": 0
+      },
+      "draft": "unchanged",
+      "issues": [
+        "missing_output"
+      ],
+      "local_seconds": 3.407,
+      "method": "inspect",
+      "reason": "requires_new_design",
+      "stratum": "legacy",
+      "task": "P01"
+    },
+    {
+      "arms": {
+        "local": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.003,
+          "review_seconds": 8.574,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        },
+        "original": {
+          "decision": "original",
+          "effect": {
+            "changed": [],
+            "identical": true,
+            "retained": true
+          },
+          "failed": [
+            "addition",
+            "accessory_fault"
+          ],
+          "passed": false,
+          "proposal": null,
+          "restore_seconds": null,
+          "review_seconds": null,
+          "selected": "P01/852f5170c9d6217538f0b1b752efee6dffcf174d9d401e2a834c3b76cff7f127",
+          "status": "electrical_failure",
+          "strict_passed": false
+        },
+        "replace": {
+          "decision": "adopted",
+          "effect": {
+            "changed": [
+              "bom"
+            ],
+            "identical": false,
+            "retained": true
+          },
+          "failed": [],
+          "passed": true,
+          "proposal": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "restore_seconds": 0.004,
+          "review_seconds": 7.548,
+          "selected": "P01/b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+          "status": "pass",
+          "strict_passed": true
+        }
+      },
+      "changes": [
+        {
+          "after": "1.1k",
+          "before": "330R",
+          "path": "bom.R3"
+        },
+        {
+          "after": "1.5u",
+          "before": "100n",
+          "path": "bom.C3"
+        }
+      ],
+      "cost": {
+        "affordable_in_stock": 207,
+        "candidate_checks": 1,
+        "changed_parts": 2,
+        "considered": 223,
+        "delta_cents": 1,
+        "full_screened": 31,
+        "lot": 50,
+        "nominal_screened": 207,
+        "original_cents": 23,
+        "reserve": 0.023026033,
+        "robust_options": 27,
+        "tap": "VIN",
+        "unit_cents": 24
+      },
+      "draft": "undersized",
+      "issues": [
+        "sag.vaux.200us",
+        "combined.vaux.100us",
+        "combined.vaux.200us",
+        "accessory_fault.vout.100us",
+        "accessory_fault.isupply.100us"
+      ],
+      "local_seconds": 8.147,
+      "method": "retune_passives",
+      "reason": "public_window_or_purchase_failure",
+      "stratum": "legacy",
+      "task": "P01"
+    }
+  ],
+  "total": {
+    "local": {
+      "changed_preference": 0,
+      "decisions": {
+        "adopted": 10,
+        "manual": 2,
+        "unchanged": 4
+      },
+      "drafts": 16,
+      "first_failures": 12,
+      "passes": 14,
+      "recovered": 10,
+      "regressions": 0,
+      "repairs": 10,
+      "restore_seconds": 0.252,
+      "review_seconds": 58.49,
+      "strict_passes": 14,
+      "unresolved": 0
+    },
+    "original": {
+      "changed_preference": 0,
+      "decisions": {
+        "original": 16
+      },
+      "drafts": 16,
+      "first_failures": 12,
+      "passes": 4,
+      "recovered": 0,
+      "regressions": 0,
+      "repairs": 0,
+      "restore_seconds": 0,
+      "review_seconds": 0,
+      "strict_passes": 4,
+      "unresolved": 0
+    },
+    "replace": {
+      "changed_preference": 7,
+      "decisions": {
+        "adopted": 13,
+        "blocked": 3
+      },
+      "drafts": 16,
+      "first_failures": 12,
+      "passes": 16,
+      "recovered": 13,
+      "regressions": 0,
+      "repairs": 12,
+      "restore_seconds": 0.278,
+      "review_seconds": 94.386,
+      "strict_passes": 9,
+      "unresolved": 0
+    }
+  },
+  "unique_submissions": 16
+}

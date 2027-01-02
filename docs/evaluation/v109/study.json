@@ -1,0 +1,620 @@
+{
+  "direct": "1b565cfcb941f0eb32125bd5eadd9f077cc83f3774722eac829b7bfcd63348a3",
+  "display": "5360ebf1f60031032de50734d1851bb331cb8b1546d7ceeb91aefbab31d3552e",
+  "previous": "c3e0ccac7d520b5b89f48e3b1ae7450ca8806a8e15cac122f66119671182e823",
+  "profiles": "83543b48de077128fb77c64c6ed44b527990d5f3e32914eae178986effa7bb1a",
+  "protocol": "427ba6812de0f23178b96d94316280782c3fb4663ab1915187783c50884159eb",
+  "stats": {
+    "pairs": {
+      "balanced/directed": {
+        "fewer": 0,
+        "higher": 0,
+        "joint": 172467,
+        "lower": 0,
+        "mean_delta_mv": 0.0,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "terminal_change": 0,
+        "transitions": {
+          "escape->infeasible": 12,
+          "infeasible->infeasible": 3137,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": 0.0
+      },
+      "directed/forecast": {
+        "fewer": 14605,
+        "higher": 62057,
+        "joint": 172467,
+        "lower": 1539,
+        "mean_delta_mv": 16.529066,
+        "median_delta_mv": 0.0,
+        "more": 21209,
+        "terminal_change": 7878,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": -1.668952
+      },
+      "forecast/minimal": {
+        "fewer": 101388,
+        "higher": 1215,
+        "joint": 172467,
+        "lower": 100173,
+        "mean_delta_mv": -57.583494,
+        "median_delta_mv": -17.547066,
+        "more": 0,
+        "terminal_change": -120519,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": -287.678388
+      },
+      "free12/directed": {
+        "fewer": 0,
+        "higher": 0,
+        "joint": 172391,
+        "lower": 0,
+        "mean_delta_mv": 0.0,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "terminal_change": 0,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172391,
+          "unresolved->pass": 76
+        },
+        "worst_delta_mv": 0.0
+      },
+      "free8/balanced": {
+        "fewer": 0,
+        "higher": 0,
+        "joint": 172451,
+        "lower": 0,
+        "mean_delta_mv": 0.0,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "terminal_change": 0,
+        "transitions": {
+          "escape->escape": 12,
+          "escape->infeasible": 1,
+          "escape->pass": 16,
+          "infeasible->infeasible": 3136,
+          "pass->pass": 172451
+        },
+        "worst_delta_mv": 0.0
+      },
+      "free8/directed": {
+        "fewer": 0,
+        "higher": 0,
+        "joint": 172451,
+        "lower": 0,
+        "mean_delta_mv": 0.0,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "terminal_change": 0,
+        "transitions": {
+          "escape->infeasible": 13,
+          "escape->pass": 16,
+          "infeasible->infeasible": 3136,
+          "pass->pass": 172451
+        },
+        "worst_delta_mv": 0.0
+      },
+      "free8/minimal": {
+        "fewer": 95635,
+        "higher": 34520,
+        "joint": 172451,
+        "lower": 79413,
+        "mean_delta_mv": -41.058237,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "terminal_change": -112641,
+        "transitions": {
+          "escape->infeasible": 13,
+          "escape->pass": 16,
+          "infeasible->infeasible": 3136,
+          "pass->pass": 172451
+        },
+        "worst_delta_mv": -287.678388
+      }
+    },
+    "stats": {
+      "balanced": {
+        "eligible_errors": 10,
+        "groups": {
+          "all": {
+            "attempted": 253910,
+            "calls": 1645535,
+            "changed": 144941,
+            "count": 175616,
+            "digest": "46280346264f20949ef6ed3e1eb65fb062dc7b05d7705166779ee3b2c85d7ce3",
+            "distinct": 166,
+            "extra_orders": 95635,
+            "extra_terminals": 112641,
+            "median_calls": 9.0,
+            "median_mv": 203.020109,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 12,
+              "infeasible": 3137,
+              "pass": 172467,
+              "unresolved": 0
+            }
+          },
+          "impossible": {
+            "attempted": 80781,
+            "calls": 87978,
+            "changed": 0,
+            "count": 3149,
+            "digest": "95e79ebcc8a30202dc21ef17d48533a3229da5076e83bb770419f45813410cef",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 12,
+              "infeasible": 3137,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72767,
+            "calls": 654725,
+            "changed": 72645,
+            "count": 72645,
+            "digest": "bd55f87b4090386145e4cb8cb7ce57d99b2080f88c0001fbde7b19806a1c15d1",
+            "distinct": 139,
+            "extra_orders": 23339,
+            "extra_terminals": 23393,
+            "median_calls": 9.0,
+            "median_mv": 160.60246,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 72645,
+              "unresolved": 0
+            }
+          },
+          "stock": {
+            "attempted": 100362,
+            "calls": 902832,
+            "changed": 72296,
+            "count": 99822,
+            "digest": "3e95c11390e58ef475de8738e66f42388bcc4213e091f3f5f4bb25e5228a0678",
+            "distinct": 109,
+            "extra_orders": 72296,
+            "extra_terminals": 89248,
+            "median_calls": 9.0,
+            "median_mv": 272.320341,
+            "min_mv": 6.558978,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99822,
+              "unresolved": 0
+            }
+          }
+        },
+        "order": "f5c8fc122135d3372abb8b061a18b086342d094c3bfe0782552f55bcd947997a"
+      },
+      "directed": {
+        "eligible_errors": 0,
+        "groups": {
+          "all": {
+            "attempted": 260086,
+            "calls": 1641699,
+            "changed": 144941,
+            "count": 175616,
+            "digest": "33b868ec2ecb905cde98dab7b05f35cae45536258d255f645b436605f31bb7e5",
+            "distinct": 166,
+            "extra_orders": 95635,
+            "extra_terminals": 112641,
+            "median_calls": 9.0,
+            "median_mv": 203.020109,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 172467,
+              "unresolved": 0
+            }
+          },
+          "impossible": {
+            "attempted": 86957,
+            "calls": 88172,
+            "changed": 0,
+            "count": 3149,
+            "digest": "acb7fd820a5a8d4ea7bdfd96520141220a2b82562363847396993b5cc19dbf8f",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72767,
+            "calls": 654049,
+            "changed": 72645,
+            "count": 72645,
+            "digest": "107cfcf5a579c540b447dc617973bb08e14fcfcd19ea365e8eb96ed191608850",
+            "distinct": 139,
+            "extra_orders": 23339,
+            "extra_terminals": 23393,
+            "median_calls": 9.0,
+            "median_mv": 160.60246,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 72645,
+              "unresolved": 0
+            }
+          },
+          "stock": {
+            "attempted": 100362,
+            "calls": 899478,
+            "changed": 72296,
+            "count": 99822,
+            "digest": "06e2dd6aa78a5f092e8ec9aed004e2483b99e0785ccc24734aabbe6efe6845c4",
+            "distinct": 109,
+            "extra_orders": 72296,
+            "extra_terminals": 89248,
+            "median_calls": 9.0,
+            "median_mv": 272.320341,
+            "min_mv": 6.558978,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99822,
+              "unresolved": 0
+            }
+          }
+        },
+        "order": "f5c8fc122135d3372abb8b061a18b086342d094c3bfe0782552f55bcd947997a"
+      },
+      "forecast": {
+        "eligible_errors": 0,
+        "groups": {
+          "all": {
+            "attempted": 259424,
+            "calls": 1640375,
+            "changed": 146137,
+            "count": 175616,
+            "digest": "76497171b1c8264d8a138f359cdafab16d6a1795a37f7a433c84f7b4cd14358c",
+            "distinct": 166,
+            "extra_orders": 101388,
+            "extra_terminals": 120519,
+            "median_calls": 9.0,
+            "median_mv": 244.512741,
+            "min_mv": 10.015226,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 172467,
+              "unresolved": 0
+            }
+          },
+          "impossible": {
+            "attempted": 86957,
+            "calls": 88172,
+            "changed": 0,
+            "count": 3149,
+            "digest": "acb7fd820a5a8d4ea7bdfd96520141220a2b82562363847396993b5cc19dbf8f",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72645,
+            "calls": 653805,
+            "changed": 72645,
+            "count": 72645,
+            "digest": "7c0a59a1ab633451a8f82a7296479c6f97e5028acd511042480ffe6662ef8334",
+            "distinct": 139,
+            "extra_orders": 27896,
+            "extra_terminals": 28144,
+            "median_calls": 9.0,
+            "median_mv": 170.984473,
+            "min_mv": 10.015226,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 72645,
+              "unresolved": 0
+            }
+          },
+          "stock": {
+            "attempted": 99822,
+            "calls": 898398,
+            "changed": 73492,
+            "count": 99822,
+            "digest": "1b404eb3b8955a79ba987198bfa9f162d13af188386fe8800995d807621239fc",
+            "distinct": 113,
+            "extra_orders": 73492,
+            "extra_terminals": 92375,
+            "median_calls": 9.0,
+            "median_mv": 291.851406,
+            "min_mv": 29.013505,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99822,
+              "unresolved": 0
+            }
+          }
+        },
+        "order": "30fec2d2a91b572853f92ec50c4fc96e493e27751d87fe1f6484d44162e2c381"
+      },
+      "free12": {
+        "eligible_errors": 0,
+        "groups": {
+          "all": {
+            "attempted": 250154,
+            "calls": 2336993,
+            "changed": 144910,
+            "count": 175616,
+            "digest": "8684814c76b186121cf51fea34befce90231a7105c21b227627bd92a63566163",
+            "distinct": 165,
+            "extra_orders": 95620,
+            "extra_terminals": 112626,
+            "median_calls": 13.0,
+            "median_mv": 203.020109,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 172391,
+              "unresolved": 76
+            }
+          },
+          "impossible": {
+            "attempted": 77025,
+            "calls": 88172,
+            "changed": 0,
+            "count": 3149,
+            "digest": "859b4ebcb0d8d9492c1ad27a0b29f754f9c787fbd2709584607f2c5e953986c2",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72767,
+            "calls": 945615,
+            "changed": 72629,
+            "count": 72645,
+            "digest": "a9a7c8c1675cc2167519ddb9230a1c525d0918ee48ef0a83b984195fa1bb4204",
+            "distinct": 138,
+            "extra_orders": 23339,
+            "extra_terminals": 23393,
+            "median_calls": 13.0,
+            "median_mv": 160.60246,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 72629,
+              "unresolved": 16
+            }
+          },
+          "stock": {
+            "attempted": 100362,
+            "calls": 1303206,
+            "changed": 72281,
+            "count": 99822,
+            "digest": "2be68c45deaf4f7d9c507e9ff01264ac22db80153fde8fc3c8d3f7d9e7613291",
+            "distinct": 109,
+            "extra_orders": 72281,
+            "extra_terminals": 89233,
+            "median_calls": 13.0,
+            "median_mv": 272.320341,
+            "min_mv": 6.558978,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99762,
+              "unresolved": 60
+            }
+          }
+        },
+        "order": "f5c8fc122135d3372abb8b061a18b086342d094c3bfe0782552f55bcd947997a"
+      },
+      "free8": {
+        "eligible_errors": 42,
+        "groups": {
+          "all": {
+            "attempted": 258567,
+            "calls": 1642027,
+            "changed": 144925,
+            "count": 175616,
+            "digest": "1e0045d2fa278f45a85d50f22350868490282fe1aa5fae4a488a12737c4dbb92",
+            "distinct": 165,
+            "extra_orders": 95635,
+            "extra_terminals": 112641,
+            "median_calls": 9.0,
+            "median_mv": 203.020109,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 29,
+              "infeasible": 3136,
+              "pass": 172451,
+              "unresolved": 0
+            }
+          },
+          "impossible": {
+            "attempted": 85469,
+            "calls": 87925,
+            "changed": 0,
+            "count": 3149,
+            "digest": "03a5fccf8a129dcda7d09db0e4fc90d8c5d9160cb74d20619c0eb2c024f92c80",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 13,
+              "infeasible": 3136,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72736,
+            "calls": 654084,
+            "changed": 72629,
+            "count": 72645,
+            "digest": "26a09e169b4151d2ade8cd5ca4fd6793bea060acabfb581987874880f6c74ec1",
+            "distinct": 138,
+            "extra_orders": 23339,
+            "extra_terminals": 23393,
+            "median_calls": 9.0,
+            "median_mv": 160.60246,
+            "min_mv": 5.334409,
+            "outcomes": {
+              "escape": 16,
+              "infeasible": 0,
+              "pass": 72629,
+              "unresolved": 0
+            }
+          },
+          "stock": {
+            "attempted": 100362,
+            "calls": 900018,
+            "changed": 72296,
+            "count": 99822,
+            "digest": "14381839fd647eb1073f73b57c48a2d08349df96e358923f29783dc80601bb5e",
+            "distinct": 109,
+            "extra_orders": 72296,
+            "extra_terminals": 89248,
+            "median_calls": 9.0,
+            "median_mv": 272.320341,
+            "min_mv": 6.558978,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99822,
+              "unresolved": 0
+            }
+          }
+        },
+        "order": "f5c8fc122135d3372abb8b061a18b086342d094c3bfe0782552f55bcd947997a"
+      },
+      "minimal": {
+        "eligible_errors": 0,
+        "groups": {
+          "all": {
+            "attempted": 259424,
+            "calls": 1640375,
+            "changed": 72645,
+            "count": 175616,
+            "digest": "64c9868b887364c7c1d6df6ce39f787bcc1ba499e6f7f9b0f0cad1d2f6e0f78a",
+            "distinct": 166,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 9.0,
+            "median_mv": 157.839199,
+            "min_mv": 2.346877,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 172467,
+              "unresolved": 0
+            }
+          },
+          "impossible": {
+            "attempted": 86957,
+            "calls": 88172,
+            "changed": 0,
+            "count": 3149,
+            "digest": "acb7fd820a5a8d4ea7bdfd96520141220a2b82562363847396993b5cc19dbf8f",
+            "distinct": 0,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 28.0,
+            "median_mv": null,
+            "min_mv": null,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 3149,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "rewire": {
+            "attempted": 72645,
+            "calls": 653805,
+            "changed": 72645,
+            "count": 72645,
+            "digest": "4915b28fa8a0162e879a0ce54117da8533d784f6b1edf5ff79dc5c16bd8f32ed",
+            "distinct": 139,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 9.0,
+            "median_mv": 155.529905,
+            "min_mv": 2.346877,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 72645,
+              "unresolved": 0
+            }
+          },
+          "stock": {
+            "attempted": 99822,
+            "calls": 898398,
+            "changed": 0,
+            "count": 99822,
+            "digest": "d7eb042505f6e92cca58e06afd7ebc2ce6834c4a42af245e0dc0d29fe8b49798",
+            "distinct": 27,
+            "extra_orders": 0,
+            "extra_terminals": 0,
+            "median_calls": 9.0,
+            "median_mv": 194.055815,
+            "min_mv": 6.558978,
+            "outcomes": {
+              "escape": 0,
+              "infeasible": 0,
+              "pass": 99822,
+              "unresolved": 0
+            }
+          }
+        },
+        "order": "207041df81e89e42b6add390b21459a8abb64ed628a7cbef8a00929b32733b7b"
+      }
+    }
+  },
+  "verifier": "f752baac140e5fde7c907d229b24121a2807a03de3ef83ea99806e59c47b9ee1"
+}

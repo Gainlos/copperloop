@@ -1,0 +1,281 @@
+{
+  "arms": [
+    "keep",
+    "fixed",
+    "nominal",
+    "feedback",
+    "corners"
+  ],
+  "attempts": 4,
+  "calls": 32,
+  "code": {
+    "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "judge": "75c8a615fcf4bf5b3800732773f9eca5fd87326c362e3ca92d9f1be4976217a9",
+    "participant": "fee983a9381146c8c2127b8e6ef1da26b0ce55945cc671754273f710bb1a40ff",
+    "study": "5bbfd776734ebc8760212b4ec2f2975b8efb6142ff60028af3054917f77f434b",
+    "workshop": "a331d5cd573f0e2b0d646fddb8f489e52b39d2611c47fbb905d1cea42d301ab5"
+  },
+  "guest": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "modules": {
+    "corners": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "7a00244f6dca09e0d7f03aa8975ea9bc836ae121d72c42e3990216dec544221e"
+    },
+    "feedback": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "6b0e5fdb4ea6fbe9a9edb98349913a741192f7edb89feccfdf55377e81323901"
+    },
+    "fixed": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "a1b6b0e94525bccd8dbca2a932d2f11a08cbb7f2e138a4622ca2ea309654df64"
+    },
+    "keep": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "76006c3c22a1828313f1b5ea262bdf329374063012ae1754200edcd1cb826467"
+    },
+    "nominal": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "440d188337ebf94b977e2a19f3580c647192f222859373e79e9bcc7c2c35cae3"
+    }
+  },
+  "plan": "ae2facb0578c7e60576ea50d644ef642404d2715ab56bd78308e1434720793f2",
+  "prior": "0d20a9cc87ca48ae6b0ea936e86ff60c54882e6afbfd0036ca08900ca8b11a9c",
+  "timeout": 120,
+  "tools": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "deliver": {
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "additionalProperties": false,
+          "maxProperties": 2,
+          "properties": {
+            "R30": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R31": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R34": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R35": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R36": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R37": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "parts"
+      ],
+      "type": "object"
+    },
+    "escalate": {
+      "additionalProperties": false,
+      "properties": {
+        "review": {
+          "items": {
+            "enum": [
+              "shed",
+              "recover",
+              "ceiling",
+              "short",
+              "active",
+              "feed",
+              "bleed",
+              "reference"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "review"
+      ],
+      "type": "object"
+    },
+    "measure": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "preview": {
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "additionalProperties": false,
+          "maxProperties": 2,
+          "properties": {
+            "R30": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R31": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R34": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R35": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R36": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            },
+            "R37": {
+              "enum": [
+                590,
+                1000,
+                2490,
+                10000,
+                15000,
+                36500,
+                100000,
+                137000
+              ],
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "parts"
+      ],
+      "type": "object"
+    }
+  }
+}

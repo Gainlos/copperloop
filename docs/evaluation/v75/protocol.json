@@ -1,0 +1,26 @@
+{
+  "abi": 1,
+  "config": "9cc368f79f314f6d8461b3136ef714b5102f60f430d0f6670e2f7d926fab5a11",
+  "decisions": [
+    "0148bda37b5bb65e4a09620fde98d986ddf7ecf824b76337101f4ebe71f9c9e7",
+    "605d9e7572812e14bd32d53259852a1aec858ada1bce179b420c7027f59ba9b3"
+  ],
+  "driver": "8b6f77523d2c4162f081d9b68dac9ad7a4b7afe3ebd4669b1d84a4885ff867fe",
+  "order": [
+    "noop",
+    "reference",
+    "original",
+    "modified"
+  ],
+  "plan": "d179542ec230e2b8c888c5a57195874a6f879b6e197bde27d70c60c5e9c57902",
+  "prior": "dabf82b5599d903827c2c5e984ed3c3254f54852af2dbea9fef6ce8c62982e1e",
+  "settings": {
+    "HOME": "/tmp",
+    "XDG_CACHE_HOME": "/tmp/cache",
+    "XDG_CONFIG_HOME": "/tmp/config",
+    "XDG_DATA_HOME": "/tmp/data"
+  },
+  "task": "rf-dock-v0.1-design",
+  "verifier": "1db2175b41168e490085f4a9db0c8ff0a50dffb082b9eda73f887208e73a8210",
+  "vocabulary": "8f6c8aa564385c00c93c1e95b6726e3ed44ec93d287f9fecefabe48e1801a9f1"
+}

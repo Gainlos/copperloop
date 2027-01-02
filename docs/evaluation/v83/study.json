@@ -1,0 +1,70 @@
+{
+  "binding": "75a08cac4a7af5118190b9554d59723dbebc4a31614cc6b6f423f0d174e89f68",
+  "code": {
+    "analytic.py": "e025187e4156d47a47073673cfe76ff18d3826ab8bb4542610ead640889e89e4",
+    "cases.py": "a16f53d05d717884d3d793062ac2f01e7b513ba56607cc21ffc5a28dfb2121f4",
+    "ingest.py": "fe271048c71db80f7ee19cd6160e7d161816ab55933c0e99367b6e689a35fda4",
+    "readout.py": "15f2d52dcb4d4f2dbe38a20b8bbb7810173c16e773359e2cc83e5c695d0835fd",
+    "spice.py": "41618b4ed38ef1afc0e233e70ccfe3b65814bbe2e4642d81858dd795282b3179"
+  },
+  "compressed": "c9873ece07988f4e0e1ec3b9fb6cc1dd8792282ee57175f58260c2bc9d96d49c",
+  "driver": "894013b71b91dcf7a0b8abc6a3cb8e60feff86f0c86878f5b38b2e4c1504e82b",
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "inputs": {
+    "pinout": "fbe31f98ad5634f3a830370957b94969a7f780b638b6635f4864ac3bbc421d09",
+    "project": "16033a7a9b010c77ab8904b1969e71d1e84e07f007419d16bbac1b6821b123ea",
+    "values": {
+      "C20": 1e-06,
+      "R30": 15000.0,
+      "R31": 1000.0,
+      "R32": 10000.0,
+      "R33": 10000.0,
+      "R34": 137000.0,
+      "R35": 10000.0,
+      "R36": 10000.0,
+      "R37": 2490.0
+    }
+  },
+  "plan": "007d8fe7c5774561736b7eba7c7587c88cf5ecdc12e659f7982c7fec55ccd7a9",
+  "replays": [
+    "a3ffbbc5d4e7b2b20caf3764207a094e77602186f81f4c970bbc2f39421e77b8",
+    "a3ffbbc5d4e7b2b20caf3764207a094e77602186f81f4c970bbc2f39421e77b8"
+  ],
+  "summary": {
+    "count": 108,
+    "decision_flips": 0,
+    "negative_controls": 6,
+    "peak_delta_uv": 53,
+    "peak_error_uv": {
+      "10": 71.0007,
+      "5": 18.1287
+    },
+    "scenarios": {
+      "held": {
+        "cases": 36,
+        "faults_as_clear": 0,
+        "in_window_25": 0,
+        "in_window_5": 0,
+        "over_5": 0,
+        "transient_only": 0
+      },
+      "release": {
+        "cases": 36,
+        "faults_as_clear": 0,
+        "in_window_25": 30,
+        "in_window_5": 28,
+        "over_5": 0,
+        "transient_only": 0
+      },
+      "remove": {
+        "cases": 36,
+        "faults_as_clear": 0,
+        "in_window_25": 30,
+        "in_window_5": 22,
+        "over_5": 12,
+        "transient_only": 6
+      }
+    },
+    "simulation_only": true
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "commits": {
+    "CTL01": "ec15bb5796ee1dcb995fb23f2704d69947fa6d4e",
+    "PWR05": "271456a8f8d27bff45cd065966ec7699299ea9f1",
+    "PWR10": "3982cf2a60ee0099d491edc282c965f129fb9cea"
+  },
+  "docs": {
+    "BRIEF.md": "295cf974c1cea341e1939d069dc7062b911be7a9f37f1e4f9ec7e9780d8db225",
+    "PLAN.md": "5c9ceab185973f3d4e60e62f74fb9f8923f2d7ea2055cc38fc9613aa6503acf1"
+  },
+  "intake": "c32821c87e75caf46b9e5988ff317d6c2a008a03b2cf5d695a2fc16edd871f14",
+  "kicad": "10.0.8",
+  "ngspice": "44.2",
+  "pairs": 289,
+  "schema": "cross-source-monitor-1",
+  "search": 131072,
+  "sources": {
+    "board": "6963c9cf5f9ac49471dd091bf9d272cd7cab55a074ee38cacdfc9c39f6a72fec",
+    "contract": "24c180998677ee69b2093ea861e842ecc1492e7b61b5cae224c6fe0faf6ce059",
+    "controls": "56cb971495c597ab44b772204dcfa974b710a48f9d991e7ac54e3a3b59b81a37",
+    "electrical": "ab40ef9f8e8fb50d223b497547cd4083647b93f3c223cd27b05a6b079c31f98d",
+    "exporter": "05c680c3709da7095ec4b090965a213947fdecc1cd0032dc8e86078c9d632e20",
+    "originals": "52a02b231cb274e4f8faa0e1002b5d2b92d5c23e1253eeb0d5d07023f47e270e",
+    "participant": "9a62376383280dc91c5ba88d92e7ab8ac9eeddb5712ef44027c52ce80c5ce965",
+    "placement": "9ac0be361edc14ce0ffc272c6e0c983d3cbe0c02792feb3628196433fc7f8dae",
+    "preservation": "b9ed86461239a28befd1ab2f6640fb6031abd476aa344a55cfae1c83a5f71577",
+    "readback": "5097bd122ca9cdde5157522b7ed6b018d5764b223a476208fffef269ff672be8",
+    "sandbox": "4c82d53318ea086a83ec3686345b0838288a054e553562bf9d41576cd627ba82",
+    "schematic": "e8247a865f700bd36b8246545346171d3194487910a1a62b342af3f86bce5112",
+    "selector": "a78db1f07cdea5a3f1607ca4e5a9435bed42b3edf0eae579a6be2c85accb3261",
+    "spice": "847226480ab397ab46ac9435f424a4145b548e6933732d14056625e350677036",
+    "study": "4d76155321e8c4f7d4c0bb48a7c5d1ebb9b3e9274c96eb43f8be1dd393a2c599",
+    "worker": "fb5126f5d3b6e5d7760f429aa804277557996306cc072b940b746ef43f89318b"
+  },
+  "tasks": {
+    "CTL01-cc": {
+      "alternate": "pass",
+      "electrical": "electrical_failure",
+      "open": "physical_failure",
+      "original": "invalid_delivery",
+      "outage": "unresolved",
+      "participant": null,
+      "short": "electrical_failure"
+    },
+    "CTL01-pull": {
+      "alternate": "pass",
+      "bill": "invalid_delivery",
+      "electrical": "electrical_failure",
+      "open": "physical_failure",
+      "original": "invalid_delivery",
+      "participant": null,
+      "rule": "invalid_delivery"
+    },
+    "PWR05-pull": {
+      "alternate": "pass",
+      "electrical": "electrical_failure",
+      "library": "invalid_delivery",
+      "open": "physical_failure",
+      "original": "invalid_delivery",
+      "participant": null,
+      "schematic": "invalid_delivery"
+    },
+    "PWR10-cc": {
+      "alternate": "pass",
+      "electrical": "electrical_failure",
+      "open": "physical_failure",
+      "original": "invalid_delivery",
+      "participant": null,
+      "plane": "physical_failure"
+    }
+  }
+}

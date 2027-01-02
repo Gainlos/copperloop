@@ -1,0 +1,212 @@
+{
+  "protocol": "copperloop-passive-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "submissions_per_trial": 1,
+  "trials": [
+    {
+      "task": "F01",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "47k",
+        "R2": "22k"
+      },
+      "submitted_sha256": "0fb093aa9cc7a9887a23b02f1f34b46ce76411eef8cc0761e1d781209a266da6",
+      "status": "electrical_failure",
+      "nominal_passed": false,
+      "worst_margin": -0.9086000000000007
+    },
+    {
+      "task": "F01",
+      "arm": "minimal",
+      "choices": {
+        "R1": "10k",
+        "R2": "5.1k"
+      },
+      "submitted_sha256": "a5756b3b625d175e5468792b0bf2d7d83b2015c7235f2fecb5f4f342fc8740cf",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.22298000000000046
+    },
+    {
+      "task": "F01",
+      "arm": "robust",
+      "choices": {
+        "R1": "10k",
+        "R2": "5.1k"
+      },
+      "submitted_sha256": "a5756b3b625d175e5468792b0bf2d7d83b2015c7235f2fecb5f4f342fc8740cf",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.22298000000000046
+    },
+    {
+      "task": "F01",
+      "arm": "alternate",
+      "choices": {
+        "R1": "6.8k",
+        "R2": "3.3k"
+      },
+      "submitted_sha256": "5030e10a6bd5180c6038a0fb9f0a480fe50df9b894cd8fc7d6cdd62dacb4f0d2",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.08132218181818182
+    },
+    {
+      "task": "F02",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "10k",
+        "C1": "10n"
+      },
+      "submitted_sha256": "9cb505e0cfbfba153336d0f8df89089e3bd23e037945e1be6c796240b67b5797",
+      "status": "electrical_failure",
+      "nominal_passed": false,
+      "worst_margin": -3.59592
+    },
+    {
+      "task": "F02",
+      "arm": "minimal",
+      "choices": {
+        "R1": "10k",
+        "C1": "100n"
+      },
+      "submitted_sha256": "23977ca260584d767bf113f7fcb971b3bb4efda9dacd94c0620d701dcffee5c8",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.08063545454545462
+    },
+    {
+      "task": "F02",
+      "arm": "robust",
+      "choices": {
+        "R1": "4.7k",
+        "C1": "220n"
+      },
+      "submitted_sha256": "0998e1f8e24505675f1f3a713043c88c9830187589e9e0c1a8c5069e69015f74",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.10455400000000002
+    },
+    {
+      "task": "F02",
+      "arm": "alternate",
+      "choices": {
+        "R1": "2.2k",
+        "C1": "470n"
+      },
+      "submitted_sha256": "fe688e99e26ae7f2e864e12cbef07333ab4f3afcf186e4cb099cf859901fa646",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.10280436363636372
+    },
+    {
+      "task": "F03",
+      "arm": "unchanged",
+      "choices": {
+        "C1": "100n",
+        "R1": "10k"
+      },
+      "submitted_sha256": "bad08c196743e92cb4eb119fc1f2a55bedd766ef739a64aeb3fce31893c21d2a",
+      "status": "electrical_failure",
+      "nominal_passed": false,
+      "worst_margin": -12.0192975
+    },
+    {
+      "task": "F03",
+      "arm": "minimal",
+      "choices": {
+        "C1": "27n",
+        "R1": "10k"
+      },
+      "submitted_sha256": "8a17a7730b36e5702700303c5ca208d8664837c99006b8d0e1d14fd15fa1136b",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.142202325581395
+    },
+    {
+      "task": "F03",
+      "arm": "robust",
+      "choices": {
+        "C1": "56n",
+        "R1": "4.7k"
+      },
+      "submitted_sha256": "eb78c3200101a54d269bcc6c88e3f54dd3fb247d01a44e1fc20720993b0a90b2",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.19387790697674379
+    },
+    {
+      "task": "F03",
+      "arm": "alternate",
+      "choices": {
+        "C1": "27n",
+        "R1": "10k"
+      },
+      "submitted_sha256": "8a17a7730b36e5702700303c5ca208d8664837c99006b8d0e1d14fd15fa1136b",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.142202325581395
+    },
+    {
+      "task": "F04",
+      "arm": "unchanged",
+      "choices": {
+        "R1": "100R",
+        "C1": "100n",
+        "R2": "100R",
+        "C2": "100n"
+      },
+      "submitted_sha256": "4fad8285d4f53aa0a7ef0743ea4937aea1f6b495986a33ef13caa5d077058357",
+      "status": "electrical_failure",
+      "nominal_passed": false,
+      "worst_margin": -6.174580952380953
+    },
+    {
+      "task": "F04",
+      "arm": "minimal",
+      "choices": {
+        "R1": "330R",
+        "C1": "100n",
+        "R2": "100R",
+        "C2": "4.7u"
+      },
+      "submitted_sha256": "85deb37f71db704b7f4743974963cc37e9268a9b2ea802155bb59f535ec03393",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.1827285714285714
+    },
+    {
+      "task": "F04",
+      "arm": "robust",
+      "choices": {
+        "R1": "100R",
+        "C1": "1u",
+        "R2": "330R",
+        "C2": "4.7u"
+      },
+      "submitted_sha256": "20f320cea5128901db4ece9af6042ddf37565eb81f2f30fa800a6722011fa1f5",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.3414714285714368
+    },
+    {
+      "task": "F04",
+      "arm": "alternate",
+      "choices": {
+        "R1": "220R",
+        "C1": "470n",
+        "R2": "220R",
+        "C2": "4.7u"
+      },
+      "submitted_sha256": "da630ee5874d077d4e55864258ccf31b270deba9821629239602319c06cffa58",
+      "status": "pass",
+      "nominal_passed": true,
+      "worst_margin": 0.3303714285714333
+    }
+  ],
+  "accepted": true,
+  "agent": "not_run"
+}

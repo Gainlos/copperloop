@@ -1,0 +1,139 @@
+{
+  "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+  "batches": 2,
+  "checks": [
+    {
+      "drc": {
+        "error": {},
+        "warning": {}
+      },
+      "erc": {
+        "error": {},
+        "warning": {}
+      },
+      "parity": 0,
+      "refilled": true,
+      "unconnected": 0,
+      "version": "9.0.8"
+    },
+    {
+      "drc": {
+        "error": {},
+        "warning": {
+          "lib_footprint_mismatch": 13
+        }
+      },
+      "erc": {
+        "error": {},
+        "warning": {}
+      },
+      "parity": 0,
+      "refilled": true,
+      "unconnected": 0,
+      "version": "10.0.8"
+    }
+  ],
+  "context": "4665abfdb7aa6ba30d33b5c859c11629a45284102c9a277fe5be0e343e306030",
+  "dataset": "hhhhhhejia/PCBA-Bench",
+  "drivers": {
+    "pcba_dock.py": "6d16d248f2237e042c404ca30707b89b14319483ee588db9e2ea3cba7bb7b3f4",
+    "pcba_public.py": "f1c164c50b4cbe85a6f0fdc8a5cc5517c1629bfc4621b1d02260aa55ff12e361",
+    "pcba_public_controls.py": "e0f8d20eb2ea2bc58ad7703459149f02db01a90b364724089fd9c53da6242ccc"
+  },
+  "image": "sha256:f14e4e604bd6ddad938c4928e0dcbf797671c5c8b42398ec05b08ad5b25a51cc",
+  "license": "cc-by-4.0",
+  "native": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+  "network": false,
+  "order": [
+    "noop",
+    "reference",
+    "independent"
+  ],
+  "plan": "a53fa9a2c25a467f31e70e93c0f41bff347cf798b6bfaaa01ba8543dc3d921e3",
+  "population": "one public development item",
+  "program": {
+    "candidate.py": "5759d7951bf253189959220b7fc1edc326789489fdface92a7992afef7910828",
+    "contract.py": "b99e05050c8cd8d5487458975e8b8979a3a4593c5942ef526c1765fe12b50d74",
+    "delivery.py": "024272fb5b0ffe9404e5c81b153d6bf9bafe21efc6bdaf5ab3de8b489d1a8db2",
+    "design.py": "7505e23b091ba8afb862e5e16e5ac8be1d4067c7457b052008459ddd0cac4ebc",
+    "diagram.py": "93b78ef5a3762032a471037c066b561720e46a009ea9253478de0bc48b566fb4",
+    "layout.py": "932479dbfe7a179168574c48887df5a54769640fe1332e89ce759ef35db27ecd"
+  },
+  "receipt": {
+    "archive_bytes": 204800,
+    "archive_sha256": "522a2e6c883e2799632d4967d9061d46863b497215866d220cf93a90b0fb6f06",
+    "binding_sha256": "0148bda37b5bb65e4a09620fde98d986ddf7ecf824b76337101f4ebe71f9c9e7",
+    "file_count": 7,
+    "files": [
+      {
+        "name": "Dock.kicad_sym",
+        "sha256": "901362445e1e4fc6d88065a041ca5cabda38cd2c2b3c7c2013963663fc7bd845",
+        "size": 16891
+      },
+      {
+        "name": "bom.csv",
+        "sha256": "4a15e9fa34ad2456dce75a57857135940dedff77ab42d12f9c155cab37b315f4",
+        "size": 286
+      },
+      {
+        "name": "dock.kicad_pcb",
+        "sha256": "6a9e64892b233be6b3824c5846bb7e6003ddff7f02a2ddaca15393c852e64e38",
+        "size": 131521
+      },
+      {
+        "name": "dock.kicad_pro",
+        "sha256": "1d7ea5c62b6448554f966f66c7cd903481b187c0746fd0e32a6270b5e3d95b2d",
+        "size": 411
+      },
+      {
+        "name": "dock.kicad_sch",
+        "sha256": "28294a2a662e51ae265835bbee441820d14bd3277c9b243c1f9cd50b78e4ac3e",
+        "size": 46238
+      },
+      {
+        "name": "host.json",
+        "sha256": "cf006f8b7ddf232c65cf8c51fb7ffa76c41d0793c0d5f77ebc6a14ffdffbb17c",
+        "size": 106
+      },
+      {
+        "name": "sym-lib-table",
+        "sha256": "a53b75d7240507fc39cc9106c577dfe3f3af36269ed7a586b07a08b68e97ac39",
+        "size": 137
+      }
+    ],
+    "payload_bytes": 195590,
+    "schema": "rf-dock-candidate-v1",
+    "target": "/app/output/dock",
+    "task": "rf-dock-v0.1-design"
+  },
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "schema": "public-dock-1",
+  "seconds": "includes preparation after probe; independent includes two native checks",
+  "source": "developer-built deterministic circuit",
+  "task": "rf-dock-v0.1-design",
+  "timeout": {
+    "producer": 120,
+    "reference": 120,
+    "verifier": 14400
+  },
+  "uid": 65532,
+  "verifier_declared": "root",
+  "visible": {
+    "/app/given/parts/capacitors.csv": "f32d011b5acd1abf6c9ffc3ec75e65f1d57afaadbbb11e39dc25be654ff8f19e",
+    "/app/given/parts/connectors_mechanics.csv": "75e544c1c6c671aadc5b1e9f6ef4a42bd3d23a67a072df70a229c6dac83888a8",
+    "/app/given/parts/diodes_protection.csv": "88cd46b1f63f65ac4cb42352099b1401fe4e6827ca154ea2db021a4109720bdf",
+    "/app/given/parts/ics_analog_signal.csv": "849394a5993a182d6a58b85ff767b3ab2a339a633bbd294554c9660e2ac12d58",
+    "/app/given/parts/ics_mcu_interface.csv": "849eab74af789ceb2f2d98f4ee9faddde3efaa7b141ca01361012b6fdf22ba44",
+    "/app/given/parts/ics_power.csv": "0868b0a316742ad80f7f66c5d599a5ed071cb6ab849b9c97c0faa4102aef2050",
+    "/app/given/parts/magnetics_inductors.csv": "3c63080e143f3ac0655bfd7fd23e150572fc542498b1b391487402dc0bb67820",
+    "/app/given/parts/mosfets_transistors.csv": "899a828f81224bc2213e5d3750ac98495401f511cf4eb53b51fca966a9b7ba96",
+    "/app/given/parts/opto_sensors.csv": "3dd0fb5b2bf9380f82d27a248d60c85563c9d6e666c9e1824afc6e7a3946e4df",
+    "/app/given/parts/resistors_shunts.csv": "a867271bba088c5461725c08e3639af979e5f7a26734ab3258ac11e5bfd740cb",
+    "/app/given/standards/customer_requirements.md": "965a87c41dc9a1579da47be0e5601af409c28199da0860ef7d8fc35c11284218",
+    "/app/given/standards/host-interface.md": "0044ee33f7b24555b37b2b09c8b25c6e42ddc7007651b24ac3441e7f985619ac",
+    "/app/given/standards/insert-fabrication.csv": "dadd0b885d5acb1b98610277681a6b97ac5a031986030720e2c95796fad11810",
+    "/app/given/standards/insert.svg": "2ba6adb14ecd5237ac3c24666b6e11689fa5426f4e29d28364449fe764eb4e2a",
+    "/tmp/instruction.md": "b1d33fb2311da653aefa5564b8676bf45a811242224390843030b8342ad853bb"
+  },
+  "zip_sha256": "2d72596fad8c1c08f0820fd9dc1539e39bb11d765a5a691f6ccf9f9e6e7e3b59"
+}

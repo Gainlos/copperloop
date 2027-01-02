@@ -1,0 +1,9 @@
+# Paired receiver reliability study
+
+This is an offline reproducibility study on the four known receiver boards used in [the exploratory comparison](../v21/README.md). The exploratory runs stay outside this sample. The two selected public scripts deliberately span the previously observed ColdFire difference. No model, private control, alternate input, score feedback, manual intervention or retry is allowed. All four source boards are development data.
+
+Before any new trial, save the two program identities, task digests, budget, order and timestamp. Use fresh Harbor 0.32.0 jobs in alternating order AB, BA, AB. Each job runs one trial at a time with a fresh environment per board, one final artifact, 300 seconds and a separate verifier. Check the actor and receiver program digests before running. Retain all attempts and do not replace a failed batch.
+
+The unit is one source project. For each participant and board, record the rate of passing trials, whether any passed and whether all passed. Average these three statistics equally over boards with all three grades for every participant. Publish the paired differences for each included board. Report measured normalized margins, edits, gate failures, elapsed times, available telemetry and the count of distinct submissions. Recalculate each measured receiver verdict from native voltage and current readings and compare to the independent circuit calculation. Report any disagreements.
+
+Separate missing results, runtime or provider errors, agent deadlines and artifact failures. Include lower and upper bounds over all planned slots when some are ungraded. No imputation in the complete-pair metrics. Fail closed on mismatched jobs, reused trials, mixed identities or invalid evidence. Repeated deterministic outputs test reproducibility only. This comparison yields no estimate of model performance, stochastic reliability or generalization.

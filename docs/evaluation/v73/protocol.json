@@ -1,0 +1,59 @@
+{
+  "base": "a14ffb4724d3749fb2ac9e3314a602faa50be514b04fa5fa14a38c067b3f8009",
+  "examiner": "b889807804bf9bf5eccbaa7a8c8a988111c27add05047bbdf29ab062a3fa1866",
+  "hints": [
+    "build policy could not be installed",
+    "failed to map segment",
+    "file system is read-only",
+    "read-only file system",
+    "permission denied",
+    "operation not permitted",
+    "function not implemented",
+    "no such file",
+    "no module named",
+    "cannot open shared object file",
+    "exec format error",
+    "segmentation fault",
+    "signal 11",
+    "timed out",
+    "timeout",
+    "aborted",
+    "failed to converge",
+    "ngspice failed",
+    "ngspice exited",
+    "no parseable native",
+    "infrastructure_error",
+    "unscored",
+    "importerror",
+    "modulenotfounderror",
+    "runtimeerror",
+    "assertionerror",
+    "keyerror",
+    "valueerror",
+    "oserror",
+    "traceback"
+  ],
+  "image": "sha256:f14e4e604bd6ddad938c4928e0dcbf797671c5c8b42398ec05b08ad5b25a51cc",
+  "order": [
+    "default-noop",
+    "scratch-noop",
+    "scratch-reference",
+    "default-reference",
+    "default-independent",
+    "scratch-independent"
+  ],
+  "plan": "d66c1c549808a661cb135b3a855ec53bacf83f752589e1d43f66bdf2ac2640a0",
+  "prior": "05d587fc2814f65a0dc94d8360e2fa102c7922d1363e21987370451a1e66d63b",
+  "settings": {
+    "default": {},
+    "scratch": {
+      "HOME": "/tmp",
+      "XDG_CACHE_HOME": "/tmp/cache",
+      "XDG_CONFIG_HOME": "/tmp/config",
+      "XDG_DATA_HOME": "/tmp/data"
+    }
+  },
+  "source": "6fd803e38f4b19ebcab099f33266e0d9f999a9b1faeabfde6244c4f1721844a7",
+  "strict": "0148bda37b5bb65e4a09620fde98d986ddf7ecf824b76337101f4ebe71f9c9e7",
+  "task": "rf-dock-v0.1-design"
+}

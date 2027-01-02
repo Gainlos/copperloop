@@ -1,0 +1,1645 @@
+{
+  "inputs": {
+    "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+    "manifest": "9c2649562c7057909b3605d81573eb7e0d5b6bb1fc9c318ff9507e4c07829166",
+    "nonce": "1b77eab67860a0574f99ccc0c6378d08a76612c7fe06bab86d9232ba2dc9c928",
+    "order": [
+      "f0a48bd2a45e8a2b4ad8787314796d99da9850b2ebe907147d4b09446d0a0e56",
+      "8d89c172174ec0a33ca553c17c398376a07d4e3c93083614f02632e044df8484",
+      "a5998491ea558a3565e479b4c1522c476ff539f6c285edf3776367b0e60f7fc3",
+      "c0b52bb5e8c75640a388d83c1189c767ccb0632a44227610720af95a37e3524a",
+      "03579c57181f580fe641bca300040359091f7893d1d24caa041bf0cbab99f48b",
+      "6a994825a033f8f4a611eb263613cd916bf2de1ffe0656a2e5012c9b463cab95",
+      "8ac306ee22d057b671b50a287537382d652b7ef2f390bfbfcae219f00bd1a932",
+      "736f0dfb9224631b6b45b2810e8eb49ffdb7f543ee066a012cc322c522a93eb7",
+      "a0b9c22085c82912d5106e3c9bf345464dedabad18c171b7b7f769030eaa7949",
+      "2c7362e4442d01b33c003df7dbdf528c168e6622d6a3a28ae8e9c2cad5ad4b7b",
+      "ab3ac54a2ca4f63bbafec6b3815cdac647fb7f46c60f86b363cc6ac17e587519",
+      "8657bfb5ac9388d7007268e729047410101a998ddbca51e550807c1e20df44d5",
+      "ef84a0dc9724650ce5ac021025a497f337ea4cfc4da1d59ecf9ba99a7b504dc3",
+      "dca6287d9301cddef7cff1819b810323672c27d6383fc669751154f51164ce35",
+      "9e2562638ff0d2ae38fe0029732344d1efc5c03c265da9a778368c89b12a5268",
+      "fb3ba52dddfc4dffe409940ac76d92464dd2dca934d2284b4b285a3dd017eaf8",
+      "39955b4d2234507d171010698744318b730609fba5d462d45d55e3920e244616",
+      "de83affd4b503b2e7bc67619fd0d91ecf8298bb0a1d0699c3e7dab72158c21a1",
+      "d285ced27e4569135eb1b66987abefc0c17f8393184b51daff674dd64860a466",
+      "a0069ab60ed2841b86692450c57d4d21ae296905b00c34396d2bdbc95b160a43",
+      "e5c82b7754c2fabcb5bb1b9a3b03f4896d7a1e6ee0358cdf8efc7c47c82dd7d8",
+      "17dd810ab83609e7bad95bc608e651629b78382d78fdaeb05c8a0b56abc9be90",
+      "db696fb8a621de4b6f62fd95af35b1fbe270c584f87ca83d68231a202c120d14",
+      "f3ca869ba13dc466164ca5800cfac5904ba344be4415774d554282aa87c7130c",
+      "af9f1d4cc84898a0a87f7f111ef1b64796cffd88d3223df9d94720049717be56",
+      "d16fe912b45f996e0699042d1c017e9c248fe1b7a500de79c4fb2b7bc7bc8d77",
+      "ae6916d8365a8f1fb69646868c2b848d2e2e2c4c8cc66fd04c95ada0e6cb0c43",
+      "b4c79fae883b0fae968396f38a665342c8eba0f816c4e8d1446b94b218221fe7",
+      "6947042d22a2132fd21d7771988f85ca996525d645ac3662c5163858b3a5a785",
+      "9493eab8cbcccadc564934f03dee19caae551fdd09dabb3803120b85a8bf821c",
+      "23be8d7264845a5c4c424f3347540f4ff67c859dd09843b635aeacab6a690715",
+      "f14a842f9ca1d0634d5cfe556f5c6669913c66c2f4cb148a68c4fdf12467952c"
+    ],
+    "policy": "22c19b514468e487279ccf25206ba7bbe62db00abd9effdaf6b236449847b41c",
+    "source": {
+      "CTL01": "fb746e3da714e725184c6bc2a121f463b075323bd9f4e44f17aea289803a69d7",
+      "PWR05": "7f122f0280f219c34277721bfd01aecb9e1162a0943affedd97a7b36941f4fe0",
+      "PWR10": "69e4b7ba137a485522c5cff50cb10813d1a7363e1b3f1d551c7c82cb5e387ede"
+    }
+  },
+  "records": [
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 2200,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": false,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": false,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": -0.362247111,
+          "legacy_step": 0.04369466,
+          "low": 0.008428642,
+          "old_loss": 0.020874531,
+          "port_step": -0.176350108,
+          "short_loss": 0.045202193,
+          "swing": -0.313348873
+        },
+        "issues": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": -0.360265496,
+          "legacy_step": 0.04371077,
+          "low": 0.008529409,
+          "old_loss": 0.021107396,
+          "port_step": -0.172942014,
+          "short_loss": 0.045475113,
+          "swing": -0.311378799
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "f0a48bd2a45e8a2b4ad8787314796d99da9850b2ebe907147d4b09446d0a0e56"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "documents": true,
+          "old_components_and_networks": false,
+          "rules": true
+        },
+        "issues": [
+          "legacy_component_changed"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "8d89c172174ec0a33ca553c17c398376a07d4e3c93083614f02632e044df8484"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [
+          "ground_dangling"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "a5998491ea558a3565e479b4c1522c476ff539f6c285edf3776367b0e60f7fc3"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "c0b52bb5e8c75640a388d83c1189c767ccb0632a44227610720af95a37e3524a"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "documents": true,
+          "existing_copper": true,
+          "extensions": false,
+          "old_components_and_networks": true,
+          "rules": true
+        },
+        "issues": [
+          "bill_content"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "03579c57181f580fe641bca300040359091f7893d1d24caa041bf0cbab99f48b"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [
+          "ground_value"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "6a994825a033f8f4a611eb263613cd916bf2de1ffe0656a2e5012c9b463cab95"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "documents": true,
+          "existing_copper": true,
+          "extensions": false,
+          "old_components_and_networks": true,
+          "rules": true
+        },
+        "issues": [
+          "bill_content"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "8ac306ee22d057b671b50a287537382d652b7ef2f390bfbfcae219f00bd1a932"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [
+          "ground_dangling"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "736f0dfb9224631b6b45b2810e8eb49ffdb7f543ee066a012cc322c522a93eb7"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "a0b9c22085c82912d5106e3c9bf345464dedabad18c171b7b7f769030eaa7949"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [
+          "ground_value"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "2c7362e4442d01b33c003df7dbdf528c168e6622d6a3a28ae8e9c2cad5ad4b7b"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "ab3ac54a2ca4f63bbafec6b3815cdac647fb7f46c60f86b363cc6ac17e587519"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "8657bfb5ac9388d7007268e729047410101a998ddbca51e550807c1e20df44d5"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "ef84a0dc9724650ce5ac021025a497f337ea4cfc4da1d59ecf9ba99a7b504dc3"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [
+          "ground_dangling"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "dca6287d9301cddef7cff1819b810323672c27d6383fc669751154f51164ce35"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "9e2562638ff0d2ae38fe0029732344d1efc5c03c265da9a778368c89b12a5268"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "documents": true,
+          "existing_copper": true,
+          "extensions": false,
+          "old_components_and_networks": true,
+          "rules": true
+        },
+        "issues": [
+          "bill_content"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "fb3ba52dddfc4dffe409940ac76d92464dd2dca934d2284b4b285a3dd017eaf8"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [
+          "ground_dangling"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "39955b4d2234507d171010698744318b730609fba5d462d45d55e3920e244616"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "de83affd4b503b2e7bc67619fd0d91ecf8298bb0a1d0699c3e7dab72158c21a1"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 2200,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": false,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": false,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": -0.489461739,
+          "high": -0.409243237,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": -0.143693608,
+          "short_loss": 0.006003226,
+          "swing": -0.03002972
+        },
+        "issues": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": -0.483646814,
+          "high": -0.406164916,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": -0.14069068,
+          "short_loss": 0.007343403,
+          "swing": -0.028812456
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "d285ced27e4569135eb1b66987abefc0c17f8393184b51daff674dd64860a466"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "a0069ab60ed2841b86692450c57d4d21ae296905b00c34396d2bdbc95b160a43"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "documents": true,
+          "old_components_and_networks": false,
+          "rules": true
+        },
+        "issues": [
+          "legacy_component_changed"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "e5c82b7754c2fabcb5bb1b9a3b03f4896d7a1e6ee0358cdf8efc7c47c82dd7d8"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "documents": true,
+          "old_components_and_networks": false,
+          "rules": true
+        },
+        "issues": [
+          "legacy_component_changed"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "17dd810ab83609e7bad95bc608e651629b78382d78fdaeb05c8a0b56abc9be90"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 2200,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": false,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": false,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": -0.489461739,
+          "high": -0.409243237,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": -0.143693608,
+          "short_loss": 0.006003226,
+          "swing": -0.03002972
+        },
+        "issues": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": -0.483646814,
+          "high": -0.406164916,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": -0.14069068,
+          "short_loss": 0.007343403,
+          "swing": -0.028812456
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "db696fb8a621de4b6f62fd95af35b1fbe270c584f87ca83d68231a202c120d14"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 2200,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": false,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": false,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": -0.362247111,
+          "legacy_step": 0.04369466,
+          "low": 0.008428642,
+          "old_loss": 0.020874531,
+          "port_step": -0.176350108,
+          "short_loss": 0.045202193,
+          "swing": -0.313348873
+        },
+        "issues": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": -0.360265496,
+          "legacy_step": 0.04371077,
+          "low": 0.008529409,
+          "old_loss": 0.021107396,
+          "port_step": -0.172942014,
+          "short_loss": 0.045475113,
+          "swing": -0.311378799
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "f3ca869ba13dc466164ca5800cfac5904ba344be4415774d554282aa87c7130c"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "documents": true,
+          "existing_copper": true,
+          "extensions": false,
+          "old_components_and_networks": true,
+          "rules": true
+        },
+        "issues": [
+          "bill_content"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "af9f1d4cc84898a0a87f7f111ef1b64796cffd88d3223df9d94720049717be56"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "d16fe912b45f996e0699042d1c017e9c248fe1b7a500de79c4fb2b7bc7bc8d77"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "ae6916d8365a8f1fb69646868c2b848d2e2e2c4c8cc66fd04c95ada0e6cb0c43"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "b4c79fae883b0fae968396f38a665342c8eba0f816c4e8d1446b94b218221fe7"
+    },
+    {
+      "job": "PWR05-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [
+          "ground_value"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "6947042d22a2132fd21d7771988f85ca996525d645ac3662c5163858b3a5a785"
+    },
+    {
+      "job": "PWR10-cc",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": false
+        },
+        "endpoints": {
+          "channel_spread": 0.026244154,
+          "high": 0.019781498,
+          "legacy_step": 0.02881724,
+          "low": 0.01,
+          "old_loss": 0.004950713,
+          "port_step": 0.048256285,
+          "short_loss": 0.006003226,
+          "swing": 0.011059223
+        },
+        "issues": [
+          "ground_value"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "channel_spread": 0.032005916,
+          "high": 0.022518102,
+          "legacy_step": 0.029708146,
+          "low": 0.01,
+          "old_loss": 0.00520424,
+          "port_step": 0.048372046,
+          "short_loss": 0.007343403,
+          "swing": 0.014228934
+        },
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "9493eab8cbcccadc564934f03dee19caae551fdd09dabb3803120b85a8bf821c"
+    },
+    {
+      "job": "CTL01-cc",
+      "observed": {
+        "channels": [],
+        "checks": {
+          "documents": true,
+          "old_components_and_networks": false,
+          "rules": true
+        },
+        "issues": [
+          "legacy_component_changed"
+        ],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims."
+        ],
+        "passed": false,
+        "status": "fail"
+      },
+      "submitted": "23be8d7264845a5c4c424f3347540f4ff67c859dd09843b635aeacab6a690715"
+    },
+    {
+      "job": "CTL01-pull",
+      "observed": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "checks": {
+          "anchors": true,
+          "bill": true,
+          "connections": true,
+          "documents": true,
+          "endpoints": true,
+          "existing_copper": true,
+          "extensions": true,
+          "nominal": true,
+          "old_components_and_networks": true,
+          "placement": true,
+          "rules": true,
+          "schematic": true
+        },
+        "endpoints": {
+          "high": 0.057406607,
+          "legacy_step": 0.026732916,
+          "low": 0.004540668,
+          "old_loss": 0.008450622,
+          "port_step": 0.015494624,
+          "short_loss": 0.012203024,
+          "swing": 0.103122035
+        },
+        "issues": [],
+        "limits": [
+          "Single sheet and embedded symbols. Linkage via actual terminal contacts.",
+          "Relative shape and centerline connectivity, no full geometry or refill solver.",
+          "No ERC, DRC, ground-plane connectivity, hidden-pin, library or vendor validation.",
+          "Discrete ideal passive fixture only. No physical-device claims.",
+          "Embedded global GND only. New ground endpoints require direct schematic contact."
+        ],
+        "nominal": {
+          "high": 0.061797753,
+          "legacy_step": 0.027807609,
+          "low": 0.004845581,
+          "old_loss": 0.00934992,
+          "port_step": 0.016826441,
+          "short_loss": 0.014285714,
+          "swing": 0.107268723
+        },
+        "passed": true,
+        "status": "pass"
+      },
+      "submitted": "f14a842f9ca1d0634d5cfe556f5c6669913c66c2f4cb148a68c4fdf12467952c"
+    }
+  ]
+}

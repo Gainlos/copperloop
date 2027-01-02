@@ -1,0 +1,154 @@
+{
+  "cases": {
+    "CTL01-cc/alternate": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/electrical": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "CTL01-cc/outage": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/participant": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/short": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-pull/alternate": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-pull/bill": {
+      "issue": "bill_mismatch",
+      "status": "invalid_delivery"
+    },
+    "CTL01-pull/electrical": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-pull/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-pull/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "CTL01-pull/participant": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-pull/rule": {
+      "issue": "rule_change",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/alternate": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR05-pull/electrical": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR05-pull/library": {
+      "issue": "unaccounted_edits",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR05-pull/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/participant": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR05-pull/schematic": {
+      "issue": "unaccounted_edits",
+      "status": "invalid_delivery"
+    },
+    "PWR10-cc/alternate": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR10-cc/electrical": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR10-cc/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR10-cc/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "PWR10-cc/participant": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR10-cc/plane": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    }
+  },
+  "controls": {
+    "CTL01-cc/alternate": false,
+    "CTL01-cc/electrical": false,
+    "CTL01-cc/open": false,
+    "CTL01-cc/original": true,
+    "CTL01-cc/outage": false,
+    "CTL01-cc/short": false,
+    "CTL01-pull/alternate": false,
+    "CTL01-pull/bill": true,
+    "CTL01-pull/electrical": false,
+    "CTL01-pull/open": false,
+    "CTL01-pull/original": true,
+    "CTL01-pull/rule": true,
+    "PWR05-pull/alternate": false,
+    "PWR05-pull/electrical": false,
+    "PWR05-pull/library": true,
+    "PWR05-pull/open": false,
+    "PWR05-pull/original": true,
+    "PWR05-pull/schematic": true,
+    "PWR10-cc/alternate": false,
+    "PWR10-cc/electrical": false,
+    "PWR10-cc/open": false,
+    "PWR10-cc/original": true,
+    "PWR10-cc/plane": false
+  },
+  "totals": {
+    "attempts": 27,
+    "calibrated": false,
+    "controls": 23,
+    "fixtures": 2,
+    "identical": false,
+    "model_calls": 0,
+    "orders": 4,
+    "participant_pass": 0,
+    "products_held_out": 0,
+    "projects": 3,
+    "statuses": {
+      "invalid_delivery": 8,
+      "unresolved": 19
+    },
+    "validated_controls": 8
+  }
+}

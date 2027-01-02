@@ -1,0 +1,91 @@
+{
+  "protocol": "copperloop-overlap-1",
+  "screen_sha256": [
+    "b6de8c43c30802974ee9b7c7f5c3b7aedc4ba0c31c72b8fe8898f66c651645d8",
+    "05cf2cc8589dfc5f08f4f59e0b9984cf1b19da538845d0c988036fcca765efe5"
+  ],
+  "boards": 39,
+  "groups": 17,
+  "shared_groups": [
+    [
+      "a/cm5_minima/CM5_MINIMA_3.kicad_pcb",
+      "b/cm5_minima/CM5_MINIMA_3.kicad_pcb"
+    ],
+    [
+      "a/complex_hierarchy/complex_hierarchy.kicad_pcb",
+      "b/complex_hierarchy/complex_hierarchy.kicad_pcb"
+    ],
+    [
+      "a/ecc83/ecc83-pp.kicad_pcb",
+      "a/ecc83/ecc83-pp_v2.kicad_pcb",
+      "b/ecc83/ecc83-pp.kicad_pcb",
+      "b/ecc83/ecc83-pp_v2.kicad_pcb"
+    ],
+    [
+      "a/interf_u/interf_u.kicad_pcb",
+      "b/interf_u/interf_u.kicad_pcb"
+    ],
+    [
+      "a/jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb",
+      "b/jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb"
+    ],
+    [
+      "a/kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+      "b/kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb"
+    ],
+    [
+      "a/microwave/microwave.kicad_pcb",
+      "b/microwave/microwave.kicad_pcb"
+    ],
+    [
+      "a/multichannel/multichannel_mixer-unrouted.kicad_pcb",
+      "a/multichannel/multichannel_mixer.kicad_pcb",
+      "b/multichannel/multichannel_mixer-unrouted.kicad_pcb",
+      "b/multichannel/multichannel_mixer.kicad_pcb"
+    ],
+    [
+      "a/openair-max/One-Air-Max.kicad_pcb",
+      "b/openair-max/One-Air-Max.kicad_pcb"
+    ],
+    [
+      "a/pic_programmer/pic_programmer.kicad_pcb",
+      "b/pic_programmer/pic_programmer.kicad_pcb"
+    ],
+    [
+      "a/royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+      "a/royalblue54L_feather/nfc_antenna/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb",
+      "b/royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+      "b/royalblue54L_feather/nfc_antenna/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb"
+    ],
+    [
+      "a/sonde xilinx/sonde xilinx.kicad_pcb",
+      "b/sonde xilinx/sonde xilinx.kicad_pcb"
+    ],
+    [
+      "a/stickhub/StickHub.kicad_pcb",
+      "b/stickhub/StickHub.kicad_pcb"
+    ],
+    [
+      "a/tiny_tapeout/tinytapeout-demo.kicad_pcb",
+      "b/tiny_tapeout/tinytapeout-demo.kicad_pcb"
+    ],
+    [
+      "a/video/video.kicad_pcb",
+      "b/video/video.kicad_pcb"
+    ],
+    [
+      "a/vme-wren/vme-wren.kicad_pcb",
+      "b/vme-wren/vme-wren.kicad_pcb"
+    ]
+  ],
+  "incomplete_fingerprints": [
+    "a/constraints/constraints.kicad_pcb",
+    "a/jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb",
+    "a/multichannel/multichannel_mixer-unrouted.kicad_pcb",
+    "a/vme-wren/vme-wren.kicad_pcb",
+    "b/jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb",
+    "b/multichannel/multichannel_mixer-unrouted.kicad_pcb",
+    "b/vme-wren/vme-wren.kicad_pcb"
+  ],
+  "verdict": "overlap"
+}

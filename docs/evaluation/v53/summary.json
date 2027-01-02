@@ -1,0 +1,657 @@
+{
+  "rows": {
+    "CTL01-cc/order_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "2d509df8e8c950bc526bc5f32018da6ea569870a7dce282bab2964c090a949d4",
+          "reasons": [
+            "population"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+          "reasons": [
+            "bill_content"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-cc/order_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "5b99666a46e96d33fb9f1a2f650b2337fd001a69741b92338663ad6e0a2b1e0e",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "CTL01-cc/split_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "56c7038abd88b9d3fee9915ed3fc4d5e40e4e5cfa906e44bee18aa0edf162320",
+          "reasons": [
+            "legacy",
+            "preserved",
+            "scope"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+          "reasons": [
+            "legacy_component_changed"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-cc/split_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "57ebfea93a2a55af3775f328c6f4d36ee32be16520a74502cc9d66701a8aaa52",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "CTL01-cc/uuid_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "d07ba9cd4dcebe5545b9957e32da8e54d7675a422c9a2fc434208bcce5045ddc",
+          "reasons": [
+            "electrical"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "6b96d7fd1ba4c499a65e4e9599c54976619af2d663f1cdfd95c29734ad403d9e",
+          "reasons": [
+            "unaccounted_symbol",
+            "fixture_nominal",
+            "fixture_endpoints"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-cc/uuid_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "7f27ff96c61e1a073792d3b597685ae84cc47dc8d91d0d6031d1b12e93fa8dd6",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/order_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "34e62a124b5c932c3654d97068a5083220bcc7749076f71c657dbfc97d5cc1b3",
+          "reasons": [
+            "population"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+          "reasons": [
+            "bill_content"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/order_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "4d04f1f709670580cbd3aca7246cade7c89b565bd62fb0b624bc994ea4abcc56",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/split_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "52a26611fa7057aeede895055ea11f543fcfc60c5dede6b16c241f04e3dd1bce",
+          "reasons": [
+            "legacy",
+            "preserved",
+            "scope"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+          "reasons": [
+            "legacy_component_changed"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/split_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "3919569dda9e7d1ce4638651d5177223d6b04c502ea1021ec3e7dcdc6d12c479",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/uuid_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "53fe72fbadbb2f17dd965ccaab130855a7d11fba66dc901e1ec9066bd0b5c605",
+          "reasons": [
+            "electrical"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7933c5a31c1ad25fa594ee3ab479ba87c9ac819afd3a2fa03166eda0d2540d0c",
+          "reasons": [
+            "unaccounted_symbol",
+            "fixture_nominal",
+            "fixture_endpoints"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "CTL01-pull/uuid_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "a4414ba5cf72520415e5eae557923edc906fdfacade5e19a2833b3fd2ccbd46e",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/order_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "5cd299114af7fd69076ee02dfa415350231f6e4446f61103053b28aa4485b20e",
+          "reasons": [
+            "population"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+          "reasons": [
+            "bill_content"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/order_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "fdfc927907aa420ab8fd0a3b0cdded7aaf077d07d5b78ca657e4af75536ce4d3",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/split_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "0d9d202b37c3182795e70191480e5dacfa64b32e1fa92f4479dc1b935a52fec4",
+          "reasons": [
+            "legacy",
+            "preserved",
+            "scope"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+          "reasons": [
+            "legacy_component_changed"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/split_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "2d74600c4114ced20f76933917ced86cd344eaa32ecffa9f18f059ff7ab79cc7",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/uuid_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "13c76090a0774be90c449ba4cb52da9c57accddd4e66dbfc25a7c8d4c66cd09f",
+          "reasons": [
+            "electrical"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7933c5a31c1ad25fa594ee3ab479ba87c9ac819afd3a2fa03166eda0d2540d0c",
+          "reasons": [
+            "unaccounted_symbol",
+            "fixture_nominal",
+            "fixture_endpoints"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR05-pull/uuid_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "82a5e2d703932801754f3907e888cb6dc3c44e0565a901d6d87f41490c7ec100",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "7669631978d1f2a1e2716961196305593d799af11a2f2100f7ab4ebcbbf98521",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/order_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "4e10cd03432c60173d0a12d0028f18fc981ef8658afef110567a727ff4ab1c7e",
+          "reasons": [
+            "population"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+          "reasons": [
+            "bill_content"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/order_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "4245c60ac1fd027954160ecb3db857dfc9bc435ac0f0df3e7786d6d1a2b65425",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/split_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "004f4d5f4e324b289bf5490c6830983c60307d06fe061f63f1993dc7cec81952",
+          "reasons": [
+            "legacy",
+            "preserved",
+            "scope"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+          "reasons": [
+            "legacy_component_changed"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/split_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "58f98849ff62744f00f64e0c952138023037294ddfa906b930d8dbb7b43d95c7",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/uuid_bad": {
+      "agree": true,
+      "confirmed": true,
+      "readings": {
+        "native": {
+          "decision": "fail",
+          "evidence": "de513a75eb94fadc1c62ada90b3205b53550cb180311702c398df239fc8c4caa",
+          "reasons": [
+            "electrical"
+          ]
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "6b96d7fd1ba4c499a65e4e9599c54976619af2d663f1cdfd95c29734ad403d9e",
+          "reasons": [
+            "unaccounted_symbol",
+            "fixture_nominal",
+            "fixture_endpoints"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_reject",
+        "reader": "correct_reject"
+      },
+      "stable": true
+    },
+    "PWR10-cc/uuid_ok": {
+      "agree": false,
+      "confirmed": false,
+      "readings": {
+        "native": {
+          "decision": "pass",
+          "evidence": "5fbd04c353b8d93d424af10b6a02d8e9bc2977bfe65a1b0bcdfbdd09632deaf8",
+          "reasons": []
+        },
+        "reader": {
+          "decision": "fail",
+          "evidence": "a7dc6c6dd62b1450c17560f2c6ae9df774a0970b6638512b8e797f9ed81ef668",
+          "reasons": [
+            "unaccounted_symbol"
+          ]
+        }
+      },
+      "repeat": null,
+      "results": {
+        "native": "correct_accept",
+        "reader": "false_reject"
+      },
+      "stable": true
+    }
+  },
+  "totals": {
+    "agreed": 12,
+    "by_reader": {
+      "native": {
+        "correct_accept": 12,
+        "correct_reject": 12
+      },
+      "reader": {
+        "correct_reject": 12,
+        "false_reject": 12
+      }
+    },
+    "calibrated": false,
+    "cases": 24,
+    "confirmed": 12,
+    "defects": 12,
+    "equivalents": 12,
+    "holdouts": 0,
+    "model_calls": 0,
+    "orders": 4,
+    "pending": [
+      "CTL01-cc/order_ok",
+      "CTL01-cc/split_ok",
+      "CTL01-cc/uuid_ok",
+      "CTL01-pull/order_ok",
+      "CTL01-pull/split_ok",
+      "CTL01-pull/uuid_ok",
+      "PWR05-pull/order_ok",
+      "PWR05-pull/split_ok",
+      "PWR05-pull/uuid_ok",
+      "PWR10-cc/order_ok",
+      "PWR10-cc/split_ok",
+      "PWR10-cc/uuid_ok"
+    ],
+    "projects": 3,
+    "stable": 24
+  }
+}

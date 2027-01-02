@@ -1,0 +1,1399 @@
+{
+  "schema": "copperloop.licensing-evidence.v1",
+  "coverage": "GitHub public README, listed hardware license and supporting notices only. No design files or previews inspected.",
+  "counts": {
+    "v39": 32,
+    "CERN-OHL-P-2.0": 24,
+    "hardware_named": 34,
+    "CERN-OHL-S-2.0": 12,
+    "project_wide": 7,
+    "vendor_limit": 1,
+    "brand": 3,
+    "v38": 9,
+    "asset_gap": 1,
+    "libraries": 9,
+    "excluded_asset": 2,
+    "later_version": 1,
+    "CERN-OHL-W-2.0": 5,
+    "path_mismatch": 1,
+    "summary_review": 1
+  },
+  "documents_checked": 98,
+  "hardware_license_label_conflicts": [],
+  "limitations": [
+    "No file-header review or independent check of ownership, vendor terms, license compatibility, or publication rights.",
+    "Hashes identify retrieved evidence bytes only. The index does not certify compliance, grant permissions or determine engineering readiness."
+  ],
+  "projects": {
+    "CTL01": {
+      "catalog": "v39",
+      "repo": "Josedg45/esp32-c3-minimal-board",
+      "commit": "ec15bb5796ee1dcb995fb23f2704d69947fa6d4e",
+      "tree_url": "https://github.com/Josedg45/esp32-c3-minimal-board/tree/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The README names the hardware.",
+      "review_note": "Preserve the repository license alongside the selected files.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Josedg45/esp32-c3-minimal-board/blob/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e/README.md#L103-L105",
+      "copy_modify_convey": "https://github.com/Josedg45/esp32-c3-minimal-board/blob/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e/LICENSE#L76-L105",
+      "product_section": "https://github.com/Josedg45/esp32-c3-minimal-board/blob/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e/LICENSE#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Josedg45/esp32-c3-minimal-board/blob/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e/README.md",
+          "bytes": 6520,
+          "sha256": "d4649d6e7003fff918e9169874525a86443fa5690ca1ad3eb1353b2065bf5def"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Josedg45/esp32-c3-minimal-board/blob/ec15bb5796ee1dcb995fb23f2704d69947fa6d4e/LICENSE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "CTL02": {
+      "catalog": "v39",
+      "repo": "Albinjm72/Microchip-ATSAME54-Development-Board",
+      "commit": "f18b659c384189da51610a8d4900c26f4a192334",
+      "tree_url": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/tree/f18b659c384189da51610a8d4900c26f4a192334",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "project_wide",
+      "scope_note": "The README gives a project license without naming the design files.",
+      "review_note": "Check the selected files for separate notices before sharing changes.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/blob/f18b659c384189da51610a8d4900c26f4a192334/README.md#L55-L57",
+      "copy_modify_convey": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/blob/f18b659c384189da51610a8d4900c26f4a192334/LICENSE#L125-L165",
+      "product_section": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/blob/f18b659c384189da51610a8d4900c26f4a192334/LICENSE#L166",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/blob/f18b659c384189da51610a8d4900c26f4a192334/README.md",
+          "bytes": 2163,
+          "sha256": "b17b423c27623c454132d1954b5c38c65419a8426f06dacf7fc41f604a6dc496"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Albinjm72/Microchip-ATSAME54-Development-Board/blob/f18b659c384189da51610a8d4900c26f4a192334/LICENSE",
+          "bytes": 13418,
+          "sha256": "80b3c74490022dc3f5dc9b8c22aa6808744d2f84e3d8cae76a78702010a3139b"
+        }
+      }
+    },
+    "CTL03": {
+      "catalog": "v39",
+      "repo": "Chicken-Fried/STM32-NanoCortex",
+      "commit": "8520bb01160fbc7f827da241d5eba09dace9c102",
+      "tree_url": "https://github.com/Chicken-Fried/STM32-NanoCortex/tree/8520bb01160fbc7f827da241d5eba09dace9c102",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope lists schematics, PCB layout, footprints and 3D models.",
+      "review_note": "Keep the project notice and distinguish separately sourced models.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Chicken-Fried/STM32-NanoCortex/blob/8520bb01160fbc7f827da241d5eba09dace9c102/README.md#L245-L249",
+      "copy_modify_convey": "https://github.com/Chicken-Fried/STM32-NanoCortex/blob/8520bb01160fbc7f827da241d5eba09dace9c102/LICENSE#L127-L167",
+      "product_section": "https://github.com/Chicken-Fried/STM32-NanoCortex/blob/8520bb01160fbc7f827da241d5eba09dace9c102/LICENSE#L168",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Chicken-Fried/STM32-NanoCortex/blob/8520bb01160fbc7f827da241d5eba09dace9c102/README.md",
+          "bytes": 16430,
+          "sha256": "981162ab1297ebcbc77cd816994fa337816a31639c20d3a87e8aa5b0776d9f6f"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Chicken-Fried/STM32-NanoCortex/blob/8520bb01160fbc7f827da241d5eba09dace9c102/LICENSE",
+          "bytes": 13504,
+          "sha256": "8b18006219e5c3e3d851d486049f515f01eb56a6b53b2149926d0bb1317e48be"
+        }
+      }
+    },
+    "CTL04": {
+      "catalog": "v39",
+      "repo": "ericdwatson/stm32-debug-board",
+      "commit": "1c1d8ace7aff92f14ff93733705edf4cdb1a898c",
+      "tree_url": "https://github.com/ericdwatson/stm32-debug-board/tree/1c1d8ace7aff92f14ff93733705edf4cdb1a898c",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The original hardware and manufacturing files have a separate license from vendor assets.",
+      "review_note": "Review the SnapMagic distribution limit and the model notice on adapted copies. Exclude unreviewed vendor assets.",
+      "flags": [
+        "vendor_limit"
+      ],
+      "readme_evidence": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/README.md#L221-L234",
+      "copy_modify_convey": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/THIRD_PARTY_NOTICES.md#L22-L42"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/README.md",
+          "bytes": 12427,
+          "sha256": "f57206fd0d0adcda175479906af5e1e97b4cf76f14eeadc4d741fdbfc4cd13c9"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "url": "https://github.com/ericdwatson/stm32-debug-board/blob/1c1d8ace7aff92f14ff93733705edf4cdb1a898c/THIRD_PARTY_NOTICES.md",
+          "bytes": 5929,
+          "sha256": "b6fd24f228ba4c4b5b2e92c495c52bbadde3be8ca7bb11433fdea99d7769b939"
+        }
+      }
+    },
+    "CTL05": {
+      "catalog": "v39",
+      "repo": "theta-machines/DEV-G2-NANO",
+      "commit": "aaea83479fd6d5a84c3b7ba7949092fed5298f8d",
+      "tree_url": "https://github.com/theta-machines/DEV-G2-NANO/tree/aaea83479fd6d5a84c3b7ba7949092fed5298f8d",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The license summary covers design files.",
+      "review_note": "Separate the owner’s marks and logos from the engineering change.",
+      "flags": [
+        "brand"
+      ],
+      "readme_evidence": "https://github.com/theta-machines/DEV-G2-NANO/blob/aaea83479fd6d5a84c3b7ba7949092fed5298f8d/README.md#L45-L54",
+      "copy_modify_convey": "https://github.com/theta-machines/DEV-G2-NANO/blob/aaea83479fd6d5a84c3b7ba7949092fed5298f8d/LICENSE.txt#L76-L105",
+      "product_section": "https://github.com/theta-machines/DEV-G2-NANO/blob/aaea83479fd6d5a84c3b7ba7949092fed5298f8d/LICENSE.txt#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/theta-machines/DEV-G2-NANO/blob/aaea83479fd6d5a84c3b7ba7949092fed5298f8d/README.md",
+          "bytes": 2479,
+          "sha256": "f4996d481207101548dd4058561fb90e325e1dddfa89228d46d42753836ee756"
+        },
+        "license": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/theta-machines/DEV-G2-NANO/blob/aaea83479fd6d5a84c3b7ba7949092fed5298f8d/LICENSE.txt",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        }
+      }
+    },
+    "CTL06": {
+      "catalog": "v39",
+      "repo": "libertathiest/fs10-atmega32u4-devboard",
+      "commit": "94e2d2ff4b736977820de3e2ca5f0028f276cc7b",
+      "tree_url": "https://github.com/libertathiest/fs10-atmega32u4-devboard/tree/94e2d2ff4b736977820de3e2ca5f0028f276cc7b",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope includes KiCad sources, mechanical files and fabrication outputs.",
+      "review_note": "Review firmware, examples and third-party software separately.",
+      "flags": [],
+      "readme_evidence": "https://github.com/libertathiest/fs10-atmega32u4-devboard/blob/94e2d2ff4b736977820de3e2ca5f0028f276cc7b/README.md#L93-L100",
+      "copy_modify_convey": "https://github.com/libertathiest/fs10-atmega32u4-devboard/blob/94e2d2ff4b736977820de3e2ca5f0028f276cc7b/LICENSE-HARDWARE.txt#L76-L105",
+      "product_section": "https://github.com/libertathiest/fs10-atmega32u4-devboard/blob/94e2d2ff4b736977820de3e2ca5f0028f276cc7b/LICENSE-HARDWARE.txt#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/libertathiest/fs10-atmega32u4-devboard/blob/94e2d2ff4b736977820de3e2ca5f0028f276cc7b/README.md",
+          "bytes": 7012,
+          "sha256": "59a794237656c2401213cfc2a561658675b7534ec9239b6ff47ea9e41f02dc29"
+        },
+        "license": {
+          "path": "LICENSE-HARDWARE.txt",
+          "url": "https://github.com/libertathiest/fs10-atmega32u4-devboard/blob/94e2d2ff4b736977820de3e2ca5f0028f276cc7b/LICENSE-HARDWARE.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "CTL07": {
+      "catalog": "v39",
+      "repo": "piruetasxyz/frambu",
+      "commit": "ee5356c51f4ab47fac2ef5c362d92cda8fefd67b",
+      "tree_url": "https://github.com/piruetasxyz/frambu/tree/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The license map covers hardware revisions and manufacturing outputs.",
+      "review_note": "The owner reserves branding. Check names and logos separately from circuit changes.",
+      "flags": [
+        "brand"
+      ],
+      "readme_evidence": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/README.md#L326-L338",
+      "copy_modify_convey": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/LICENSE.md#L13-L16"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/README.md",
+          "bytes": 17815,
+          "sha256": "7f208fa5d5cb07a75c12b80d41fb2876f1e7ba0b80236ac3da5b32ad71f1852a"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/piruetasxyz/frambu/blob/ee5356c51f4ab47fac2ef5c362d92cda8fefd67b/LICENSE.md",
+          "bytes": 2179,
+          "sha256": "bd79df7021a74c9a3d756d91673e534feac33b0893b6c5eae328243855473716"
+        }
+      }
+    },
+    "CTL08": {
+      "catalog": "v39",
+      "repo": "Innovotype/stm32h573-devboard",
+      "commit": "09babfd18a0bd7e258452bf01412e25cf52e754e",
+      "tree_url": "https://github.com/Innovotype/stm32h573-devboard/tree/09babfd18a0bd7e258452bf01412e25cf52e754e",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The README identifies the hardware design files.",
+      "review_note": "Check the modified paths against that description.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Innovotype/stm32h573-devboard/blob/09babfd18a0bd7e258452bf01412e25cf52e754e/README.md#L53-L55",
+      "copy_modify_convey": "https://github.com/Innovotype/stm32h573-devboard/blob/09babfd18a0bd7e258452bf01412e25cf52e754e/LICENSE#L76-L105",
+      "product_section": "https://github.com/Innovotype/stm32h573-devboard/blob/09babfd18a0bd7e258452bf01412e25cf52e754e/LICENSE#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Innovotype/stm32h573-devboard/blob/09babfd18a0bd7e258452bf01412e25cf52e754e/README.md",
+          "bytes": 3015,
+          "sha256": "0a5412a519a330181110a865a04fdf828e6dd4b1b710f5225997839d6f37204d"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Innovotype/stm32h573-devboard/blob/09babfd18a0bd7e258452bf01412e25cf52e754e/LICENSE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "LED01": {
+      "catalog": "v38",
+      "repo": "WuaLeds/LMX1-7x9-Led-Matrix",
+      "commit": "b3bcbd9ff51907f95582976a6680b2abf5744d63",
+      "tree_url": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/tree/b3bcbd9ff51907f95582976a6680b2abf5744d63",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware list includes the schematic, PCB, footprints and symbols.",
+      "review_note": "Keep the hardware source-location notice. The firmware library has its own terms.",
+      "flags": [],
+      "readme_evidence": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/README.md#L152-L165",
+      "copy_modify_convey": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/LICENSE#L125-L165",
+      "product_section": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/LICENSE#L166",
+      "additional_evidence": [
+        "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/README.md#L158-L172"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/README.md",
+          "bytes": 6638,
+          "sha256": "a4a4fd44961b2a7885143df10a7397a56c83f3564b51687ddcc7f00796d4158c"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/WuaLeds/LMX1-7x9-Led-Matrix/blob/b3bcbd9ff51907f95582976a6680b2abf5744d63/LICENSE",
+          "bytes": 13419,
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        }
+      }
+    },
+    "LED02": {
+      "catalog": "v38",
+      "repo": "tomunderwood99/PixelBonnet",
+      "commit": "697fb21a504af15694b9c5975ca5be6b65b7e810",
+      "tree_url": "https://github.com/tomunderwood99/PixelBonnet/tree/697fb21a504af15694b9c5975ca5be6b65b7e810",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The KiCad design and fabrication outputs are expressly named.",
+      "review_note": "Separate the Raspberry Pi helper script from the hardware evidence.",
+      "flags": [],
+      "readme_evidence": "https://github.com/tomunderwood99/PixelBonnet/blob/697fb21a504af15694b9c5975ca5be6b65b7e810/README.md#L60-L68",
+      "copy_modify_convey": "https://github.com/tomunderwood99/PixelBonnet/blob/697fb21a504af15694b9c5975ca5be6b65b7e810/LICENSE#L125-L165",
+      "product_section": "https://github.com/tomunderwood99/PixelBonnet/blob/697fb21a504af15694b9c5975ca5be6b65b7e810/LICENSE#L166",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tomunderwood99/PixelBonnet/blob/697fb21a504af15694b9c5975ca5be6b65b7e810/README.md",
+          "bytes": 4008,
+          "sha256": "ad9f4277d49115eb9f8c77e181982bf45199087555740de18341c9cf74e314ec"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/tomunderwood99/PixelBonnet/blob/697fb21a504af15694b9c5975ca5be6b65b7e810/LICENSE",
+          "bytes": 13419,
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        }
+      }
+    },
+    "LED03": {
+      "catalog": "v38",
+      "repo": "shieldled/reference-board",
+      "commit": "f603049f3af4d93c1d146bc574ac2d74af441e09",
+      "tree_url": "https://github.com/shieldled/reference-board/tree/f603049f3af4d93c1d146bc574ac2d74af441e09",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware license expressly distinguishes third-party library parts.",
+      "review_note": "The footprint attribution list identifies LCSC / EasyEDA model data with no explicit open license. Check each dependency before packaging.",
+      "flags": [
+        "asset_gap"
+      ],
+      "readme_evidence": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/README.md#L112-L117",
+      "copy_modify_convey": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/LICENSE#L76-L105",
+      "product_section": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/LICENSE#L106",
+      "additional_evidence": [
+        "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/Libraries/footprints/ATTRIBUTION.txt#L23-L27"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/README.md",
+          "bytes": 4280,
+          "sha256": "4439a18dcfc8aff7cb36c2710165d6e1f847c53ce41dd5b51d0d7abf5053be74"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/LICENSE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "Libraries/footprints/ATTRIBUTION.txt",
+          "url": "https://github.com/shieldled/reference-board/blob/f603049f3af4d93c1d146bc574ac2d74af441e09/Libraries/footprints/ATTRIBUTION.txt",
+          "bytes": 8743,
+          "sha256": "77facf47bdba97a59678b9d7dc0f6c2013f153c4f9f5725d641b1ed57be15aa6"
+        }
+      }
+    },
+    "LED04": {
+      "catalog": "v39",
+      "repo": "canerak/fitil",
+      "commit": "a5ad9b4975131f8e812c13c779447a2e89bf5add",
+      "tree_url": "https://github.com/canerak/fitil/tree/a5ad9b4975131f8e812c13c779447a2e89bf5add",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope names the KiCad project, fabrication and documentation folders.",
+      "review_note": "The generator and firmware have separate software terms.",
+      "flags": [],
+      "readme_evidence": "https://github.com/canerak/fitil/blob/a5ad9b4975131f8e812c13c779447a2e89bf5add/README.md#L184-L187",
+      "copy_modify_convey": "https://github.com/canerak/fitil/blob/a5ad9b4975131f8e812c13c779447a2e89bf5add/LICENSE-CERN-OHL-P.txt#L76-L105",
+      "product_section": "https://github.com/canerak/fitil/blob/a5ad9b4975131f8e812c13c779447a2e89bf5add/LICENSE-CERN-OHL-P.txt#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/canerak/fitil/blob/a5ad9b4975131f8e812c13c779447a2e89bf5add/README.md",
+          "bytes": 20563,
+          "sha256": "0569e79a93977bd4f6961b1d9218f4a2f8a5faf1762a59358cc84f4be6fead90"
+        },
+        "license": {
+          "path": "LICENSE-CERN-OHL-P.txt",
+          "url": "https://github.com/canerak/fitil/blob/a5ad9b4975131f8e812c13c779447a2e89bf5add/LICENSE-CERN-OHL-P.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "LED05": {
+      "catalog": "v39",
+      "repo": "iandchasse/silkscreen-light-strip",
+      "commit": "faf695eca178534109f15a8c273d76be92d3ee95",
+      "tree_url": "https://github.com/iandchasse/silkscreen-light-strip/tree/faf695eca178534109f15a8c273d76be92d3ee95",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware notice identifies the project and its own design files.",
+      "review_note": "Check the named KiCad symbols and footprint against the library exception in NOTICE.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/README.md#L206-L208",
+      "copy_modify_convey": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/LICENSE#L125-L165",
+      "product_section": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/LICENSE#L166",
+      "additional_evidence": [
+        "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/NOTICE#L21-L29"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/README.md",
+          "bytes": 20359,
+          "sha256": "ef8593723ad58bea6564417541c9546ec15e784ac4e4a1eb49602933af7154e3"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/LICENSE",
+          "bytes": 13419,
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        },
+        "notice": {
+          "path": "NOTICE",
+          "url": "https://github.com/iandchasse/silkscreen-light-strip/blob/faf695eca178534109f15a8c273d76be92d3ee95/NOTICE",
+          "bytes": 1397,
+          "sha256": "ccefb75f69202aac6d0d5302d75703114e8d698d2719cf0a35a6fb1b2cd1e922"
+        }
+      }
+    },
+    "LED06": {
+      "catalog": "v39",
+      "repo": "miyaryo1212/nodi",
+      "commit": "63db60fbbbe83e7179dc27df450d75449fcfa5cb",
+      "tree_url": "https://github.com/miyaryo1212/nodi/tree/63db60fbbbe83e7179dc27df450d75449fcfa5cb",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope identifies the hardware and case folders.",
+      "review_note": "Review the footprint exception and the separate warning about USB test identifiers if distributing devices.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/README.md#L148-L150",
+      "copy_modify_convey": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/LICENSE.md#L49-L54"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/README.md",
+          "bytes": 9906,
+          "sha256": "6aec5679c3b66101214fe5566cf8164aeb653703b428e4543d85900573d46a46"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/miyaryo1212/nodi/blob/63db60fbbbe83e7179dc27df450d75449fcfa5cb/LICENSE.md",
+          "bytes": 2803,
+          "sha256": "167328b7910d1db14bed6249accc5feadb2fb7b8f41dadd23d3e887f6c6014f1"
+        }
+      }
+    },
+    "LED07": {
+      "catalog": "v39",
+      "repo": "liamribrown/led-watch-pcba",
+      "commit": "1a7975e8a0cda93d28daf4fd48f34d3bbf9923db",
+      "tree_url": "https://github.com/liamribrown/led-watch-pcba/tree/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware and documentation have their own license entry.",
+      "review_note": "Use the directory map to distinguish design data from the simulator and generator.",
+      "flags": [],
+      "readme_evidence": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/README.md#L56-L59",
+      "copy_modify_convey": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/LICENSE#L6-L15"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/README.md",
+          "bytes": 3132,
+          "sha256": "5b226d72b4d0cc03d285987f6405ae0ae52f212ac4d06d7b1b982718c6c42bbd"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "LICENSE",
+          "url": "https://github.com/liamribrown/led-watch-pcba/blob/1a7975e8a0cda93d28daf4fd48f34d3bbf9923db/LICENSE",
+          "bytes": 549,
+          "sha256": "eaa259e86517e7542fbd740ec1256422a4bbf691abbf4601c8b06ae5ce6e46a3"
+        }
+      }
+    },
+    "LED08": {
+      "catalog": "v39",
+      "repo": "ugolnikovE/als311-clock",
+      "commit": "14db2a1d48f9fe48bbe0c48444752c9796691a2d",
+      "tree_url": "https://github.com/ugolnikovE/als311-clock/tree/14db2a1d48f9fe48bbe0c48444752c9796691a2d",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope covers the hardware folder, schematic, board and enclosure.",
+      "review_note": "Keep the hardware notice. The root software license addresses firmware.",
+      "flags": [],
+      "readme_evidence": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/README.md#L106-L108",
+      "copy_modify_convey": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/LICENSE-HARDWARE#L76-L105",
+      "product_section": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/LICENSE-HARDWARE#L106",
+      "additional_evidence": [
+        "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/hardware/NOTICE#L1-L9"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/README.md",
+          "bytes": 3011,
+          "sha256": "fa3f096fce4947ba11cf733794b194a90cdd799e904199359625d4f7c0819af0"
+        },
+        "license": {
+          "path": "LICENSE-HARDWARE",
+          "url": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/LICENSE-HARDWARE",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        },
+        "notice": {
+          "path": "hardware/NOTICE",
+          "url": "https://github.com/ugolnikovE/als311-clock/blob/14db2a1d48f9fe48bbe0c48444752c9796691a2d/hardware/NOTICE",
+          "bytes": 459,
+          "sha256": "714c420fa44d5e87c2fc26bd5461cf96c268fb6442f3cfe97d613d344365d318"
+        }
+      }
+    },
+    "LED09": {
+      "catalog": "v39",
+      "repo": "Miner16/sunrise-lamp",
+      "commit": "b486deaac1815b7aa1a021e6478b8c95ef81b16c",
+      "tree_url": "https://github.com/Miner16/sunrise-lamp/tree/b486deaac1815b7aa1a021e6478b8c95ef81b16c",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "project_wide",
+      "scope_note": "The README announces the license for the project as a whole.",
+      "review_note": "Confirm which files belong to the board design and which belong to software.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Miner16/sunrise-lamp/blob/b486deaac1815b7aa1a021e6478b8c95ef81b16c/README.md#L90-L92",
+      "copy_modify_convey": "https://github.com/Miner16/sunrise-lamp/blob/b486deaac1815b7aa1a021e6478b8c95ef81b16c/LICENSE#L125-L165",
+      "product_section": "https://github.com/Miner16/sunrise-lamp/blob/b486deaac1815b7aa1a021e6478b8c95ef81b16c/LICENSE#L166",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Miner16/sunrise-lamp/blob/b486deaac1815b7aa1a021e6478b8c95ef81b16c/README.md",
+          "bytes": 3915,
+          "sha256": "f88bc85f14464186ec61f64967db57f7fa96c0d4da706d955fa5d77588df580e"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Miner16/sunrise-lamp/blob/b486deaac1815b7aa1a021e6478b8c95ef81b16c/LICENSE",
+          "bytes": 13419,
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        }
+      }
+    },
+    "LED10": {
+      "catalog": "v39",
+      "repo": "mrdarrengriffin/string-light-driver",
+      "commit": "db19ef923b665dc3708314a1d571d64a89121903",
+      "tree_url": "https://github.com/mrdarrengriffin/string-light-driver/tree/db19ef923b665dc3708314a1d571d64a89121903",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware license map covers both the current and previous hardware folders.",
+      "review_note": "Check the listed external materials separately. The README and images have separate documentation terms.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/README.md#L154-L156",
+      "copy_modify_convey": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/hardware/LICENSE#L73-L101",
+      "product_section": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/hardware/LICENSE#L102",
+      "additional_evidence": [
+        "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/LICENSE.md#L7-L20"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/README.md",
+          "bytes": 12047,
+          "sha256": "c6c98304a3b8c18bb5478d6814e89ef498ee1cf883e75f41cd6858eb6b116814"
+        },
+        "license": {
+          "path": "hardware/LICENSE",
+          "url": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/hardware/LICENSE",
+          "bytes": 8781,
+          "sha256": "d4fefe93d4e64a6478df17654857ebfad512fecd32c7bc06be544f1816830763"
+        },
+        "notice": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/mrdarrengriffin/string-light-driver/blob/db19ef923b665dc3708314a1d571d64a89121903/LICENSE.md",
+          "bytes": 1990,
+          "sha256": "047a1524198b520c96b86bd55a267db458a9de0031e04de3faaa05c66143bc0c"
+        }
+      }
+    },
+    "LED11": {
+      "catalog": "v39",
+      "repo": "AdrianEddy/knx-wled-dimmer",
+      "commit": "050c946f7d37eae07609c52b861d311fc9649823",
+      "tree_url": "https://github.com/AdrianEddy/knx-wled-dimmer/tree/050c946f7d37eae07609c52b861d311fc9649823",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware statement covers the main and earlier KiCad projects.",
+      "review_note": "The vendor terminal-block model is expressly outside the project license. Keep firmware submodules separate.",
+      "flags": [
+        "excluded_asset"
+      ],
+      "readme_evidence": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/README.md#L70-L72",
+      "copy_modify_convey": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/LICENSE-hardware.txt#L125-L165",
+      "product_section": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/LICENSE-hardware.txt#L166",
+      "additional_evidence": [
+        "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/LICENSE.md#L11-L15"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/README.md",
+          "bytes": 5299,
+          "sha256": "dc38b6f8036698405f5f75bc518e93ff52ce78015ff502185c84d5f80587fd86"
+        },
+        "license": {
+          "path": "LICENSE-hardware.txt",
+          "url": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/LICENSE-hardware.txt",
+          "bytes": 13419,
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        },
+        "notice": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/AdrianEddy/knx-wled-dimmer/blob/050c946f7d37eae07609c52b861d311fc9649823/LICENSE.md",
+          "bytes": 1618,
+          "sha256": "1d9930a77fb01fbb40934eaedc23e32cf00d3bbd8dc8f2eb2e5a51bfc4afd9df"
+        }
+      }
+    },
+    "PWR01": {
+      "catalog": "v38",
+      "repo": "M4a1x/TPS5430",
+      "commit": "0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7",
+      "tree_url": "https://github.com/M4a1x/TPS5430/tree/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "project_wide",
+      "scope_note": "The project statement allows version 2 or a later version.",
+      "review_note": "The index pins the bundled v2 text. Confirm the scope of each edited file and record the version chosen.",
+      "flags": [
+        "later_version"
+      ],
+      "readme_evidence": "https://github.com/M4a1x/TPS5430/blob/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7/README.md#L31-L33",
+      "copy_modify_convey": "https://github.com/M4a1x/TPS5430/blob/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7/LICENSE#L125-L165",
+      "product_section": "https://github.com/M4a1x/TPS5430/blob/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7/LICENSE#L166",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/M4a1x/TPS5430/blob/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7/README.md",
+          "bytes": 2197,
+          "sha256": "873e0f59b420016b7fa85dbc32e6bea1d72c73f62cfb56f4e7680f1d2c6f54fc"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/M4a1x/TPS5430/blob/0b9cc6ced8c34ee8868ee4a6ed9eb517894f1ca7/LICENSE",
+          "bytes": 13419,
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        }
+      }
+    },
+    "PWR02": {
+      "catalog": "v38",
+      "repo": "zeroerrata/buck-converter-12v-5v",
+      "commit": "6b3162fd9f318763bcaba2b0697a13a0082358cc",
+      "tree_url": "https://github.com/zeroerrata/buck-converter-12v-5v/tree/6b3162fd9f318763bcaba2b0697a13a0082358cc",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "project_wide",
+      "scope_note": "The README identifies the release license without listing the covered paths.",
+      "review_note": "Confirm the design-file boundary before bundling any additional library materials.",
+      "flags": [],
+      "readme_evidence": "https://github.com/zeroerrata/buck-converter-12v-5v/blob/6b3162fd9f318763bcaba2b0697a13a0082358cc/README.md#L112-L114",
+      "copy_modify_convey": "https://github.com/zeroerrata/buck-converter-12v-5v/blob/6b3162fd9f318763bcaba2b0697a13a0082358cc/LICENSE#L76-L105",
+      "product_section": "https://github.com/zeroerrata/buck-converter-12v-5v/blob/6b3162fd9f318763bcaba2b0697a13a0082358cc/LICENSE#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/zeroerrata/buck-converter-12v-5v/blob/6b3162fd9f318763bcaba2b0697a13a0082358cc/README.md",
+          "bytes": 5926,
+          "sha256": "df6db67b92aab35c7a15ac8a7a4eab867d3868a294d47f0b872afa65acd02eac"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/zeroerrata/buck-converter-12v-5v/blob/6b3162fd9f318763bcaba2b0697a13a0082358cc/LICENSE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "PWR03": {
+      "catalog": "v38",
+      "repo": "jvedder/Biploar-power-supply-KiCAD",
+      "commit": "dbc2c6033f98b8297a6a8a4374471db937e0404e",
+      "tree_url": "https://github.com/jvedder/Biploar-power-supply-KiCAD/tree/dbc2c6033f98b8297a6a8a4374471db937e0404e",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "project_wide",
+      "scope_note": "The project statement includes a separate engineering reliance notice.",
+      "review_note": "Retain the notice with the revision record. It describes itself as supplementary.",
+      "flags": [],
+      "readme_evidence": "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/README.md#L4-L16",
+      "copy_modify_convey": "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/LICENSE#L76-L105",
+      "product_section": "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/LICENSE#L106",
+      "additional_evidence": [
+        "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/README.md#L12-L27"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/README.md",
+          "bytes": 1321,
+          "sha256": "c2b2f18e3164d4a4c38bb6bda1284dc7f17a7890333b5c6c15a84ad19e0b464b"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/jvedder/Biploar-power-supply-KiCAD/blob/dbc2c6033f98b8297a6a8a4374471db937e0404e/LICENSE",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        }
+      }
+    },
+    "PWR04": {
+      "catalog": "v39",
+      "repo": "pmatecki97/linear-lab-psu-0-30v-3a",
+      "commit": "3e73d85216523c99861ef4eda9b9acf1732c07b8",
+      "tree_url": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/tree/3e73d85216523c99861ef4eda9b9acf1732c07b8",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The README explicitly identifies the hardware project.",
+      "review_note": "Keep a copy of the actual upstream license text with the change record.",
+      "flags": [],
+      "readme_evidence": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/blob/3e73d85216523c99861ef4eda9b9acf1732c07b8/README.md#L97-L99",
+      "copy_modify_convey": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/blob/3e73d85216523c99861ef4eda9b9acf1732c07b8/LICENSE#L32-L42",
+      "product_section": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/blob/3e73d85216523c99861ef4eda9b9acf1732c07b8/LICENSE#L43",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/blob/3e73d85216523c99861ef4eda9b9acf1732c07b8/README.md",
+          "bytes": 5671,
+          "sha256": "807ca3a94c4483f765b8583ae9fc919a52f0c4ae4f0d1a17f12f17a0605fee34"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/pmatecki97/linear-lab-psu-0-30v-3a/blob/3e73d85216523c99861ef4eda9b9acf1732c07b8/LICENSE",
+          "bytes": 8209,
+          "sha256": "aeaabbc1c7722412ab4639a810b8a31d1dc3846e236c4fef9dad4a45f562382a"
+        }
+      }
+    },
+    "PWR05": {
+      "catalog": "v39",
+      "repo": "jaisor/SNAP_Power_Controller",
+      "commit": "271456a8f8d27bff45cd065966ec7699299ea9f1",
+      "tree_url": "https://github.com/jaisor/SNAP_Power_Controller/tree/271456a8f8d27bff45cd065966ec7699299ea9f1",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware scope includes schematic, board and symbol library.",
+      "review_note": "The tools directory has separate software terms.",
+      "flags": [],
+      "readme_evidence": "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/README.md#L395-L397",
+      "copy_modify_convey": "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/LICENSE#L76-L105",
+      "product_section": "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/LICENSE#L106",
+      "additional_evidence": [
+        "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/README.md#L395-L399"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/README.md",
+          "bytes": 36757,
+          "sha256": "1a65cb08201f0c751898905e39f5e1d7223940cc457112d7c7609dcab063a4fd"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/jaisor/SNAP_Power_Controller/blob/271456a8f8d27bff45cd065966ec7699299ea9f1/LICENSE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        }
+      }
+    },
+    "PWR06": {
+      "catalog": "v39",
+      "repo": "parkourlrc/power-kit",
+      "commit": "bd7e304ea939418d7c09d0ec867a6c693ecaa258",
+      "tree_url": "https://github.com/parkourlrc/power-kit/tree/bd7e304ea939418d7c09d0ec867a6c693ecaa258",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "project_wide",
+      "scope_note": "The license is declared once for the multi-board repository.",
+      "review_note": "Check the chosen board folder for additional notices and keep sibling projects separate.",
+      "flags": [],
+      "readme_evidence": "https://github.com/parkourlrc/power-kit/blob/bd7e304ea939418d7c09d0ec867a6c693ecaa258/README.md#L22-L24",
+      "copy_modify_convey": "https://github.com/parkourlrc/power-kit/blob/bd7e304ea939418d7c09d0ec867a6c693ecaa258/LICENSE#L125-L165",
+      "product_section": "https://github.com/parkourlrc/power-kit/blob/bd7e304ea939418d7c09d0ec867a6c693ecaa258/LICENSE#L166",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/parkourlrc/power-kit/blob/bd7e304ea939418d7c09d0ec867a6c693ecaa258/README.md",
+          "bytes": 2112,
+          "sha256": "096e639e8b1df090a781f966d4c5714f26762c6eff7f635c557e47ad0e50a3bc"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/parkourlrc/power-kit/blob/bd7e304ea939418d7c09d0ec867a6c693ecaa258/LICENSE",
+          "bytes": 13419,
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        }
+      }
+    },
+    "PWR07": {
+      "catalog": "v39",
+      "repo": "ohmai-pcb/usb-c-12v-stereo",
+      "commit": "53904528762697a7372c997f2997bc10f306b43c",
+      "tree_url": "https://github.com/ohmai-pcb/usb-c-12v-stereo/tree/53904528762697a7372c997f2997bc10f306b43c",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware declaration points to a separate list of external materials.",
+      "review_note": "Review the library exception and template terms in NOTICE before including supporting files.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/README.md#L193-L197",
+      "copy_modify_convey": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/LICENSE#L76-L105",
+      "product_section": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/LICENSE#L106",
+      "additional_evidence": [
+        "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/NOTICE#L15-L33"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/README.md",
+          "bytes": 19206,
+          "sha256": "db279d08c881773af22a6dff51464e2732ff802e5792ae26b43a8e882fed9910"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/LICENSE",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        },
+        "notice": {
+          "path": "NOTICE",
+          "url": "https://github.com/ohmai-pcb/usb-c-12v-stereo/blob/53904528762697a7372c997f2997bc10f306b43c/NOTICE",
+          "bytes": 1631,
+          "sha256": "d13049f9b1220d93cf638dfd376283ab714e418154a53a39b5c7ebffa97f5b52"
+        }
+      }
+    },
+    "PWR08": {
+      "catalog": "v39",
+      "repo": "deenqtt/usbc-pd-smart-psu",
+      "commit": "e84bf5858e8b63d67b22b91e788fdaebde074c61",
+      "tree_url": "https://github.com/deenqtt/usbc-pd-smart-psu/tree/e84bf5858e8b63d67b22b91e788fdaebde074c61",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware and documentation are covered by the declaration.",
+      "review_note": "Preserve the source-location statement at the start of the bundled license.",
+      "flags": [],
+      "readme_evidence": "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/README.md#L20-L22",
+      "copy_modify_convey": "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/LICENSE#L146-L186",
+      "product_section": "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/LICENSE#L187",
+      "additional_evidence": [
+        "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/LICENSE#L1-L18"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/README.md",
+          "bytes": 2632,
+          "sha256": "5386bb0599550b20f36aea12705ce141047e6e9ac01f95a41fcc01c324617a26"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/deenqtt/usbc-pd-smart-psu/blob/e84bf5858e8b63d67b22b91e788fdaebde074c61/LICENSE",
+          "bytes": 14296,
+          "sha256": "ab251340331d4cca2ef214872c8197c7a17add0806412131b382fc0bc6f65300"
+        }
+      }
+    },
+    "PWR09": {
+      "catalog": "v39",
+      "repo": "Salex406/pd_bridge",
+      "commit": "5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef",
+      "tree_url": "https://github.com/Salex406/pd_bridge/tree/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef",
+      "license": "CERN-OHL-W-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The author identifies the schematic, PCB and project materials.",
+      "review_note": "Keep the revision-specific license and check third-party libraries separately.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/README.md#L43-L49",
+      "copy_modify_convey": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/LICENSE#L133-L171",
+      "product_section": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/LICENSE#L172",
+      "additional_evidence": [
+        "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/revE/LICENSE#L1-L10"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/README.md",
+          "bytes": 3316,
+          "sha256": "cc3311e4b42e1621ae1506655cf036993a805652bfa0121c7e052f4199c9e9c2"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/LICENSE",
+          "bytes": 14529,
+          "sha256": "c1432111d0aeefc9d1ced8105d2d4ed07d5dcb1fd43abb5d4616c4f9ef96e08f"
+        },
+        "notice": {
+          "path": "revE/LICENSE",
+          "url": "https://github.com/Salex406/pd_bridge/blob/5d8b0f3bdc6d3c85befc08dc0bd875350666f1ef/revE/LICENSE",
+          "bytes": 14529,
+          "sha256": "c1432111d0aeefc9d1ced8105d2d4ed07d5dcb1fd43abb5d4616c4f9ef96e08f"
+        }
+      }
+    },
+    "PWR10": {
+      "catalog": "v39",
+      "repo": "erikbuild/lmb-distro-board",
+      "commit": "3982cf2a60ee0099d491edc282c965f129fb9cea",
+      "tree_url": "https://github.com/erikbuild/lmb-distro-board/tree/3982cf2a60ee0099d491edc282c965f129fb9cea",
+      "license": "CERN-OHL-W-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The declaration identifies open hardware and distinguishes third-party parts.",
+      "review_note": "The README lists KiCad library materials with separate terms.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/erikbuild/lmb-distro-board/blob/3982cf2a60ee0099d491edc282c965f129fb9cea/README.md#L108-L116",
+      "copy_modify_convey": "https://github.com/erikbuild/lmb-distro-board/blob/3982cf2a60ee0099d491edc282c965f129fb9cea/LICENSE#L134-L172",
+      "product_section": "https://github.com/erikbuild/lmb-distro-board/blob/3982cf2a60ee0099d491edc282c965f129fb9cea/LICENSE#L173",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/erikbuild/lmb-distro-board/blob/3982cf2a60ee0099d491edc282c965f129fb9cea/README.md",
+          "bytes": 7603,
+          "sha256": "e6162696d312fefdc22818024901c894779bc37ffb3b5ffd14b07b6b8a64763e"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/erikbuild/lmb-distro-board/blob/3982cf2a60ee0099d491edc282c965f129fb9cea/LICENSE",
+          "bytes": 14540,
+          "sha256": "9682f98d4fe43f33e618a14da9b324f7b4c170fdc811ea261041898e4e0744ce"
+        }
+      }
+    },
+    "PWR11": {
+      "catalog": "v39",
+      "repo": "WindingMotor/M130-Distribution-HUB",
+      "commit": "941d8078aac16e9ccc0db0300a56543b581715e0",
+      "tree_url": "https://github.com/WindingMotor/M130-Distribution-HUB/tree/941d8078aac16e9ccc0db0300a56543b581715e0",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "project_wide",
+      "scope_note": "The README names a project-wide license.",
+      "review_note": "Its relative link uses LICENSE. The manifest and retrieved license use LICENSE.txt. Keep the corrected path.",
+      "flags": [
+        "path_mismatch"
+      ],
+      "readme_evidence": "https://github.com/WindingMotor/M130-Distribution-HUB/blob/941d8078aac16e9ccc0db0300a56543b581715e0/README.md#L107-L117",
+      "copy_modify_convey": "https://github.com/WindingMotor/M130-Distribution-HUB/blob/941d8078aac16e9ccc0db0300a56543b581715e0/LICENSE.txt#L76-L105",
+      "product_section": "https://github.com/WindingMotor/M130-Distribution-HUB/blob/941d8078aac16e9ccc0db0300a56543b581715e0/LICENSE.txt#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/WindingMotor/M130-Distribution-HUB/blob/941d8078aac16e9ccc0db0300a56543b581715e0/README.md",
+          "bytes": 5848,
+          "sha256": "c247071ee22f7b6f64d34f235197f8d6fe28f52a0d47273b2d5b0fd43529bfe6"
+        },
+        "license": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/WindingMotor/M130-Distribution-HUB/blob/941d8078aac16e9ccc0db0300a56543b581715e0/LICENSE.txt",
+          "bytes": 8851,
+          "sha256": "5c82236273f7fa5d569c152951904c711f549cb786e829bc489486c41838255f"
+        }
+      }
+    },
+    "SNS01": {
+      "catalog": "v38",
+      "repo": "MbFredys/PCB-Mini-Environmental-Sensor",
+      "commit": "2066cfccaf9175812ac58f30f8d5b0e9ccc67c56",
+      "tree_url": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/tree/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56",
+      "license": "CERN-OHL-W-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware notice points to the weakly reciprocal v2 text in COPYING.",
+      "review_note": "The product summary in LICENSE describes sharing modified sources. Reconcile that wording with section 4 before making product claims.",
+      "flags": [
+        "summary_review"
+      ],
+      "readme_evidence": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/README.md#L63-L65",
+      "copy_modify_convey": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/COPYING#L134-L172",
+      "product_section": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/COPYING#L173",
+      "additional_evidence": [
+        "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/LICENSE#L14-L18"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/README.md",
+          "bytes": 2168,
+          "sha256": "1c3036553f2f5744a355c3dc508b1d3e14c6d97d4c740ed822fd762763d2370b"
+        },
+        "license": {
+          "path": "COPYING",
+          "url": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/COPYING",
+          "bytes": 14540,
+          "sha256": "9682f98d4fe43f33e618a14da9b324f7b4c170fdc811ea261041898e4e0744ce"
+        },
+        "notice": {
+          "path": "LICENSE",
+          "url": "https://github.com/MbFredys/PCB-Mini-Environmental-Sensor/blob/2066cfccaf9175812ac58f30f8d5b0e9ccc67c56/LICENSE",
+          "bytes": 809,
+          "sha256": "2a3f05a7cf1f0b181cb83a25fcb05c5a1cc3a91ef648df656ae8da831596a0eb"
+        }
+      }
+    },
+    "SNS02": {
+      "catalog": "v38",
+      "repo": "Freya-Vivariums/Freya-Terra-Sensor",
+      "commit": "2cfd1336cca915309418387d4d580f529078c4ae",
+      "tree_url": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/tree/2cfd1336cca915309418387d4d580f529078c4ae",
+      "license": "CERN-OHL-W-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The root license map expressly covers the KiCad hardware folder.",
+      "review_note": "Check the separately identified brand policy before reusing the product name.",
+      "flags": [
+        "brand"
+      ],
+      "readme_evidence": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/README.md#L60-L61",
+      "copy_modify_convey": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/Hardware/LICENSE.txt#L125-L161",
+      "product_section": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/Hardware/LICENSE.txt#L162",
+      "additional_evidence": [
+        "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/LICENSE.txt#L9-L17",
+        "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/LICENSE.txt#L40-L43"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/README.md",
+          "bytes": 4490,
+          "sha256": "59b7efd559e7120c76eb1e1607f57065697448357c09b2c480a0eb9b58239737"
+        },
+        "license": {
+          "path": "Hardware/LICENSE.txt",
+          "url": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/Hardware/LICENSE.txt",
+          "bytes": 14391,
+          "sha256": "f5186926887dbe1be6dea1db4cd27ec57a20cce34d630d18179db9e0c70f302a"
+        },
+        "notice": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/Freya-Vivariums/Freya-Terra-Sensor/blob/2cfd1336cca915309418387d4d580f529078c4ae/LICENSE.txt",
+          "bytes": 2003,
+          "sha256": "3e16d92ed10e83a9e55e62c3e47c8173258bd13c91a723a032fffd046662b02b"
+        }
+      }
+    },
+    "SNS03": {
+      "catalog": "v38",
+      "repo": "siderakb/pmw3360-pcb",
+      "commit": "cd8874d863a454403262b8525a7f16351b66f0b8",
+      "tree_url": "https://github.com/siderakb/pmw3360-pcb/tree/cd8874d863a454403262b8525a7f16351b66f0b8",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The scope expressly covers KiCad boards, schematics, symbols and footprints.",
+      "review_note": "Keep QMK and Nordic firmware under separate review.",
+      "flags": [],
+      "readme_evidence": "https://github.com/siderakb/pmw3360-pcb/blob/cd8874d863a454403262b8525a7f16351b66f0b8/README.md#L101-L105",
+      "copy_modify_convey": "https://github.com/siderakb/pmw3360-pcb/blob/cd8874d863a454403262b8525a7f16351b66f0b8/LICENSE-CERN-OHL-P#L76-L105",
+      "product_section": "https://github.com/siderakb/pmw3360-pcb/blob/cd8874d863a454403262b8525a7f16351b66f0b8/LICENSE-CERN-OHL-P#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/siderakb/pmw3360-pcb/blob/cd8874d863a454403262b8525a7f16351b66f0b8/README.md",
+          "bytes": 5097,
+          "sha256": "5cfb10f7810459764ad01411ecf5063978d6d1e378ba74e4adab5a8b9cce3e71"
+        },
+        "license": {
+          "path": "LICENSE-CERN-OHL-P",
+          "url": "https://github.com/siderakb/pmw3360-pcb/blob/cd8874d863a454403262b8525a7f16351b66f0b8/LICENSE-CERN-OHL-P",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        }
+      }
+    },
+    "SNS04": {
+      "catalog": "v39",
+      "repo": "6mil-Labs/tmp108",
+      "commit": "281cca28195e4d064025b250f3c5c33d60a97e2e",
+      "tree_url": "https://github.com/6mil-Labs/tmp108/tree/281cca28195e4d064025b250f3c5c33d60a97e2e",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The README identifies an open hardware design.",
+      "review_note": "The author lists specific SparkFun files under CC BY 4.0. Retain their separate attribution.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/README.md#L202-L204",
+      "copy_modify_convey": "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/LICENSE#L125-L165",
+      "product_section": "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/LICENSE#L166",
+      "additional_evidence": [
+        "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/README.md#L219-L226"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/README.md",
+          "bytes": 9587,
+          "sha256": "e18fee7b780637e1b460f40b015cad8e5f29976f5109e2921ee548e5b340b4c3"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/6mil-Labs/tmp108/blob/281cca28195e4d064025b250f3c5c33d60a97e2e/LICENSE",
+          "bytes": 13419,
+          "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+        }
+      }
+    },
+    "SNS05": {
+      "catalog": "v39",
+      "repo": "cvaldess/IMU_TestBoard",
+      "commit": "7cbc2cb638673b0f6996832e933e7671c0c45fca",
+      "tree_url": "https://github.com/cvaldess/IMU_TestBoard/tree/7cbc2cb638673b0f6996832e933e7671c0c45fca",
+      "license": "CERN-OHL-S-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The declaration names open hardware and references the root license text.",
+      "review_note": "Preserve the stated source location if preparing a change package.",
+      "flags": [],
+      "readme_evidence": "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/README.md#L185-L192",
+      "copy_modify_convey": "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/LICENSE#L125-L165",
+      "product_section": "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/LICENSE#L166",
+      "additional_evidence": [
+        "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/README.md#L197-L200"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/README.md",
+          "bytes": 11458,
+          "sha256": "1c953a971e89df4934ac68ba38bf6984e03eb789b03d19d67df0fadf5af76984"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/cvaldess/IMU_TestBoard/blob/7cbc2cb638673b0f6996832e933e7671c0c45fca/LICENSE",
+          "bytes": 13419,
+          "sha256": "d6475a84171f0cf7ff52667dea714df268fc65cea42f0bf328b0b70d4cd0ebab"
+        }
+      }
+    },
+    "SNS06": {
+      "catalog": "v39",
+      "repo": "usimd/window-sensor",
+      "commit": "8afa62968ba4b5216c82bba2ac8dade2eae8ccc7",
+      "tree_url": "https://github.com/usimd/window-sensor/tree/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7",
+      "license": "CERN-OHL-W-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The root license map separates PCB and mechanical design from firmware.",
+      "review_note": "Keep the separate firmware terms out of hardware-only claims.",
+      "flags": [],
+      "readme_evidence": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/README.md#L54-L56",
+      "copy_modify_convey": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/LICENSE-CERN-OHL-W-2.0.txt#L134-L172",
+      "product_section": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/LICENSE-CERN-OHL-W-2.0.txt#L173",
+      "additional_evidence": [
+        "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/LICENSE#L1-L11"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/README.md",
+          "bytes": 2392,
+          "sha256": "ff5a609aeaae93a4b860d0bf0b5311804cfb1878450905e1deafa9c047d122be"
+        },
+        "license": {
+          "path": "LICENSE-CERN-OHL-W-2.0.txt",
+          "url": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/LICENSE-CERN-OHL-W-2.0.txt",
+          "bytes": 14540,
+          "sha256": "9682f98d4fe43f33e618a14da9b324f7b4c170fdc811ea261041898e4e0744ce"
+        },
+        "notice": {
+          "path": "LICENSE",
+          "url": "https://github.com/usimd/window-sensor/blob/8afa62968ba4b5216c82bba2ac8dade2eae8ccc7/LICENSE",
+          "bytes": 325,
+          "sha256": "79c064a97f7106bccfc0307ea0e8206a2e709dcfb048c0dd3a74cb8bca870361"
+        }
+      }
+    },
+    "SNS07": {
+      "catalog": "v39",
+      "repo": "sametgokmen/ppg-pulse-sensor",
+      "commit": "10972f26e397df76ddcf0cfcb2ffcd6cd7496e81",
+      "tree_url": "https://github.com/sametgokmen/ppg-pulse-sensor/tree/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The project map distinguishes hardware, software and documentation.",
+      "review_note": "Review any bundled documentation or images under their own terms.",
+      "flags": [],
+      "readme_evidence": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/README.md#L107-L109",
+      "copy_modify_convey": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/LICENSE#L6-L15"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/README.md",
+          "bytes": 4078,
+          "sha256": "fbedd1159f2a8b90dd607803f0dceafbdeb0dd4b4bd97ea9769af24568f632d5"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        },
+        "notice": {
+          "path": "LICENSE",
+          "url": "https://github.com/sametgokmen/ppg-pulse-sensor/blob/10972f26e397df76ddcf0cfcb2ffcd6cd7496e81/LICENSE",
+          "bytes": 830,
+          "sha256": "abfaa6a842c398fcdc20927bb094849efed6d63ba3360ece64801c6ddc42cc2f"
+        }
+      }
+    },
+    "SNS08": {
+      "catalog": "v39",
+      "repo": "ghe-bomad/h2s-sensor-rpi",
+      "commit": "13f61e3b2cdf1b379e987b693768fd9068310ff6",
+      "tree_url": "https://github.com/ghe-bomad/h2s-sensor-rpi/tree/13f61e3b2cdf1b379e987b693768fd9068310ff6",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware folder has a separate hardware license.",
+      "review_note": "The notice excludes vendor datasheets. Keep those out of an unreviewed package.",
+      "flags": [
+        "excluded_asset"
+      ],
+      "readme_evidence": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/README.md#L88-L92",
+      "copy_modify_convey": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/LICENSE-HARDWARE#L76-L105",
+      "product_section": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/LICENSE-HARDWARE#L106",
+      "additional_evidence": [
+        "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/LICENSE#L3-L14"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/README.md",
+          "bytes": 4917,
+          "sha256": "0a26c3142d31ec8dc7beced56db392b4f415b116f1f62fc72264353b790468ab"
+        },
+        "license": {
+          "path": "LICENSE-HARDWARE",
+          "url": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/LICENSE-HARDWARE",
+          "bytes": 8855,
+          "sha256": "eeecc593866fa1c3b80189c7e3dc0ceb77740557fa92f81771f891cc54c579cb"
+        },
+        "notice": {
+          "path": "LICENSE",
+          "url": "https://github.com/ghe-bomad/h2s-sensor-rpi/blob/13f61e3b2cdf1b379e987b693768fd9068310ff6/LICENSE",
+          "bytes": 634,
+          "sha256": "d809af31f2e7e2abb180943bc251f511471e2b06092212b3b1cebf4c8567c548"
+        }
+      }
+    },
+    "SNS09": {
+      "catalog": "v39",
+      "repo": "mrgnlvy/aqm",
+      "commit": "bbbd8d89c8d461b10bd05a69618d19e384f7c724",
+      "tree_url": "https://github.com/mrgnlvy/aqm/tree/bbbd8d89c8d461b10bd05a69618d19e384f7c724",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The KiCad schematic, PCB, BOM and fabrication outputs are named.",
+      "review_note": "The README mentions vendor and other upstream CAD parts. Review individual provenance before including them.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/mrgnlvy/aqm/blob/bbbd8d89c8d461b10bd05a69618d19e384f7c724/README.md#L71-L80",
+      "copy_modify_convey": "https://github.com/mrgnlvy/aqm/blob/bbbd8d89c8d461b10bd05a69618d19e384f7c724/LICENSE-HARDWARE#L76-L105",
+      "product_section": "https://github.com/mrgnlvy/aqm/blob/bbbd8d89c8d461b10bd05a69618d19e384f7c724/LICENSE-HARDWARE#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/mrgnlvy/aqm/blob/bbbd8d89c8d461b10bd05a69618d19e384f7c724/README.md",
+          "bytes": 5109,
+          "sha256": "cbc0a0bfadedc7bffe06dc7a2640677f2af0f8512ff29fb496ffed79d634004c"
+        },
+        "license": {
+          "path": "LICENSE-HARDWARE",
+          "url": "https://github.com/mrgnlvy/aqm/blob/bbbd8d89c8d461b10bd05a69618d19e384f7c724/LICENSE-HARDWARE",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        }
+      }
+    },
+    "SNS10": {
+      "catalog": "v39",
+      "repo": "Protocentral/protocentral_pulse_hardware",
+      "commit": "727cde509b425dbb86fd5270109e8738731468c7",
+      "tree_url": "https://github.com/Protocentral/protocentral_pulse_hardware/tree/727cde509b425dbb86fd5270109e8738731468c7",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The README identifies the hardware design files.",
+      "review_note": "The separately hosted Arduino library has its own software terms.",
+      "flags": [],
+      "readme_evidence": "https://github.com/Protocentral/protocentral_pulse_hardware/blob/727cde509b425dbb86fd5270109e8738731468c7/README.md#L43-L47",
+      "copy_modify_convey": "https://github.com/Protocentral/protocentral_pulse_hardware/blob/727cde509b425dbb86fd5270109e8738731468c7/LICENSE#L76-L105",
+      "product_section": "https://github.com/Protocentral/protocentral_pulse_hardware/blob/727cde509b425dbb86fd5270109e8738731468c7/LICENSE#L106",
+      "additional_evidence": [],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Protocentral/protocentral_pulse_hardware/blob/727cde509b425dbb86fd5270109e8738731468c7/README.md",
+          "bytes": 2629,
+          "sha256": "b6faca6befa263e7aca9bc245731ad4814726fc678474b93319daa564a6faf68"
+        },
+        "license": {
+          "path": "LICENSE",
+          "url": "https://github.com/Protocentral/protocentral_pulse_hardware/blob/727cde509b425dbb86fd5270109e8738731468c7/LICENSE",
+          "bytes": 8853,
+          "sha256": "7519475f9fa2a54246281e451545bee2da5d1d603495825514416376e5b7de40"
+        }
+      }
+    },
+    "SNS11": {
+      "catalog": "v39",
+      "repo": "Marcus10110/CheaperSense",
+      "commit": "5989fe1a84fd878aa5a4600d530f90ca0631262e",
+      "tree_url": "https://github.com/Marcus10110/CheaperSense/tree/5989fe1a84fd878aa5a4600d530f90ca0631262e",
+      "license": "CERN-OHL-P-2.0",
+      "scope": "hardware_named",
+      "scope_note": "The hardware statement includes the KiCad project and fabrication files.",
+      "review_note": "Check the Espressif and KiCad library origins. The README also describes omitted vendor models.",
+      "flags": [
+        "libraries"
+      ],
+      "readme_evidence": "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/README.md#L80-L89",
+      "copy_modify_convey": "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/LICENSES/CERN-OHL-P-2.0.txt#L76-L105",
+      "product_section": "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/LICENSES/CERN-OHL-P-2.0.txt#L106",
+      "additional_evidence": [
+        "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/README.md#L87-L91"
+      ],
+      "documents": {
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/README.md",
+          "bytes": 5586,
+          "sha256": "d8debd13dcf08fa10f1e688af45f4271d4ea942447896d14328809c201f19788"
+        },
+        "license": {
+          "path": "LICENSES/CERN-OHL-P-2.0.txt",
+          "url": "https://github.com/Marcus10110/CheaperSense/blob/5989fe1a84fd878aa5a4600d530f90ca0631262e/LICENSES/CERN-OHL-P-2.0.txt",
+          "bytes": 8852,
+          "sha256": "6e471d647db50527d0c75ee5f1a55a74012ab177c73282bef0bdc7f6562b7ded"
+        }
+      }
+    }
+  }
+}

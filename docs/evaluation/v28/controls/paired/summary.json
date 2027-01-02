@@ -1,0 +1,634 @@
+{
+  "protocol": "copperloop-repeated-receivers-1",
+  "scope": "development",
+  "evidence": "recorded_native",
+  "plan_sha256": "08664da0d905ed4169d181a580a62e575ff84e7fb440d696c9319595a5ac0faa",
+  "records_sha256": "a28195536342bc3361221a95324f813d021a1a9416b7d34779ce55f0e7849e31",
+  "actors": {
+    "typical": {
+      "name": "cl-readback-typical",
+      "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+      "agent": "participants.reviewers:Typical",
+      "kind": "script",
+      "provider": null,
+      "model": null,
+      "api_protocol": null,
+      "reasoning_effort": null
+    },
+    "observe": {
+      "name": "cl-readback-observe",
+      "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+      "agent": "participants.reviewers:Observe",
+      "kind": "script",
+      "provider": null,
+      "model": null,
+      "api_protocol": null,
+      "reasoning_effort": null
+    },
+    "respond": {
+      "name": "cl-readback-respond",
+      "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+      "agent": "participants.reviewers:Respond",
+      "kind": "script",
+      "provider": null,
+      "model": null,
+      "api_protocol": null,
+      "reasoning_effort": null
+    }
+  },
+  "model_arms": 0,
+  "k": 3,
+  "planned": 36,
+  "observed": 36,
+  "projects": {
+    "receivers-n01": "stickhub",
+    "receivers-n03": "kit-dev-coldfire-xilinx_5213",
+    "receivers-n04": "pic_programmer",
+    "receivers-n05": "video"
+  },
+  "paired_projects": [
+    "receivers-n01",
+    "receivers-n03",
+    "receivers-n04",
+    "receivers-n05"
+  ],
+  "excluded": [],
+  "baseline": "typical",
+  "arms": {
+    "typical": {
+      "planned": 12,
+      "graded": 12,
+      "passed": 9,
+      "failed_tasks": 3,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "missing": 0,
+      "status": {
+        "pass": 9,
+        "electrical_failure": 3
+      },
+      "paired": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "lower": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "upper": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "total_ms": {
+        "observed": 12,
+        "median": 22170.5,
+        "total": 294231
+      },
+      "participant_ms": {
+        "observed": 12,
+        "median": 934.0,
+        "total": 11864
+      },
+      "usage": {
+        "n_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_cache_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cost_usd": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "probes": 3444,
+      "disagreements": 0,
+      "distinct_artifacts": 4
+    },
+    "observe": {
+      "planned": 12,
+      "graded": 12,
+      "passed": 9,
+      "failed_tasks": 3,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "missing": 0,
+      "status": {
+        "pass": 9,
+        "electrical_failure": 3
+      },
+      "paired": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "lower": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "upper": {
+        "pass@1": 0.75,
+        "pass@k": 0.75,
+        "pass^k": 0.75
+      },
+      "total_ms": {
+        "observed": 12,
+        "median": 22453.0,
+        "total": 312084
+      },
+      "participant_ms": {
+        "observed": 12,
+        "median": 931.5,
+        "total": 12488
+      },
+      "usage": {
+        "n_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_cache_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cost_usd": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "probes": 3444,
+      "disagreements": 0,
+      "distinct_artifacts": 4
+    },
+    "respond": {
+      "planned": 12,
+      "graded": 12,
+      "passed": 12,
+      "failed_tasks": 0,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "missing": 0,
+      "status": {
+        "pass": 12
+      },
+      "paired": {
+        "pass@1": 1.0,
+        "pass@k": 1.0,
+        "pass^k": 1.0
+      },
+      "lower": {
+        "pass@1": 1.0,
+        "pass@k": 1.0,
+        "pass^k": 1.0
+      },
+      "upper": {
+        "pass@1": 1.0,
+        "pass@k": 1.0,
+        "pass^k": 1.0
+      },
+      "total_ms": {
+        "observed": 12,
+        "median": 25288.5,
+        "total": 321998
+      },
+      "participant_ms": {
+        "observed": 12,
+        "median": 1132.5,
+        "total": 16336
+      },
+      "usage": {
+        "n_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_cache_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "n_output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cost_usd": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "probes": 3444,
+      "disagreements": 0,
+      "distinct_artifacts": 4
+    }
+  },
+  "delta": {
+    "observe": {
+      "macro": {
+        "pass@1": 0.0,
+        "pass@k": 0.0,
+        "pass^k": 0.0
+      },
+      "projects": {
+        "receivers-n01": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "receivers-n03": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "receivers-n04": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "receivers-n05": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        }
+      }
+    },
+    "respond": {
+      "macro": {
+        "pass@1": 0.25,
+        "pass@k": 0.25,
+        "pass^k": 0.25
+      },
+      "projects": {
+        "receivers-n01": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "receivers-n03": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "receivers-n04": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "receivers-n05": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        }
+      }
+    }
+  },
+  "by_task": {
+    "typical": {
+      "receivers-n01": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.01512000000000009,
+        "mean_edits": 3.0,
+        "failed_gates": {},
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n03": {
+        "passes": 0,
+        "graded": 3,
+        "failed_tasks": 3,
+        "rates": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "lower": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "upper": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": -0.04225583333333343,
+        "mean_edits": 3.0,
+        "failed_gates": {
+          "voltage": 3,
+          "current": 3
+        },
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n04": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.029637500000000164,
+        "mean_edits": 6.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      },
+      "receivers-n05": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.10626857142857138,
+        "mean_edits": 5.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      }
+    },
+    "observe": {
+      "receivers-n01": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.01512000000000009,
+        "mean_edits": 3.0,
+        "failed_gates": {},
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n03": {
+        "passes": 0,
+        "graded": 3,
+        "failed_tasks": 3,
+        "rates": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "lower": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "upper": {
+          "pass@1": 0.0,
+          "pass@k": 0,
+          "pass^k": 0
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": -0.04225583333333343,
+        "mean_edits": 3.0,
+        "failed_gates": {
+          "voltage": 3,
+          "current": 3
+        },
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n04": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.029637500000000164,
+        "mean_edits": 6.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      },
+      "receivers-n05": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.10626857142857138,
+        "mean_edits": 5.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      }
+    },
+    "respond": {
+      "receivers-n01": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.01512000000000009,
+        "mean_edits": 3.0,
+        "failed_gates": {},
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n03": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.013346041666666605,
+        "mean_edits": 3.0,
+        "failed_gates": {},
+        "probes": 162,
+        "disagreements": 0
+      },
+      "receivers-n04": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.029637500000000164,
+        "mean_edits": 6.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      },
+      "receivers-n05": {
+        "passes": 3,
+        "graded": 3,
+        "failed_tasks": 0,
+        "rates": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "lower": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "upper": {
+          "pass@1": 1.0,
+          "pass@k": 1,
+          "pass^k": 1
+        },
+        "distinct_artifacts": 1,
+        "distinct_grades": 1,
+        "worst_margin": 0.10626857142857138,
+        "mean_edits": 5.0,
+        "failed_gates": {},
+        "probes": 1560,
+        "disagreements": 0
+      }
+    }
+  },
+  "disagreements": 0
+}

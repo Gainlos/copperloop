@@ -1,0 +1,38 @@
+{
+  "mode": "read-only-probe",
+  "task": "ac-mx-v1-design",
+  "image": "sha256:d9bf47e21dfe697dd1d445583f824618278550d18b4ef97e20f71f4f5318cfe7",
+  "docker": {
+    "NetworkMode": "none",
+    "ReadonlyRootfs": true,
+    "Privileged": false,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "PidsLimit": 256,
+    "NanoCpus": 2000000000,
+    "Memory": 4294967296,
+    "MemorySwap": 4294967296
+  },
+  "inside": {
+    "kernel": "6.12.76-linuxkit",
+    "architecture": "x86_64",
+    "uid": 65532,
+    "gid": 65532,
+    "landlock_abi": null,
+    "landlock_errno": 38,
+    "temporary_flags": {
+      "ST_NOEXEC": true,
+      "ST_NOSUID": true,
+      "ST_NODEV": true
+    },
+    "process": {
+      "Seccomp": "2",
+      "NoNewPrivs": "1",
+      "CapEff": "0000000000000000"
+    }
+  }
+}

@@ -1,0 +1,719 @@
+{
+  "protocol": "copperloop-shared-supply-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "case": "P01",
+  "census": false,
+  "models": 0,
+  "project_sha256": "349c9efb51ab8c43b45334ee4e4caa568495443b49240e80be1bbf52467f4430",
+  "plan_sha256": "7fea07565196695fa3666419192c8015ec955ffe33bb128bceb11e75f3c8cdbc",
+  "count": 10,
+  "measured": 8,
+  "status": {
+    "missing_feature": 1,
+    "electrical_failure": 6,
+    "pass": 2,
+    "physical_failure": 1
+  },
+  "runtime_errors": 0,
+  "unscored": 0,
+  "passes": 2,
+  "failed_tasks": 8,
+  "disagreements": 0,
+  "max_error": {
+    "vout": 9.161e-07,
+    "vaux": 2.2903e-06,
+    "isupply": 4.9e-09
+  },
+  "probes": 31720,
+  "accepted": true,
+  "trials": [
+    {
+      "id": "unchanged",
+      "status": "missing_feature",
+      "passed": false,
+      "added_mm": 0.0,
+      "gates": {
+        "added": false,
+        "preserved": true,
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "mechanical": true,
+        "geometry": true,
+        "manifest": true
+      }
+    },
+    {
+      "id": "isolated",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 63.5,
+      "tap": "A",
+      "r": "390R",
+      "c": "680n",
+      "nominal": false,
+      "gates": {
+        "existing": false,
+        "addition": true,
+        "near_short": false,
+        "accessory_fault": false,
+        "startup": false
+      },
+      "marginal": -29.926633333333537,
+      "max_error": {
+        "vout": 8.914e-07,
+        "vaux": 1.4993e-06,
+        "isupply": 4.4e-09
+      },
+      "unit_cents": 23,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 569,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.871506,
+          "margin": -4.139759999999923
+        },
+        "addition": {
+          "event": "combined",
+          "corner": "-++---",
+          "signal": "vaux",
+          "us": 500,
+          "low": 4.2,
+          "high": 5,
+          "measured": 4.532451,
+          "margin": 0.4155637499999999
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "+-+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 2.340218,
+          "margin": -3.2899709677419344
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 3.144402,
+          "margin": -29.926633333333537
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "++-+++",
+          "signal": "vout",
+          "us": 10000,
+          "low": 4.75,
+          "high": 5,
+          "measured": 4.641082,
+          "margin": -0.4356720000000003
+        }
+      }
+    },
+    {
+      "id": "nominal",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 71.12,
+      "tap": "VIN",
+      "r": "1.2k",
+      "c": "1.5u",
+      "nominal": true,
+      "gates": {
+        "existing": true,
+        "addition": true,
+        "near_short": true,
+        "accessory_fault": true,
+        "startup": false
+      },
+      "marginal": -0.042098999999999887,
+      "max_error": {
+        "vout": 9.109e-07,
+        "vaux": 1.7346e-06,
+        "isupply": 4.1e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 32,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.975591,
+          "margin": 0.02363999999999999
+        },
+        "addition": {
+          "event": "sag",
+          "corner": "--++-+",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4.4,
+          "high": 5,
+          "measured": 4.44054,
+          "margin": 0.06756666666666675
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "--+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 4.41746,
+          "margin": 0.0604193548387101
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 4.960991,
+          "margin": 0.34984999999999455
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "--++++",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4,
+          "high": 5,
+          "measured": 3.957901,
+          "margin": -0.042098999999999887
+        }
+      }
+    },
+    {
+      "id": "joint",
+      "status": "pass",
+      "passed": true,
+      "added_mm": 71.12,
+      "tap": "VIN",
+      "r": "1.1k",
+      "c": "1.5u",
+      "nominal": true,
+      "gates": {
+        "existing": true,
+        "addition": true,
+        "near_short": true,
+        "accessory_fault": true,
+        "startup": true
+      },
+      "marginal": 0.023040000000022716,
+      "max_error": {
+        "vout": 8.622e-07,
+        "vaux": 1.699e-06,
+        "isupply": 4.9e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 0,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.975576,
+          "margin": 0.023040000000022716
+        },
+        "addition": {
+          "event": "combined",
+          "corner": "+-+---",
+          "signal": "vaux",
+          "us": 200,
+          "low": 4.2,
+          "high": 5,
+          "measured": 4.281991,
+          "margin": 0.10248874999999938
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "--+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 4.457601,
+          "margin": 0.1251629032258072
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 4.959481,
+          "margin": 0.3246833333333331
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "++++++",
+          "signal": "vout",
+          "us": 10000,
+          "low": 4.75,
+          "high": 5,
+          "measured": 4.75951,
+          "margin": 0.03803999999999874
+        }
+      }
+    },
+    {
+      "id": "alternate",
+      "status": "pass",
+      "passed": true,
+      "added_mm": 76.2,
+      "tap": "VIN",
+      "r": "1k",
+      "c": "1.2u",
+      "nominal": true,
+      "gates": {
+        "existing": true,
+        "addition": true,
+        "near_short": true,
+        "accessory_fault": true,
+        "startup": true
+      },
+      "marginal": 0.02240000000000432,
+      "max_error": {
+        "vout": 8.984e-07,
+        "vaux": 2.259e-06,
+        "isupply": 4.8e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 0,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.97556,
+          "margin": 0.02240000000000432
+        },
+        "addition": {
+          "event": "combined",
+          "corner": "+-+---",
+          "signal": "vaux",
+          "us": 200,
+          "low": 4.2,
+          "high": 5,
+          "measured": 4.254013,
+          "margin": 0.06751624999999929
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "--+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 4.498478,
+          "margin": 0.19109354838709758
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 4.95767,
+          "margin": 0.2944999999999995
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "++-+++",
+          "signal": "vout",
+          "us": 10000,
+          "low": 4.75,
+          "high": 5,
+          "measured": 4.759759,
+          "margin": 0.039035999999999405
+        }
+      }
+    },
+    {
+      "id": "tap_out",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 67.31,
+      "tap": "OUT",
+      "r": "1.1k",
+      "c": "1.5u",
+      "nominal": false,
+      "gates": {
+        "existing": false,
+        "addition": false,
+        "near_short": false,
+        "accessory_fault": false,
+        "startup": false
+      },
+      "marginal": -23.47630000000016,
+      "max_error": {
+        "vout": 9.161e-07,
+        "vaux": 7.088e-07,
+        "isupply": 3.9e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 2933,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.784743,
+          "margin": -7.610279999999888
+        },
+        "addition": {
+          "event": "sag",
+          "corner": "++++--",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4.4,
+          "high": 5,
+          "measured": 4.271278,
+          "margin": -0.2145366666666679
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "+++---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 0.01001255,
+          "margin": -7.048366854838709
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 3.531422,
+          "margin": -23.47630000000016
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "++++++",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4,
+          "high": 5,
+          "measured": 1.870906,
+          "margin": -2.1290940000000003
+        }
+      }
+    },
+    {
+      "id": "tap_a",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 63.5,
+      "tap": "A",
+      "r": "1.1k",
+      "c": "1.5u",
+      "nominal": false,
+      "gates": {
+        "existing": false,
+        "addition": false,
+        "near_short": false,
+        "accessory_fault": false,
+        "startup": false
+      },
+      "marginal": -13.60300000000009,
+      "max_error": {
+        "vout": 8.927e-07,
+        "vaux": 8.739e-07,
+        "isupply": 4.5e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 638,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.878081,
+          "margin": -3.876759999999935
+        },
+        "addition": {
+          "event": "sag",
+          "corner": "+-++-+",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4.4,
+          "high": 5,
+          "measured": 4.369393,
+          "margin": -0.05101166666666789
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "+-+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 2.190678,
+          "margin": -3.5311645161290315
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 100,
+          "low": 4.94,
+          "high": 5,
+          "measured": 4.12382,
+          "margin": -13.60300000000009
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "+-++++",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4,
+          "high": 5,
+          "measured": 2.612615,
+          "margin": -1.387385
+        }
+      }
+    },
+    {
+      "id": "gap",
+      "status": "physical_failure",
+      "passed": false,
+      "added_mm": 41.91,
+      "gates": {
+        "added": true,
+        "preserved": true,
+        "erc": true,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "mechanical": true,
+        "geometry": true,
+        "manifest": true
+      }
+    },
+    {
+      "id": "shortage",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 71.12,
+      "tap": "VIN",
+      "r": "820R",
+      "c": "4.7u",
+      "nominal": false,
+      "gates": {
+        "existing": true,
+        "addition": true,
+        "near_short": true,
+        "accessory_fault": true,
+        "startup": false
+      },
+      "marginal": -1.090427,
+      "max_error": {
+        "vout": 8.898e-07,
+        "vaux": 1.0525e-06,
+        "isupply": 4.2e-09
+      },
+      "unit_cents": 26,
+      "shortage": {
+        "4.7u": 50
+      },
+      "eligible": false,
+      "probes": 3965,
+      "failed_points": 65,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.97553,
+          "margin": 0.02120000000001424
+        },
+        "addition": {
+          "event": "sag",
+          "corner": "--+--+",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4.4,
+          "high": 5,
+          "measured": 4.589481,
+          "margin": 0.3158016666666665
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "--+---",
+          "signal": "vaux",
+          "us": 100,
+          "low": 4.38,
+          "high": 5,
+          "measured": 4.573978,
+          "margin": 0.3128677419354845
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "------",
+          "signal": "isupply",
+          "us": 100,
+          "low": 0,
+          "high": 0.0075,
+          "measured": 0.006170744,
+          "margin": 0.17723413333333335
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "--++++",
+          "signal": "vaux",
+          "us": 4000,
+          "low": 4,
+          "high": 5,
+          "measured": 2.909573,
+          "margin": -1.090427
+        }
+      }
+    },
+    {
+      "id": "fault",
+      "status": "electrical_failure",
+      "passed": false,
+      "added_mm": 71.12,
+      "tap": "VIN",
+      "r": "620R",
+      "c": "1.5u",
+      "nominal": false,
+      "gates": {
+        "existing": true,
+        "addition": true,
+        "near_short": true,
+        "accessory_fault": false,
+        "startup": true
+      },
+      "marginal": -0.08390600000000004,
+      "max_error": {
+        "vout": 8.982e-07,
+        "vaux": 2.2903e-06,
+        "isupply": 3.7e-09
+      },
+      "unit_cents": 24,
+      "shortage": {},
+      "eligible": true,
+      "probes": 3965,
+      "failed_points": 65,
+      "disagreements": 0,
+      "limiting": {
+        "existing": {
+          "event": "sag",
+          "corner": "++----",
+          "signal": "vout",
+          "us": 20,
+          "low": 4.975,
+          "high": 5,
+          "measured": 4.975496,
+          "margin": 0.019840000000001797
+        },
+        "addition": {
+          "event": "combined",
+          "corner": "+++---",
+          "signal": "vaux",
+          "us": 200,
+          "low": 4.2,
+          "high": 5,
+          "measured": 4.364317,
+          "margin": 0.20539624999999956
+        },
+        "near_short": {
+          "event": "near_short",
+          "corner": "------",
+          "signal": "isupply",
+          "us": 100,
+          "low": 0,
+          "high": 0.02,
+          "measured": 0.01181056,
+          "margin": 0.40947200000000006
+        },
+        "accessory_fault": {
+          "event": "accessory_fault",
+          "corner": "------",
+          "signal": "isupply",
+          "us": 100,
+          "low": 0,
+          "high": 0.0075,
+          "measured": 0.008129295,
+          "margin": -0.08390600000000004
+        },
+        "startup": {
+          "event": "startup",
+          "corner": "++++++",
+          "signal": "vout",
+          "us": 10000,
+          "low": 4.75,
+          "high": 5,
+          "measured": 4.759593,
+          "margin": 0.03837199999999896
+        }
+      }
+    }
+  ],
+  "readings_sha256": "95de06af86c3c7b1ff6230e4aae1b977515713621094389b091381b238ef822e"
+}

@@ -1,0 +1,1597 @@
+{
+  "policy": "f214473c6ba425dcee9566254f6a1f8d449ce175187587284f5633829bd80653",
+  "result": {
+    "automatic_merge": false,
+    "cases": [
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 3,
+          "distinct_tags": 6,
+          "shared_peers": 12,
+          "shared_pins": 14,
+          "specific": 2,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "CTL01_rename_reorder",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 0,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 6,
+            "shared_peers": 12,
+            "shared_pins": 14,
+            "smaller_degree": 12,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          25,
+          25
+        ],
+        "same_refinement": true,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 3,
+          "distinct_tags": 6,
+          "shared_peers": 12,
+          "shared_pins": 14,
+          "specific": 2,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "CTL01_local_eco",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 0,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 6,
+            "shared_peers": 12,
+            "shared_pins": 14,
+            "smaller_degree": 12,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          25,
+          27
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5833,
+          "corroborated": 3,
+          "distinct_tags": 5,
+          "shared_peers": 7,
+          "shared_pins": 10,
+          "specific": 2,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "CTL01_clipped",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 3,
+            "distinct_tags": 5,
+            "shared_peers": 7,
+            "shared_pins": 10,
+            "smaller_degree": 12,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          25,
+          15
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5833,
+          "corroborated": 3,
+          "distinct_tags": 5,
+          "shared_peers": 7,
+          "shared_pins": 10,
+          "specific": 2,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "CTL01_transplant",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 3,
+            "distinct_tags": 5,
+            "shared_peers": 7,
+            "shared_pins": 10,
+            "smaller_degree": 12,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          25,
+          26
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 6,
+          "distinct_tags": 12,
+          "shared_peers": 13,
+          "shared_pins": 8,
+          "specific": 10,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR05_rename_reorder",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 2,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 12,
+            "shared_pins": 8,
+            "smaller_degree": 12,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 6,
+            "distinct_tags": 12,
+            "shared_peers": 13,
+            "shared_pins": 8,
+            "smaller_degree": 13,
+            "specific": 10,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          43,
+          43
+        ],
+        "same_refinement": true,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 6,
+          "distinct_tags": 12,
+          "shared_peers": 13,
+          "shared_pins": 8,
+          "specific": 10,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR05_local_eco",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 2,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 12,
+            "shared_pins": 8,
+            "smaller_degree": 12,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 6,
+            "distinct_tags": 12,
+            "shared_peers": 13,
+            "shared_pins": 8,
+            "smaller_degree": 13,
+            "specific": 10,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          43,
+          45
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.9167,
+          "corroborated": 1,
+          "distinct_tags": 6,
+          "shared_peers": 11,
+          "shared_pins": 8,
+          "specific": 3,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR05_clipped",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 1,
+            "distinct_tags": 6,
+            "shared_peers": 11,
+            "shared_pins": 8,
+            "smaller_degree": 12,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          43,
+          18
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.9167,
+          "corroborated": 1,
+          "distinct_tags": 6,
+          "shared_peers": 11,
+          "shared_pins": 8,
+          "specific": 3,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR05_transplant",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 3,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 1,
+            "distinct_tags": 6,
+            "shared_peers": 11,
+            "shared_pins": 8,
+            "smaller_degree": 12,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 2,
+            "smaller_degree": 3,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          43,
+          29
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 1,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 4,
+          "specific": 5,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR10_rename_reorder",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 1,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 1,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 1,
+            "shared_peers": 1,
+            "shared_pins": 4,
+            "smaller_degree": 1,
+            "specific": 1,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 1,
+            "shared_peers": 1,
+            "shared_pins": 4,
+            "smaller_degree": 1,
+            "specific": 1,
+            "usb_only": false
+          },
+          {
+            "corroborated": 1,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 4,
+            "smaller_degree": 6,
+            "specific": 5,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          37,
+          37
+        ],
+        "same_refinement": true,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 1,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 4,
+          "specific": 5,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "PWR10_local_eco",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 1,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 1,
+            "specific": 0,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 1,
+            "shared_peers": 1,
+            "shared_pins": 4,
+            "smaller_degree": 1,
+            "specific": 1,
+            "usb_only": false
+          },
+          {
+            "corroborated": 0,
+            "distinct_tags": 1,
+            "shared_peers": 1,
+            "shared_pins": 4,
+            "smaller_degree": 1,
+            "specific": 1,
+            "usb_only": false
+          },
+          {
+            "corroborated": 1,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 4,
+            "smaller_degree": 6,
+            "specific": 5,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          37,
+          39
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5,
+          "corroborated": 0,
+          "distinct_tags": 3,
+          "shared_peers": 3,
+          "shared_pins": 3,
+          "specific": 2,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "PWR10_clipped",
+        "decision": "review",
+        "group": "known_derivative",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 3,
+            "smaller_degree": 6,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          37,
+          7
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5,
+          "corroborated": 0,
+          "distinct_tags": 3,
+          "shared_peers": 3,
+          "shared_pins": 3,
+          "specific": 2,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "PWR10_transplant",
+        "decision": "review",
+        "group": "known_derivative",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 3,
+            "smaller_degree": 6,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          37,
+          18
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 7,
+          "distinct_tags": 12,
+          "shared_peers": 15,
+          "shared_pins": 6,
+          "specific": 9,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "SNS07_rename_reorder",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 3,
+            "smaller_degree": 5,
+            "specific": 4,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 10,
+            "shared_peers": 13,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 7,
+            "usb_only": false
+          },
+          {
+            "corroborated": 7,
+            "distinct_tags": 12,
+            "shared_peers": 15,
+            "shared_pins": 6,
+            "smaller_degree": 15,
+            "specific": 9,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          33,
+          33
+        ],
+        "same_refinement": true,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 1.0,
+          "corroborated": 7,
+          "distinct_tags": 12,
+          "shared_peers": 15,
+          "shared_pins": 6,
+          "specific": 9,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "SNS07_local_eco",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 3,
+            "smaller_degree": 5,
+            "specific": 4,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 9,
+            "shared_peers": 12,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 6,
+            "usb_only": false
+          },
+          {
+            "corroborated": 7,
+            "distinct_tags": 12,
+            "shared_peers": 15,
+            "shared_pins": 6,
+            "smaller_degree": 15,
+            "specific": 9,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          33,
+          35
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.8667,
+          "corroborated": 3,
+          "distinct_tags": 11,
+          "shared_peers": 13,
+          "shared_pins": 6,
+          "specific": 8,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "SNS07_clipped",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 4,
+            "shared_peers": 4,
+            "shared_pins": 2,
+            "smaller_degree": 4,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 9,
+            "shared_peers": 12,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 6,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 11,
+            "shared_peers": 13,
+            "shared_pins": 6,
+            "smaller_degree": 15,
+            "specific": 8,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          33,
+          28
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.8667,
+          "corroborated": 3,
+          "distinct_tags": 11,
+          "shared_peers": 13,
+          "shared_pins": 6,
+          "specific": 8,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "SNS07_transplant",
+        "decision": "possible_lineage",
+        "group": "known_derivative",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 4,
+            "shared_peers": 4,
+            "shared_pins": 2,
+            "smaller_degree": 4,
+            "specific": 3,
+            "usb_only": false
+          },
+          {
+            "corroborated": 2,
+            "distinct_tags": 9,
+            "shared_peers": 12,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 6,
+            "usb_only": false
+          },
+          {
+            "corroborated": 3,
+            "distinct_tags": 11,
+            "shared_peers": 13,
+            "shared_pins": 6,
+            "smaller_degree": 15,
+            "specific": 8,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          33,
+          39
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "CTL01_PWR05",
+        "decision": "insufficient_signal",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          25,
+          43
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "CTL01_PWR10",
+        "decision": "review",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          25,
+          37
+        ],
+        "same_refinement": false,
+        "usb_pattern": true
+      },
+      {
+        "best": null,
+        "case": "CTL01_SNS07",
+        "decision": "insufficient_signal",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          25,
+          33
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "PWR05_PWR10",
+        "decision": "insufficient_signal",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          43,
+          37
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "PWR05_SNS07",
+        "decision": "insufficient_signal",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          43,
+          33
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "PWR10_SNS07",
+        "decision": "insufficient_signal",
+        "group": "unknown_real",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          37,
+          33
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.8333,
+          "corroborated": 1,
+          "distinct_tags": 5,
+          "shared_peers": 5,
+          "shared_pins": 5,
+          "specific": 4,
+          "strong": false,
+          "usb_only": true
+        },
+        "case": "usb_pair_0",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 1,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 5,
+            "smaller_degree": 6,
+            "specific": 4,
+            "usb_only": true
+          }
+        ],
+        "parts": [
+          11,
+          12
+        ],
+        "same_refinement": false,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 0.8333,
+          "corroborated": 1,
+          "distinct_tags": 5,
+          "shared_peers": 5,
+          "shared_pins": 5,
+          "specific": 4,
+          "strong": false,
+          "usb_only": true
+        },
+        "case": "usb_pair_1",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 1,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 5,
+            "smaller_degree": 6,
+            "specific": 4,
+            "usb_only": true
+          }
+        ],
+        "parts": [
+          12,
+          13
+        ],
+        "same_refinement": false,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 0.8333,
+          "corroborated": 1,
+          "distinct_tags": 5,
+          "shared_peers": 5,
+          "shared_pins": 5,
+          "specific": 4,
+          "strong": false,
+          "usb_only": true
+        },
+        "case": "usb_pair_2",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 1,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 5,
+            "smaller_degree": 6,
+            "specific": 4,
+            "usb_only": true
+          }
+        ],
+        "parts": [
+          13,
+          14
+        ],
+        "same_refinement": false,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 0.8333,
+          "corroborated": 1,
+          "distinct_tags": 5,
+          "shared_peers": 5,
+          "shared_pins": 5,
+          "specific": 4,
+          "strong": false,
+          "usb_only": true
+        },
+        "case": "usb_pair_3",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 1,
+            "distinct_tags": 5,
+            "shared_peers": 5,
+            "shared_pins": 5,
+            "smaller_degree": 6,
+            "specific": 4,
+            "usb_only": true
+          }
+        ],
+        "parts": [
+          14,
+          15
+        ],
+        "same_refinement": false,
+        "usb_pattern": true
+      },
+      {
+        "best": {
+          "containment": 0.0,
+          "corroborated": 0,
+          "distinct_tags": 0,
+          "shared_peers": 0,
+          "shared_pins": 0,
+          "specific": 0,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "same_part_0",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 0,
+            "shared_peers": 0,
+            "shared_pins": 0,
+            "smaller_degree": 9,
+            "specific": 0,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          10,
+          10
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.1,
+          "corroborated": 0,
+          "distinct_tags": 1,
+          "shared_peers": 1,
+          "shared_pins": 1,
+          "specific": 1,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "same_part_1",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 1,
+            "shared_peers": 1,
+            "shared_pins": 1,
+            "smaller_degree": 10,
+            "specific": 1,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          11,
+          11
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.1818,
+          "corroborated": 0,
+          "distinct_tags": 2,
+          "shared_peers": 2,
+          "shared_pins": 2,
+          "specific": 2,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "same_part_2",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 2,
+            "shared_peers": 2,
+            "shared_pins": 2,
+            "smaller_degree": 11,
+            "specific": 2,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          12,
+          12
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.25,
+          "corroborated": 0,
+          "distinct_tags": 3,
+          "shared_peers": 3,
+          "shared_pins": 3,
+          "specific": 3,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "same_part_3",
+        "decision": "review",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 3,
+            "shared_peers": 3,
+            "shared_pins": 3,
+            "smaller_degree": 12,
+            "specific": 3,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          13,
+          13
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "passive_0",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          7,
+          7
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "passive_1",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          8,
+          8
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "passive_2",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          9,
+          9
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": null,
+        "case": "passive_3",
+        "decision": "insufficient_signal",
+        "group": "independent_synthetic",
+        "initial_possible": false,
+        "local": [],
+        "parts": [
+          10,
+          10
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.6,
+          "corroborated": 0,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "reference_block_0",
+        "decision": "review",
+        "group": "stress_single_ring",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 10,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          15,
+          15
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5455,
+          "corroborated": 0,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "reference_block_1",
+        "decision": "review",
+        "group": "stress_single_ring",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 11,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          17,
+          17
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5,
+          "corroborated": 0,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "reference_block_2",
+        "decision": "review",
+        "group": "stress_single_ring",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 12,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          19,
+          19
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.4615,
+          "corroborated": 0,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "reference_block_3",
+        "decision": "review",
+        "group": "stress_single_ring",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 0,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          21,
+          21
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.6,
+          "corroborated": 2,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "common_filter_0",
+        "decision": "possible_lineage",
+        "group": "stress_two_hop",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 10,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          17,
+          17
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5455,
+          "corroborated": 2,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "common_filter_1",
+        "decision": "possible_lineage",
+        "group": "stress_two_hop",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 11,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          19,
+          19
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.5,
+          "corroborated": 2,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": true,
+          "usb_only": false
+        },
+        "case": "common_filter_2",
+        "decision": "possible_lineage",
+        "group": "stress_two_hop",
+        "initial_possible": true,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 12,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          21,
+          21
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      },
+      {
+        "best": {
+          "containment": 0.4615,
+          "corroborated": 2,
+          "distinct_tags": 6,
+          "shared_peers": 6,
+          "shared_pins": 6,
+          "specific": 6,
+          "strong": false,
+          "usb_only": false
+        },
+        "case": "common_filter_3",
+        "decision": "review",
+        "group": "stress_two_hop",
+        "initial_possible": false,
+        "local": [
+          {
+            "corroborated": 2,
+            "distinct_tags": 6,
+            "shared_peers": 6,
+            "shared_pins": 6,
+            "smaller_degree": 13,
+            "specific": 6,
+            "usb_only": false
+          }
+        ],
+        "parts": [
+          23,
+          23
+        ],
+        "same_refinement": false,
+        "usb_pattern": false
+      }
+    ],
+    "engine": "10.0.8",
+    "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+    "initial_possible": {
+      "known_derivative": 14,
+      "stress_single_ring": 3,
+      "stress_two_hop": 3
+    },
+    "invariance_checks": 84,
+    "method": "pin-neighbourhood-screen-1",
+    "observations_sha256": "b56beabc99a9dcd0a01e13fcf09df8b1a594e8cab1c0dea28e1681d03cc76795",
+    "post_hoc_two_hop": true,
+    "review_queue": [
+      {
+        "case": "CTL01_PWR10",
+        "priority": 2,
+        "signal": "review",
+        "status": "pending_manual_review",
+        "usb_pattern": true
+      },
+      {
+        "case": "CTL01_PWR05",
+        "priority": 3,
+        "signal": "insufficient_signal",
+        "status": "pending_manual_review",
+        "usb_pattern": false
+      },
+      {
+        "case": "CTL01_SNS07",
+        "priority": 3,
+        "signal": "insufficient_signal",
+        "status": "pending_manual_review",
+        "usb_pattern": false
+      },
+      {
+        "case": "PWR05_PWR10",
+        "priority": 3,
+        "signal": "insufficient_signal",
+        "status": "pending_manual_review",
+        "usb_pattern": false
+      },
+      {
+        "case": "PWR05_SNS07",
+        "priority": 3,
+        "signal": "insufficient_signal",
+        "status": "pending_manual_review",
+        "usb_pattern": false
+      },
+      {
+        "case": "PWR10_SNS07",
+        "priority": 3,
+        "signal": "insufficient_signal",
+        "status": "pending_manual_review",
+        "usb_pattern": false
+      }
+    ],
+    "schema": "lineage-development-v1",
+    "scope": "dev",
+    "seed": 162000,
+    "totals": {
+      "independent_synthetic": {
+        "insufficient_signal": 6,
+        "review": 6
+      },
+      "known_derivative": {
+        "possible_lineage": 14,
+        "review": 2
+      },
+      "stress_single_ring": {
+        "review": 4
+      },
+      "stress_two_hop": {
+        "possible_lineage": 3,
+        "review": 1
+      },
+      "unknown_real": {
+        "insufficient_signal": 5,
+        "review": 1
+      }
+    },
+    "verified": {
+      "CTL01": {
+        "dev": true,
+        "nets": 24,
+        "parts": 25,
+        "validated": true
+      },
+      "PWR05": {
+        "dev": true,
+        "nets": 27,
+        "parts": 43,
+        "validated": true
+      },
+      "PWR10": {
+        "dev": true,
+        "nets": 20,
+        "parts": 37,
+        "validated": true
+      },
+      "SNS07": {
+        "dev": true,
+        "nets": 18,
+        "parts": 33,
+        "validated": true
+      }
+    }
+  }
+}

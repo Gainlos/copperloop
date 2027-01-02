@@ -1,0 +1,77 @@
+{
+  "protocol": "copperloop-requirements-1",
+  "models": 0,
+  "scope": "development_controls",
+  "cards_sha256": "dce60bb7df2ccd4636218613722ed9f1f4d1dcfd805753684e20fbc54a53e2ff",
+  "trials": 101,
+  "tasks": 11,
+  "passed": 22,
+  "requirements": 1276,
+  "states": {
+    "met": 998,
+    "failed": 118,
+    "blocked": 160
+  },
+  "severity": {
+    "unusable": 21,
+    "major": 35,
+    "full": 22,
+    "basic": 7,
+    "critical": 14,
+    "minor": 2
+  },
+  "by_track": {
+    "design": 35,
+    "firmware": 12,
+    "indicator": 30,
+    "expansion": 10,
+    "replacement": 14
+  },
+  "drc": {
+    "requirement": "drc",
+    "count": 35,
+    "met": 27,
+    "excluded": [
+      "D01/unknown"
+    ],
+    "failed": 7,
+    "passed": 11,
+    "incomplete": [
+      "D01/link",
+      "D01/collision",
+      "D02/link",
+      "D02/divider",
+      "D02/stock",
+      "D03/link",
+      "D03/divider",
+      "D04/link",
+      "D04/divider",
+      "D05/link",
+      "D05/divider",
+      "D05/prior_joint",
+      "D05/prior_alternate",
+      "D05/nearest_1",
+      "D05/nearest_2",
+      "D05/nearest_3"
+    ]
+  },
+  "frontend": {
+    "requirement": "frontend",
+    "count": 12,
+    "met": 9,
+    "excluded": [
+      "W01/joint-unsupported"
+    ],
+    "failed": 2,
+    "passed": 2,
+    "incomplete": [
+      "W01/joint-constant",
+      "W01/joint-threshold",
+      "W01/joint-hysteresis",
+      "W01/alternate-constant",
+      "W01/alternate-threshold",
+      "W01/alternate-hysteresis",
+      "W01/joint-loop"
+    ]
+  }
+}

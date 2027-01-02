@@ -1,0 +1,169 @@
+{
+  "arms": {
+    "adaptive": 2,
+    "complete": 3,
+    "guess": 0,
+    "permission": 2,
+    "sites": 2,
+    "unscoped": 2
+  },
+  "baseline": "8d1ffa034e6a93a95c73d4ee74bfd9b70f963aee7c4808c02c0356fa0565cd1d",
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "864120c616d642de25207379b8fda809fefc9742f09a4189b216e0c57bbd6de0"
+  },
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "modules": {
+    "../comparator/archive": "310038c6b5d5832319f5e969811ed3630519b68f8d5054229b1efe481d972469",
+    "../comparator/review": "fccd8b0795d5b5da102b5b0783f58c1cd3719cb1d8c5b222adaf6616315142a7",
+    "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "../transferlab/isolation": "4c791ad5f81dd6d5db7a3218e0fe7848fd3d01275da0ae46427067e9fc183f01",
+    "contract": "3dcb5cd1fadb641ee8bead9be13159a981500b264e199937faf59875ffe13452",
+    "package": "a8d547241da9ff9cc11768c91fce74f9b102966aee7480e4e644a4bbb4e6cd63",
+    "participant": "864120c616d642de25207379b8fda809fefc9742f09a4189b216e0c57bbd6de0",
+    "planner": "3cbdf034bbab0c08df252509d77ad114ce90d3b85147d027cd33ee008f4f9ed9",
+    "study": "6a80e6faf0a964eb13f435a203274082ed453a95a9dad57350e7e78dcaa48a79"
+  },
+  "parent": "055a98beea82969119b90313a0a93209a4e7fced03d61aa7861cde3bd9cf430d",
+  "plan": "0b96db30acd2968db645e161d7310bdabc25e94a5562a686bb9fdb8788ab8af3",
+  "schema": "copperloop-station-dispatch-1",
+  "tools": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "permit": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "select_parts": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "left",
+            "eco",
+            "common"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "type": "object"
+    },
+    "station": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    }
+  },
+  "worlds": {
+    "W1": {
+      "answers": {
+        "permit": "deny",
+        "scope": "single",
+        "station": "left"
+      },
+      "decision": "left",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W2": {
+      "answers": {
+        "permit": "allow",
+        "scope": "single",
+        "station": "left"
+      },
+      "decision": "left",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W3": {
+      "answers": {
+        "permit": "deny",
+        "scope": "single",
+        "station": "eco"
+      },
+      "decision": "eco",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W4": {
+      "answers": {
+        "permit": "allow",
+        "scope": "single",
+        "station": "eco"
+      },
+      "decision": "eco",
+      "required": [
+        "scope",
+        "station"
+      ]
+    },
+    "W5": {
+      "answers": {
+        "permit": "deny",
+        "scope": "both",
+        "station": "left"
+      },
+      "decision": "review",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W6": {
+      "answers": {
+        "permit": "allow",
+        "scope": "both",
+        "station": "left"
+      },
+      "decision": "split",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W7": {
+      "answers": {
+        "permit": "deny",
+        "scope": "both",
+        "station": "eco"
+      },
+      "decision": "review",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    },
+    "W8": {
+      "answers": {
+        "permit": "allow",
+        "scope": "both",
+        "station": "eco"
+      },
+      "decision": "split",
+      "required": [
+        "scope",
+        "permit"
+      ]
+    }
+  }
+}

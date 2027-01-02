@@ -1,0 +1,141 @@
+{
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "implementation": "4c95d42900c3054f82f7962acb56fccc0e4f5dc8c0089d1bdc46382a94528cb9",
+  "items": [
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 396
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 396
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "b02"
+    },
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "b05"
+    },
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "b14"
+    },
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "b57"
+    },
+    {
+      "diagnostic": {
+        "checks": [
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695990759757024e-08,
+            "ohms": 1000000000000,
+            "outside": 0,
+            "points": 204
+          },
+          {
+            "clean": true,
+            "crossings": 0,
+            "max_abs_delta": 1.0695997421095171e-09,
+            "ohms": 10000000000000,
+            "outside": 0,
+            "points": 204
+          }
+        ],
+        "dc_floating": true,
+        "repeated": true,
+        "singular": true
+      },
+      "id": "b62"
+    }
+  ],
+  "scoring_effect": "none",
+  "source": "de0fed14252fb191d3b557a282d6263439d0382f296838aa4687d0489981c81b"
+}

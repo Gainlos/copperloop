@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CopperLoop · 评测证据</title>
+<style>
+:root{--ink:#132e31;--muted:#506969;--green:#006956;--rust:#a74720;--paper:#f6f7f3;--line:#d4dfda;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--paper);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+.wrap{width:min(1120px,92%);margin:auto}
+header{color:white;background:#123537;border-top:4px solid #d88757;padding:19px 0 36px}
+.brand,.bar,.tools,.row,.summary,.line{display:flex;align-items:center;gap:12px}
+.brand{font:600 18px var(--mono);letter-spacing:-.06em;gap:9px}
+.brand svg{width:31px;height:31px}
+.bar,.line{justify-content:space-between}
+.bar{border-bottom:1px solid #ffffff29;padding-bottom:17px}
+.bar span{color:#b5d6cc;font-size:13px}
+h1{font-size:clamp(27px,4vw,39px);margin:26px 0 6px;letter-spacing:-.03em}
+header p{color:#d4e6df;max-width:880px}
+.summary{align-items:stretch;margin-top:25px;gap:0}
+.metric{flex:1;padding:0 24px;border-left:1px solid #ffffff38;color:#bbe0d7;font-size:14px}
+.metric:first-child{padding-left:0;border-left:0}
+.metric strong{display:block;color:white;font:500 clamp(22px,3.2vw,36px)/1.3 var(--mono);letter-spacing:-.06em}
+section{margin:30px 0}
+h2{font-size:20px;line-height:1.4}
+h3{font-size:15px}
+.muted,small{color:var(--muted);font-size:13px}
+.box,details{background:white;border:1px solid var(--line);border-radius:10px}
+.box{padding:21px 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.meter{height:8px;background:#e5efea;border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.meter i{background:#118572;height:100%;display:block}
+.line{flex-wrap:wrap;font-size:14px;gap:4px 10px}
+.line span:last-child{font:600 13px var(--mono)}
+.box p{text-wrap:pretty}
+.list-cols{cursor:default;color:var(--muted);font-size:13px;padding-block:0}
+.row.list-cols::after{content:none}
+#links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:16px}
+#links a,.content>a{color:var(--green);font-size:14px;text-underline-offset:4px}
+.content>a{font-size:13px}
+details{scroll-margin-top:16px}
+h1{text-wrap:balance}
+.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 17px}
+.filter button{min-height:33px;padding:5px 10px;font-size:13px;border-radius:17px}
+.filter [aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.box p{margin:8px 0 14px}
+.box p:last-child{margin-bottom:0}
+.box h3{margin-bottom:12px}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+.tools{gap:9px;flex-wrap:wrap;margin:14px 0}
+input,select,button{font:inherit;color:var(--ink);background:white;border:1px solid #afc2bc;border-radius:7px;padding:8px 12px;min-height:41px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover{background:#eaf3ed}
+input{flex:auto;min-width:140px}
+:focus-visible{outline:3px solid #ea965e;outline-offset:2px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details{margin:7px 0;overflow-wrap:anywhere;break-inside:avoid}
+details[open]{border-color:#8bb6a5}
+details[open]>summary{background:#edf5f0}
+summary:hover{background:#f1f6f4}
+.row{padding:13px 17px;display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(100px,1.3fr) minmax(90px,1fr) minmax(90px,1fr) 14px;font-size:14px}
+.row b{font-size:15px}
+.row::after{content:"+";font:20px var(--mono);color:var(--green)}
+details[open]>.row::after{content:"−"}
+.good,.bad{font-weight:600}
+.good{color:var(--green)}
+.bad{color:var(--rust)}
+.content{padding:15px 18px}
+.step{border-left:3px solid #a1b3ae;margin:14px 0;padding:6px 14px;background:#f6f8f6}
+.step p{font-size:14px;margin:6px 0}
+.step.pass{border-color:var(--green)}
+.step.fail{border-color:#d58257}
+.raw summary{font-size:13px;padding:7px 12px;color:var(--muted)}
+pre{font:12px/1.6 var(--mono);background:#f3f5f3;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px}
+footer{border-top:1px solid var(--line);padding:17px 0 36px;overflow-wrap:anywhere}
+footer p{margin:5px 0}
+@media(max-width:750px){
+ .grid{grid-template-columns:1fr}
+ .summary{display:grid;grid-template-columns:1fr 1fr;gap:18px 0}
+ .metric{padding:0 0 0 15px}
+ .metric:nth-child(odd){padding-left:0;border:0}
+ .row{grid-template-columns:1fr 1fr 13px;gap:4px 7px}
+ .row::after{grid-area:1/3}
+ .list-cols{display:none}
+ .row b{grid-column:1/3}
+ .row small{grid-column:1/3}
+ .row span{font-size:13px}
+ .row span::before{content:attr(data-caption);display:block;color:var(--muted);font-size:12px;font-weight:400}
+ .box,.content,.row{padding:13px}
+ .step{padding:6px 10px}
+ .tools input{width:100%;flex-basis:100%}
+ .bar span{font-size:12px}
+ select{flex:1;min-width:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#e69a68" stroke-width="2.6"><path d="M26 9H10l-5 5v8l5 5h11l6-6v-5H13"/><circle cx="11" cy="16" r="2.5"/><circle cx="26" cy="9" r="2.5"/></svg>CopperLoop</div><span>离线归档复核</span></div>
+<h1 id="title"></h1><p id="intro"></p><div id="stats" class="summary"></div>
+</div></header>
+<main class="wrap">
+<nav id="links" aria-label="典型记录"></nav>
+<section class="grid" id="panels"></section>
+<section>
+<div class="line"><h2 id="list-heading">逐条证据</h2><small id="count" aria-live="polite"></small></div>
+<div class="tools">
+<input type="search" id="query" aria-label="检索证据">
+<select id="group" aria-label="筛选分组"></select>
+<select id="status" aria-label="筛选状态"></select>
+<button type="button" id="reset">重置</button>
+</div>
+<div class="filter" id="filters" hidden></div>
+<div class="row list-cols" id="columns"></div>
+<div id="entries"></div>
+</section>
+</main>
+<footer class="wrap muted" id="files"></footer>
+<script id="evidence" type="application/json">__EVIDENCE_JSON__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const D = JSON.parse($("evidence").textContent), S = D.summary;
+const audit = D.kind === "audit", eco = D.kind === "eco";
+const esc = val => String(val ?? "—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels = {
+  passed:"通过", unrun:"未执行", stopped_early:"提前结束", runtime_error:"运行异常", budget_exhausted:"预算耗尽",
+  http_error:"HTTP 异常", output_limit:"输出达到上限", no_submission:"未提交", runtime_unknown:"运行原因未明",
+  consecutive_model_failure:"连续异常熔断", projection:"参考面缺口超限",base_failed:"基础检查失败",
+  invalid:"输入无效", topology:"拓扑无效", no_ground:"参考面不连通",unmeasurable:"不可测量",
+  review_accepted:"转人工合理",review_rejected:"复核理由不成立",repair_passed:"改板通过",
+  extension_unavailable:"无法共线延长",no_path:"未找到局部路径",multiple_checks:"多项未通过",
+  base:"基础", feedback:"详细反馈", skill:"Skill", both:"Skill + 详细反馈",
+  locality:"窗口外铜区变化超限",locks:"锁定约束失败",route_geometry:"走线几何失败",
+  control:"本地对照", model:"模型", naive:"直角",solver:"短折线",grid:"网格",
+  match:"符合标签", false_accept:"误接受",false_reject:"误拒绝",wrong_reason:"失败原因不符",
+  unchanged:"无变化", changed:"有变化",keep:"保留",reroute:"重布",extend:"延长",
+  ignore_gap:"跳过缺口检查",zero_gap:"强制缺口为零",ignore_drc:"忽略单独的 DRC 失败",
+  merged_as_gate:"把旧地图重叠当作禁行",generic_failure:"合并缺口和基础失败",
+  edit:"更改操作",route_order:"调整重布顺序",equivalent:"操作等价",to_edit:"改为编辑",to_review:"改为复核"
+};
+const name = key => esc(Object.hasOwn(labels,key) ? labels[key] : key);
+const num = n => Number(n.toFixed(1));
+const ratio = (n,d) => d ? num(100*n/d)+"%" : "—";
+const metric = (title,value) => '<div class="metric"><strong>'+esc(value)+'</strong>'+esc(title)+'</div>';
+const line = (title,value) => '<div class="line"><span>'+title+'</span><span>'+esc(value)+'</span></div>';
+const meter = (title,n,d) => line(name(title),n+" / "+d+' · '+ratio(n,d))+'<div class="meter"><i style="width:'+(d ? Math.min(100,100*n/d) : 0)+'%"></i></div>';
+const box = (title,body) => '<div class="box"><h3>'+title+'</h3>'+body+'</div>';
+const note = text => '<p class="muted">'+text+'</p>';
+function overview(title,intro,metrics,panels){
+  $("title").textContent=title; document.title="CopperLoop · "+title;
+  $("intro").textContent=intro; $("stats").innerHTML=metrics.map(m=>metric(...m)).join("");
+  $("panels").innerHTML=panels.join("");
+}
+if(eco){
+  const fc=D.feedback_contrast, p=fc.pooled;
+  const distinct=D.screening.distinct_decisions, all=D.screening.submissions;
+  overview("哪些失败在后续提交中得到修复？",
+    "按首次提交追踪局部工程变更。正确请求人工复核也计入通过，改板成功与复核成功分别展示。",
+    [["独立会话",S.sessions],["首轮通过",S.first_pass],["失败后通过",S.recovered],["最终通过",S.accepted]],
+    [box("四组实验 · 最终通过",Object.entries(D.by_arm).map(([a,r])=>meter(a,r.accepted,r.sessions)).join("")+
+      note(S.submissions+" 次提交中，"+S.build_failures+" 次未构建成功，"+S.graded+" 次得到评分。改板通过 "+(S.outcomes.repair_passed||0)+" 次，合理转人工 "+(S.outcomes.review_accepted||0)+" 次。")),
+    box("详细反馈 · 成对比较",line("最终通过率差值",num(p.final_pp)+" 个百分点")+
+      note("固定工单、轮次与 Skill 条件。详细反馈组胜 "+p.wins+" 对，负 "+p.losses+" 对，持平 "+p.ties+" 对。首轮差值 "+num(p.first_pp)+" 个百分点。")+
+      Object.entries(fc.excluding_project).map(([b,v])=>line("剔除 "+esc(b),num(v.final_pp)+" 个百分点")).join("")+
+      note("逐板剔除用于检查单个工程的影响。样本共用设计，结论限于本任务集。")),
+    box("首次失败后 · 最终通过",Object.entries(D.recovery).sort((a,b)=>b[1].sessions-a[1].sessions).map(([k,v])=>meter(k,v.recovered,v.sessions)).join("")+
+       note("按每场的第一个失败归类。多项检查失败时保留所有证据。")),
+    box("几何预检 · 事后回放",line("去重后的工单与决策",distinct.n)+
+       meter("检出的失败",distinct.flagged_failure,distinct.flagged_failure+distinct.missed_failure)+
+       line("漏掉的失败",distinct.missed_failure)+line("误拦的通过方案",distinct.flagged_pass+" / "+(distinct.flagged_pass+distinct.clear_pass))+
+       note("重复提交也计入时，共漏掉 "+all.missed_failure+" 次失败。去重后按工单和有序决策保留首次记录。")+
+       Object.entries(distinct.missed_outcomes).map(([k,v])=>line(name(k),v+" 种")).join("")+
+       note("预检仅读取当时可用的几何与决策。这里重新计算的冲突没有提供给当时的 Agent。"))]);
+}else if(audit){
+  const r=S.after;
+  overview("同一批走线的评分发生了什么变化？","按固定案例 ID 对齐两份归档，分别比较通过状态、失败原因、测量值和地图诊断。下方故障注入只改变离线判断条件。",
+    [["固定案例",S.cases],["有变化",S.changed],["通过状态翻转",S.acceptance_flips],["地图变化",S.map_changes]],
+    [box("候选评分器 · 与独立标签对照",line("误接受 / 负例",r.false_accepts+" / "+r.negatives)+line("误拒绝 / 正例",r.false_rejects+" / "+r.positives)+
+     line("失败原因不符",r.wrong_reasons)+line("与当前规则不符",S.policy_disagreements)+line("地图错误 / 有标签",r.map_errors+" / "+r.map_labels)+
+     note("地图误报与板卡验收分开统计。归档一致无法排除两次评分共有的错误。")),
+     box("反例能否检出规则缺陷？",Object.entries(D.probes).map(([k,v])=>line(name(k),v.length+" 例")).join("")+
+     note("仅列基线原本判对的案例。多种故障可命中同一案例，不能相加。展开案例可核对触发的故障。"))]);
+}else{
+  const live=S.model.planned>0, g=live?S.model:S.control;
+  overview(live?"模型会话停在了哪一步？":"对照路线在哪条规则上失败？",
+    live?"按原计划还原执行情况。模型与本地对照分开计数，未运行的会话没有得分。":"按开发板、策略和输入方式逐项核对。多个会话可能提交相同路线。",
+    [["计划会话",g.planned],["已执行",g.observed],["有提交",g.submitted],["通过",g.statuses.passed||0]],
+    [box(live?"模型 · 结束原因":"本地对照 · 结束原因",Object.entries(g.terminal_reasons).map(([k,v])=>meter(k,v,g.observed)).join("")+
+      note("另有 "+g.unrun+" 场未执行。未提交的会话无法判断布线是否合规。")),
+     box("提交记录 · 独立验收",Object.entries(g.outcomes).map(([k,v])=>line(name(k),v+" 次")).join("")+
+      note("共 "+g.attempts+" 次提交。基础检查失败时，即使测得缺口，也不归为单纯的缺口超限。")+
+      note("本档案含 "+S.control.observed+" 场本地对照。参考面覆盖只衡量二维几何关系。"))]);
+}
+function step(title, html, ok){
+  return '<div class="step '+(ok?"pass":"fail")+'"><b>'+title+'</b>'+html+'</div>';
+}
+const checks = a => a.failed_checks?.length ? '<p>未通过　<code>'+a.failed_checks.map(esc).join(", ")+'</code></p>' : "";
+const raw = entry => '<details class="raw"><summary>查看证据字段与归档位置</summary><pre>'+esc(JSON.stringify(entry,null,2))+'</pre></details>';
+function ecoBody(e){
+  const card=D.tasks[e.task], order=card.order;
+  return '<p>'+esc(order.prompt)+'</p>'+note("原走线到移动后焊盘的间距　"+Object.entries(card.geometry.nets).map(([n,g])=>esc(n)+"　"+esc(g.gap_mm)+" mm").join(" · "))+
+    e.attempts.map((a,i)=>{
+      const d=a.decision, m=a.measurements;
+      const choice=d.review_net?"请求人工复核 "+esc(d.review_net):d.edits.map(ed=>name(ed.action)+" "+esc(ed.net)).join(" → ");
+      return step((i+1)+"　"+name(a.outcome)+(a.change?" · "+name(a.change):""),'<p>'+choice+'</p>'+checks(a)+
+        (m?note("DRC 错误 "+esc(m.errors)+" · 未连接 "+esc(m.unconnected)+" · 窗外变化 "+esc(m.outside_mm2)+" mm²"):note(esc(a.issue)))+
+        '<p>当时返回　<code>'+esc(JSON.stringify(a.feedback))+'</code></p>'+
+        note("事后预检　"+(Object.keys(a.retrospective_conflicts).length?esc(JSON.stringify(a.retrospective_conflicts)):a.feedback.passed?"未发现冲突":"未检出本次失败")),a.feedback.passed);
+    }).join("")+(e.status==="stopped_early"?note("结束时尚有提交机会，档案未记录停止原因。"):"");
+}
+function routeBody(e){
+  if(e.status==="unrun")return note("计划序号 "+e.slot+" · "+name(e.reason)+"。本场没有观测记录。");
+  const actions=e.actions.map(a=>esc(a.tool)).join(" → ") || "无工具动作";
+  return '<p>'+actions+'</p>'+note("输入 "+esc(e.usage.input_tokens)+" · 输出 "+esc(e.usage.output_tokens)+" Token · "+esc(e.usage.elapsed_s)+" 秒")+
+    e.attempts.map((a,i)=>step((i+1)+"　"+name(a.outcome),checks(a)+(a.metrics?
+       '<p>参考面缺口 '+esc(a.metrics.gap_mm)+" mm　限值 "+esc(a.gap_limit_mm)+" mm　走线 "+esc(a.metrics.length_mm)+" mm</p>":note("没有有效的几何测量。")),a.outcome==="passed")).join("")+
+    (e.status==="runtime_error"?note("会话中断 · "+name(e.reason)+"。仅记录可观察到的中断条件。"):"");
+}
+function auditBody(e){
+  const probes=Object.entries(D.probes).flatMap(([k,v])=>v.filter(t=>t.id===e.id).map(t=>name(k)+" → "+name(t.verdict)));
+  return '<p>'+esc(e.purpose)+'</p>'+note("标签　"+name(e.expected)+" · 参考面限值 "+e.gap_limit_mm+" mm")+
+    [e.before,e.after].map((a,i)=>step((i?"候选":"基线")+"　"+name(a.grade.outcome)+" · "+name(a.verdict),
+     checks(a)+note("缺口 "+esc(a.grade.metrics?.gap_mm)+" mm · 地图侵入 "+esc(a.geometry?.open_intrusion_mm)+" mm · "+(a.map_error?esc(a.map_error):e.map?"地图符合标签":"无地图标签")),
+     a.verdict==="match"&&!a.map_error&&a.matches_current_policy)).join("")+
+     (probes.length?'<p>命中的故障　'+probes.join("，")+'</p>':"");
+}
+const group = e=>audit?e.task:eco?e.arm:e.group;
+const status = e=>audit?(e.changes.length?"changed":"unchanged"):e.status;
+const fields = e=>audit?[e.id,name(e.expected),name(status(e)),name(e.after.verdict)]:
+  eco?[e.task+" · "+name(e.arm),esc(e.project)+" · 第 "+e.repeat+" 轮"+(e.status==="stopped_early"?" · 提前结束":""),name(e.first),name(e.reason)]:
+  [e.task+" · "+name(e.model),esc(e.regime)+" · 第 "+e.repeat+" 轮",name(status(e)),name(e.reason)];
+const titles=audit?["固定案例","原定标签","对比结果","候选验收"]:eco?["工单与分组","工程与轮次","首次提交","最后提交"]:["任务与策略","输入与轮次","结束状态","最后结果"];
+$("columns").innerHTML=titles.map(t=>"<span>"+t+"</span>").join("");
+function card(e,i){
+  const values=fields(e);
+  const ok=audit?e.after.verdict==="match"&&!e.after.map_error&&e.after.matches_current_policy:e.status==="passed";
+  const kind=ok?"good":e.status==="unrun"?"muted":"bad";
+  return '<details id="record-'+(i+1)+'"><summary class="row"><b>'+values[0]+'</b><small>'+values[1]+'</small><span data-caption="'+titles[2]+'">'+values[2]+'</span><span data-caption="'+titles[3]+'" class="'+kind+'">'+values[3]+'</span></summary><div class="content">'+
+    (audit?auditBody(e):eco?ecoBody(e):routeBody(e))+
+    note(esc(e.source || e.after?.source || "无归档行"))+'<a href="#record-'+(i+1)+'">本条固定链接</a>'+raw(e)+'</div></details>';
+}
+$("query").placeholder=audit?"搜索案例、规则或标签":eco?"搜索工单、网络或失败原因":"搜索板卡、模型、输入方式或原因";
+function populate(key,values,blank){
+  $(key).add(new Option(blank,""));
+  for(const value of new Set(values))$(key).add(new Option(Object.hasOwn(labels,value)?labels[value]:value,value));
+}
+populate("group",D.entries.map(group),audit?"全部板卡":"全部分组");
+populate("status",D.entries.map(status),"全部状态");
+let extra=()=>true;
+const quick=eco?[
+  ["失败后通过",e=>e.recovered],
+  ["预检漏判 · 去重",e=>e.attempts.some(a=>D.screening.distinct_decisions.missed_sources.includes(a.source))],
+  ["复核被拒",e=>e.first==="review_rejected"],
+  ["操作等价",e=>e.attempts.some(a=>a.change==="equivalent")]
+]:audit?[
+  ["误判与异常",e=>e.after.verdict!=="match"||e.after.map_error||!e.after.matches_current_policy],
+  ["旧地图误报",e=>e.map==="clear"&&e.after.geometry?.merged_overlap_mm>0],
+  ["缺口超限",e=>e.expected==="projection"]
+]:[
+  ["已提交",e=>e.submitted],
+  ["未提交即中断",e=>e.status==="runtime_error"&&!e.submitted],
+  ["缺口超限",e=>e.reason==="projection"],
+  ["基础检查失败",e=>e.reason==="base_failed"]
+];
+$("filters").hidden=false;
+function selectFilter(active){
+  extra=()=>true;
+  for(const b of $("filters").children)b.setAttribute("aria-pressed",String(b===active));
+}
+for(const [text,predicate] of quick){
+  const button=document.createElement("button");
+  button.type="button";button.textContent=text;button.setAttribute("aria-pressed","false");
+  button.onclick=()=>{
+    const active=button.getAttribute("aria-pressed")!=="true";
+    selectFilter(active?button:null);
+    if(active)extra=predicate;
+    render();
+  };
+  $("filters").append(button);
+}
+const records=D.entries.map((e,i)=>({e,i,search:(JSON.stringify(e)+" "+fields(e).join(" ")).toLowerCase()}));
+function render(){
+  const query=$("query").value.trim().toLowerCase().split(/\s+/);
+  const filtered=records.filter(({e,search})=>extra(e)&&(!$("group").value||group(e)===$("group").value)&&
+    (!$("status").value||status(e)===$("status").value)&&query.every(q=>search.includes(q)));
+  const specific=eco && $("filters").children[1].getAttribute("aria-pressed")==="true";
+  let text=filtered.length+" / "+D.entries.length+(audit?" 个案例":" 场会话");
+  if(specific){
+    const misses=new Set(D.screening.distinct_decisions.missed_sources);
+    text+=" · "+filtered.reduce((total,{e})=>total+e.attempts.filter(a=>misses.has(a.source)).length,0)+" 种漏判决策";
+  }
+  $("count").textContent=text;
+  $("entries").innerHTML=filtered.map(({e,i})=>card(e,i)).join("")||note("没有匹配的证据。");
+}
+function reset(){
+  selectFilter(null);
+  for(const id of ["group","status","query"])$(id).value="";
+  render();
+}
+for(const id of ["group","status","query"])$(id).addEventListener("input",render);
+$("reset").addEventListener("click",reset);
+function jumpToRecord(){
+  if(!/^#record-[1-9][0-9]*$/.test(location.hash))return;
+  const id=location.hash.slice(1);
+  if(!$(id))reset();
+  const entry=$(id);
+  if(!entry)return;
+  entry.open=true;
+  entry.querySelector("summary").focus({preventScroll:true});
+  entry.scrollIntoView();
+}
+function example(text,match){
+  const i=D.entries.findIndex(match);
+  if(i<0)return;
+  const a=document.createElement("a");
+  a.textContent=text;a.href="#record-"+(i+1);
+  a.onclick=()=>{if(location.hash===a.hash)jumpToRecord()};
+  $("links").append(a);
+}
+if(eco){
+  example("查看复核请求被拒后如何改板",e=>e.first==="review_rejected"&&e.reason==="repair_passed"&&e.attempts[1]?.outcome==="extension_unavailable"&&e.attempts[1].feedback.issue);
+  example("查看有余量却提前结束的会话",e=>e.status==="stopped_early");
+  example("查看预检漏掉的窗外铜区变化",e=>e.attempts.some(a=>a.outcome==="locality"&&!Object.keys(a.retrospective_conflicts).length));
+}else if(audit){
+  example("查看通过验收的边界走线",e=>e.id==="h2-shared-edge");
+  example("查看参考面缺口反例",e=>e.id==="h2-start-projection");
+}else{
+  example("查看模型未提交的中断记录",e=>e.status==="runtime_error"&&!e.submitted);
+  example("查看模型通过记录",e=>e.group==="model"&&e.status==="passed");
+  example("查看基础检查失败记录",e=>e.reason==="base_failed");
+}
+render();
+window.addEventListener("hashchange",jumpToRecord);
+jumpToRecord();
+$("files").innerHTML="<b>来源与限制</b><p>报告读取存档测量值，未重新运行 KiCad 或请求模型。散列用于核对输入文件。"+esc(D.protocol)+"</p>"+
+  D.sources.map(s=>"<p>"+esc(s.name)+" · KiCad "+esc(s.kicad)+" · SHA-256 <code>"+esc(s.sha256)+"</code></p>").join("");
+</script>
+</body>
+</html>

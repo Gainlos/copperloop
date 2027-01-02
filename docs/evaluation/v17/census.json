@@ -1,0 +1,4394 @@
+{
+  "protocol": "copperloop-supply-stress-1",
+  "brief_sha256": "1c8385679c60abe6d81e725a611b2c536c45d2537da9f7ca7f8e020cc9e77ab6",
+  "sizes": [
+    {
+      "parts": 1,
+      "graphs": 2,
+      "counts": {
+        "catalogue": 32,
+        "eligible": 32,
+        "nominal": 0,
+        "all": 0,
+        "prior": 0,
+        "minus_early": 0,
+        "only_early": 0,
+        "minus_combined": 0,
+        "only_combined": 0,
+        "minus_near_short": 0,
+        "only_near_short": 0
+      },
+      "best": {
+        "margin": -59.1412573301,
+        "netlist": {
+          "R1": [
+            "VIN",
+            "OUT"
+          ]
+        },
+        "bom": {
+          "R1": "100R"
+        }
+      },
+      "records": [
+        {
+          "graph": "R(OUT,VIN)",
+          "counts": {
+            "catalogue": 17,
+            "eligible": 17,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN)",
+          "counts": {
+            "catalogue": 15,
+            "eligible": 15,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "parts": 2,
+      "graphs": 14,
+      "counts": {
+        "catalogue": 3375,
+        "eligible": 3375,
+        "nominal": 0,
+        "all": 0,
+        "prior": 2,
+        "minus_early": 2,
+        "only_early": 0,
+        "minus_combined": 0,
+        "only_combined": 2,
+        "minus_near_short": 0,
+        "only_near_short": 2
+      },
+      "best": {
+        "margin": -0.4919416787,
+        "netlist": {
+          "C2": [
+            "GND",
+            "OUT"
+          ],
+          "R1": [
+            "VIN",
+            "OUT"
+          ]
+        },
+        "bom": {
+          "R1": "330R",
+          "C2": "4.7u"
+        }
+      },
+      "records": [
+        {
+          "graph": "R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 289,
+            "eligible": 289,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,VIN)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 289,
+            "eligible": 289,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.4438781457,
+            "netlist": {
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,OUT)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0000014535,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 153,
+            "eligible": 153,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0706643145,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 2,
+            "minus_early": 2,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 2,
+            "minus_near_short": 0,
+            "only_near_short": 2
+          },
+          "best": {
+            "margin": -0.4919416787,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "330R",
+              "C2": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573316,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 289,
+            "eligible": 289,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822298956,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C2": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 255,
+            "eligible": 255,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 225,
+            "eligible": 225,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C1": [
+                "GND",
+                "VIN"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 225,
+            "eligible": 225,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1556165183,
+            "netlist": {
+              "C1": [
+                "GND",
+                "OUT"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "4.7u",
+              "C2": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 120,
+            "eligible": 120,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -258.4705323034,
+            "netlist": {
+              "C1": [
+                "VIN",
+                "OUT"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n",
+              "C2": "10n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "parts": 3,
+      "graphs": 99,
+      "counts": {
+        "catalogue": 350847,
+        "eligible": 350757,
+        "nominal": 0,
+        "all": 0,
+        "prior": 169,
+        "minus_early": 161,
+        "only_early": 0,
+        "minus_combined": 0,
+        "only_combined": 169,
+        "minus_near_short": 0,
+        "only_near_short": 161
+      },
+      "best": {
+        "margin": -0.0778841821,
+        "netlist": {
+          "C2": [
+            "GND",
+            "OUT"
+          ],
+          "C3": [
+            "GND",
+            "OUT"
+          ],
+          "R1": [
+            "VIN",
+            "OUT"
+          ]
+        },
+        "bom": {
+          "R1": "330R",
+          "C2": "4.7u",
+          "C3": "4.7u"
+        }
+      },
+      "records": [
+        {
+          "graph": "R(GND,VIN) R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "GND",
+                "VIN"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,VIN) R(GND,VIN)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "GND",
+                "VIN"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,OUT) R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.4438781457,
+            "netlist": {
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "GND",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "47k",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,OUT) R(GND,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0000014535,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,VIN) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0706643145,
+            "netlist": {
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 34,
+            "minus_early": 27,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 34,
+            "minus_near_short": 0,
+            "only_near_short": 27
+          },
+          "best": {
+            "margin": -0.4919416787,
+            "netlist": {
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "470R",
+              "R2": "330R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573316,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,VIN) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822298956,
+            "netlist": {
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(GND,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(GND,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,VIN) R(GND,VIN)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,VIN) R(GND,VIN)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1556165183,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,VIN) R(GND,VIN)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -258.4705323034,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "VIN"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,OUT) R(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.745192191,
+            "netlist": {
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "GND",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,OUT) R(GND,OUT)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,OUT) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2222914669,
+            "netlist": {
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) R(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.4438781457,
+            "netlist": {
+              "C3": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) R(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -1.6216474618,
+            "netlist": {
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "220R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.4438781502,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,OUT) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.8849505044,
+            "netlist": {
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(GND,OUT) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0046486372,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(GND,OUT) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0046486372,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,VIN) R(GND,OUT)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0000014535,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,VIN) R(GND,OUT)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0046304471,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,VIN) R(GND,OUT)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0092608942,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,n1) R(GND,n1) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "GND",
+                "A"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,n1) R(GND,n1)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "GND",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,n1) R(OUT,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,n1) R(OUT,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2927316149,
+            "netlist": {
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "R3": "47k"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) R(GND,n1) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "GND",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(GND,n1) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(GND,n1) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -5.9382274863,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "2k",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "R(GND,n1) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.5845459875,
+            "netlist": {
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(GND,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1275467326,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(GND,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0091793279,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(GND,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0000009975,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) C(OUT,VIN) R(GND,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "GND",
+                "A"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(VIN,n1) R(GND,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,n1) R(GND,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1553114242,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) C(VIN,n1) R(GND,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -198.8978555307,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "A"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "GND",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "22n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,VIN) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 969,
+            "eligible": 969,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0471174705,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ],
+              "R3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0706643145,
+            "netlist": {
+              "C3": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 29,
+            "minus_early": 29,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 29,
+            "minus_near_short": 0,
+            "only_near_short": 29
+          },
+          "best": {
+            "margin": -0.4810893972,
+            "netlist": {
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "2k",
+              "R2": "470R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0706643145,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,VIN) R(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,VIN) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.0942032365,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) R(OUT,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "GND",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(OUT,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412620205,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,VIN) R(OUT,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) R(OUT,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -5.9382274863,
+            "netlist": {
+              "C3": [
+                "GND",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "2k",
+              "R2": "100R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412620205,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(OUT,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573301,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(GND,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 30,
+            "minus_early": 30,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 30,
+            "minus_near_short": 0,
+            "only_near_short": 30
+          },
+          "best": {
+            "margin": -0.4919416787,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "330R",
+              "C2": "10n",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412573316,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(GND,OUT) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 40,
+            "minus_early": 39,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 40,
+            "minus_near_short": 0,
+            "only_near_short": 39
+          },
+          "best": {
+            "margin": -0.0778841821,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "330R",
+              "C2": "4.7u",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 20,
+            "minus_early": 20,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 20,
+            "minus_near_short": 0,
+            "only_near_short": 20
+          },
+          "best": {
+            "margin": -0.6432182888,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "330R",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,VIN) R(OUT,VIN)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.1412666742,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,n1) R(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2117791546,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -246.9806031904,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,n1) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2601,
+            "eligible": 2601,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2117791546,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ],
+              "R3": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822298956,
+            "netlist": {
+              "C3": [
+                "GND",
+                "VIN"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 14,
+            "minus_early": 14,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 14,
+            "minus_near_short": 0,
+            "only_near_short": 14
+          },
+          "best": {
+            "margin": -0.4983376405,
+            "netlist": {
+              "C3": [
+                "GND",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "330R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 2,
+            "minus_early": 2,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 2,
+            "minus_near_short": 0,
+            "only_near_short": 2
+          },
+          "best": {
+            "margin": -0.6915782205,
+            "netlist": {
+              "C3": [
+                "GND",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "330R",
+              "R2": "100R",
+              "C3": "4.7u"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822484005,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822298971,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.2822298971,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "R(OUT,n1) R(VIN,n2) R(n1,n2)",
+          "counts": {
+            "catalogue": 4913,
+            "eligible": 4913,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -59.4229185568,
+            "netlist": {
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "B"
+              ],
+              "R3": [
+                "A",
+                "B"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "R3": "100R"
+            }
+          }
+        },
+        {
+          "graph": "C(n1,n2) R(OUT,n1) R(VIN,n2)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -229.7943575022,
+            "netlist": {
+              "C3": [
+                "A",
+                "B"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "B"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) R(VIN,n2) R(n1,n2)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -229.7943575022,
+            "netlist": {
+              "C3": [
+                "OUT",
+                "B"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ],
+              "R2": [
+                "A",
+                "B"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0058322008,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) C(OUT,VIN) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "GND",
+                "A"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0058916413,
+            "netlist": {
+              "C2": [
+                "GND",
+                "A"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9652661026,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) C(VIN,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -256.9295478375,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "A"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) C(OUT,n1) R(VIN,n1)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.7003031795,
+            "netlist": {
+              "C2": [
+                "OUT",
+                "A"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "VIN",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) R(OUT,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "R2": "100R",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 2295,
+            "eligible": 2295,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -246.9806031904,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ],
+              "R2": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) R(OUT,n2) R(n1,n2)",
+          "counts": {
+            "catalogue": 4335,
+            "eligible": 4335,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -229.7943575022,
+            "netlist": {
+              "C3": [
+                "VIN",
+                "B"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ],
+              "R2": [
+                "A",
+                "B"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "R2": "47k",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.454849641,
+            "netlist": {
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0058322008,
+            "netlist": {
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) C(OUT,VIN) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1553114242,
+            "netlist": {
+              "C2": [
+                "GND",
+                "A"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,n1) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1062026823,
+            "netlist": {
+              "C2": [
+                "GND",
+                "A"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9652661026,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "100R",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(VIN,n1) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 2040,
+            "eligible": 2040,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -239.7003031795,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "A"
+              ],
+              "C3": [
+                "VIN",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,n1) C(VIN,n1) R(OUT,n1)",
+          "counts": {
+            "catalogue": 3825,
+            "eligible": 3825,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -256.9295478375,
+            "netlist": {
+              "C2": [
+                "VIN",
+                "A"
+              ],
+              "C3": [
+                "OUT",
+                "A"
+              ],
+              "R1": [
+                "OUT",
+                "A"
+              ]
+            },
+            "bom": {
+              "R1": "47k",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(GND,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 1800,
+            "eligible": 1785,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -257.9457378891,
+            "netlist": {
+              "C1": [
+                "GND",
+                "VIN"
+              ],
+              "C2": [
+                "GND",
+                "VIN"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n",
+              "C2": "15n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(GND,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 3375,
+            "eligible": 3360,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.1556165183,
+            "netlist": {
+              "C1": [
+                "GND",
+                "VIN"
+              ],
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,VIN) C(OUT,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 1800,
+            "eligible": 1785,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -258.4705323034,
+            "netlist": {
+              "C1": [
+                "GND",
+                "VIN"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "15n",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(GND,OUT) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 1800,
+            "eligible": 1785,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.0779110857,
+            "netlist": {
+              "C1": [
+                "GND",
+                "OUT"
+              ],
+              "C2": [
+                "GND",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "4.7u",
+              "C2": "4.7u",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(GND,OUT) C(OUT,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 1800,
+            "eligible": 1785,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -199.3104279081,
+            "netlist": {
+              "C1": [
+                "GND",
+                "OUT"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "4.7u",
+              "C2": "10n",
+              "C3": "10n"
+            }
+          }
+        },
+        {
+          "graph": "C(OUT,VIN) C(OUT,VIN) C(OUT,VIN)",
+          "counts": {
+            "catalogue": 680,
+            "eligible": 665,
+            "nominal": 0,
+            "all": 0,
+            "prior": 0,
+            "minus_early": 0,
+            "only_early": 0,
+            "minus_combined": 0,
+            "only_combined": 0,
+            "minus_near_short": 0,
+            "only_near_short": 0
+          },
+          "best": {
+            "margin": -258.6968723732,
+            "netlist": {
+              "C1": [
+                "VIN",
+                "OUT"
+              ],
+              "C2": [
+                "VIN",
+                "OUT"
+              ],
+              "C3": [
+                "VIN",
+                "OUT"
+              ]
+            },
+            "bom": {
+              "C1": "10n",
+              "C2": "10n",
+              "C3": "15n"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

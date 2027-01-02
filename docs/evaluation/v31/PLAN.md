@@ -1,0 +1,5 @@
+# Trace board reuse across tasks
+
+This retrospective analysis follows an exploratory observation of exact board reuse. Pair all D01–D05, P01 and W01 requirement records with their source measurement files by task and control. Where a board exists, match its saved KiCad SHA-256 to a fresh [manufacturing export](../v30/README.md). Require all exact identities to agree before connecting evidence. W01 does not get a new manufacturing run. It links to independently plotted identical board bytes. Count unique files and connected work orders under exact reuse. Separate changed requirements from changed controller programs. Never impute evidence for invalid inputs.
+
+Report cases where the same board produces opposite final verdicts. Also report the number of permissible nonempty splits of these work orders if identical saved boards cannot cross partitions. Repeat after excluding unchanged blank boards and the shared simple link controls. This is a diagnostic of the known controls. Hash differences do not establish design independence, and splitting these already viewed cases cannot create a blind test.

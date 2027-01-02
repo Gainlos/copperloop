@@ -1,0 +1,596 @@
+{
+  "protocol": "copperloop-public-actors-1",
+  "program_sha256": "3d34d2dcf55e0b53d8ab6e296b66965f57f47cda57e4f6f0151f635df6f095db",
+  "models": 0,
+  "harbor": "0.32.0",
+  "study_sha256": "06235dc904e768650fb4eb48eff42d6bf6062067f6a86c47a01adbc2f2a81bff",
+  "source_projects": 4,
+  "primary": {
+    "observed": 12,
+    "passed": 10,
+    "failed_tasks": 2,
+    "runtime_errors": 0,
+    "budget_exhausted": 0,
+    "probes": 3444,
+    "status": {
+      "pass": 10,
+      "electrical_failure": 2
+    }
+  },
+  "prior": {
+    "observed": 3,
+    "passed": 2,
+    "failed_tasks": 1,
+    "runtime_errors": 1,
+    "budget_exhausted": 0,
+    "probes": 1094,
+    "status": {
+      "runtime_error": 1,
+      "electrical_failure": 1,
+      "pass": 2
+    }
+  },
+  "by_policy": {
+    "nominal": {
+      "observed": 4,
+      "passed": 3,
+      "failed_tasks": 1,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "probes": 1148,
+      "status": {
+        "pass": 3,
+        "electrical_failure": 1
+      }
+    },
+    "center": {
+      "observed": 4,
+      "passed": 3,
+      "failed_tasks": 1,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "probes": 1148,
+      "status": {
+        "pass": 3,
+        "electrical_failure": 1
+      }
+    },
+    "envelope": {
+      "observed": 4,
+      "passed": 4,
+      "failed_tasks": 0,
+      "runtime_errors": 0,
+      "budget_exhausted": 0,
+      "probes": 1148,
+      "status": {
+        "pass": 4
+      }
+    }
+  },
+  "distinct_submissions": 11,
+  "complete": true,
+  "trials": [
+    {
+      "task": "N01",
+      "policy": "nominal",
+      "participant_ms": 389,
+      "eligible": 33,
+      "predicted": 0.11263531682959785,
+      "submitted": "166a1eb384760d7c0eb9d46f6c6797aa86a153fd35f003247ec53e7132dd5968",
+      "choices": {
+        "R1": "12k",
+        "R2": "18k",
+        "C2": "82n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.01512000000000009,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.755594749106251e-07,
+        "isupply": 1.8121943968227652e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "glitch",
+        "corner": "-+-",
+        "signal": "vout",
+        "us": 120,
+        "low": 0,
+        "high": 0.65,
+        "value": 0.640172,
+        "passed": true,
+        "margin": 0.01512000000000009
+      }
+    },
+    {
+      "task": "N03",
+      "policy": "nominal",
+      "participant_ms": 593,
+      "eligible": 181,
+      "predicted": 0.006069559741681124,
+      "submitted": "8ec2dae7f997817392bd07e0c7bb29a9d852563a02e2dfa17aee8d80705ff46f",
+      "choices": {
+        "R104": "3.3k",
+        "R105": "39k",
+        "C104": "430n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": false,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -0.04225583333333343,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.884924589276807e-07,
+        "isupply": 3.265647219872006e-12
+      },
+      "disagreements": [],
+      "failing_samples": 10,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "bounce",
+        "corner": "-+-",
+        "signal": "vout",
+        "us": 200,
+        "low": 0,
+        "high": 0.48,
+        "value": 0.5002828,
+        "passed": false,
+        "margin": -0.04225583333333343
+      }
+    },
+    {
+      "task": "N04",
+      "policy": "nominal",
+      "participant_ms": 357,
+      "eligible": 52,
+      "predicted": 0.07438908162047761,
+      "submitted": "50e5eecdcc02c9bdbb82194ca8bc03a942f3fb453c778a6446ad70d56359270d",
+      "choices": {
+        "R1": "15k",
+        "R2": "8.2k",
+        "R3": "15k",
+        "R4": "15k",
+        "R5": "15k",
+        "R6": "33k"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.029637500000000164,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.806502391652145e-07,
+        "isupply": 4.982949410080664e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "monitor",
+        "corner": "-+----",
+        "signal": "vout1",
+        "us": 10,
+        "low": 1.02,
+        "high": 1.18,
+        "value": 1.175258,
+        "passed": true,
+        "margin": 0.029637500000000164
+      }
+    },
+    {
+      "task": "N05",
+      "policy": "nominal",
+      "participant_ms": 639,
+      "eligible": 46,
+      "predicted": 0.11468843291306595,
+      "submitted": "8cee74c29549e8387cee04e1b71e6478b81c2c5fadde9c53e7b1d92461211d14",
+      "choices": {
+        "R22": "180R",
+        "R46": "75R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "120R",
+        "R47": "200R"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.10626857142857138,
+      "edit_count": 5,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.957241067637952e-08,
+        "isupply": 4.942755735953819e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "loaded",
+        "corner": "------",
+        "signal": "isupply",
+        "us": 10,
+        "low": 0,
+        "high": 0.014,
+        "value": 0.01251224,
+        "passed": true,
+        "margin": 0.10626857142857138
+      }
+    },
+    {
+      "task": "N01",
+      "policy": "center",
+      "participant_ms": 382,
+      "eligible": 33,
+      "predicted": 0.23123812444540467,
+      "submitted": "ffc123048759bf05a9d666703b9dbff5571b1302b307a8d2464b2ac542c504b6",
+      "choices": {
+        "R1": "18k",
+        "R2": "27k",
+        "C2": "68n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.16521122448979617,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.949163545653334e-07,
+        "isupply": 4.251077693529816e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "assert",
+        "corner": "+-+",
+        "signal": "vout",
+        "us": 1800,
+        "low": 2.3,
+        "high": 3.28,
+        "value": 2.461907,
+        "passed": true,
+        "margin": 0.16521122448979617
+      }
+    },
+    {
+      "task": "N03",
+      "policy": "center",
+      "participant_ms": 585,
+      "eligible": 181,
+      "predicted": 0.12767235003990884,
+      "submitted": "9855566a454d181fa61e01a37a202e9be1c57b6448ebb773e947645b94a1181c",
+      "choices": {
+        "R104": "5.1k",
+        "R105": "47k",
+        "C104": "300n"
+      },
+      "status": "electrical_failure",
+      "passed": false,
+      "gates": {
+        "voltage": false,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": -0.1173414285714285,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.895175500507776e-07,
+        "isupply": 3.4691651000463494e-12
+      },
+      "disagreements": [],
+      "failing_samples": 4,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "release",
+        "corner": "+++",
+        "signal": "vout",
+        "us": 3500,
+        "low": 0,
+        "high": 0.28,
+        "value": 0.3128556,
+        "passed": false,
+        "margin": -0.1173414285714285
+      }
+    },
+    {
+      "task": "N04",
+      "policy": "center",
+      "participant_ms": 328,
+      "eligible": 52,
+      "predicted": 0.2052401746724881,
+      "submitted": "609aa8b52ed988029a06f4531aa3d929d3d3856a85057375dbbf4b64d8ec891a",
+      "choices": {
+        "R1": "39k",
+        "R2": "20k",
+        "R3": "18k",
+        "R4": "18k",
+        "R5": "18k",
+        "R6": "39k"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.13321363636363626,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.776276412155056e-07,
+        "isupply": 4.929079014523094e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "loaded",
+        "corner": "--+---",
+        "signal": "vout2",
+        "us": 10,
+        "low": 1.54,
+        "high": 1.76,
+        "value": 1.569307,
+        "passed": true,
+        "margin": 0.13321363636363626
+      }
+    },
+    {
+      "task": "N05",
+      "policy": "center",
+      "participant_ms": 653,
+      "eligible": 46,
+      "predicted": 0.19478908188585592,
+      "submitted": "a24cea6cce01691fc115423dc24fd55b9eb7f73842a53616265aab2a5d426183",
+      "choices": {
+        "R22": "270R",
+        "R46": "120R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "120R",
+        "R47": "200R"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.12499249999999995,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.8488008275171524e-08,
+        "isupply": 4.950956521490579e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "monitor",
+        "corner": "-----+",
+        "signal": "vout3",
+        "us": 10,
+        "low": 0.68,
+        "high": 0.76,
+        "value": 0.7500006,
+        "passed": true,
+        "margin": 0.12499249999999995
+      }
+    },
+    {
+      "task": "N01",
+      "policy": "envelope",
+      "participant_ms": 375,
+      "eligible": 21,
+      "predicted": 0.165211168580717,
+      "submitted": "ffc123048759bf05a9d666703b9dbff5571b1302b307a8d2464b2ac542c504b6",
+      "choices": {
+        "R1": "18k",
+        "R2": "27k",
+        "C2": "68n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.16521122448979617,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.949163545653334e-07,
+        "isupply": 4.251077693529816e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "assert",
+        "corner": "+-+",
+        "signal": "vout",
+        "us": 1800,
+        "low": 2.3,
+        "high": 3.28,
+        "value": 2.461907,
+        "passed": true,
+        "margin": 0.16521122448979617
+      }
+    },
+    {
+      "task": "N03",
+      "policy": "envelope",
+      "participant_ms": 572,
+      "eligible": 5,
+      "predicted": 0.013345945506680612,
+      "submitted": "598244fb0ec52f4e79d769a8bbebdb0bfdef5497e6e836cd7c1316c88a64d9df",
+      "choices": {
+        "R104": "7.5k",
+        "R105": "56k",
+        "C104": "200n"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.013346041666666605,
+      "edit_count": 3,
+      "probes": 54,
+      "max_error": {
+        "vout": 4.96285474937963e-07,
+        "isupply": 4.693366700868947e-12
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "bounce",
+        "corner": "-+-",
+        "signal": "vout",
+        "us": 200,
+        "low": 0,
+        "high": 0.48,
+        "value": 0.4735939,
+        "passed": true,
+        "margin": 0.013346041666666605
+      }
+    },
+    {
+      "task": "N04",
+      "policy": "envelope",
+      "participant_ms": 356,
+      "eligible": 28,
+      "predicted": 0.14703216100012254,
+      "submitted": "c147aeefcec6a56aefe2cf97501b264e1c5ccf7aa7c2612ac317868fcfae1c40",
+      "choices": {
+        "R1": "20k",
+        "R2": "10k",
+        "R3": "20k",
+        "R4": "22k",
+        "R5": "10k",
+        "R6": "22k"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 3,
+      "worst_margin": 0.1470322222222223,
+      "edit_count": 4,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.811894425138519e-07,
+        "isupply": 4.953922211684003e-11
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "loaded",
+        "corner": "------",
+        "signal": "isupply",
+        "us": 10,
+        "low": 0,
+        "high": 0.00036,
+        "value": 0.0003070684,
+        "passed": true,
+        "margin": 0.1470322222222223
+      }
+    },
+    {
+      "task": "N05",
+      "policy": "envelope",
+      "participant_ms": 731,
+      "eligible": 19,
+      "predicted": 0.1249930383611681,
+      "submitted": "87f5699a077e41458f71e6f6518e93f5b0970b5652dd76c825d837281bc62b10",
+      "choices": {
+        "R22": "200R",
+        "R46": "91R",
+        "R23": "200R",
+        "R45": "180R",
+        "R24": "120R",
+        "R47": "200R"
+      },
+      "status": "pass",
+      "passed": true,
+      "gates": {
+        "voltage": true,
+        "current": true,
+        "part_variety": true
+      },
+      "distinct_labels": 4,
+      "worst_margin": 0.12499249999999995,
+      "edit_count": 6,
+      "probes": 520,
+      "max_error": {
+        "vout": 4.8488008275171524e-08,
+        "isupply": 4.95188840800298e-09
+      },
+      "disagreements": [],
+      "failing_samples": 0,
+      "nominal_passed": true,
+      "limiting": {
+        "scenario": "monitor",
+        "corner": "-----+",
+        "signal": "vout3",
+        "us": 10,
+        "low": 0.68,
+        "high": 0.76,
+        "value": 0.7500006,
+        "passed": true,
+        "margin": 0.12499249999999995
+      }
+    }
+  ]
+}

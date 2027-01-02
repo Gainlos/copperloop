@@ -1,6 +1,362 @@
 # Changelog
 
-Version history for CopperLoop through v1.0.0. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+Version history for CopperLoop. See the [README](README.md) for the current overview and [中文说明](docs/zh.md).
+
+## v1.18.8 · Read back the selected designs
+
+Added marginboard check and compare with a KiCad rebuild command. Fixed tuple handling in the ci.routeplan entry point.
+
+## v1.18.7 · Voltage margin audit
+
+Added marginaudit check, repeat and inspect, paired decisions on two existing fixtures, a portable test policy and the B06.170 endpoint discrepancy.
+
+## v1.18.6 · Preference explorer
+
+Added reserveaudit check, repeat and report, with an offline HTML explorer, candidate-level residuals and independent verification across the fixed stock domain.
+
+## v1.18.5 · Stock order preference audit
+
+Added reserveplan inspect, check and repeat, eight paired preference levels, 704 direct replays and separate accounting for additional estimates and geometry changes.
+
+## v1.18.4 · Price actual route edits
+
+Added per-net geometric differences, a second independent geometry computation and stockroom ranking by route, via or voltage preferences. Rebuilt and checked seven representative projects with two KiCad versions.
+
+## v1.18.3 · Measure full-domain escapes and cost-sensitive design
+
+Added exact stockroom evaluation, endpoint witnesses, matched ablations for coverage and rewiring, and an offline comparison page. Preserved the original sample and all three failure circuits.
+
+## v1.18.2 · Benchmark stockroom choices and isolated handoff
+
+Added a complete stock feasibility census, five bounded programs and 256 deterministic stock orders. Replayed the first eight over isolated MCP and verified the saved deliverables with KiCad 9 and 10. Preserved false accepts and a budget-induced loss.
+
+## v1.18.1 · Verify alternative circuits from saved projects
+
+Generated twelve wiring choices and a current-limit control. Added per-terminal routing preservation, native receipt checks, 15 offline negative controls and a Chinese interactive comparison page.
+
+## v1.18.0 · Check alternative reference networks
+
+Added nodal analysis, a separate closed-form model, independent ngspice fixtures, operating-point inspection and an exhaustive static reference table for 12 bounded wiring choices.
+
+## v1.17.4 · Audit counterexample order sensitivity
+
+Enumerated every permutation of the same eight tests across five measurement caps. Verified nine orders by replaying the prior clients and preserving the paired decision histories. The 12 stock dock jobs showed no gain.
+
+## v1.17.3 · Replay measured repairs
+
+Added isolated MCP repair sessions, saved-project readback, native receipts from two KiCad versions and a standalone interactive comparison for eight selected cases. Recorded two unresolved feasible cases and one infeasible job in the reuse arm.
+
+## v1.17.2 · Budgeted circuit revisions
+
+Added testrepair, complete point-level audit, paired search policies and a separate sensitivity replay around the deadline.
+
+## v1.17.1 · Isolated self-test replay
+
+Added probework and independent artifact receipts. Reproduced the selected measurement sequences through a bounded MCP service.
+
+## v1.17.0 · Self-test policy comparison
+
+Added stresstest, two independently graded local circuit families, reversible ordered ledgers and a self-contained explorer of false releases, missed requirements and endpoint witnesses.
+
+## v1.16.6 · Public VP-AUX control batches and board explorer
+
+Added velotrial, six bounded upstream receipts, two unavailable results, and an offline explorer for the fixed pair of routed projects.
+
+## v1.16.5 · Integrated VP-AUX development handoff
+
+Added veloboard, a dual-build KiCad pipeline with catalog readback, geometry comparison, 11 semantic negatives and a native open-circuit control. No external grading in this step.
+
+## v1.16.4 · Switched rail selection
+Added a second-order windowed solver, dual-rate checks, nominal ngspice cross-replay, independent energy diagnostics and separate feedback-rise and thermal estimates.
+
+## v1.16.3 · Input protection and model boundaries
+Added isolated positive-pulse and reverse-supply experiments, archived negative controls and a reproducible post-hoc bias selection. The circuit models are for offline development only.
+
+## v1.16.2 · Relay deadline evidence
+Extended the previous switching model to the 10 ms contact and 20 ms recovery deadlines. Added held-state and delayed failure tests, independent raw replay and a local interactive comparison of both fixtures.
+
+## v1.16.1 · Coupled relay simulation
+Added complete-cycle integration, comparison with the piecewise RL solution, separate electrical failure categories and a timing-sensitivity audit. Preserved all negative controls and pilot repeats.
+
+## v1.16.0 · Constrained lamp reference synthesis
+Added order-code checks, a factored circuit grammar, separate nodal reconstruction and per-extremum witnesses. Locked both the nominal failure and two surviving graphs. Static simulation only.
+
+## v1.15.4 · Sampling calibration
+
+- Replay the shared deterministic shuffle, compute uniform expectations including post-hit pruning, and retain 4,096 sensitivity records.
+- Validate probabilities against exhaustive small permutations. Separate variation between orders from variation across products.
+
+## v1.15.3 · Search transfer
+
+- Reuse frozen search programs on the signal-window circuit. Add per-start and per-step inspection, replay, target export and an interactive matrix.
+- Keep the weak fixed-order result and separate functional success from minimum-edit decisions.
+
+## v1.15.2 · Native detector fixture
+
+- Add a two-layer board, schematic with local symbols, catalog BOM, fresh dual-version checks and independent readback.
+- Retain three electrical counterexamples and the KiCad 10 stock-library warnings.
+
+## v1.15.1 · VP-AUX intake
+
+- Check visible materials, inventory identity, worst-case endpoint margins and repeated lookups against an independent nodal solver.
+- Preserve a logic-correct overcurrent negative control and explicit omissions for power, timing and vehicle behavior.
+
+## v1.15.0 · Portable participant
+
+- Add a circuit-independent ordinal MCP interface and a transfer protocol. Freeze all four policies before reading the next product.
+- Separate partial search from infeasibility proof. Retain both execution orders and the six reused receipt bindings.
+
+## v1.14.3 · Meter-guided service
+
+- Add a five-tool stdio service, deterministic replay, isolated clients, native receipt checks and a per-step report.
+- Keep the nominal errors and unnecessary escalation evidence. Record the passing exhaustive rule as a regression control.
+
+## v1.14.2 · Bounded service orders
+
+- Add a reproducible calibration grid, independent endpoint checks and minimal conflict certificates.
+- Re-read seven saved projects with BOM, schematic and layout identity verification. Preserve the two KiCad versions' differing hole checks.
+
+## v1.14.1 · Software-in-the-loop recovery
+Added ARM replay driven by a passive branch model and an interactive logic trace. Kept all injected re-enable events, even when the final state is off.
+
+## v1.14.0 · Bias network transients
+Added 108 time-domain scenarios, two-step ngspice checks, an analytic oracle, and fault controls for the frozen outlet.
+
+## v1.13.2 · Public DW-HUB assessment
+Added paired replay of fixed public submissions, pin and package guards, preserved 0.26 outcomes and a local board-aware digital report.
+
+## v1.13.1 · Eight-layer dock engineering change
+Added deterministic public upgrade generation, dual KiCad checks, bounded routing, GPIO replay and 11 negative controls. Eight inherited KiCad 10 findings remain open.
+
+## v1.13.0 · DW-HUB controller development
+Added C11 control logic, dual ISA emulation, archived frame replay and ten mutation controls. No upstream grading in this release.
+
+## v1.12.3 · Isolated MCP repair desk
+
+- Bind a single local work order, propose a free polyline, commit one project or submit explicit escalation evidence.
+- Re-read submissions separately and compare four deterministic clients in both orders. Preserve zero retries and the limitations of a shared development board.
+
+## v1.12.2 · Single-wire repair witnesses
+
+- Introduce paired uncertainty constraints on the same public development hardware, with a native-file guard and independent measurements.
+- Keep unnecessary and insufficient edits alongside valid repairs. Add explicit evidence for a case that requires more than one change.
+
+## v1.12.1 · Boundary-fitted sheet FEM
+
+- Preserve the rejected initial calibration, then verify oriented contour recovery and conductivity integration on 336 analytical settings.
+- Refill all five development interventions and cross-check the two numerical methods. Include the offline error matrix and mandatory native coupon.
+
+## v1.12.0 · Sheet resistance and Kelvin-style pickup
+
+- Read refilled KiCad copper and compare two shunt contact assumptions on five related layouts.
+- Keep a known discretization failure alongside analytic checks, real native coupons and two full replays. Add an offline dashboard and optional instruments dependency.
+
+## v1.11.3 · Bounded diagnostics for existing submissions
+
+- Validate only explicit states in a predeclared set. Refuse to infer categories from scores or text.
+- Retain all 20 unknowns in a calibrated control run. No upstream attribution or design change.
+
+## v1.11.2 · Paired same-footprint intervention
+
+- Lock a catalogue-only selection and validate the revised project independently.
+- Preserve both null external contrasts alongside local load-step and DC-bias sensitivity checks. Add the offline dockeco CLI and interactive report.
+
+## v1.11.1 · Check configuration and electrical margins
+
+- Preserved both [directory treatments](docs/evaluation/v73/README.md), and both control outcomes. The independent score stayed at 0.29.
+- Added two-resolution load-step checks, phase-aware timing, signed conversion tests and offline visualization. No new model runs.
+
+## v1.11.0 · First public PCBA-Bench submission
+
+- Generated a [seven-file pen dock project](docs/evaluation/v72/README.md) inside the task environment. Added role isolation, strict transfer, independent readback and paired native checks.
+- Archived both external 0 / 1 / 0.29 triplets with bounded diagnostics. Added a CLI, offline evidence page and regressions.
+
+## v1.10.2 · Feedback and independent submissions
+
+- Added [Chord stdio tools and directory intake](docs/evaluation/v71/README.md), per-proposal decoding, native grading and receipt replay.
+- Archived 24 isolated decisions twice. Collision examples recovered two additional feasible orders. Added an offline trace viewer, rejection tests and installed-wheel reconstruction.
+
+## v1.10.1 · Joint keyboard design
+
+Added logical counts, independent collision certificates, orthogonal wire bounds, matched candidate budgets and native verification under one shared key map. Two matching runs support cost comparisons on public development orders only.
+
+## v1.10.0 · Chord panel controls
+
+Added a nine-switch board generator, editable KiCad libraries, a two-layer routing helper, a C99 decoder and an interactive offline report. Independent geometry and native readback precede transient electrical checks. The fixed-design ceiling is specific to the ideal digital model. Physical controls include opens, an incorrect BOM, reversed polarity and decoder faults.
+
+## v1.9.2 · Local C7 order desk
+
+Added seven MCP tools, SQLite transactions, versioned receipts, approval with native recheck, single-use export and a read-only drill report. Both scripted batches exercised rejection, withdrawal, permission changes and mixed or swapped files. No production orders or external model calls.
+
+## v1.9.1 · Order amendments and revoked permissions
+
+- Compare carrying a draft forward, rechecking all conditions and refreshing only necessary dependencies. Distinguish unchanged answers from current evidence.
+- Replay 16 paired source events and four controls per arm, with repeated isolated MCP sessions, native station checks and independent withdrawal handling.
+
+## v1.9.0 · Adaptive information gathering for station deliveries
+
+- Compare six deterministic MCP policies against exact information bounds. Distinguish a lucky answer from a decision supported by all required facts.
+- Bind editable KiCad station projects to assembly numbers and a cross-version BOM difference table. Recheck both assigned and swapped loads. Include a read-only replay and local export check.
+
+## v1.8.3 · Review project and instrument edits together
+
+- Bind each order, the complete project and the instrument program to a time-limited local review. Add printable review sheets, one explicit decision and one copy-only restore.
+- Recheck scope, modification cost and fresh native results before export. Replay twelve scripted scenarios twice, keeping stale evidence and wrong-channel edits separate from electrical failures.
+
+## v1.8.2 · Switching probe and minimal edits
+
+- Rebuild four prior monitor deliveries and compare six bounded policies at 20 starting configurations, including no-op and defer controls.
+- Bind KiCad readback and protected circuit changes to 36 fixture assignments per batch. Check two extremal transients per assignment with independent ngspice and high precision replay.
+- Preserve the initial mode-validation failure and both complete repeats. Include an offline comparison and a reproducible isolated runner.
+
+## v1.8.1 · Public calibration and handoff checks
+
+- Bind six redacted sources and distinguish twenty final controls from diagnostics, setup and runtime observations.
+- Exercise both submission paths twice with isolated synthetic markers. Add an offline report and a read-only comparison of incoming control records.
+
+## v1.8.0 · Active-device replacement and interactive selection
+- Export original KiCad projects with local DBV symbols, footprints and assembly BOM. Read back saved copper, terminals, device role, bypass connection and population.
+- Test the full discrete behavior grid and cross-check settled operating points, hysteresis and output current using two ngspice stimuli. Keep board diagnostics and functional failures separate.
+- Add an offline component selector with JSON handoff, receipt-bound native verification and regression controls. No model calls or physical device testing.
+
+## v1.7.3 · Switched acquisition and executable timing
+- Add paired ADC fixtures, two-node endpoint analysis, independent ngspice switching checks and RV32I execution on every input.
+- Preserve all 24 decisions and 20 unique native checks per batch, including failed starts and out-of-range repair requests. Compare software and hardware edits over four feasible repairs on one carrier.
+- Add sampling commands for discrete enumeration, offline review, two-board export, controlled program replacement and fresh verification.
+
+## v1.7.2 · Design, measure and revise through MCP
+
+Added a [two-assembly workbench](docs/evaluation/v60/README.md), receipt replay, independent file verification, a separate host numeric guard and two 40-decision batches. Both strong deterministic methods succeeded on nine feasible drafts. One incompatible order stays separate.
+
+## v1.7.1 · Review original and shadow decisions together
+
+Added a single offline [evidence index](docs/evaluation/v59/README.md) joining 71 complete deliveries to fixed-file reviews. Rebuilt repeat groups, budget transitions, preview identities, partial usage, developer controls and external calibration with separate denominators.
+
+## v1.7.0 · Two-input circuit and fixture study
+
+Added an isolated four-arm search, evidence from two identical native batches, 12 calibration controls, a finite design-space audit, editable KiCad exports and a standalone inspector. Kept the infeasible control and measured electrical failures separate from delivery counts. See [the study](docs/evaluation/v58/README.md).
+
+## v1.6.7 · Incremental ground check
+
+Added `anchoring`. [Two static dispatches](docs/evaluation/v57/README.md) resolved 12 false rejections and four spurious secondary reasons with no changes to unrelated checks.
+
+## v1.6.6 · Diagnostic witnesses and global ground audit
+
+Added `concordance` for bounded item-order replay and target-specific ground checks. Preserved 12 false rejections and four spurious secondary causes from the revised static reader.
+
+## v1.6.5 · Independent native and static reads
+
+Added `secondread`, [24 matched mutations](docs/evaluation/v53/README.md), controlled dispatch, native measurement without recipe reconstruction and false-rejection accounting. Preserved the separate reader's incorrect power recognition.
+
+## v1.6.4 · Physical preflight and copy review
+
+Added `revise` for a single observation, policy comparison, fresh host checks and reversible local copies. The [paired archive](docs/evaluation/v52/README.md) retains a three-arm disagreement on PWR05-pull.
+
+## v1.6.3 · MCP-guided local placement
+
+Added `fieldwork solve`, paired native screening, strict comparison, archive verification and a standalone report for [v51](docs/evaluation/v51/README.md). Preserved the divergent masked diagnostic and both refusals.
+
+## v1.6.2 · Source triage and isolated value selection
+
+Added paired graph screening for four admitted projects and an independent local participant runtime. Preserved the shared-template false alerts, all six unknown source pairs, the synthetic exposure controls and recorded delivery checks.
+
+## v1.6.1 · Recoverable local drafts
+
+Added SQLite-backed MCP receipts, a single-writer checkpoint client and replay into the existing host review workflow. Archived ten scripted process-failure exercises with one unresolved acknowledgement and one blocked review.
+
+## v1.6.0 · Cross-board port transfer
+
+Added constrained synthesis and independent saved-project, plane-preservation and circuit checks for three public development boards. Preserved two failed calibration attempts. The third pair confirms four deterministic installations and 23 expected controls, with explicit endpoint evidence for three diagnostic differences. Includes a local CLI and report.
+
+## v1.5.2 · Separate self-testing from repair quality
+
+- Added [a complete parameter grid and a stratified native audit](docs/evaluation/v44/README.md) of seven one-step policies. The choices for 24 starts were bound to 64 unique deliveries before verification. Both independent physical runs agreed byte for byte.
+- Added `contrast` commands for regeneration, screening and paired review. The interactive report distinguishes analytical coverage from independent measurements and preserves missing electrical metrics.
+
+## v1.5.1 · Resume a bounded MCP session and review the proposed files
+
+- Added [Studio](docs/evaluation/v43/README.md) with eight participant tools, a 32-call ledger, explicit self-test coverage, native host preflight, expiring decisions and separate restore.
+- Exercised two MCP processes per scripted case. Across eight cases, 79 tool calls and 17 native rechecks, the two adopted changes could both be restored exactly. This is a host workflow test with zero model calls.
+
+## v1.5.0 · Add and independently verify an editable monitor circuit
+
+- Added the [public SNS07 extension](docs/evaluation/v42/README.md), guarded KiCad export, independent saved-board readback, nine electrical conditions and an offline interactive comparison.
+- Repeated the 16-case roster in fresh containers. Two different topologies and one budgeted deterministic solver passed. Five delivery defects, two physical defects and five electrical defects were detected. The missing simulator remained unresolved.
+- The experiment uses one development project, no model trials and no manufacturing sign-off.
+
+## v1.4.1 · Qualify a one-component engineering change
+
+- [Check the SNS07 branch](docs/evaluation/v41/README.md) across eight documented part numbers. Match launch, periodic ripple, gain and current against two fresh KiCad and ngspice runs. Retain all seven out-of-scope controls.
+- Select a provisional value from public assumptions and export editable upstream files and a change BOM locally. Keep component authorization outside the electrical score.
+
+## v1.4.0 · Diagnostic-driven, bounded repair
+
+- Propose one specific component edit, one verified bridge or a scoped lot reassignment. Require separate approval and verify rollback on the original bytes.
+- [Audit 16 public drafts](docs/evaluation/v40/README.md) with no edit, complete replacement and local repair. Record functional acceptance and preservation independently. Add an offline Chinese report.
+- Retain the interrupted order-sensitive audit. Recheck every submitted artifact with the amended failure-list comparator. No historical score changes.
+- Move offline setup and evidence limits to the front of both language guides. Separate commands that may contact providers.
+
+## v1.3.1 · Replicate the intake on an independent cohort
+
+- Lock 32 public source repositories before inspecting CAD. Verify 287 files and run 64 fresh, isolated KiCad screens.
+- [Report all 32 outcomes](docs/evaluation/v39/README.md), detectable duplicates across cohorts and the three structurally paired families. Keep functional admission separate.
+- [Index source notices](docs/evaluation/v39/licensing.md) across both batches. No redistributable upstream CAD bundle is included.
+
+## v1.3.0 · Reproducible public project intake
+
+- Pin 79 source files from nine repositories, check each project twice in isolated KiCad containers, and compare component identity, net membership and saved artifacts. Preserve unresolved saves separately. [Intake record](docs/evaluation/v38/README.md)
+- Keep original splits and distinguish structural screening from task admission. Record hardware source links and license provenance without bundling third-party designs.
+- Extend the [external compatibility record](docs/evaluation/external/README.md) to ten public projects and preserve missing measurements.
+
+## v1.2.0 · Paired change review
+
+- Add a single-proposal approval and restore flow for public T00, P01 and K01 engineering files. Bind each decision to the inputs, candidate, checks, policy and expiry.
+- Add participant-side transient integration for a supply extension and joint diode sourcing across three projects. Reassess saved artifacts with separate native grading. [Ten paired checks](docs/evaluation/v37/README.md) cover eight drafts and two adverse proposals.
+- Add an offline Chinese review page, immutable measurement receipts and separate [PCBA-Bench public fixture checks](docs/evaluation/external/README.md).
+
+## v1.1.3 · Independent AC audit and public preflight
+
+- Replay both closed cohorts twice. Compare all 59 delivered model cases and 12 deterministic controls with a separate graph solver. Keep all official grades unchanged. [Audit and scope](docs/evaluation/v36/README.md)
+- Add six analytic controls and nine mandatory abstentions. Require fresh KiCad preflight tests for saved T00 files, physical faults and tampering.
+
+## v1.1.2 · Cumulative output budget ablation
+
+- Run [72 new sessions](docs/evaluation/v35/README.md) at three output ceilings. Preserve the four model IDs, two issued products and one-submission contract. Use a common 1,200-second timeout across the new groups.
+- Record 8/24, 15/24 and 18/24 passes at 20k, 40k and 80k. Track paired gains and losses, effective generation lengths, reported usage and simulator failures independently.
+- Reproduce all seven H02 simulator warnings across v1.1.1 and v1.1.2. Run two DC shunt sensitivity checks on temporary copies. Keep the original scores and product verifier unchanged.
+- Add offline budget audit, interactive HTML report, opt-in live commands and private native replay.
+
+## v1.1.1 · Paired blind product evaluation
+
+- Freeze four models, native tool access, budgets, rotating order and admission before issuing [H01 and H02](docs/evaluation/v34/README.md). Close 24 model sessions and 12 deterministic controls across three starts each.
+- Record eight passes, 13 budget stops, one invalid submission and two reproducible simulator errors in model sessions. Preserve unsuccessful public transport probes separately.
+- Add offline cohort audit, matched comparisons, a standalone HTML viewer and a container helper for private native regrading. The v1.1.0 product and verification lock remains unchanged.
+
+## v1.1.0 · Product design and independent delivery
+
+- Introduce [three-port product briefs](docs/evaluation/v33/README.md), two locally sealed synthetic products, a public engineering example, release fingerprints and native private replay.
+- Add a portable participant-side CAD writer, four-file submission, fixed and search baselines, and an opt-in design agent with AC preview and one final submission.
+- Compare saved KiCad connectivity with the schematic and BOM. Check all tolerance endpoints using ngspice and a separate nodal solver. The previous two-port protocol retains its original defaults.
+
+- Audit all [64 gate subsets](docs/evaluation/v32/README.md) and the cost of using an exact answer key on 672 independently graded P01 designs.
+
+- Compare [self-checks on saved submissions](docs/evaluation/v28/README.md) against independent native grades. Add an opt-in [single-submission waveform review](docs/evaluation/v29/README.md) for P01.
+- Reconstruct [connectivity from six manufacturing plots](docs/evaluation/v30/README.md) on each of 44 designs, then check [board reuse across briefs and controller programs](docs/evaluation/v31/README.md).
+
+- Link 101 controls to individual public requirements in an [offline interactive dashboard](docs/evaluation/v27/README.md). Preserve failed and blocked checks separately.
+- Verify [indicator additions](docs/evaluation/v19/README.md), [shared-supply designs](docs/evaluation/v23/README.md) and [three-board component substitutions](docs/evaluation/v25/README.md). Retain the original disputed voltage and secondary measurements.
+- Freeze a [23-variant development suite](docs/evaluation/v20/README.md). Compare [public-input controls](docs/evaluation/v21/README.md) with [repeated trials](docs/evaluation/v24/README.md).
+- Correct [duplicate copper acceptance](docs/evaluation/v22/README.md) and [floating-point displacement rejection](docs/evaluation/v26/README.md), keeping paired evidence.
+
+- Add [offline diagnosis](docs/evaluation/v11/README.md) for paired v1 studies and the ECO Skill and feedback experiment. Link planned slots to observations, distinguish failures without boards and retain original feedback.
+- Compare the geometry screen with 288 recorded submissions and 72 distinct ordered decisions. Check paired results again with each project omitted.
+- Compare two labeled grader audits by fixture ID, keeping acceptance, failure attribution, measurements and map warnings separate. Exercise five counterfactual rule changes.
+- Check the evidence commands in the installed wheel and compare the fresh Linux KiCad audit with the fixed labels in CI. The v1.0.0 evaluation protocol stays frozen.
+
+- Add development-only [circuit, schematic and BOM controls](docs/evaluation/v12/README.md), exhaustive tolerance-corner calibration and [Harbor transport checks](docs/evaluation/v13/README.md).
+- Check receiver networks on [four pinned KiCad projects](docs/evaluation/v14/README.md) and expose [MCP inspection, bounded submissions and interactive trace replay](docs/evaluation/v15/README.md). Keep model runs separate from deterministic controls.
+
+- Introduce [open passive netlists and layout](docs/evaluation/v16/README.md), a [supply stress census](docs/evaluation/v17/README.md) and [sampled controller verification](docs/evaluation/v18/README.md), with deterministic negative controls and separate Harbor verifier trials.
 
 ## v1.0.0 · Stable paired evaluation
 

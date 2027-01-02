@@ -1,0 +1,5 @@
+# What can this catalogue catch?
+
+The P01 corpus was inspected during development. This retrospective test asks whether it can detect incorrect replacements for the product rules. Preserve the full original requirements and the secondary numerical review. Use one observation per physical design, with all 672 designs present. No reruns or sampled estimates.
+
+Evaluate all 64 subsets of the five electrical gates and combined availability and budget gate. For each, count original failures that the reduced version admits and record a witness. For each individual omission, report at least one example where only that requirement failed, if one exists, plus the number of observed failures of that requirement across all designs. Test nominal-only checking and exact reference selection separately. Report valid designs with zero, one and two of the same newly fitted values as the known joint solution. This exercise addresses a finite set of existing routes on one synthetic board. Never change production grading, choose a subset as a shortcut or count candidate combinations as independent tasks.

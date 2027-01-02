@@ -1,0 +1,3 @@
+# Installed-path replay
+
+The macOS wheel test ran under a temporary environment whose import prefix used a symlink. The contract resolved the root but not its files, so it could not derive a relative path. Resolve both sides consistently. Keep the previous measurement lock, inputs, results and historical evidence. The only implementation difference is in `intervention/native.py`, resolving each observed path before computing the same relative name. No thresholds, activation conditions, files or tools change. Re-execute all sixteen submissions with the revised implementation and check every measurement payload against the amended study. Treat differences other than duration and engine commitment as a verification issue.

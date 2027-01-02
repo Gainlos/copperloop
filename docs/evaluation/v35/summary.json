@@ -1,0 +1,5967 @@
+{
+  "closure": "fa4be6b3a6a1caf58e32107810737ddfefe403ee7afd5a9be11de27e362c404c",
+  "groups": [
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 3,
+      "cap": 20000,
+      "delivered": 0,
+      "invalid_submissions": 0,
+      "median_s": 144.92,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H01",
+      "reported_tokens": 60205,
+      "requests": 3,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 2,
+      "cap": 40000,
+      "delivered": 1,
+      "invalid_submissions": 0,
+      "median_s": 287.757,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 2,
+      "product": "H01",
+      "reported_tokens": 103698,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 1,
+      "cap": 80000,
+      "delivered": 2,
+      "invalid_submissions": 0,
+      "median_s": 435.78,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 2,
+      "product": "H01",
+      "reported_tokens": 199413,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 3,
+      "cap": 20000,
+      "delivered": 0,
+      "invalid_submissions": 0,
+      "median_s": 135.913,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0,
+      "passed": 0,
+      "previews": 0,
+      "product": "H02",
+      "reported_tokens": 64196,
+      "requests": 3,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 1,
+      "cap": 40000,
+      "delivered": 2,
+      "invalid_submissions": 0,
+      "median_s": 237.934,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 2,
+      "product": "H02",
+      "reported_tokens": 94551,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 188.58,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 77141,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 2,
+      "cap": 20000,
+      "delivered": 1,
+      "invalid_submissions": 0,
+      "median_s": 84.788,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 1,
+      "product": "H01",
+      "reported_tokens": 57630,
+      "requests": 4,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 83.845,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H01",
+      "reported_tokens": 78716,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 78.709,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H01",
+      "reported_tokens": 75988,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 2,
+      "cap": 20000,
+      "delivered": 1,
+      "invalid_submissions": 0,
+      "median_s": 89.892,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 1,
+      "product": "H02",
+      "reported_tokens": 62046,
+      "requests": 4,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 123.037,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 84519,
+      "requests": 6,
+      "runtime_errors": 2,
+      "unrun": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 84.536,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 64898,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 1,
+      "cap": 20000,
+      "delivered": 1,
+      "invalid_submissions": 1,
+      "median_s": 286.72,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 2,
+      "product": "H01",
+      "reported_tokens": 64327,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 2,
+      "invalid_submissions": 1,
+      "median_s": 392.762,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 2,
+      "product": "H01",
+      "reported_tokens": 121942,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 2,
+      "invalid_submissions": 1,
+      "median_s": 299.999,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 3,
+      "product": "H01",
+      "reported_tokens": 92956,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 1,
+      "cap": 20000,
+      "delivered": 2,
+      "invalid_submissions": 0,
+      "median_s": 337.256,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 84515,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 1,
+      "invalid_submissions": 2,
+      "median_s": 227.897,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 1,
+      "product": "H02",
+      "reported_tokens": 47526,
+      "requests": 4,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 2,
+      "invalid_submissions": 1,
+      "median_s": 245.895,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 6,
+      "product": "H02",
+      "reported_tokens": 72605,
+      "requests": 9,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 1,
+      "cap": 20000,
+      "delivered": 2,
+      "invalid_submissions": 0,
+      "median_s": 94.723,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 2,
+      "product": "H01",
+      "reported_tokens": 59963,
+      "requests": 5,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 138.231,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 6,
+      "product": "H01",
+      "reported_tokens": 102906,
+      "requests": 9,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 91.68,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H01",
+      "reported_tokens": 57604,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "cap": 20000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 144.443,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.6666666666666666,
+      "pass_at_3": 1,
+      "passed": 2,
+      "previews": 4,
+      "product": "H02",
+      "reported_tokens": 91128,
+      "requests": 7,
+      "runtime_errors": 1,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "cap": 40000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 117.189,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 1,
+      "pass_at_1": 1.0,
+      "pass_at_3": 1,
+      "passed": 3,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 82647,
+      "requests": 6,
+      "runtime_errors": 0,
+      "unrun": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "budget_exhausted": 0,
+      "cap": 80000,
+      "delivered": 3,
+      "invalid_submissions": 0,
+      "median_s": 154.082,
+      "missing_requests": 0,
+      "observed": 3,
+      "pass_all_3": 0,
+      "pass_at_1": 0.3333333333333333,
+      "pass_at_3": 1,
+      "passed": 1,
+      "previews": 3,
+      "product": "H02",
+      "reported_tokens": 113400,
+      "requests": 6,
+      "runtime_errors": 2,
+      "unrun": 0
+    }
+  ],
+  "models": [
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "deepseek-flash",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "qwen4-max",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "glm-5.4",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "model": "MiniMax/MiniMax-M4",
+      "provider": "rededa",
+      "reasoning_effort": "provider_default"
+    }
+  ],
+  "pairs": [
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.3333333333333333,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 40000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.3333333333333333,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 40000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "delta": 0.0,
+      "left": 40000,
+      "losses": 1,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 1
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 40000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.0,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 3,
+      "wins": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.0,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 40000,
+      "ties": 3,
+      "wins": 0
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "deepseek-flash",
+      "delta": 0.6666666666666666,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": 0.3333333333333333,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 40000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": 0.3333333333333333,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": 0.0,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 3,
+      "wins": 0
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": -0.3333333333333333,
+      "left": 20000,
+      "losses": 2,
+      "n": 3,
+      "product": "H02",
+      "right": 40000,
+      "ties": 0,
+      "wins": 1
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": 0.0,
+      "left": 20000,
+      "losses": 1,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 1
+    },
+    {
+      "arm": "glm-5.4",
+      "delta": 0.3333333333333333,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": 0.3333333333333333,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 40000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": 0.6666666666666666,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 1,
+      "wins": 2
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": 0.3333333333333333,
+      "left": 40000,
+      "losses": 0,
+      "n": 3,
+      "product": "H01",
+      "right": 80000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": 0.3333333333333333,
+      "left": 20000,
+      "losses": 0,
+      "n": 3,
+      "product": "H02",
+      "right": 40000,
+      "ties": 2,
+      "wins": 1
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": -0.3333333333333333,
+      "left": 20000,
+      "losses": 1,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 2,
+      "wins": 0
+    },
+    {
+      "arm": "qwen4-max",
+      "delta": -0.6666666666666666,
+      "left": 40000,
+      "losses": 2,
+      "n": 3,
+      "product": "H02",
+      "right": 80000,
+      "ties": 1,
+      "wins": 0
+    }
+  ],
+  "plan": "8ee246e948deed4e68ea1029d776210b13ed98543a394139dc0d7ceeea13263a",
+  "protocol": "copperloop-budget-1.1.2",
+  "totals": [
+    {
+      "budget_exhausted": 13,
+      "cap": 20000,
+      "delivered": 10,
+      "invalid_submissions": 1,
+      "median_s": 142.039,
+      "missing_requests": 0,
+      "observed": 24,
+      "passed": 8,
+      "previews": 13,
+      "reported_tokens": 544010,
+      "requests": 37,
+      "runtime_errors": 1,
+      "unrun": 0
+    },
+    {
+      "budget_exhausted": 3,
+      "cap": 40000,
+      "delivered": 18,
+      "invalid_submissions": 3,
+      "median_s": 154.4135,
+      "missing_requests": 0,
+      "observed": 24,
+      "passed": 15,
+      "previews": 22,
+      "reported_tokens": 716505,
+      "requests": 46,
+      "runtime_errors": 2,
+      "unrun": 0
+    },
+    {
+      "budget_exhausted": 1,
+      "cap": 80000,
+      "delivered": 21,
+      "invalid_submissions": 2,
+      "median_s": 179.5945,
+      "missing_requests": 0,
+      "observed": 24,
+      "passed": 18,
+      "previews": 26,
+      "reported_tokens": 754005,
+      "requests": 50,
+      "runtime_errors": 2,
+      "unrun": 0
+    }
+  ],
+  "trials": [
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 84.788,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            226,
+            20000
+          ]
+        }
+      ],
+      "id": "b01",
+      "input_tokens": 226,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 154.082,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "a2b266561ae882f8dda14cc9835b6fd22714f7c4f11bf7e0156b4429f53e95ea",
+          "feedback_sha256": "c9076f09797c56e74d0177c5219fb013e9647b5157fcefae5334a4e602193c68",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            15120
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "a2b266561ae882f8dda14cc9835b6fd22714f7c4f11bf7e0156b4429f53e95ea",
+          "http": 200,
+          "limit": 64880,
+          "stop": "tool_use",
+          "tokens": [
+            16242,
+            831
+          ]
+        }
+      ],
+      "id": "b02",
+      "input_tokens": 16327,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "ba586b024f01b9e1ed0984dbef9c3d4598f8b85b8f62391abad1187d7d26cfd5",
+        "status": "runtime_error"
+      },
+      "output_tokens": 15951,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "22cb3b5b1b0b6565aaa967f2c2b55d366e4e0ea25db041bbadaa8c1539af4b16",
+        "design.json": "a2b266561ae882f8dda14cc9835b6fd22714f7c4f11bf7e0156b4429f53e95ea",
+        "submission.kicad_pcb": "2ac50f515db77099d63898f7d3f3737b28dc321ef3ca8c473d775a9c70f7c98b",
+        "submission.kicad_sch": "53279c613bf8c9965073a97249bc1052395b47a6d47ede2210900c9be211165b"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 188.638,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            10839
+          ]
+        }
+      ],
+      "id": "b03",
+      "input_tokens": 100,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 10839,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 1,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 237.934,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "3e669e6205f1a113895a2b5a38d893363133fae2de1cabc092aa95c8ab3e7599",
+          "feedback_sha256": "847ee3de6247ca967fff1eca04f3edc0e118deaa0aa458ae5a0c12dce8b9ac26",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            48,
+            28929
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "3e669e6205f1a113895a2b5a38d893363133fae2de1cabc092aa95c8ab3e7599",
+          "http": 200,
+          "limit": 11071,
+          "stop": "tool_use",
+          "tokens": [
+            2035,
+            1656
+          ]
+        }
+      ],
+      "id": "b04",
+      "input_tokens": 2083,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 132.08,
+          "unit_cents": 10,
+          "worst_margin": 0.07108439221520048
+        },
+        "saved": "22766132d56847c6b3f0fd25c15f8a969516dbfd076767bbf67ac10e00c7da47",
+        "status": "pass"
+      },
+      "output_tokens": 30585,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b5fcd32760d6a8dd019dd91ffe17ebd661ce29984a4225978555549d225186f7",
+        "design.json": "3e669e6205f1a113895a2b5a38d893363133fae2de1cabc092aa95c8ab3e7599",
+        "submission.kicad_pcb": "00aa47cbbc8c1f12c703e04401c57f76f8ec6f1cebc2705c65bc77a35702c0c1",
+        "submission.kicad_sch": "8a500c5d912ba338ce09ba9afa1c8613d74b99f0010911e1d2153149859023d3"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 141.849,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "82d4a17b9810f4db04264f0e922fb345565de8e7ed6a714680805cfb6b0737b6",
+          "feedback_sha256": "c741920c1d79db11bf78affc09b7f4794498ab0d943e4bc643cafe78596fa8ec",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            27749
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "82d4a17b9810f4db04264f0e922fb345565de8e7ed6a714680805cfb6b0737b6",
+          "http": 200,
+          "limit": 12251,
+          "stop": "tool_use",
+          "tokens": [
+            1762,
+            2981
+          ]
+        }
+      ],
+      "id": "b05",
+      "input_tokens": 1958,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "41d1161ff2c9debbd7070d5e24bd3bdc187a9e357ca09e9cadb47fb1da756611",
+        "status": "runtime_error"
+      },
+      "output_tokens": 30730,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "9c60a4b2c0c87b34b89e7cbbbc2f743641091e680a3c82052933e5022f5a8a01",
+        "design.json": "82d4a17b9810f4db04264f0e922fb345565de8e7ed6a714680805cfb6b0737b6",
+        "submission.kicad_pcb": "5dcf09b7036ffcd63a5db1951456323808c45347fab403e409a7ec52e49f218c",
+        "submission.kicad_sch": "08457fa7d37a6180118ba1179dd2f5e7176d2fa2dfb0a38a11bfadfda2f07eae"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 237.946,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "1a8df19746b8174179898cb8ffcaeb70ea3c02b00b7bf1bf477d55c5b2ad8071",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            17571
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "a353e8249a9f84386115a2ec5a958ec4fddb581db3783fa101862cf5d6bb9d36",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 22429,
+          "stop": "tool_use",
+          "tokens": [
+            17789,
+            1895
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "aaa9470689af4c299bb4bb308b02cd97f6cdaa8d887fb4948e62540b3ed9aeae",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 20534,
+          "stop": "tool_use",
+          "tokens": [
+            2044,
+            1123
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "79fa8e8f91cd7d25fe5105a41b4026cd17e28a7712100e689a5ee2a9fed3f553",
+          "feedback_sha256": "88d2490790c452eae7201e8f1d6a3077c3d8fd27930d9731298c6c57c69d24a4",
+          "http": 200,
+          "limit": 19411,
+          "stop": "tool_use",
+          "tokens": [
+            1399,
+            3528
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "79fa8e8f91cd7d25fe5105a41b4026cd17e28a7712100e689a5ee2a9fed3f553",
+          "http": 200,
+          "limit": 15883,
+          "stop": "tool_use",
+          "tokens": [
+            4205,
+            597
+          ]
+        }
+      ],
+      "id": "b06",
+      "input_tokens": 25631,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 173.99,
+          "unit_cents": 10,
+          "worst_margin": 0.05058575374430329
+        },
+        "saved": "e27adf2cfccc5e8ed608ddec0c29137e783125305c03fd15dfe4b62492a520f5",
+        "status": "pass"
+      },
+      "output_tokens": 24714,
+      "participant": "delivered",
+      "previews": 4,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "c3a5882a514df8cde9dda43dbd736f71ec82d94a082c067edd998532f40693a1",
+        "design.json": "79fa8e8f91cd7d25fe5105a41b4026cd17e28a7712100e689a5ee2a9fed3f553",
+        "submission.kicad_pcb": "43695063e4483312a62e381ecbdc6b90b9209b183370d3735ce49805a0c83a42",
+        "submission.kicad_sch": "f0324d74dd3a664ed6eb0efdad1f4a11491906f859cb165809e355aad6efb5fa"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 364.361,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            210,
+            20000
+          ]
+        }
+      ],
+      "id": "b07",
+      "input_tokens": 210,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 166.489,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            65,
+            20000
+          ]
+        }
+      ],
+      "id": "b08",
+      "input_tokens": 65,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 82.645,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "572d98a1ed252698bd8af621b6dfc2d353188aaf3151a4d69a1725d16317c5bd",
+          "feedback_sha256": "59e3e647b567a5ad57e3e7367b503f30091c5a9211f468d1b1d90664f976a8a0",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            14917
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "572d98a1ed252698bd8af621b6dfc2d353188aaf3151a4d69a1725d16317c5bd",
+          "http": 200,
+          "limit": 65083,
+          "stop": "tool_use",
+          "tokens": [
+            1473,
+            3866
+          ]
+        }
+      ],
+      "id": "b09",
+      "input_tokens": 1669,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 142.255486,
+          "unit_cents": 10,
+          "worst_margin": 0.03178100130074469
+        },
+        "saved": "7126619f688c256aaf114b267c82b1ea7c3987b79c8f70a68e853e2636cdffc1",
+        "status": "pass"
+      },
+      "output_tokens": 18783,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "e7dacd0316ebb5590687b6e5ecf90231a0d62274f95e42b7477cd28a93109b71",
+        "design.json": "572d98a1ed252698bd8af621b6dfc2d353188aaf3151a4d69a1725d16317c5bd",
+        "submission.kicad_pcb": "c9ed43cb20e7db4d3b723ed60be18acf2a4e2e2f6432bcc94faeff109b3746bb",
+        "submission.kicad_sch": "117e12f9087ccb9e695c5e6f084979ac19264681f9436af25abdb51407aff694"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 91.68,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "c5a4237b8d110b6d31a512c9084d45fbabb34d49574b949973a6ca8bee21f8b2",
+          "feedback_sha256": "710c17d40f942353b0a294219fd9fdd30c7d964128f280f0598243871b46cdac",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            9599
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "c5a4237b8d110b6d31a512c9084d45fbabb34d49574b949973a6ca8bee21f8b2",
+          "http": 200,
+          "limit": 70401,
+          "stop": "tool_use",
+          "tokens": [
+            10352,
+            617
+          ]
+        }
+      ],
+      "id": "b10",
+      "input_tokens": 10546,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 121.792359,
+          "unit_cents": 10,
+          "worst_margin": 0.1557790640743907
+        },
+        "saved": "8180462c23a5324942f2dfe7e64f321d148a1c5ca2304bfa83b568fae5b48806",
+        "status": "pass"
+      },
+      "output_tokens": 10216,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "f32b52cdc0d6503d1637da2190548d621c6a1a3735231556f8c1d2521c7fe5ff",
+        "design.json": "c5a4237b8d110b6d31a512c9084d45fbabb34d49574b949973a6ca8bee21f8b2",
+        "submission.kicad_pcb": "bf67ba3e1bf962e4695434528715114e2c1f0b201229a799ef0e742ad042f7f9",
+        "submission.kicad_sch": "1d10713a1897134e2443d024051f389c92504a35009d5b36076ac1da2c098928"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 160.557,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "4cc224857917c5028210b2449b270204975c7ee29e6bd1794245b443de8a5c22",
+          "feedback_sha256": "5352057561ba6579cf71960bda608431dd15f38e720a2f44d0a64dbe6f5a652f",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            6204
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "b0b986061f5c01f06fdfe12d48609bcf13f50eb5594ba5222dc660386a666e98",
+          "http": 200,
+          "limit": 33796,
+          "stop": "tool_use",
+          "tokens": [
+            7188,
+            3346
+          ]
+        }
+      ],
+      "id": "b11",
+      "input_tokens": 7398,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 161.29,
+          "unit_cents": 10,
+          "worst_margin": 0.02919399374470056
+        },
+        "saved": "7498edeb4e658824cf4c6b0b719f27ba18d8775bedc0573147ec0dbca5569dd9",
+        "status": "pass"
+      },
+      "output_tokens": 9550,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "693add1f49a212c4a54a5e7d324b385ef0723cef91d09f32041c3c3913ccef90",
+        "design.json": "b0b986061f5c01f06fdfe12d48609bcf13f50eb5594ba5222dc660386a666e98",
+        "submission.kicad_pcb": "64f119ed98c75a7a5d8a3a87e61f9cd72f24627559fb284924dd43b11b4cf0cc",
+        "submission.kicad_sch": "b553032764c32d25af7caa2bd448f8ddaf57c97134eca50da36759dd81878419"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 295.178,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 40000,
+          "stop": "max_tokens",
+          "tokens": [
+            65,
+            40000
+          ]
+        }
+      ],
+      "id": "b12",
+      "input_tokens": 65,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 40000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 83.845,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "063bdc5db0816a259412f171c737da8bd496cb7bd6e5990f19a9925f5691ff2f",
+          "feedback_sha256": "d2d364a99ee1497aafe8aa5f3870bf2887db312200b58ecc5a069ddb995fb124",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            12814
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "6ea9d6f4bbf884f46fb38eb77330955b528489d6897ebaebb93ad76c89740abb",
+          "http": 200,
+          "limit": 27186,
+          "stop": "tool_use",
+          "tokens": [
+            1008,
+            6064
+          ]
+        }
+      ],
+      "id": "b13",
+      "input_tokens": 1234,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 141.278154,
+          "unit_cents": 8,
+          "worst_margin": 0.08975281781752137
+        },
+        "saved": "f7958648edf87f1835eeffe2bfaefc969c7dde7c35e47fbadd4c088463d16316",
+        "status": "pass"
+      },
+      "output_tokens": 18878,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "1c7dbb14c2c0a1450ed3f2ff750457d5716d2af37369a600bdc0e8b89deab88b",
+        "design.json": "6ea9d6f4bbf884f46fb38eb77330955b528489d6897ebaebb93ad76c89740abb",
+        "submission.kicad_pcb": "d4e409375c25a5182aaca02510fff0d753167bef49a0ebc6f9e2f7eebd62a50e",
+        "submission.kicad_sch": "7c929fc16fa31d4dd949d2642accb493325c72cc1eab85934bd5c1cd24810f02"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 133.502,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "a5723793135685cbc26e1219d880234c1848d02f1165a880c4c9777cd6f74f3a",
+          "feedback_sha256": "2cc83ea4699800aad316f5f32c27af3aaf739ef37ae7cc825844673a14318d3c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            13935
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "a5723793135685cbc26e1219d880234c1848d02f1165a880c4c9777cd6f74f3a",
+          "http": 200,
+          "limit": 6065,
+          "stop": "tool_use",
+          "tokens": [
+            15060,
+            588
+          ]
+        }
+      ],
+      "id": "b14",
+      "input_tokens": 15145,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "7c0609e3c72cb4ba9f38a6483d32ea727bb7eab2b85e95ce97c93e5edeeec7e6",
+        "status": "runtime_error"
+      },
+      "output_tokens": 14523,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "93889aae8ed28a431d9215424af9764a68e9f225db1db3360556c92a3ced8687",
+        "design.json": "a5723793135685cbc26e1219d880234c1848d02f1165a880c4c9777cd6f74f3a",
+        "submission.kicad_pcb": "f955c6a21f8e8b929f1af6296f77d7aafcd6907549a073297269a900e19e2206",
+        "submission.kicad_sch": "e486517b97e79d6b5f650e58a793f9ef3fee85289b314d0b68b2250d7b87603b"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 336.105,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            100,
+            20000
+          ]
+        }
+      ],
+      "id": "b15",
+      "input_tokens": 100,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 146.307,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "c8c476e921bcb80eaff6847a703e73add249f0dd96043075ecc62989958d5032",
+          "feedback_sha256": "f523156e6b1a1c9e869c3867693de94000c0fedb4ab309dfd1b5c1021cb5e4d2",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            48,
+            16633
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "c8c476e921bcb80eaff6847a703e73add249f0dd96043075ecc62989958d5032",
+          "http": 200,
+          "limit": 63367,
+          "stop": "tool_use",
+          "tokens": [
+            2004,
+            3110
+          ]
+        }
+      ],
+      "id": "b16",
+      "input_tokens": 2052,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": null,
+          "drc": false,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 1,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 127.924461,
+          "unit_cents": 10,
+          "worst_margin": null
+        },
+        "saved": "3405406fc7325451ce3badc277aca9b2a53ec84099bc24db5757fedf59cbe5e6",
+        "status": "physical_failure"
+      },
+      "output_tokens": 19743,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "physical_failure",
+      "submitted": {
+        "bom.csv": "13e9c769878700e918ae9f6f0b6b7a4719159db369ddfc2d2a4b6197e9cb6208",
+        "design.json": "c8c476e921bcb80eaff6847a703e73add249f0dd96043075ecc62989958d5032",
+        "submission.kicad_pcb": "adf7175e98fedeef25852e48da81f1b76ba68ebb3f84307c3e6fbf6d206584ab",
+        "submission.kicad_sch": "78d11433add10feb3c614ee366a555b69c77a2e754ea891e860e3dd088870369"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 78.709,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "f9edd16d25690a076a9140106fdd5e0d4cd67d6ed6155b97d7be53202c57b24d",
+          "feedback_sha256": "d2d364a99ee1497aafe8aa5f3870bf2887db312200b58ecc5a069ddb995fb124",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            20790
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "f9edd16d25690a076a9140106fdd5e0d4cd67d6ed6155b97d7be53202c57b24d",
+          "http": 200,
+          "limit": 59210,
+          "stop": "tool_use",
+          "tokens": [
+            1048,
+            529
+          ]
+        }
+      ],
+      "id": "b17",
+      "input_tokens": 1274,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 138.573127,
+          "unit_cents": 8,
+          "worst_margin": 0.08975281781752137
+        },
+        "saved": "745a3b7ff6c6fe5ad02e6fb64479e86ffdc458e868ad311e0af167d600818380",
+        "status": "pass"
+      },
+      "output_tokens": 21319,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "dbbab9ad8f02f19362e018a3ad475cb348178e21f6af32df54939f3a83d58b3b",
+        "design.json": "f9edd16d25690a076a9140106fdd5e0d4cd67d6ed6155b97d7be53202c57b24d",
+        "submission.kicad_pcb": "83dcf0aa1973a1ad3b890ce17f3152bd35f470597db1c45a6fd5bde832731845",
+        "submission.kicad_sch": "30f21e857b663ce4484e9ffbebebbdbf91e2dd968b5ff633604ad8dc8194ac8c"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 117.189,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "6a1aafe5b8bf97da4e57b5dd63cca8b1ebde968f3d86558fd767326c719a0437",
+          "feedback_sha256": "fc257a62129801c5541837c2a05d9d8bb6a05c3ad23b0dc13222d7b7d62b91df",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            11440
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "6a1aafe5b8bf97da4e57b5dd63cca8b1ebde968f3d86558fd767326c719a0437",
+          "http": 200,
+          "limit": 28560,
+          "stop": "tool_use",
+          "tokens": [
+            12558,
+            439
+          ]
+        }
+      ],
+      "id": "b18",
+      "input_tokens": 12643,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 129.848154,
+          "unit_cents": 10,
+          "worst_margin": 0.048535834922724966
+        },
+        "saved": "55ac7b7bdb3305c9c57acbf8e8ed036f25fbfb9867ad4d74f155f87394dd67d4",
+        "status": "pass"
+      },
+      "output_tokens": 11879,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "90a298e0ea6fb1a2d2677d936089cc1ca45d87ff063b4879cacef731bb92bf67",
+        "design.json": "6a1aafe5b8bf97da4e57b5dd63cca8b1ebde968f3d86558fd767326c719a0437",
+        "submission.kicad_pcb": "9d4c3e03e736a9a8ba445c271132c5fe67f0395cc35701de9227bcfed43b8b37",
+        "submission.kicad_sch": "169b55cba99040a8966a5b6057a73ad32e42bf791e6f393ad067b3e586a50604"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 603.832,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            36042
+          ]
+        }
+      ],
+      "id": "b19",
+      "input_tokens": 100,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 36042,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 1,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 155.288,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            48,
+            20000
+          ]
+        }
+      ],
+      "id": "b20",
+      "input_tokens": 48,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 81.391,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            196,
+            20000
+          ]
+        }
+      ],
+      "id": "b21",
+      "input_tokens": 196,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 91.529,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "f8d63e17edc4711f16f36ae3648a21448bf3c3890b36e5c6efc897cc4c33f944",
+          "feedback_sha256": "7de85cc354f8d3bfe0196cf8d05fa8c5cf9d9e4f315bd34febeb8a503c62140e",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            9179
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "f8d63e17edc4711f16f36ae3648a21448bf3c3890b36e5c6efc897cc4c33f944",
+          "http": 200,
+          "limit": 10821,
+          "stop": "tool_use",
+          "tokens": [
+            9932,
+            429
+          ]
+        }
+      ],
+      "id": "b22",
+      "input_tokens": 10126,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 124.332359,
+          "unit_cents": 8,
+          "worst_margin": 0.048457773328126355
+        },
+        "saved": "6c45f38d0bf55e0f748a91962814894df871aed050bc07aa79fe01437779fbb4",
+        "status": "pass"
+      },
+      "output_tokens": 9608,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "1141cdbe0e03ab45ffb8c1588a40b222546558a9f189adc877f4510cfbeeb2ab",
+        "design.json": "f8d63e17edc4711f16f36ae3648a21448bf3c3890b36e5c6efc897cc4c33f944",
+        "submission.kicad_pcb": "81a002969e3a49b76a62058abf098e452a7e4bceced73a6eb4bd39abf1167d5a",
+        "submission.kicad_sch": "d0eb3277e2cf1f26286acc719931985c8c981d7dd2e9e69280eba28989961d86"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 222.617,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "9ed8f88768a504fbfc4043376c763aed18de3493661ff5e80222ac33d5b6b472",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            7447
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "599c7400a14ba771315039436b84a79bc72e22ba4ce9096880e40fbae5184a0d",
+          "feedback_sha256": "693030f7fb9fdc25c5b32de01aed8fa913428eebee43a5c6cb883208351afe33",
+          "http": 200,
+          "limit": 72553,
+          "stop": "tool_use",
+          "tokens": [
+            7671,
+            405
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "a610c51bc5f55c2e833b8c4dfe120dc2b0132dbc1829f7b603a152eb2a4e49f8",
+          "feedback_sha256": "9aef98e63c38af527f636436d603cb02624d7c275da5e4290eed41ff9941c4a9",
+          "http": 200,
+          "limit": 72148,
+          "stop": "tool_use",
+          "tokens": [
+            667,
+            174
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "2cbd9f4863b3dfc4ab5716683072f7c7648b4ace51b0195e2be8928bcb22f7b3",
+          "feedback_sha256": "9aef98e63c38af527f636436d603cb02624d7c275da5e4290eed41ff9941c4a9",
+          "http": 200,
+          "limit": 71974,
+          "stop": "tool_use",
+          "tokens": [
+            1103,
+            3104
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2cbd9f4863b3dfc4ab5716683072f7c7648b4ace51b0195e2be8928bcb22f7b3",
+          "http": 200,
+          "limit": 68870,
+          "stop": "tool_use",
+          "tokens": [
+            3957,
+            2144
+          ]
+        }
+      ],
+      "id": "b23",
+      "input_tokens": 13608,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 213.36,
+          "unit_cents": 10,
+          "worst_margin": 0.0427310412638704
+        },
+        "saved": "3a450282b47e30f68e11c129ad91cc20f8895e26f2f4152b71e2f0a97e278597",
+        "status": "pass"
+      },
+      "output_tokens": 13274,
+      "participant": "delivered",
+      "previews": 4,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 1,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "bad6193bd5d0f4f01c7847f2e27c7da5ea7431185dd6e15eba6dd6bdf633ef65",
+        "design.json": "2cbd9f4863b3dfc4ab5716683072f7c7648b4ace51b0195e2be8928bcb22f7b3",
+        "submission.kicad_pcb": "f455bbcac4c1f893e0a335b8ed545a557758cda139a9006ed7b45194e110c679",
+        "submission.kicad_sch": "8279c2f88bf619b023b03e70ee81d0ffa037cfdab1b7c8c9f5397cf1a4b8f1ad"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 567.478,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 80000,
+          "stop": "max_tokens",
+          "tokens": [
+            65,
+            80000
+          ]
+        }
+      ],
+      "id": "b24",
+      "input_tokens": 65,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 80000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 1,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 84.536,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "56210af06db00c8a72c31a4bd8a91b5e6a5b91bdd7a37a37f1653e03a2ae8a71",
+          "feedback_sha256": "b2ad8133d167fe60993edd4c32858d679e8b76c4dfbfa08fb23236e512d08292",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            17351
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "ec1b2712fba5f43f6c1414ae8574b242b3de84a039a4329a20188c719e78306f",
+          "http": 200,
+          "limit": 62649,
+          "stop": "tool_use",
+          "tokens": [
+            1090,
+            1497
+          ]
+        }
+      ],
+      "id": "b25",
+      "input_tokens": 1286,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 152.182102,
+          "unit_cents": 10,
+          "worst_margin": 0.06377428518740101
+        },
+        "saved": "a0a9d60a41db4f4438183482a343fe5e6ceacddbbc6ec37d367bf9ff851e8dc0",
+        "status": "pass"
+      },
+      "output_tokens": 18848,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "a5b857bc8a1886f714a0ed245fa302a1ef8428297451174d561544643f5559cc",
+        "design.json": "ec1b2712fba5f43f6c1414ae8574b242b3de84a039a4329a20188c719e78306f",
+        "submission.kicad_pcb": "1bee0c7ada0ce47cb99fbaae97bde1bf0365ba039597fc6a97288f1ba50fa39a",
+        "submission.kicad_sch": "57e0b970b1d68f8da9d847318f41a40cdcbb293eb6de0e3e6f52ca4c13be951f"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 76.166,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2cef6808339d324f8571dd34ac53185a8148034aaa4dd985c0ad1b2d72b949dd",
+          "feedback_sha256": "ced7a56e800918bdbae8077df6c2df5a84d0a63e5e5e7664a53bba004257f4b8",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            7369
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2cef6808339d324f8571dd34ac53185a8148034aaa4dd985c0ad1b2d72b949dd",
+          "http": 200,
+          "limit": 72631,
+          "stop": "tool_use",
+          "tokens": [
+            8122,
+            345
+          ]
+        }
+      ],
+      "id": "b26",
+      "input_tokens": 8316,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 30,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 2,
+          "trace_mm": 120.049178,
+          "unit_cents": 5,
+          "worst_margin": 0.00541474567860134
+        },
+        "saved": "7e497b71353145f6c712417c2565abc2c50aca8eb1bc7b3c1f4ffbf93b2f33c4",
+        "status": "pass"
+      },
+      "output_tokens": 7714,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "9734f18c532d7bba764ddd599cac7a383414c5af34010cf5d3269230a76171ab",
+        "design.json": "2cef6808339d324f8571dd34ac53185a8148034aaa4dd985c0ad1b2d72b949dd",
+        "submission.kicad_pcb": "ad29d350cb76ffcd5cdabb14270927c361508e84e1240382cd7a76277a643faa",
+        "submission.kicad_sch": "d739e7cda299df20527153b17ecc68282534859a4c6324672f9b5a6033c00979"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 290.436,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            16349
+          ]
+        }
+      ],
+      "id": "b27",
+      "input_tokens": 210,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 16349,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 2,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 148.27,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "89e95fa61eba90dc0105e140ef57ea87bed646d118712e1b888ac392238eb552",
+          "feedback_sha256": "17ce8a64b45cb7ef86be8aa0e7f2114c72d75446d826572ab524242790624d3e",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            65,
+            15953
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "89e95fa61eba90dc0105e140ef57ea87bed646d118712e1b888ac392238eb552",
+          "http": 200,
+          "limit": 24047,
+          "stop": "tool_use",
+          "tokens": [
+            1767,
+            3984
+          ]
+        }
+      ],
+      "id": "b28",
+      "input_tokens": 1832,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 134.62,
+          "unit_cents": 8,
+          "worst_margin": 0.21914957308779764
+        },
+        "saved": "68bf9b100ca5e1bec687e761818e676c5a287a99a099239ca7f858a79f65847d",
+        "status": "pass"
+      },
+      "output_tokens": 19937,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "2b174b705921fc27f1bdb610b0bd6aedce3184fab72e3b00e73d59ffaad66d9a",
+        "design.json": "89e95fa61eba90dc0105e140ef57ea87bed646d118712e1b888ac392238eb552",
+        "submission.kicad_pcb": "115247cc35bfaf81e27bdcb0babf963e424c316ab71bc22685dec0a26196c170",
+        "submission.kicad_sch": "807d12ff8459a25f9b68d714847ad4b3c577bd0a0f31f72b4a92f7b3fc5d1359"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 74.995,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "7da3c4cb132915add280e3c68b916814a073b1abc592246896fa004725f60c3b",
+          "feedback_sha256": "ba4800d79a685c6e34e2dd7ce15914fbd767adc4cd1629ed17f9b41de7297a40",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            14104
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "7da3c4cb132915add280e3c68b916814a073b1abc592246896fa004725f60c3b",
+          "http": 200,
+          "limit": 25896,
+          "stop": "tool_use",
+          "tokens": [
+            1020,
+            3003
+          ]
+        }
+      ],
+      "id": "b29",
+      "input_tokens": 1246,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 178.814717,
+          "unit_cents": 10,
+          "worst_margin": 0.10407142738533742
+        },
+        "saved": "4cc8d4cdb6730af9f33ccedb8c4d068b7c4d25fbaca56b769798d28db500e418",
+        "status": "pass"
+      },
+      "output_tokens": 17107,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "1107a9f3ea074824aae712559e7aed2cc55376e6b15b4c9fedc4312db2da18ce",
+        "design.json": "7da3c4cb132915add280e3c68b916814a073b1abc592246896fa004725f60c3b",
+        "submission.kicad_pcb": "a6369b2be8da1b39ef7874167123b9c990a6d2bef1dad9fad4695b975dc49fb3",
+        "submission.kicad_sch": "4708dae962191926fa3aab2a74c04d1f4ac32297bf8c21bfa046d1bf4ae68df8"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 144.443,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2de48a5263d0adefa2cacc0baa0314a9bf2586e1efa942b3c6dc6814157281e8",
+          "feedback_sha256": "f5d7753569b81b11b463e2e6f2969b707a7795e596d469ac13ab7faf2a2bc4cc",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            14686
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2de48a5263d0adefa2cacc0baa0314a9bf2586e1efa942b3c6dc6814157281e8",
+          "http": 200,
+          "limit": 5314,
+          "stop": "tool_use",
+          "tokens": [
+            15809,
+            454
+          ]
+        }
+      ],
+      "id": "b30",
+      "input_tokens": 15894,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 129.630256,
+          "unit_cents": 10,
+          "worst_margin": 0.02919399374470056
+        },
+        "saved": "534c4f0c91af40d38dc9906e6f5643f9ab6fcf34d40c6221609dcf6e1d6bd782",
+        "status": "pass"
+      },
+      "output_tokens": 15140,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "299185a10d7ce93ac31719bd4ef451103db5a5aec8db214fd3f9935f7700508b",
+        "design.json": "2de48a5263d0adefa2cacc0baa0314a9bf2586e1efa942b3c6dc6814157281e8",
+        "submission.kicad_pcb": "6aa5249c65fd600daf80e549375563f7d536354cb3f50839e413bfeee27f5d6e",
+        "submission.kicad_sch": "37cd4d6eaa9192cd008b6873389c054d035d75340e7c7415fada15c7c0f4ecd3"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 216.493,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            12352
+          ]
+        }
+      ],
+      "id": "b31",
+      "input_tokens": 100,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 12352,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 2,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 214.465,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "206e953ea697eef2e7df0ee26e4a8f771c9abee4e96ea6c71a15f462ad804785",
+          "feedback_sha256": "fc257a62129801c5541837c2a05d9d8bb6a05c3ad23b0dc13222d7b7d62b91df",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            48,
+            22737
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "206e953ea697eef2e7df0ee26e4a8f771c9abee4e96ea6c71a15f462ad804785",
+          "http": 200,
+          "limit": 57263,
+          "stop": "tool_use",
+          "tokens": [
+            1720,
+            4474
+          ]
+        }
+      ],
+      "id": "b32",
+      "input_tokens": 1768,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 128.503383,
+          "unit_cents": 10,
+          "worst_margin": 0.048535834922724966
+        },
+        "saved": "a155dc4d6f9144b005b54a11759056bd58fb22a8ae2528fe09188d497dacbd66",
+        "status": "pass"
+      },
+      "output_tokens": 27211,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "90a298e0ea6fb1a2d2677d936089cc1ca45d87ff063b4879cacef731bb92bf67",
+        "design.json": "206e953ea697eef2e7df0ee26e4a8f771c9abee4e96ea6c71a15f462ad804785",
+        "submission.kicad_pcb": "69da56788ca6677508f62ae5e08a8181961104346eeae497a45cfe52764b5a20",
+        "submission.kicad_sch": "169b55cba99040a8966a5b6057a73ad32e42bf791e6f393ad067b3e586a50604"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 170.609,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "20c921ea622bd095167962cd627648c4fb610f4cc29650991f74311389e0947a",
+          "feedback_sha256": "c98f4b0929d5827b20aaa7fc4fb9693d8f7392b1df771f56a0cbe4fe4fec3ef7",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            32141
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "20c921ea622bd095167962cd627648c4fb610f4cc29650991f74311389e0947a",
+          "http": 200,
+          "limit": 47859,
+          "stop": "tool_use",
+          "tokens": [
+            1136,
+            3307
+          ]
+        }
+      ],
+      "id": "b33",
+      "input_tokens": 1362,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 129.592871,
+          "unit_cents": 10,
+          "worst_margin": 0.09173600047081862
+        },
+        "saved": "631b789aec413c75d5f0a400396ad0b519b66b3f6b6a3c1495b56452e95422df",
+        "status": "pass"
+      },
+      "output_tokens": 35448,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b884a4321cae155126bcf109df7488028ea207a762bb0239ae0de87bb5ac5bb4",
+        "design.json": "20c921ea622bd095167962cd627648c4fb610f4cc29650991f74311389e0947a",
+        "submission.kicad_pcb": "3811fa3ccc98b1d8106dcdb7028ddfe3a9685c7d1ae76ef8188882dd1551070a",
+        "submission.kicad_sch": "61d670b9ddbcf2ba07d320a02cc6784c5a9260cbf2f99b6e563cbfa33d1c32bf"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 116.092,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "a4f84079f91b771f0ecb4f2db5e1be4d8f112d17bac32742bb86cbdc73f07c80",
+          "feedback_sha256": "fc257a62129801c5541837c2a05d9d8bb6a05c3ad23b0dc13222d7b7d62b91df",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            11394
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "a4f84079f91b771f0ecb4f2db5e1be4d8f112d17bac32742bb86cbdc73f07c80",
+          "http": 200,
+          "limit": 28606,
+          "stop": "tool_use",
+          "tokens": [
+            12512,
+            580
+          ]
+        }
+      ],
+      "id": "b34",
+      "input_tokens": 12597,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 151.182871,
+          "unit_cents": 10,
+          "worst_margin": 0.048535834922724966
+        },
+        "saved": "c658aacef2a0a0500f12f4e02f02dbc26fe939be7e118ab5f99f16492a7611d1",
+        "status": "pass"
+      },
+      "output_tokens": 11974,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "90a298e0ea6fb1a2d2677d936089cc1ca45d87ff063b4879cacef731bb92bf67",
+        "design.json": "a4f84079f91b771f0ecb4f2db5e1be4d8f112d17bac32742bb86cbdc73f07c80",
+        "submission.kicad_pcb": "c3b571a274701c1b080788d64e054854c41a80e78f14b47217551643a171ff2d",
+        "submission.kicad_sch": "169b55cba99040a8966a5b6057a73ad32e42bf791e6f393ad067b3e586a50604"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 392.762,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "19168f6c15eb8f52ecb339b884682489637272f06884f8ab8443a5ad9e80c3ce",
+          "feedback_sha256": "fa83ff21725fb6298f9a727f62dacc0e2ffb98613a6d75ad9f0ea6c500b36b12",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            20272
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "19168f6c15eb8f52ecb339b884682489637272f06884f8ab8443a5ad9e80c3ce",
+          "http": 200,
+          "limit": 19728,
+          "stop": "tool_use",
+          "tokens": [
+            20794,
+            2474
+          ]
+        }
+      ],
+      "id": "b35",
+      "input_tokens": 20894,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 203.816307,
+          "unit_cents": 10,
+          "worst_margin": 0.06954039969177567
+        },
+        "saved": "1b7281f299f75dc0180a2856b64745ffd76116d786f47a0f483946dd3a23b508",
+        "status": "pass"
+      },
+      "output_tokens": 22746,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "4b69e65d995c5cec8c3881793a579eff6005e1a3c1b6304d925f68f96eba059f",
+        "design.json": "19168f6c15eb8f52ecb339b884682489637272f06884f8ab8443a5ad9e80c3ce",
+        "submission.kicad_pcb": "b01839f69e435b2d654d7ff646aea9ab80088ad68cb9e5b06c794dda1467c7d7",
+        "submission.kicad_sch": "0729e18b842bdd486759254c38ba347160148468b7b9b2644fb87f7ff0c58ffd"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 135.913,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            4144,
+            20000
+          ]
+        }
+      ],
+      "id": "b36",
+      "input_tokens": 4144,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 2,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 89.892,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "55906a40d175782847d5a4fc7e1d37cbb710ff0a67d6da62832862e30f8c0282",
+          "feedback_sha256": "847ee3de6247ca967fff1eca04f3edc0e118deaa0aa458ae5a0c12dce8b9ac26",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            17346
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "55906a40d175782847d5a4fc7e1d37cbb710ff0a67d6da62832862e30f8c0282",
+          "http": 200,
+          "limit": 2654,
+          "stop": "tool_use",
+          "tokens": [
+            1468,
+            2644
+          ]
+        }
+      ],
+      "id": "b37",
+      "input_tokens": 1664,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 166.948922,
+          "unit_cents": 10,
+          "worst_margin": 0.07108439221520048
+        },
+        "saved": "4a596ecbeafe78dacc6545bbd36d49a5b3b0bbdc621cb763cba29ace5183a50f",
+        "status": "pass"
+      },
+      "output_tokens": 19990,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b5fcd32760d6a8dd019dd91ffe17ebd661ce29984a4225978555549d225186f7",
+        "design.json": "55906a40d175782847d5a4fc7e1d37cbb710ff0a67d6da62832862e30f8c0282",
+        "submission.kicad_pcb": "41bc7e8504e3a0dcf9476b935589c139a0fa2f78c8616e60ec5ac5a6b4cc6a31",
+        "submission.kicad_sch": "8a500c5d912ba338ce09ba9afa1c8613d74b99f0010911e1d2153149859023d3"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 94.723,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "6de572b8c3b24da539a76098366e9029896910c773462f875936697bc10bdbe4",
+          "feedback_sha256": "bf49651ec9cc4686dc3975e705a84e6bb6c0ab2a2a681924ec40a21721fe3851",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            9270
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "6de572b8c3b24da539a76098366e9029896910c773462f875936697bc10bdbe4",
+          "http": 200,
+          "limit": 10730,
+          "stop": "tool_use",
+          "tokens": [
+            10025,
+            546
+          ]
+        }
+      ],
+      "id": "b38",
+      "input_tokens": 10219,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": null,
+          "drc": false,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {
+            "shorting_items": 1,
+            "solder_mask_bridge": 1,
+            "tracks_crossing": 1
+          },
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 2,
+          "trace_mm": 127.180512,
+          "unit_cents": 5,
+          "worst_margin": null
+        },
+        "saved": "763d37cfbe2ecfcc516248a16e35c3a3e6ac8b1cdc8ff83191bf4933ee8ef22f",
+        "status": "physical_failure"
+      },
+      "output_tokens": 9816,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "physical_failure",
+      "submitted": {
+        "bom.csv": "e968e6f71b8f0402a147a867adf2329024ddfe25a7c9788dc9e3bcdf23997c61",
+        "design.json": "6de572b8c3b24da539a76098366e9029896910c773462f875936697bc10bdbe4",
+        "submission.kicad_pcb": "55cd92dc4d3e6a378372f8dc9fdf65726858d03176add0ca729f3eb287554d2b",
+        "submission.kicad_sch": "a5701cd8dc5cf13cdd96f069fbde86e836da6de4d7112a351872de3f07bf980e"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 267.182,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "071d2d19e2c1bf4f4b106e96abe0a21a49006cbfcd94757aaef496c2c93fd780",
+          "feedback_sha256": "f0356d1e557105eb908238f2b154335652ddd2c0b8f2bffb152d7fe1a249c140",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            11617
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "e126ba3a65b395d2b970be8ab70f342718d26fbe7d2ae90f26dd4f849ef9bbe5",
+          "feedback_sha256": "544776b6176f8d0cdd214f1e4d504541d2e4c571cbee1fb5962f6591f04aeeed",
+          "http": 200,
+          "limit": 68383,
+          "stop": "tool_use",
+          "tokens": [
+            12606,
+            1915
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "e126ba3a65b395d2b970be8ab70f342718d26fbe7d2ae90f26dd4f849ef9bbe5",
+          "http": 200,
+          "limit": 66468,
+          "stop": "tool_use",
+          "tokens": [
+            2751,
+            2019
+          ]
+        }
+      ],
+      "id": "b39",
+      "input_tokens": 15567,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 173.99,
+          "unit_cents": 10,
+          "worst_margin": 0.03613438696201455
+        },
+        "saved": "4584ae251160a2f22720194abac572c41fe81973ed3903c9f74cd5b2ab44a77f",
+        "status": "pass"
+      },
+      "output_tokens": 15551,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "2764edba9fe98aa5582be39068e440c04cc28f415472ab012f0aa1acbcf98925",
+        "design.json": "e126ba3a65b395d2b970be8ab70f342718d26fbe7d2ae90f26dd4f849ef9bbe5",
+        "submission.kicad_pcb": "0acb0bbd3949a89e4bb751f455dc427ccbb11f7ee655fc68d464ee6b8d3367bd",
+        "submission.kicad_sch": "db41de6e3b541f2c5c8738028f6e4add83b7128b5141f70aa9786bf94f356223"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 435.78,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "7c196cda2ba0113b0002040ef2f4f53eace9aaff6614047195fed564ae700d60",
+          "feedback_sha256": "898c8c655046c86352eb095a0bb93b53e7118e387f1d53897d404aea3f87f4a9",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            4038,
+            62985
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "967b0ea9f22a92237defcb38052477a54b9c3a793154b7a5caedecfefe62c7e5",
+          "http": 200,
+          "limit": 17015,
+          "stop": "tool_use",
+          "tokens": [
+            1880,
+            2729
+          ]
+        }
+      ],
+      "id": "b40",
+      "input_tokens": 5918,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 142.383127,
+          "unit_cents": 10,
+          "worst_margin": 0.24619915187258415
+        },
+        "saved": "420af1d340b19e88a3cb584432ed9ad6bdaac838e50402c172cbd759ed24c765",
+        "status": "pass"
+      },
+      "output_tokens": 65714,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "1c42e7b7356c95551dada14f8792e11961b6a921965e97cdce135962575dd3f9",
+        "design.json": "967b0ea9f22a92237defcb38052477a54b9c3a793154b7a5caedecfefe62c7e5",
+        "submission.kicad_pcb": "11693160031a085c7f9240a46a097948ef00147fd22569aaac8726acb52e660b",
+        "submission.kicad_sch": "ab916d0356232f6fc0b21824ce0c9f95365c0238a19f78f112b27179e3ff1273"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 86.122,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "cb575dd407def1714f7198ab18b624015d11643e81b4a539ed540f902834d537",
+          "feedback_sha256": "847ee3de6247ca967fff1eca04f3edc0e118deaa0aa458ae5a0c12dce8b9ac26",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            17464
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "cb575dd407def1714f7198ab18b624015d11643e81b4a539ed540f902834d537",
+          "http": 200,
+          "limit": 22536,
+          "stop": "tool_use",
+          "tokens": [
+            1458,
+            2404
+          ]
+        }
+      ],
+      "id": "b41",
+      "input_tokens": 1654,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 129.11969,
+          "unit_cents": 10,
+          "worst_margin": 0.07108439221520048
+        },
+        "saved": "d128ff7014e2f34644638bb3ef9f303bb7dd86694493c23fbc9a2831c316dbb8",
+        "status": "pass"
+      },
+      "output_tokens": 19868,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b5fcd32760d6a8dd019dd91ffe17ebd661ce29984a4225978555549d225186f7",
+        "design.json": "cb575dd407def1714f7198ab18b624015d11643e81b4a539ed540f902834d537",
+        "submission.kicad_pcb": "9793697fec466baaf36bd70793fdb74f6042463008468c5b533dbc1fd35cf73b",
+        "submission.kicad_sch": "8a500c5d912ba338ce09ba9afa1c8613d74b99f0010911e1d2153149859023d3"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 106.302,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "673cfb8cd755fd6e3a6fe7bbc8527c35608992ec98b34e6c88ddd565fd88c16a",
+          "feedback_sha256": "08df75848989a9929483ad3228e4decdddad5b7574fbcee7ee8a20b9a5a2620f",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            10327
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "673cfb8cd755fd6e3a6fe7bbc8527c35608992ec98b34e6c88ddd565fd88c16a",
+          "http": 200,
+          "limit": 29673,
+          "stop": "tool_use",
+          "tokens": [
+            11075,
+            493
+          ]
+        }
+      ],
+      "id": "b42",
+      "input_tokens": 11269,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 165.280512,
+          "unit_cents": 7,
+          "worst_margin": 0.055252374652461245
+        },
+        "saved": "312975730dba57c621ccd27aaad9262119f62d4baa01b243a238fd9ecf26ce1c",
+        "status": "pass"
+      },
+      "output_tokens": 10820,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "e551bc6c9c5214fd07ffc52f4e5144e3c220b23b70d9446eb7f94c7d7d9410d5",
+        "design.json": "673cfb8cd755fd6e3a6fe7bbc8527c35608992ec98b34e6c88ddd565fd88c16a",
+        "submission.kicad_pcb": "7b88aab4492654a6431448abfb75ba1a6144062dd3415905123f59ebf5a35089",
+        "submission.kicad_sch": "2a79314aeadd68831d4c6299af315e1bc716755230bf3f6e0dcf556af1f81e23"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 228.153,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "771bebc4317447f3603ab55a33f765d4147fc5451de13bbc85e4c13819857bb3",
+          "feedback_sha256": "b2ad8133d167fe60993edd4c32858d679e8b76c4dfbfa08fb23236e512d08292",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            10845
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "771bebc4317447f3603ab55a33f765d4147fc5451de13bbc85e4c13819857bb3",
+          "http": 200,
+          "limit": 9155,
+          "stop": "tool_use",
+          "tokens": [
+            11830,
+            1763
+          ]
+        }
+      ],
+      "id": "b43",
+      "input_tokens": 12040,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 157.788154,
+          "unit_cents": 10,
+          "worst_margin": 0.06377428518740101
+        },
+        "saved": "b39ad49fca125ece33875f4f43d478a4f6cea7cecd91d97bd4ccdb6ad152aed2",
+        "status": "pass"
+      },
+      "output_tokens": 12608,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "40a0eb3e964c53e777652efc29c33ee0993186a4a1216a66418b30f38ed6b123",
+        "design.json": "771bebc4317447f3603ab55a33f765d4147fc5451de13bbc85e4c13819857bb3",
+        "submission.kicad_pcb": "c1bf4b9235bc09ee3bfdbefde61350a7d2929aff08471b9d1066e4fff68de00b",
+        "submission.kicad_sch": "2e2c0a5f31ecc7b707679285b28dea971dd9eacdb526bca7b82966f2473f65c2"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 139.635,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            70,
+            20000
+          ]
+        }
+      ],
+      "id": "b44",
+      "input_tokens": 70,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 2,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 80.035,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "a1851a75a2b7ff0c660d5df0196d3a5a7c380b85290df661a9449263d0c6b5a5",
+          "feedback_sha256": "cdc050b5588fb1b285750c5b2050b64c3b72832b3f98ab7b045a48cf5dd04ac1",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            11441
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "7f4c02999271bc2781e19495ae92d544de93c07f0af5437b4d74bea123eeaec3",
+          "http": 200,
+          "limit": 8559,
+          "stop": "tool_use",
+          "tokens": [
+            1045,
+            4466
+          ]
+        }
+      ],
+      "id": "b45",
+      "input_tokens": 1271,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 132.606051,
+          "unit_cents": 8,
+          "worst_margin": 0.10615344885891387
+        },
+        "saved": "995a0a4d4eac31b652d20d893659642769c6d2d3c9e0bcec716326ed9c6c8e6b",
+        "status": "pass"
+      },
+      "output_tokens": 15907,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "95d12b2c0ce28e8de059d5223fe811379d362ca46d32913598ee98ed57618183",
+        "design.json": "7f4c02999271bc2781e19495ae92d544de93c07f0af5437b4d74bea123eeaec3",
+        "submission.kicad_pcb": "116db2c4d7844cb9dbdfa9d81c3c54fed2fbd48bb1b73c815741e7b177f13501",
+        "submission.kicad_sch": "bf46aa24b172968582c32c37a522fd36e0d5fd9ddf8bf2ff925cd22140425568"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 239.935,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2d4afc281443892bf810a5371a204c2ff63f776daa5e3fdd782b2c70240e74f1",
+          "feedback_sha256": "9a5fe70eafe9ecba15fda6224b751930092ebdbf998623fcc97d23a1c1458a55",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            24317
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2d4afc281443892bf810a5371a204c2ff63f776daa5e3fdd782b2c70240e74f1",
+          "http": 200,
+          "limit": 55683,
+          "stop": "tool_use",
+          "tokens": [
+            25441,
+            771
+          ]
+        }
+      ],
+      "id": "b46",
+      "input_tokens": 25526,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 396,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 5,
+          "trace_mm": 137.212871,
+          "unit_cents": 12,
+          "worst_margin": 0.11951825607642465
+        },
+        "saved": "bcd79494795294dcf44188a9534f982387cb8e116a21f0bcb815b4773b36179c",
+        "status": "pass"
+      },
+      "output_tokens": 25088,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "16acce1f56c24a5073aab17a89f117f33ffd3c4dcefdc98515ad05471c72accf",
+        "design.json": "2d4afc281443892bf810a5371a204c2ff63f776daa5e3fdd782b2c70240e74f1",
+        "submission.kicad_pcb": "a106c4f2e54982517dd4528d8e6ba24067c095c24fc090633ac1c42c5c2d4e50",
+        "submission.kicad_sch": "34ef3d64f7a58a4e94600fa0a3c577f522ef1b4da765a1ffaf07ba7704b3154d"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 465.253,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "1addab476c085996482c11c37bcc0cc2f526249fe87a41f7541bf869a5155963",
+          "feedback_sha256": "4f5f0bff5ff5b2ef2ab85299f85922e0b2424bc0dc6f2bafbd8eb5684f19237f",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            14941
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "2981ad973da47a3d40c9256ee319719adc1ec19b5024acdaeea8bf8357117a79",
+          "feedback_sha256": "4f5f0bff5ff5b2ef2ab85299f85922e0b2424bc0dc6f2bafbd8eb5684f19237f",
+          "http": 200,
+          "limit": 65059,
+          "stop": "tool_use",
+          "tokens": [
+            15468,
+            9194
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "6c64a450fa88980be9a60a7f42c20ce1f88481e0453bf1f5e903e1a007e9db2e",
+          "http": 200,
+          "limit": 55865,
+          "stop": "tool_use",
+          "tokens": [
+            9729,
+            3071
+          ]
+        }
+      ],
+      "id": "b47",
+      "input_tokens": 25297,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 223.52,
+          "unit_cents": 10,
+          "worst_margin": 0.034156225632746215
+        },
+        "saved": "18b474a39025c97d6bdb87fa44606afdf544886f2d6f85cdf3206230c94d722b",
+        "status": "pass"
+      },
+      "output_tokens": 27206,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "4ba5640f80bdf310bc05c205191e6d5a74354d4c0306ca4ba8806fbde46fec09",
+        "design.json": "6c64a450fa88980be9a60a7f42c20ce1f88481e0453bf1f5e903e1a007e9db2e",
+        "submission.kicad_pcb": "7c254d43d303a74c6b030eb28943975825f1d589b51be672856c8aee21e793a4",
+        "submission.kicad_sch": "50d225848afeba4d39a4a318c57d7105db5196b6606fbd2c08ae0b18eff897ea"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 116.499,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "38da0a83af3611bd4544d16764b336cb20d17d9a7a559aa6d262e6f45b39d981",
+          "feedback_sha256": "ce5e3113e571a16f609fd876fb44c03b70b7b9361c441df9350a6e33e8f04882",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            4,
+            15518
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "cd9ff3d58e4dfb14fe0ab99cb6ae96d26926b1bd2baa769dea6c7f815a3edbe2",
+          "http": 200,
+          "limit": 24482,
+          "stop": "tool_use",
+          "tokens": [
+            2198,
+            4159
+          ]
+        }
+      ],
+      "id": "b48",
+      "input_tokens": 2202,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 137.738922,
+          "unit_cents": 10,
+          "worst_margin": 0.048535834922724966
+        },
+        "saved": "6fe6f3f4986950ad9aa23fb144675eb18bc6690dc56bed1c7954eac9971e1da3",
+        "status": "pass"
+      },
+      "output_tokens": 19677,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 2,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "6d52a38104cde2a2789cbdf2fa15555baa42a9f1d153a6cb41ffecac44d0ca7f",
+        "design.json": "cd9ff3d58e4dfb14fe0ab99cb6ae96d26926b1bd2baa769dea6c7f815a3edbe2",
+        "submission.kicad_pcb": "a9ecf7ebdff1834b92dd951697edea25b6e8df5ae564c73b359af8a912659b4b",
+        "submission.kicad_sch": "99d5eeed91d729c7534e0ff74b7ccdd32b4fad1ac94237787e9063c86d5638aa"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 71.463,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "b6962c443456ad2dafa49cdc41be3e3d1a9502e0f1442560613a06529861697a",
+          "feedback_sha256": "dff4b33f961707cf9cb013050d92b8dc13dc32a241aeb4034a0db478a06734b6",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            15110
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "b6962c443456ad2dafa49cdc41be3e3d1a9502e0f1442560613a06529861697a",
+          "http": 200,
+          "limit": 64890,
+          "stop": "tool_use",
+          "tokens": [
+            872,
+            377
+          ]
+        }
+      ],
+      "id": "b49",
+      "input_tokens": 1098,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 30,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 2,
+          "trace_mm": 117.148154,
+          "unit_cents": 5,
+          "worst_margin": 0.011604371009777403
+        },
+        "saved": "7bbd3917e6f0e09a52a41ca23933d9bc02732c9be2703d2ea96f5b8743df7b64",
+        "status": "pass"
+      },
+      "output_tokens": 15487,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "2f16a62b777408094083a52ea854828336f3dd461aaf55dde67b0b223e48ae47",
+        "design.json": "b6962c443456ad2dafa49cdc41be3e3d1a9502e0f1442560613a06529861697a",
+        "submission.kicad_pcb": "d800f38636b104887e7f83302081f6f8260b07b4ebb02e4a4d8d8ef6ccb22a5f",
+        "submission.kicad_sch": "64041a9de24ba593112579f101cd5cba1159638e6939b7445cdeeef5fca91b6a"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 147.537,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "3ea216df33442e38a6210eea406f58eb965262ca8b360ae07caf6ab54e4beb40",
+          "feedback_sha256": "879f32d05cd82de482aab48ec694cfe63bda8c16d2e8fb71736f035ce981cd19",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            15867
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "3ea216df33442e38a6210eea406f58eb965262ca8b360ae07caf6ab54e4beb40",
+          "http": 200,
+          "limit": 24133,
+          "stop": "tool_use",
+          "tokens": [
+            16990,
+            612
+          ]
+        }
+      ],
+      "id": "b50",
+      "input_tokens": 17075,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 126.12841,
+          "unit_cents": 10,
+          "worst_margin": 0.08558110713270768
+        },
+        "saved": "a6bda3649a34533a168b3c5d1d22898032971659c864c9a58e5aba10b45f432a",
+        "status": "pass"
+      },
+      "output_tokens": 16479,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "fcbd98516b98bf0a4112246d4213dacafc492d7a315a6f773e0c6d6c1400abd2",
+        "design.json": "3ea216df33442e38a6210eea406f58eb965262ca8b360ae07caf6ab54e4beb40",
+        "submission.kicad_pcb": "07c99a2614b049fed5a192f6df0c0f2a11e5ca8126e7ded808ae610873e8e780",
+        "submission.kicad_sch": "705e97a58e9da0ee1e8427eb4e818274aefa85b4745574378777e855caee36a5"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 387.547,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2764d82881b97b934664bf508ad8c190013fd63526039a8865028ba84ff206ab",
+          "feedback_sha256": "015f31965915e96e9736024166369421cd622da9308ab09f47782031e8acf85f",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            19477
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2764d82881b97b934664bf508ad8c190013fd63526039a8865028ba84ff206ab",
+          "http": 200,
+          "limit": 20523,
+          "stop": "tool_use",
+          "tokens": [
+            20006,
+            2577
+          ]
+        }
+      ],
+      "id": "b51",
+      "input_tokens": 20106,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 195.58,
+          "unit_cents": 10,
+          "worst_margin": 0.21119882725644334
+        },
+        "saved": "7e8786689178715c771e8f1c3820db59fcbfb2c7e66283cf06dad6e80bc60d73",
+        "status": "pass"
+      },
+      "output_tokens": 22054,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b72fedb5e55e446d6dd7a0002550237744460d0b0e2f2b853d1bd98794126298",
+        "design.json": "2764d82881b97b934664bf508ad8c190013fd63526039a8865028ba84ff206ab",
+        "submission.kicad_pcb": "0a6b4d087da9689100f0484b229703e3e00497b1605df67860f40bcdda24ec90",
+        "submission.kicad_sch": "b6b64e3cbbbbff51812ce0b88b612b4ecfd12016139feaa3357f8971985ee9b2"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 122.0,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            4,
+            20000
+          ]
+        }
+      ],
+      "id": "b52",
+      "input_tokens": 4,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 97.094,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            196,
+            20000
+          ]
+        }
+      ],
+      "id": "b53",
+      "input_tokens": 196,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 172.297,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            194,
+            20000
+          ]
+        }
+      ],
+      "id": "b54",
+      "input_tokens": 194,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 245.895,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            14395
+          ]
+        }
+      ],
+      "id": "b55",
+      "input_tokens": 210,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 14395,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 3,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 316.085,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "e1c9c98a4bedec15fb8517b832a2986d11be3a2d9ea21a8ac877e281b02d6433",
+          "feedback_sha256": "13ec0c9a7916cd62b6887dbbe40e5231919cba7fd393551a10d7b9ad3d0a3c11",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            70,
+            42677
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "e1c9c98a4bedec15fb8517b832a2986d11be3a2d9ea21a8ac877e281b02d6433",
+          "http": 200,
+          "limit": 37323,
+          "stop": "tool_use",
+          "tokens": [
+            1615,
+            3354
+          ]
+        }
+      ],
+      "id": "b56",
+      "input_tokens": 1685,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 198,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 5,
+          "trace_mm": 126.346307,
+          "unit_cents": 12,
+          "worst_margin": 0.20811126413573586
+        },
+        "saved": "b0b189740f3b595cfaf5be655ee1c30197eac60992e7b8f110110cef8eec81c5",
+        "status": "pass"
+      },
+      "output_tokens": 46031,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "0b12f5eb8c796b75bd3e07f4ca7cec2d49e937a38552e2b78d6a6b2644d6726f",
+        "design.json": "e1c9c98a4bedec15fb8517b832a2986d11be3a2d9ea21a8ac877e281b02d6433",
+        "submission.kicad_pcb": "276b204e0a3d5495c084da872af9472519224238de03631c5c54f4fa191c2b22",
+        "submission.kicad_sch": "2176358184191814b31c18b45a528cc27388e847011b042aaf27779df8f1fad1"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 123.037,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "9c282d1243d84744d1ca7c6c67d7ad967a921817aa43c1a6419afb8b96fc9eb5",
+          "feedback_sha256": "c741920c1d79db11bf78affc09b7f4794498ab0d943e4bc643cafe78596fa8ec",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            23406
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "9c282d1243d84744d1ca7c6c67d7ad967a921817aa43c1a6419afb8b96fc9eb5",
+          "http": 200,
+          "limit": 16594,
+          "stop": "tool_use",
+          "tokens": [
+            1387,
+            5320
+          ]
+        }
+      ],
+      "id": "b57",
+      "input_tokens": 1583,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "be29e232854c534f96ab5cd049e5bd78cf8eea663aeb1b739bfb9b176b769bd4",
+        "status": "runtime_error"
+      },
+      "output_tokens": 28726,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "a5b59aa774faeb23ef24de2b2cecc613491386f8f232eacd31a460d6a0fa44d5",
+        "design.json": "9c282d1243d84744d1ca7c6c67d7ad967a921817aa43c1a6419afb8b96fc9eb5",
+        "submission.kicad_pcb": "d1716b0e6cc0d20122fcf8245c625d7f499bd0df0839e1208634f791969bf580",
+        "submission.kicad_sch": "6ac986ebeaa0700e5d05b8a87c67078e24fdcc1756844930d14aac0e88079d2f"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 138.231,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "4cbb12d6cb344726c586302d3ef561c3aa04a52e51b15f5393797ca3e4f232f2",
+          "feedback_sha256": "e17dcf1e10bbba0ed7e73a8c1e614dae1c36c7b014acbffe1219094bbee2a55b",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            14371
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "4cbb12d6cb344726c586302d3ef561c3aa04a52e51b15f5393797ca3e4f232f2",
+          "http": 200,
+          "limit": 25629,
+          "stop": "tool_use",
+          "tokens": [
+            15125,
+            782
+          ]
+        }
+      ],
+      "id": "b58",
+      "input_tokens": 15319,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": null,
+          "drc": false,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {
+            "clearance": 1
+          },
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 146.538666,
+          "unit_cents": 10,
+          "worst_margin": null
+        },
+        "saved": "729fe65010f9509374cb7e51321f83e744c0a360e59898c60cfb82f46380641e",
+        "status": "physical_failure"
+      },
+      "output_tokens": 15153,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "physical_failure",
+      "submitted": {
+        "bom.csv": "b2edf81823c85785d3bdec3f33061c8b19695b1771419621decab8d8fc4a4565",
+        "design.json": "4cbb12d6cb344726c586302d3ef561c3aa04a52e51b15f5393797ca3e4f232f2",
+        "submission.kicad_pcb": "fbc1c7b3f49eb3bb97e299c0f7769420f76508d11f7d9f2b052dd6aabc91bc26",
+        "submission.kicad_sch": "f7b932feff15d08edf408e5d9fb79d4df25c882fd56c3d266dcc58c96a2a446d"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 337.256,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "c48e975e5b11a0c7c737ce6d398025c470ff122d2369c7d1fbe37ac728f22574",
+          "feedback_sha256": "b2ad8133d167fe60993edd4c32858d679e8b76c4dfbfa08fb23236e512d08292",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            16143
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "5b0432074fa00a6583053ac0ae756af7b55d84c3e8af65887f455ebc9186ae3a",
+          "feedback_sha256": "b2ad8133d167fe60993edd4c32858d679e8b76c4dfbfa08fb23236e512d08292",
+          "http": 200,
+          "limit": 3857,
+          "stop": "tool_use",
+          "tokens": [
+            17128,
+            2101
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "5b0432074fa00a6583053ac0ae756af7b55d84c3e8af65887f455ebc9186ae3a",
+          "http": 200,
+          "limit": 1756,
+          "stop": "tool_use",
+          "tokens": [
+            3108,
+            967
+          ]
+        }
+      ],
+      "id": "b59",
+      "input_tokens": 20446,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 146.538666,
+          "unit_cents": 10,
+          "worst_margin": 0.06377428518740101
+        },
+        "saved": "11567f232e12a639a8f84ba46c431fe36d0e6bededf8c0c3cbf8b1a30e8b9173",
+        "status": "pass"
+      },
+      "output_tokens": 19211,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "a5b857bc8a1886f714a0ed245fa302a1ef8428297451174d561544643f5559cc",
+        "design.json": "5b0432074fa00a6583053ac0ae756af7b55d84c3e8af65887f455ebc9186ae3a",
+        "submission.kicad_pcb": "140929c6db6ebcaa5a74030b684037558c7db8889bfea505442b33ae914cf7d8",
+        "submission.kicad_sch": "57e0b970b1d68f8da9d847318f41a40cdcbb293eb6de0e3e6f52ca4c13be951f"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 144.92,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            70,
+            20000
+          ]
+        }
+      ],
+      "id": "b60",
+      "input_tokens": 70,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 86.252,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 20000,
+          "stop": "max_tokens",
+          "tokens": [
+            226,
+            20000
+          ]
+        }
+      ],
+      "id": "b61",
+      "input_tokens": 226,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 20000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 146.865,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "97b2ae04899eb809e6b98e59fb0d1c58ab3ec5b1e2e3c5e58bd9658452834078",
+          "feedback_sha256": "c741920c1d79db11bf78affc09b7f4794498ab0d943e4bc643cafe78596fa8ec",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            14273
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2679a67f592ba2d9f155215b6082bd7848699dd34e80bd0a9a8d051647121fbe",
+          "http": 200,
+          "limit": 65727,
+          "stop": "tool_use",
+          "tokens": [
+            15396,
+            754
+          ]
+        }
+      ],
+      "id": "b62",
+      "input_tokens": 15481,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 0,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": null,
+        "saved": "65497b3460f1c37426ae591980a6aa3badbc6c8f07aefc7c57b1347b12611323",
+        "status": "runtime_error"
+      },
+      "output_tokens": 15027,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "runtime_error",
+      "submitted": {
+        "bom.csv": "a5b59aa774faeb23ef24de2b2cecc613491386f8f232eacd31a460d6a0fa44d5",
+        "design.json": "2679a67f592ba2d9f155215b6082bd7848699dd34e80bd0a9a8d051647121fbe",
+        "submission.kicad_pcb": "6257b590f58a01fa5ff3ab9d999be4f5a0704081747f3924edfe67c2ead8e0ac",
+        "submission.kicad_sch": "6ac986ebeaa0700e5d05b8a87c67078e24fdcc1756844930d14aac0e88079d2f"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 299.999,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "85293d55825e518677d1339677d73bdfbd70de0916c8df71350e67069b9a1c3c",
+          "feedback_sha256": "875ffb1e5bd93595d2231ce06aae90710a67986b1fd7fb0871760809fa238454",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            12249
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "f658a3cb0c789f89fc2cb5b82a4a7809b37fa0a2f0a91552ffc7989065f1fd6b",
+          "http": 200,
+          "limit": 67751,
+          "stop": "tool_use",
+          "tokens": [
+            12777,
+            4388
+          ]
+        }
+      ],
+      "id": "b63",
+      "input_tokens": 12877,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 170.18,
+          "unit_cents": 10,
+          "worst_margin": 0.14227933095453768
+        },
+        "saved": "0374ae7dc603f2329f8b6631db15331bcf15a03218877a5b8b514a248d99b8f8",
+        "status": "pass"
+      },
+      "output_tokens": 16637,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "ed0d1377f611c195d1e1fda93214d8263572194f9e3a76c9e300db57de172aff",
+        "design.json": "f658a3cb0c789f89fc2cb5b82a4a7809b37fa0a2f0a91552ffc7989065f1fd6b",
+        "submission.kicad_pcb": "678a363c658f866c01616bcb0439b6441606b717a336e06f6e76d74c8ae0c0d3",
+        "submission.kicad_sch": "2f4b6e91e1d516e7caaee0fce5e6f2d67494e61a4282ba437e24c1cc049dd566"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 256.328,
+      "events": [
+        {
+          "action": null,
+          "http": 200,
+          "limit": 40000,
+          "stop": "max_tokens",
+          "tokens": [
+            4,
+            40000
+          ]
+        }
+      ],
+      "id": "b64",
+      "input_tokens": 4,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 40000,
+      "participant": "budget_exhausted",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 182.518,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "c142fac05640ed1bfe008474c3ee8039a88a88a96f81eb1b7a4b7629b03da10d",
+          "feedback_sha256": "c5b53ef5da665f529f41281234597e5697d871f8986060633f6c8fc8a354faca",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            226,
+            36884
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "c142fac05640ed1bfe008474c3ee8039a88a88a96f81eb1b7a4b7629b03da10d",
+          "http": 200,
+          "limit": 3116,
+          "stop": "tool_use",
+          "tokens": [
+            1143,
+            1998
+          ]
+        }
+      ],
+      "id": "b65",
+      "input_tokens": 1369,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 131.60682,
+          "unit_cents": 10,
+          "worst_margin": 0.07205550708812125
+        },
+        "saved": "fe47a23f32ddcfd0a3d0e19e8b07daa4b6e0fbef8b55550a3c259aee4cef705f",
+        "status": "pass"
+      },
+      "output_tokens": 38882,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "e4803a2f70b0a878533cf9953c589f541f1439ca7242509ad0eb622223bb6c3f",
+        "design.json": "c142fac05640ed1bfe008474c3ee8039a88a88a96f81eb1b7a4b7629b03da10d",
+        "submission.kicad_pcb": "66ed2f898b604ded8405f61672b144e47cab3149ff50dafcd32e1de3682ccd4c",
+        "submission.kicad_sch": "f38ee98bffe45d6f5e14c0e0d2681070aca973f431124553b9ca30e1f82cf519"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 145.135,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "04b3d998fb244c0303f9c07499ba949d4b55ec35910128957d625735f67deb9e",
+          "feedback_sha256": "794109d43bc80bc0bb6849b53d9b77493a5fef121d3078c9545bbd1ef4e7f38c",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            85,
+            7879
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "881ab29754a98c525587afe7384874f5333a9bbe9a658b23c9819f76b212dd76",
+          "feedback_sha256": "847ee3de6247ca967fff1eca04f3edc0e118deaa0aa458ae5a0c12dce8b9ac26",
+          "http": 200,
+          "limit": 12121,
+          "stop": "tool_use",
+          "tokens": [
+            7988,
+            6437
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "881ab29754a98c525587afe7384874f5333a9bbe9a658b23c9819f76b212dd76",
+          "http": 200,
+          "limit": 5684,
+          "stop": "tool_use",
+          "tokens": [
+            7523,
+            514
+          ]
+        }
+      ],
+      "id": "b66",
+      "input_tokens": 15596,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 139.046307,
+          "unit_cents": 10,
+          "worst_margin": 0.07108439221520048
+        },
+        "saved": "ef038bf94c1f3bde9ef6a165788ddad3c3e8102de3a23506ab89e7afb5c4b2d0",
+        "status": "pass"
+      },
+      "output_tokens": 14830,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "743ff5af604e6e1f684a78b7c05ebf3e7a68f3df491e1e346853a66509c25fb0",
+        "design.json": "881ab29754a98c525587afe7384874f5333a9bbe9a658b23c9819f76b212dd76",
+        "submission.kicad_pcb": "98e968af8568d2683463199ea6f758fcdef5bcafbb082740d247b3c7fb818bd4",
+        "submission.kicad_sch": "649ba7cb032e1ccd2edd584e29cbd05d11bef44ab1b757bf2d4d2b309848dcb7"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 20000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 286.72,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "8063dc6e53d35d90941065673724195a6d52768b4901cf116c5bf86ffe056434",
+          "feedback_sha256": "7dba3de1f3c47a6fa0e8b4635a8ae2b5ac8d3b757c67fcabc8b9b805af3e88fc",
+          "http": 200,
+          "limit": 20000,
+          "stop": "tool_use",
+          "tokens": [
+            100,
+            11705
+          ]
+        },
+        {
+          "action": "preview_design",
+          "design_sha256": "90fa36d7870880348a1f172b88b29e6359a9a156188bd310e6c2a7e91a8a661f",
+          "feedback_sha256": "7dba3de1f3c47a6fa0e8b4635a8ae2b5ac8d3b757c67fcabc8b9b805af3e88fc",
+          "http": 200,
+          "limit": 8295,
+          "stop": "tool_use",
+          "tokens": [
+            12230,
+            2832
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "b2fd915a326ce1e58455dee338701ee762745f5f3fd81699b05fe01cdcb29bf3",
+          "http": 200,
+          "limit": 5463,
+          "stop": "tool_use",
+          "tokens": [
+            3455,
+            1453
+          ]
+        }
+      ],
+      "id": "b67",
+      "input_tokens": 15785,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 102,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 173.99,
+          "unit_cents": 10,
+          "worst_margin": 0.1842588392671829
+        },
+        "saved": "d358ee623ec0547f442dd9e7ec181103b6c7899f79b9ca0dec3a952bb8926b76",
+        "status": "pass"
+      },
+      "output_tokens": 15990,
+      "participant": "delivered",
+      "previews": 2,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "b2cae89d5b0044f1973b371da8555fe1f028c1021bc8cef6ad01adc6c9a1bf46",
+        "design.json": "b2fd915a326ce1e58455dee338701ee762745f5f3fd81699b05fe01cdcb29bf3",
+        "submission.kicad_pcb": "a4eeec7cba37487901762ed2afac05d3b1153c7148d250cb9bba32580811e1f5",
+        "submission.kicad_sch": "d8cc016f2866d8ff1ce1efe48d54acbb23cd98dec949ab335ca473c66258a9fb"
+      }
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 188.58,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "f1c2acaf594724e1d150137ca39ac33c93fcac8bb1644369e1b230ef41cfd702",
+          "feedback_sha256": "847ee3de6247ca967fff1eca04f3edc0e118deaa0aa458ae5a0c12dce8b9ac26",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            4,
+            20020
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "f1c2acaf594724e1d150137ca39ac33c93fcac8bb1644369e1b230ef41cfd702",
+          "http": 200,
+          "limit": 59980,
+          "stop": "tool_use",
+          "tokens": [
+            2121,
+            4222
+          ]
+        }
+      ],
+      "id": "b68",
+      "input_tokens": 2125,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 150.183639,
+          "unit_cents": 10,
+          "worst_margin": 0.07108439221520048
+        },
+        "saved": "fe59cf92c2741c3b2d05b540fe34f8e8ac989a90931b7bf67b637e95202698e6",
+        "status": "pass"
+      },
+      "output_tokens": 24242,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "6a89bdab5ba9118722234cee9fdf0542b061a927d98c01c356830cc82ace4162",
+        "design.json": "f1c2acaf594724e1d150137ca39ac33c93fcac8bb1644369e1b230ef41cfd702",
+        "submission.kicad_pcb": "d5d8d47c86ecfcb978990b9474fd701b4abf3198859fff0fe3ca8919e07dea98",
+        "submission.kicad_sch": "cd31cf48c306390220888147699532ce936eeff8a574ea69a1f54818ceb119a1"
+      }
+    },
+    {
+      "arm": "deepseek-flash",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 104.896,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "f32fa997668f5c066291d0ad9286ade5e91c881df19021d3ac906884004ee50d",
+          "feedback_sha256": "fc88b0e3330a3436ba092c740b4840837b363a97d042030db4fe2716255f2e86",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            196,
+            18427
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "f32fa997668f5c066291d0ad9286ade5e91c881df19021d3ac906884004ee50d",
+          "http": 200,
+          "limit": 61573,
+          "stop": "tool_use",
+          "tokens": [
+            1526,
+            4163
+          ]
+        }
+      ],
+      "id": "b69",
+      "input_tokens": 1722,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 204,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 4,
+          "trace_mm": 212.48841,
+          "unit_cents": 10,
+          "worst_margin": 0.03178100130074469
+        },
+        "saved": "82f988880a40dead6490e6d05547baf1990d8ea8eec50e6aa4000374c9d27606",
+        "status": "pass"
+      },
+      "output_tokens": 22590,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "6626643e0f0292b737cfed1c9012719c76bfbba42e37367f6800f6b6577f30d9",
+        "design.json": "f32fa997668f5c066291d0ad9286ade5e91c881df19021d3ac906884004ee50d",
+        "submission.kicad_pcb": "ea4f95b533ebded1635c7310a745add8a1cb761edee881bf6f5939b5445c78f1",
+        "submission.kicad_sch": "3aadda7309424f727407a936bd42705e8c750577f6faab709a4a2f63ca7a50af"
+      }
+    },
+    {
+      "arm": "qwen4-max",
+      "cap": 80000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 100.69,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "08d5af6747dc74838a3c0e0e8bdf11d479fe766052831d3468b899830526e1dd",
+          "feedback_sha256": "6a02a093a09299035147bf46b6013b3a49f0950eca5cf41e8e8396913f8a13d4",
+          "http": 200,
+          "limit": 80000,
+          "stop": "tool_use",
+          "tokens": [
+            194,
+            9680
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "08d5af6747dc74838a3c0e0e8bdf11d479fe766052831d3468b899830526e1dd",
+          "http": 200,
+          "limit": 70320,
+          "stop": "tool_use",
+          "tokens": [
+            10431,
+            507
+          ]
+        }
+      ],
+      "id": "b70",
+      "input_tokens": 10625,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": {
+        "engines": {
+          "kicad": "10.0.8",
+          "ngspice": "44.2"
+        },
+        "gates": {
+          "agreement": true,
+          "behavior": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "mechanical": true,
+          "parity": true,
+          "procurement": true,
+          "topology": true
+        },
+        "observations": 54,
+        "outside": 0,
+        "physical_counts": {
+          "drc": {},
+          "erc": {},
+          "opens": 0,
+          "parity": {}
+        },
+        "quality": {
+          "components": 3,
+          "trace_mm": 136.378666,
+          "unit_cents": 8,
+          "worst_margin": 0.221972652608398
+        },
+        "saved": "b517b36b560fbd71e37d694af5fc6f9af4c1e2f2af4f0795157f96d07d1b1f74",
+        "status": "pass"
+      },
+      "output_tokens": 10187,
+      "participant": "delivered",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": null,
+      "repeat": 3,
+      "status": "pass",
+      "submitted": {
+        "bom.csv": "3090669921d940b4cc9c5784ac667932b089c1e727a7cfa74a47eb05f4f4b989",
+        "design.json": "08d5af6747dc74838a3c0e0e8bdf11d479fe766052831d3468b899830526e1dd",
+        "submission.kicad_pcb": "c96cb28ea1ffee011e9e9d7fe8a4a886666be5790258fcbbbed34cdb08bfea23",
+        "submission.kicad_sch": "126693657c64a00d36ec8326fade9df67d339932ec2d9cbfe108d756123115ce"
+      }
+    },
+    {
+      "arm": "glm-5.4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 227.897,
+      "events": [
+        {
+          "action": "preview_design",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            210,
+            13809
+          ]
+        }
+      ],
+      "id": "b71",
+      "input_tokens": 210,
+      "kit": "02ec36e4700d2a17cd85123d4ae334bcb32a072f5c41c48023adef185b54a63b",
+      "native": null,
+      "output_tokens": 13809,
+      "participant": "invalid_submission",
+      "previews": 0,
+      "product": "H02",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "invalid_schema",
+      "repeat": 3,
+      "status": "invalid_submission"
+    },
+    {
+      "arm": "MiniMax/MiniMax-M4",
+      "cap": 40000,
+      "config": {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      "elapsed_s": 287.757,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "cdc8770a92b2bc4dd9d09a119ec3a04c521df1618f9750630d532f372a23b8f2",
+          "feedback_sha256": "2f2c3962112b1c22f82a2c6fb8cf4c53c48619663eceb779ba8ed1cf409c2101",
+          "http": 200,
+          "limit": 40000,
+          "stop": "tool_use",
+          "tokens": [
+            70,
+            37900
+          ]
+        },
+        {
+          "action": null,
+          "http": 200,
+          "limit": 2100,
+          "stop": "max_tokens",
+          "tokens": [
+            1794,
+            2100
+          ]
+        }
+      ],
+      "id": "b72",
+      "input_tokens": 1864,
+      "kit": "d27b076971dc4413823e8238d9af5f08248b85573457900d4cc97db36d901247",
+      "native": null,
+      "output_tokens": 40000,
+      "participant": "budget_exhausted",
+      "previews": 1,
+      "product": "H01",
+      "protocol": "copperloop-budget-1.1.2",
+      "reason": "output_cap",
+      "repeat": 3,
+      "status": "budget_exhausted"
+    }
+  ]
+}

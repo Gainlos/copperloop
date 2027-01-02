@@ -1,0 +1,144 @@
+{
+  "closure": "75e92b0418ca953fc3d94557cf8a9ea9bb3dbb47540a26b09bb19101d15b5bfc",
+  "completed": {
+    "1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500": "27dd1f6a096d41772db138953126991d1a2e5ba59d0da4c2fc24e687a5ca3b38",
+    "2323371da9b89875b6689fb6c003fcd4deb9b9f3ac7c4b2b1acccdf4d545589e": "889a7df294e481c460c3d918328524c52faa453e22711f4fb6eb22fa37193a76",
+    "3ca1af880c8bdb9b690b35583f78c64233dd1351f8a348e6ad440691008adbe6": "6e7d1f29d7ab9765601ee088305ff88a2b84c0b5d10690cc3db2a3fe3f039165",
+    "4de537d0d8158ee940a7f9780b2e25e3bc1a4e8917f38317a7050f204a2388a0": "22f8731717a97656a458faffb5a0dca5a4f4c3722a4b9520db3108d94632eb5f",
+    "5451cc48f19e2318e53f94116f6ed0cfc73fac8c93a127166409716c193d417d": "733198cc8a79112c79952fe2ce11cc54d36f7657a6ad1023e113920a49a71b63"
+  },
+  "different_fields": [
+    "failed"
+  ],
+  "first_grade_sha256": "61e993a41b8c97211161b09da8cbf8dec78393b5da973eb5294385637281707c",
+  "lock": "3cf82dcfbd864112985fd9f277f8c4d60463847653393b00ec3e08ddabe30815",
+  "original_order": [
+    "L01/on",
+    "L01/polarity",
+    "L03/on",
+    "L03/polarity"
+  ],
+  "readback": {
+    "input": {
+      "bom.csv": "project,reference,sku,quantity\r\nL03,D910,BX2,200\r\nL02,D910,BX1,200\r\nL01,D910,BX3,200\r\n",
+      "placements.csv": "project,reference,sku,clockwise_deg\r\nL03,D910,BX2,90\r\nL02,D910,BX1,180\r\nL01,D910,BX3,270\r\n"
+    },
+    "record": {
+      "L01": {
+        "pads": {
+          "CL_IND": [
+            0,
+            -1000
+          ],
+          "GND": [
+            0,
+            1000
+          ]
+        },
+        "physical_sha256": "2875b7e3e116c2362ed6122eeec6ac4adce18218054e96a67880b993c3c38313",
+        "resistor": "1.8k",
+        "saved_sha256": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+        "values": [
+          4.999473e-15,
+          4.749673e-15,
+          4.749673e-15,
+          4.750107e-15,
+          4.750107e-15,
+          5.249707e-15,
+          5.249707e-15,
+          5.249707e-15,
+          5.249707e-15,
+          2.999716e-16,
+          2.999716e-16,
+          2.999716e-16,
+          2.999716e-16,
+          2.999716e-16,
+          0.002777778,
+          0.002665544,
+          0.002612761,
+          0.002946128,
+          0.002887789
+        ]
+      },
+      "L02": {
+        "pads": {
+          "CL_IND": [
+            -1000,
+            0
+          ],
+          "GND": [
+            1000,
+            0
+          ]
+        },
+        "physical_sha256": "c092b3bbd1ddcb6b810c60a9aa86cb17bdc88d8ddbfe62b12c42b18655ee8147",
+        "resistor": "820R",
+        "saved_sha256": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+        "values": [
+          0.001669083,
+          0.001450686,
+          0.001534222,
+          0.001423533,
+          0.001505441,
+          0.001836462,
+          0.001920697,
+          0.001801789,
+          0.001884382,
+          3.49601e-16,
+          3.262906e-16,
+          3.984443e-16,
+          3.26887e-16,
+          3.989864e-16,
+          0.00402439,
+          0.003861789,
+          0.003785318,
+          0.004268293,
+          0.004183772
+        ]
+      },
+      "L03": {
+        "pads": {
+          "CL_IND": [
+            0,
+            1000
+          ],
+          "GND": [
+            0,
+            -1000
+          ]
+        },
+        "physical_sha256": "ca3921b231ce8a9122c4e4864a97b32e6469e87fb7f1cc9cccc9d7584b5a0499",
+        "resistor": "1.8k",
+        "saved_sha256": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23",
+        "values": [
+          4.999473e-15,
+          4.749673e-15,
+          4.750107e-15,
+          4.750107e-15,
+          4.75054e-15,
+          5.249707e-15,
+          5.250141e-15,
+          5.249707e-15,
+          5.250574e-15,
+          3.001343e-16,
+          3.000801e-16,
+          3.00324e-16,
+          3.000801e-16,
+          3.00324e-16,
+          0.002777778,
+          0.002665544,
+          0.002612761,
+          0.002946128,
+          0.002887789
+        ]
+      }
+    }
+  },
+  "replay_order": [
+    "L03/on",
+    "L03/polarity",
+    "L01/on",
+    "L01/polarity"
+  ],
+  "submission": "5d02ae8a5d6794384909c266ef3dde79b5019a47d6ca41eca84de196a9d4cab1"
+}

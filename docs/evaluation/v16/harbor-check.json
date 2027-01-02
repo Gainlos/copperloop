@@ -1,0 +1,151 @@
+{
+  "protocol": "copperloop-harbor-controls-1",
+  "verifier_environment_mode": "separate",
+  "trials": [
+    {
+      "track": "design",
+      "case": "D01",
+      "agent": "nop",
+      "task_checksum": "6bed173785d5ce5a50f5df5049908581175aa3a6409864fea30ecf9c670b0c97",
+      "reward": 0.0,
+      "status": "physical_failure",
+      "measurements": 0
+    },
+    {
+      "track": "design",
+      "case": "D01",
+      "agent": "oracle",
+      "task_checksum": "6bed173785d5ce5a50f5df5049908581175aa3a6409864fea30ecf9c670b0c97",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 20
+    },
+    {
+      "track": "design",
+      "case": "D02",
+      "agent": "nop",
+      "task_checksum": "df5d187c6a747540741c06f79cc800c64fd0e6dc1b90c61eecfe447075934174",
+      "reward": 0.0,
+      "status": "physical_failure",
+      "measurements": 0
+    },
+    {
+      "track": "design",
+      "case": "D02",
+      "agent": "oracle",
+      "task_checksum": "df5d187c6a747540741c06f79cc800c64fd0e6dc1b90c61eecfe447075934174",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 20
+    },
+    {
+      "track": "design",
+      "case": "D03",
+      "agent": "nop",
+      "task_checksum": "7823dcda351a43a5d8bca27c12037bc418f22b323435167cea65596c8fb9680e",
+      "reward": 0.0,
+      "status": "physical_failure",
+      "measurements": 0
+    },
+    {
+      "track": "design",
+      "case": "D03",
+      "agent": "oracle",
+      "task_checksum": "7823dcda351a43a5d8bca27c12037bc418f22b323435167cea65596c8fb9680e",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 40
+    },
+    {
+      "track": "design",
+      "case": "D04",
+      "agent": "nop",
+      "task_checksum": "792be637511141152de12fbf5de83028607c597d42782596f6e88bd9c41652df",
+      "reward": 0.0,
+      "status": "physical_failure",
+      "measurements": 0
+    },
+    {
+      "track": "design",
+      "case": "D04",
+      "agent": "oracle",
+      "task_checksum": "792be637511141152de12fbf5de83028607c597d42782596f6e88bd9c41652df",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 25
+    },
+    {
+      "track": "receivers",
+      "case": "N01",
+      "agent": "nop",
+      "task_checksum": "3ce7a29f771559197675b380d0989f290c9b6851723b2415d5d85ca2adf7a924",
+      "reward": 0.0,
+      "status": "electrical_failure",
+      "measurements": 54
+    },
+    {
+      "track": "receivers",
+      "case": "N01",
+      "agent": "oracle",
+      "task_checksum": "3ce7a29f771559197675b380d0989f290c9b6851723b2415d5d85ca2adf7a924",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 54
+    },
+    {
+      "track": "receivers",
+      "case": "N03",
+      "agent": "nop",
+      "task_checksum": "d18038bcf56de98afc4e89b27a07aeb5f77e51bd5e2ae2c43f8349afcf959747",
+      "reward": 0.0,
+      "status": "electrical_failure",
+      "measurements": 54
+    },
+    {
+      "track": "receivers",
+      "case": "N03",
+      "agent": "oracle",
+      "task_checksum": "d18038bcf56de98afc4e89b27a07aeb5f77e51bd5e2ae2c43f8349afcf959747",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 54
+    },
+    {
+      "track": "receivers",
+      "case": "N04",
+      "agent": "nop",
+      "task_checksum": "9c9453ae008202c0a890f801a22e9f698347dd0c84513e3389cf01a67e86d24c",
+      "reward": 0.0,
+      "status": "electrical_failure",
+      "measurements": 520
+    },
+    {
+      "track": "receivers",
+      "case": "N04",
+      "agent": "oracle",
+      "task_checksum": "9c9453ae008202c0a890f801a22e9f698347dd0c84513e3389cf01a67e86d24c",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 520
+    },
+    {
+      "track": "receivers",
+      "case": "N05",
+      "agent": "nop",
+      "task_checksum": "357cae0b1a9503a63134e5d3c6ee090e0f846123e993b249b814af356102015e",
+      "reward": 0.0,
+      "status": "electrical_failure",
+      "measurements": 520
+    },
+    {
+      "track": "receivers",
+      "case": "N05",
+      "agent": "oracle",
+      "task_checksum": "357cae0b1a9503a63134e5d3c6ee090e0f846123e993b249b814af356102015e",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 520
+    }
+  ],
+  "measurements": 2401
+}

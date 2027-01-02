@@ -1,0 +1,216 @@
+{
+  "protocol": "copperloop-indicator-grid-1",
+  "validator_sha256": "fa49eb392b825e8a85ba8c9c9514b7c8a84babc9a9150f5a0a3a12ee7a59b562",
+  "records": [
+    {
+      "task": "L01",
+      "example": "original",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "7bb0ebb67535824f8bd7261ff15ba300cc32d5a6e39167c47492a98383292c38"
+    },
+    {
+      "task": "L01",
+      "example": "path1-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "549d925579bd9f1ad666dce3bc17f833a02b69934379e8eb357b08986d06a2da"
+    },
+    {
+      "task": "L01",
+      "example": "path1-10000",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "4a46bce6e2ab7fbe98e99c71d9bcb752842ffca107dee423a035940b1633155b"
+    },
+    {
+      "task": "L01",
+      "example": "path1-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "24ca342c090aeb6373402dffc39a5d9b627bce989cf3a443562acd3ebd548dc3"
+    },
+    {
+      "task": "L01",
+      "example": "path2-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "80fa19bf285d4fe1ca5712b19c0823ec7fbe48aaf0d87a3cf680f3d84964af5b"
+    },
+    {
+      "task": "L01",
+      "example": "path2-10000",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "de3ad1483cd9a21201dbec1f078e9920b94be5c7aaaa305652183b86b7202a41"
+    },
+    {
+      "task": "L01",
+      "example": "path2-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "42859b8f2e011fd528349577108dd4861911172bc042ebb4a92a2d0ed5d7ec62"
+    },
+    {
+      "task": "L01",
+      "example": "path3-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "1268a3be26e5ae8933c9fd099a180925794a209d0f8b7976002c264c64c1b873"
+    },
+    {
+      "task": "L01",
+      "example": "path3-10000",
+      "allowed": true,
+      "initial": "direction",
+      "submitted_sha256": "621b7fd759f27754d20ed096aa05259e63d0d476c4f0f9f415c2360a1cd56122"
+    },
+    {
+      "task": "L01",
+      "example": "path3-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "0b0c30bc790bc3178f4a293db6bfbcfa5e1c22147e813dcd67193fd69f1f9bfd"
+    },
+    {
+      "task": "L02",
+      "example": "original",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "8db90afff5f949a84ab85ea07f5a764b34b109f75aad361e1064f96dd6899fb8"
+    },
+    {
+      "task": "L02",
+      "example": "path1-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "0ef976b982f3ebc25e2050457e521ec945b1abcf6a98ddd108d945c3f71b5893"
+    },
+    {
+      "task": "L02",
+      "example": "path1-10000",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "f76e7c0af5d08d4b3bcbbbe7bdc71d432e25e1a32414c6fae5e67b85bb6e9e0b"
+    },
+    {
+      "task": "L02",
+      "example": "path1-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "899debdba45845771754f38b76387fc8a2b48fcdba7e15c5c19db192961edab2"
+    },
+    {
+      "task": "L02",
+      "example": "path2-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "7a56fe9a72457f35e4dfa3210458467c262fee544a31fef9ef169ca205d25c2d"
+    },
+    {
+      "task": "L02",
+      "example": "path2-10000",
+      "allowed": true,
+      "initial": "direction",
+      "submitted_sha256": "48a406fa099951a46484110d4571b87276ed5a021f7f36cce1fafda75a6e39c0"
+    },
+    {
+      "task": "L02",
+      "example": "path2-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "91beba6982f06cc91aa96afa672dd4ef99fb33a1e853207918535900004b256f"
+    },
+    {
+      "task": "L02",
+      "example": "path3-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "d5ffdd2f279c9d90d3d6ec70adc5a6e558a21c38ef32dcfb1a3d7eb81439146d"
+    },
+    {
+      "task": "L02",
+      "example": "path3-10000",
+      "allowed": true,
+      "initial": "direction",
+      "submitted_sha256": "2fe4b2dec54a44426eb320fd679f738d203c2f6fe7263faeb0c470948e5305a4"
+    },
+    {
+      "task": "L02",
+      "example": "path3-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "de1a4efd6998237556266a3f5ff2656eac9cc315d792bdd2f39585f0c784b5aa"
+    },
+    {
+      "task": "L03",
+      "example": "original",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "fe390e04e829457150927b361dc3920e985239aa36d0c637b3454599608f5c88"
+    },
+    {
+      "task": "L03",
+      "example": "path1-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "860409523ce0de2fd74e424f1859b7bcc1463ae6d2809dc618165a68fd1bc91e"
+    },
+    {
+      "task": "L03",
+      "example": "path1-10000",
+      "allowed": true,
+      "initial": "direction",
+      "submitted_sha256": "73915f52184c4809dd74e098b040a66847a1afe96892d207b7f3ea928b8e1c34"
+    },
+    {
+      "task": "L03",
+      "example": "path1-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "2d186d73743b758cea96ff6735c77be4e287606586998747da28733fab4d2079"
+    },
+    {
+      "task": "L03",
+      "example": "path2-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "1a3f45b33af10ce692f2da8d3b9c78cae489599458ce4a15371f20948bced33a"
+    },
+    {
+      "task": "L03",
+      "example": "path2-10000",
+      "allowed": true,
+      "initial": "direction",
+      "submitted_sha256": "7f55449ee4e6ec7bc57759670aef8d6e00f4c34d5116bfd92d580aafd56dd663"
+    },
+    {
+      "task": "L03",
+      "example": "path2-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "7668a8a5434fb7d50fdda9d2494cb7990406ecec8698e18a05efb4941562ffe0"
+    },
+    {
+      "task": "L03",
+      "example": "path3-9999",
+      "allowed": false,
+      "initial": "direction",
+      "submitted_sha256": "fb28cc9df28b4732db60160f4c655686028d37d1b99c946357604576251867c5"
+    },
+    {
+      "task": "L03",
+      "example": "path3-10000",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "a395b69cd349412a125ebd9a13577ea82fa9a0bafb864e6598ce147c5ddbaf26"
+    },
+    {
+      "task": "L03",
+      "example": "path3-10001",
+      "allowed": true,
+      "initial": "valid",
+      "submitted_sha256": "fe4b1292ad4480b1d796484c1ac371367bb80e0059de6c6578ec513e9011f025"
+    }
+  ]
+}

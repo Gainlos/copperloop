@@ -1,0 +1,1924 @@
+{
+  "records": {
+    "M1": {
+      "actions": 60,
+      "bound": 494,
+      "certificate": null,
+      "exact": {
+        "actions": 60,
+        "blocked_by_combination": 0,
+        "blocked_by_rectangle": 360,
+        "counts": [
+          0,
+          86400,
+          1779840
+        ],
+        "feasible_layouts": 4680,
+        "layouts": 5040,
+        "minimum": 1,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          1200,
+          24720
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            522,
+            516,
+            534,
+            526,
+            522,
+            524
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 655320,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 22,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 120,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "7ddd40af045c712f001a3d24634876ccddd690eafd05d665f7f34fd77cb49b5b",
+          "quality": 516,
+          "routes": 6,
+          "separate": [
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "60b649acea4b643fa3ea05f476aaf2773246312d65bdd4a87e4470ba1a63e75a"
+        },
+        "first": {
+          "attempted_costs": [
+            572
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 703580,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 78,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.523683427775,
+            "observations": 120,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "94e2027628c00439de6661fc68f00841f96a0267eb4628f59cbe82702440ea09",
+          "quality": 572,
+          "routes": 1,
+          "separate": [
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "f15624b9a6108fbd0bf77ca52c8bf4acb4b658be76d9accb92ba54073ba48f83"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            522
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 662940,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 28,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 120,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "c49e6c3d25fd5792d559fbd742e37daa0d5fdf0f436709ffffb318b3aa86bf87",
+          "quality": 522,
+          "routes": 1,
+          "separate": [
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "a92bb1f0aa3def6aa0493c34f4505838031a8ce92367d0bad396f0a4319ff531"
+        },
+        "separate": {
+          "attempted_costs": [
+            498
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 632460,
+            "vias": 0
+          },
+          "ideal": {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "second": [
+              1,
+              3,
+              4
+            ]
+          },
+          "lower_gap": null,
+          "measured": {
+            "collisions": [
+              {
+                "keys": [
+                  [
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    3,
+                    4
+                  ]
+                ],
+                "scan": 79
+              }
+            ],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 4,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": {
+              "bits": "001001111",
+              "corner": "fast",
+              "keys": [
+                0,
+                1,
+                4
+              ],
+              "output": 65535,
+              "reason": "missing_key"
+            },
+            "min_margin_v": 0.523683427775,
+            "observations": 120,
+            "rejected_required": 4,
+            "status": "collision"
+          },
+          "panel": "d70626be8be52e4a3c3144463daccd7b207aaff4f43126fa8fab3112582cdc0d",
+          "quality": 498,
+          "routes": 1,
+          "separate": [
+            true,
+            true
+          ],
+          "status": "failed",
+          "submission": "f2ce80e41ce7d65ca6b34073aa516f7d890aa8ae71e7039a8884d181570c2d90"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            522,
+            516,
+            534,
+            522,
+            522,
+            526
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 655320,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 22,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 120,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "7ddd40af045c712f001a3d24634876ccddd690eafd05d665f7f34fd77cb49b5b",
+          "quality": 516,
+          "routes": 6,
+          "separate": [
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "60b649acea4b643fa3ea05f476aaf2773246312d65bdd4a87e4470ba1a63e75a"
+        }
+      }
+    },
+    "M2": {
+      "actions": 66,
+      "bound": 518,
+      "certificate": null,
+      "exact": {
+        "actions": 66,
+        "blocked_by_combination": 1800,
+        "blocked_by_rectangle": 720,
+        "counts": [
+          0,
+          3456,
+          404352
+        ],
+        "feasible_layouts": 2520,
+        "layouts": 5040,
+        "minimum": 1,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          48,
+          5616
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            4,
+            7,
+            1,
+            2,
+            3,
+            5,
+            6,
+            8
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            564,
+            542,
+            549,
+            558,
+            542,
+            550
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 688340,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 24,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 132,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "5d8c26491d2534572ef263e12ea4ed6d40102f14d6262fecf185528348b0c74a",
+          "quality": 542,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "26a192bbaa755a11d1a6e4f4a8f564f0feb92c4d682558895e7bc09900a077d3"
+        },
+        "first": {
+          "attempted_costs": [
+            646
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 797560,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 128,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.523683427775,
+            "observations": 132,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "b099097d4622389aa1362a7a43a7c8d7e1955451da90feddb36db559647e531c",
+          "quality": 646,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "79706d073d4bdc80a9d830a7d491d5a428708384220d14bdc2f1684017340961"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            564
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 693420,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 46,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 132,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "02e7f90b44cdfab33fc123b1c66411b531c99cf077cd2cf33ed0adcc44077c4e",
+          "quality": 564,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "1e37403edc1500d2f0133d4bc482aabd9fcae30e11613cc5316943ed721b2110"
+        },
+        "separate": {
+          "attempted_costs": [
+            498
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 632460,
+            "vias": 0
+          },
+          "ideal": {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "second": [
+              1,
+              3,
+              4
+            ]
+          },
+          "lower_gap": null,
+          "measured": {
+            "collisions": [
+              {
+                "keys": [
+                  [
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    3,
+                    4
+                  ]
+                ],
+                "scan": 79
+              }
+            ],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 4,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": {
+              "bits": "001001111",
+              "corner": "fast",
+              "keys": [
+                0,
+                1,
+                4
+              ],
+              "output": 65535,
+              "reason": "missing_key"
+            },
+            "min_margin_v": 0.523683427775,
+            "observations": 132,
+            "rejected_required": 4,
+            "status": "collision"
+          },
+          "panel": "d70626be8be52e4a3c3144463daccd7b207aaff4f43126fa8fab3112582cdc0d",
+          "quality": 498,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true
+          ],
+          "status": "failed",
+          "submission": "21ce0fe02fa29be0d07e99a23eb245627f051413cd125c76b70b859aafcd7180"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            564,
+            562,
+            542,
+            549,
+            582,
+            556
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 688340,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 24,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.523683427775,
+            "observations": 132,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "75b6676b1a9d7582e97b2340d0eedfc6e549fecf1a36fd7b7cdbe4e7af8f54dc",
+          "quality": 542,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "23f5bf6b22f702fc716ab7e9ec6063ef3e7c1ceef1dd65317e4a1ebc5af915c5"
+        }
+      }
+    },
+    "M3": {
+      "actions": 70,
+      "bound": 496,
+      "certificate": null,
+      "exact": {
+        "actions": 70,
+        "blocked_by_combination": 4560,
+        "blocked_by_rectangle": 360,
+        "counts": [
+          0,
+          8640,
+          69120
+        ],
+        "feasible_layouts": 120,
+        "layouts": 5040,
+        "minimum": 1,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          120,
+          960
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            5,
+            8,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            514,
+            529,
+            542,
+            550,
+            560,
+            536
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 652780,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 18,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.531345314222,
+            "observations": 140,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "aff29148ee8f2787f0eba9c236bb7ee17a216070091a5d52dec3c113b9de5252",
+          "quality": 514,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "e1313377cbd0b55892420f2ba75138432335967b4f0b538ca756a7326dd71dab"
+        },
+        "first": {
+          "attempted_costs": [
+            597
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 758190,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 101,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.531345314222,
+            "observations": 140,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "6c24f0b5808deabf801d8b8ae2a8692d034073c635a8a5485a5d87bea0a7efaa",
+          "quality": 597,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "fdfa73aada270f18c65d4a6fb63a2f62522db19f041c7e78b568bb563f78e611"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            514
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 652780,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 18,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.531345314222,
+            "observations": 140,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "aff29148ee8f2787f0eba9c236bb7ee17a216070091a5d52dec3c113b9de5252",
+          "quality": 514,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "e1313377cbd0b55892420f2ba75138432335967b4f0b538ca756a7326dd71dab"
+        },
+        "separate": {
+          "attempted_costs": [
+            490
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 622300,
+            "vias": 0
+          },
+          "ideal": {
+            "bits": "001001111",
+            "first": [
+              0,
+              1,
+              4
+            ],
+            "second": [
+              1,
+              3,
+              4
+            ]
+          },
+          "lower_gap": null,
+          "measured": {
+            "collisions": [
+              {
+                "keys": [
+                  [
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    3,
+                    4
+                  ]
+                ],
+                "scan": 79
+              },
+              {
+                "keys": [
+                  [
+                    0,
+                    2,
+                    5
+                  ],
+                  [
+                    2,
+                    3,
+                    5
+                  ]
+                ],
+                "scan": 151
+              }
+            ],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 8,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": {
+              "bits": "001001111",
+              "corner": "fast",
+              "keys": [
+                0,
+                1,
+                4
+              ],
+              "output": 65535,
+              "reason": "missing_key"
+            },
+            "min_margin_v": 0.523683427775,
+            "observations": 140,
+            "rejected_required": 8,
+            "status": "collision"
+          },
+          "panel": "50ac11c7f756bb59679addac1cf7ad159c3521043e9ffb42c9b74efc86007059",
+          "quality": 490,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "failed",
+          "submission": "94487185c9e3a7944d0c4a0de9efa3a21c7077518d9776545c14ae4cef26ec45"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            514,
+            529,
+            526,
+            534,
+            514,
+            522
+          ],
+          "cost": {
+            "diodes": 1,
+            "length_um": 652780,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 18,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.531345314222,
+            "observations": 140,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "aff29148ee8f2787f0eba9c236bb7ee17a216070091a5d52dec3c113b9de5252",
+          "quality": 514,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "e1313377cbd0b55892420f2ba75138432335967b4f0b538ca756a7326dd71dab"
+        }
+      }
+    },
+    "M4": {
+      "actions": 71,
+      "bound": 498,
+      "certificate": null,
+      "exact": {
+        "actions": 71,
+        "blocked_by_combination": 3096,
+        "blocked_by_rectangle": 1080,
+        "counts": [
+          0,
+          0,
+          79488
+        ],
+        "feasible_layouts": 864,
+        "layouts": 5040,
+        "minimum": 2,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          0,
+          1104
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            1,
+            2,
+            3,
+            8,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            540,
+            548,
+            552,
+            540,
+            538,
+            536
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 680720,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 38,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 142,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "d77299ade1f71ba5a5370a58fa0e82616e80c3527a088abe1ee4426e8eb8839f",
+          "quality": 536,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "f67009e7b5264d242af54b31baf7304bf8aed84718a0ea6dbfe652448de18584"
+        },
+        "first": {
+          "attempted_costs": [
+            580
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 713740,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 82,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.070279226636,
+            "observations": 142,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "17fb20e212537e6f8f314a4f9b3c46d7866ac93bcb6e0d3a1cfdf7e17153141f",
+          "quality": 580,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "fc24d5d74c09fff8e94be5e43b590d4fa1ec165d9e76d0c1c16de3d561531e05"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            540
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 685800,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 42,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 142,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "a92cac4925b970f3b09151d1c7b5a62bc11628dc80da8a0724952be9bcfe316e",
+          "quality": 540,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "fc38eb9454a09074b73c2056149fc929e86b289ff8ac0f5182bb189c3ca735f7"
+        },
+        "separate": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            540,
+            536,
+            538,
+            540,
+            536,
+            520
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 660400,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 22,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 142,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "e3523dc3d05d4efe71d563004052a5b46e0ece228838b2cac481bdcac7d86034",
+          "quality": 520,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "179cc407bc4ea1e3591509551d4686cdb1bf670b08454cd7c6d39b14e0ddba63"
+        }
+      }
+    },
+    "M5": {
+      "actions": 77,
+      "bound": 528,
+      "certificate": null,
+      "exact": {
+        "actions": 77,
+        "blocked_by_combination": 1884,
+        "blocked_by_rectangle": 3132,
+        "counts": [
+          0,
+          0,
+          1728
+        ],
+        "feasible_layouts": 24,
+        "layouts": 5040,
+        "minimum": 2,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          0,
+          24
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            1,
+            8,
+            5,
+            2,
+            4,
+            3,
+            6,
+            7
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            554,
+            572,
+            590,
+            570,
+            570,
+            570
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 703580,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 26,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "1f54a3702018fffa7db34043b7f6d600c4120356f954f3ff0a7ffb2fec738a68",
+          "quality": 554,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "2ec367f14324a37be031b88d8f204ef39f98f1735f072bb945cf4e098f365368"
+        },
+        "first": {
+          "attempted_costs": [
+            574
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 728980,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 46,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696438,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "406989b5e940bc3c14e569c9f4b9faa02618d7846ab954e5c9c948c9a9d502b0",
+          "quality": 574,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "d35731dcc5553eb6d2be0a1d40a06175331bebd6e9b7f410c8a86b60f2077960"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            554
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 703580,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 26,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "1f54a3702018fffa7db34043b7f6d600c4120356f954f3ff0a7ffb2fec738a68",
+          "quality": 554,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "2ec367f14324a37be031b88d8f204ef39f98f1735f072bb945cf4e098f365368"
+        },
+        "separate": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            554,
+            548,
+            548,
+            548,
+            554,
+            552
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 695960,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 20,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "3960b18f0b8cf23aa43945153d09a9e858ed397dd7b2b11779d7c6e7261cbc51",
+          "quality": 548,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "cacee91f587069c16a10b845e4fc03cd70ab6157d0b9c4933c6ebd3472aa81a0"
+        }
+      }
+    },
+    "M6": {
+      "actions": 77,
+      "bound": 528,
+      "certificate": null,
+      "exact": {
+        "actions": 77,
+        "blocked_by_combination": 1884,
+        "blocked_by_rectangle": 3132,
+        "counts": [
+          0,
+          0,
+          1728
+        ],
+        "feasible_layouts": 24,
+        "layouts": 5040,
+        "minimum": 2,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          0,
+          24
+        ],
+        "witness": {
+          "diodes": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "slots": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            7,
+            5,
+            6,
+            8
+          ]
+        }
+      },
+      "groups": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [
+            583,
+            584,
+            584,
+            606,
+            602,
+            595
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 717550,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 55,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "62bafb1b472020aa71593fa9589f10ca8aff15aba539efae9ac69218ae429219",
+          "quality": 583,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "9719f45603e9622fa2d291d11da80bf2f4b6957cfbb4c85785d5c9b6ae7ab499"
+        },
+        "first": {
+          "attempted_costs": [
+            592
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 751840,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 64,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870696448,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "4df0a64d684477806b643c46f6bbff2d9f919f2fb1c959cb0e6171235d022386",
+          "quality": 592,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "382ca7648a362805b8dbd92e3863f298375f6b1b33d2b6a073f334196f25ddcf"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [
+            583
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 717550,
+            "vias": 1
+          },
+          "ideal": null,
+          "lower_gap": 55,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "62bafb1b472020aa71593fa9589f10ca8aff15aba539efae9ac69218ae429219",
+          "quality": 583,
+          "routes": 1,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "9719f45603e9622fa2d291d11da80bf2f4b6957cfbb4c85785d5c9b6ae7ab499"
+        },
+        "separate": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "shortlist": {
+          "attempted_costs": [
+            583,
+            574,
+            580,
+            570,
+            582,
+            564
+          ],
+          "cost": {
+            "diodes": 2,
+            "length_um": 716280,
+            "vias": 0
+          },
+          "ideal": null,
+          "lower_gap": 36,
+          "measured": {
+            "collisions": [],
+            "errors": {
+              "gray_level": 0,
+              "missing_key": 0,
+              "wrong_key": 0
+            },
+            "extra_scans": [],
+            "first": null,
+            "min_margin_v": 0.504870697859,
+            "observations": 154,
+            "rejected_required": 0,
+            "status": "pass"
+          },
+          "panel": "9cffe2336a6429595ed743878f265576aeca3105f8ce543c732aedc2c5418b70",
+          "quality": 564,
+          "routes": 6,
+          "separate": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "status": "delivered",
+          "submission": "c00dcc09ef34c9f1162e9a66ce74107ed783c7b4a9642d31aba35d3acbbe0053"
+        }
+      }
+    },
+    "M7": {
+      "actions": 79,
+      "bound": null,
+      "certificate": {
+        "actions": 79,
+        "checked": 231840,
+        "labeled": 16692480,
+        "layouts": 5040,
+        "options": 46,
+        "orbit_size": 72,
+        "reverse_labeled": 42456960,
+        "reverse_options": 117,
+        "witness_pairs": 26208
+      },
+      "exact": {
+        "actions": 79,
+        "blocked_by_combination": 1392,
+        "blocked_by_rectangle": 3648,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "feasible_layouts": 0,
+        "layouts": 5040,
+        "minimum": null,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          0,
+          0
+        ],
+        "witness": null
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "first": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "separate": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "shortlist": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        }
+      }
+    },
+    "M8": {
+      "actions": 80,
+      "bound": null,
+      "certificate": {
+        "actions": 80,
+        "checked": 231840,
+        "labeled": 16692480,
+        "layouts": 5040,
+        "options": 46,
+        "orbit_size": 72,
+        "reverse_labeled": 42456960,
+        "reverse_options": 117,
+        "witness_pairs": 24432
+      },
+      "exact": {
+        "actions": 80,
+        "blocked_by_combination": 2352,
+        "blocked_by_rectangle": 2688,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "feasible_layouts": 0,
+        "layouts": 5040,
+        "minimum": null,
+        "orbit_size": 72,
+        "representatives": [
+          0,
+          0,
+          0
+        ],
+        "witness": null
+      },
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "outcomes": {
+        "diverse": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "first": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "keep": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "lower": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        },
+        "separate": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "needs_redesign"
+        },
+        "shortlist": {
+          "attempted_costs": [],
+          "routes": 0,
+          "status": "no_solution"
+        }
+      }
+    }
+  },
+  "totals": {
+    "arms": {
+      "diverse": {
+        "costs": {
+          "diodes": 9,
+          "length_um": 4098290,
+          "vias": 1
+        },
+        "passed": 6,
+        "proved": 2,
+        "quality": 3245,
+        "routes": 36,
+        "status": {
+          "delivered": 6,
+          "no_solution": 2
+        }
+      },
+      "first": {
+        "costs": {
+          "diodes": 9,
+          "length_um": 4453890,
+          "vias": 3
+        },
+        "passed": 6,
+        "proved": 2,
+        "quality": 3561,
+        "routes": 6,
+        "status": {
+          "delivered": 6,
+          "no_solution": 2
+        }
+      },
+      "keep": {
+        "costs": null,
+        "passed": 0,
+        "proved": 0,
+        "quality": null,
+        "routes": 0,
+        "status": {
+          "needs_redesign": 8
+        }
+      },
+      "lower": {
+        "costs": {
+          "diodes": 9,
+          "length_um": 4116070,
+          "vias": 2
+        },
+        "passed": 6,
+        "proved": 2,
+        "quality": 3277,
+        "routes": 6,
+        "status": {
+          "delivered": 6,
+          "no_solution": 2
+        }
+      },
+      "separate": {
+        "costs": null,
+        "passed": 0,
+        "proved": 0,
+        "quality": null,
+        "routes": 3,
+        "status": {
+          "failed": 3,
+          "needs_redesign": 5
+        }
+      },
+      "shortlist": {
+        "costs": {
+          "diodes": 9,
+          "length_um": 4069080,
+          "vias": 0
+        },
+        "passed": 6,
+        "proved": 2,
+        "quality": 3204,
+        "routes": 36,
+        "status": {
+          "delivered": 6,
+          "no_solution": 2
+        }
+      }
+    },
+    "comparisons": {
+      "diverse-vs-shortlist": {
+        "difference": 41,
+        "losses": 3,
+        "paired": 6,
+        "ties": 3,
+        "wins": 0
+      },
+      "lower-vs-first": {
+        "difference": -284,
+        "losses": 0,
+        "paired": 6,
+        "ties": 0,
+        "wins": 6
+      },
+      "shortlist-vs-lower": {
+        "difference": -73,
+        "losses": 0,
+        "paired": 6,
+        "ties": 1,
+        "wins": 5
+      }
+    },
+    "distinct_routes": 69,
+    "models": 0,
+    "native_panels": 21,
+    "products": 1
+  }
+}

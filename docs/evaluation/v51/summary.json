@@ -1,0 +1,255 @@
+{
+  "pairs": {
+    "CTL01-cc": {
+      "counterfactual": {
+        "checked": 20,
+        "clear": false,
+        "contacts": [
+          "TP701",
+          "trace_3_0"
+        ],
+        "margin_mm": -1.25
+      },
+      "full": "pass",
+      "masked": "physical_failure",
+      "masked_changed": true,
+      "moved": true,
+      "obstacle": "pass",
+      "unchanged_blocked": true
+    },
+    "CTL01-pull": {
+      "counterfactual": {
+        "checked": 8,
+        "clear": false,
+        "contacts": [
+          "TP701",
+          "trace_2_0"
+        ],
+        "margin_mm": -1.25
+      },
+      "full": "pass",
+      "masked": "physical_failure",
+      "masked_changed": true,
+      "moved": true,
+      "obstacle": "pass",
+      "unchanged_blocked": true
+    },
+    "PWR05-pull": {
+      "counterfactual": {
+        "checked": 8,
+        "clear": false,
+        "contacts": [
+          "TP701",
+          "trace_2_0"
+        ],
+        "margin_mm": -1.25
+      },
+      "full": "pass",
+      "masked": "physical_failure",
+      "masked_changed": true,
+      "moved": null,
+      "obstacle": "declined",
+      "unchanged_blocked": true
+    },
+    "PWR10-cc": {
+      "counterfactual": {
+        "checked": 18,
+        "clear": false,
+        "contacts": [
+          "TP701",
+          "trace_3_0"
+        ],
+        "margin_mm": -1.25
+      },
+      "full": "pass",
+      "masked": "disputed",
+      "masked_changed": null,
+      "moved": null,
+      "obstacle": "declined",
+      "unchanged_blocked": true
+    }
+  },
+  "rows": {
+    "CTL01-cc/full": {
+      "identical": true,
+      "lead_mm": 8.245469,
+      "peak_frame": 30790,
+      "queries": 9,
+      "reason": null,
+      "status": "pass",
+      "steps": 22733,
+      "submitted": true,
+      "vias": 2,
+      "wire_bytes": 157958
+    },
+    "CTL01-cc/masked": {
+      "identical": true,
+      "lead_mm": 2.5,
+      "peak_frame": 1305,
+      "queries": 4,
+      "reason": "diagnostics,native",
+      "status": "physical_failure",
+      "steps": 2421,
+      "submitted": true,
+      "vias": 2,
+      "wire_bytes": 6663
+    },
+    "CTL01-cc/obstacle": {
+      "identical": true,
+      "lead_mm": 10.09581,
+      "peak_frame": 30790,
+      "queries": 16,
+      "reason": null,
+      "status": "pass",
+      "steps": 45070,
+      "submitted": true,
+      "vias": 2,
+      "wire_bytes": 342381
+    },
+    "CTL01-pull/full": {
+      "identical": true,
+      "lead_mm": 1.25,
+      "peak_frame": 30550,
+      "queries": 10,
+      "reason": null,
+      "status": "pass",
+      "steps": 6582,
+      "submitted": true,
+      "vias": 1,
+      "wire_bytes": 209897
+    },
+    "CTL01-pull/masked": {
+      "identical": true,
+      "lead_mm": 1.25,
+      "peak_frame": 2471,
+      "queries": 4,
+      "reason": "diagnostics,native",
+      "status": "physical_failure",
+      "steps": 4975,
+      "submitted": true,
+      "vias": 1,
+      "wire_bytes": 8402
+    },
+    "CTL01-pull/obstacle": {
+      "identical": true,
+      "lead_mm": 1.25,
+      "peak_frame": 30550,
+      "queries": 10,
+      "reason": null,
+      "status": "pass",
+      "steps": 6592,
+      "submitted": true,
+      "vias": 1,
+      "wire_bytes": 210215
+    },
+    "PWR05-pull/full": {
+      "identical": true,
+      "lead_mm": 10.691634,
+      "peak_frame": 30729,
+      "queries": 17,
+      "reason": null,
+      "status": "pass",
+      "steps": 29158,
+      "submitted": true,
+      "vias": 0,
+      "wire_bytes": 388222
+    },
+    "PWR05-pull/masked": {
+      "identical": true,
+      "lead_mm": 1.25,
+      "peak_frame": 2337,
+      "queries": 4,
+      "reason": "diagnostics,native",
+      "status": "physical_failure",
+      "steps": 52,
+      "submitted": true,
+      "vias": 0,
+      "wire_bytes": 7856
+    },
+    "PWR05-pull/obstacle": {
+      "identical": true,
+      "lead_mm": null,
+      "peak_frame": 30729,
+      "queries": 17,
+      "reason": "no_layout",
+      "status": "declined",
+      "steps": 29034,
+      "submitted": false,
+      "vias": null,
+      "wire_bytes": 388764
+    },
+    "PWR10-cc/full": {
+      "identical": true,
+      "lead_mm": 4.672792,
+      "peak_frame": 30536,
+      "queries": 7,
+      "reason": null,
+      "status": "pass",
+      "steps": 244,
+      "submitted": true,
+      "vias": 2,
+      "wire_bytes": 113579
+    },
+    "PWR10-cc/masked": {
+      "identical": false,
+      "lead_mm": 2.5,
+      "observed": [
+        "physical_failure",
+        "physical_failure"
+      ],
+      "peak_frame": 1301,
+      "queries": 4,
+      "reason": "record_drift",
+      "status": "disputed",
+      "steps": 1743,
+      "submitted": true,
+      "vias": 2,
+      "wire_bytes": 6675
+    },
+    "PWR10-cc/obstacle": {
+      "identical": true,
+      "lead_mm": null,
+      "peak_frame": 30593,
+      "queries": 12,
+      "reason": "channel_conflict",
+      "status": "declined",
+      "steps": 558,
+      "submitted": false,
+      "vias": null,
+      "wire_bytes": 257754
+    }
+  },
+  "totals": {
+    "attempts": 12,
+    "by_arm": {
+      "full": {
+        "pass": 4
+      },
+      "masked": {
+        "disputed": 1,
+        "physical_failure": 3
+      },
+      "obstacle": {
+        "declined": 2,
+        "pass": 2
+      }
+    },
+    "changed_by_mask": 3,
+    "holdouts": 0,
+    "identical": false,
+    "model_calls": 0,
+    "orders": 4,
+    "passes": 6,
+    "peak_frame": 30790,
+    "projects": 3,
+    "queries": 114,
+    "statuses": {
+      "declined": 2,
+      "disputed": 1,
+      "pass": 6,
+      "physical_failure": 3
+    },
+    "submitted": 10,
+    "surviving_moves": 2
+  }
+}

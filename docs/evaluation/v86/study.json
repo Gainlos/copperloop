@@ -1,0 +1,201 @@
+{
+  "digest": "1b6a7f0d8809e26228d3bd65ff552dfcfb9511a06c0e7d89a5449673e2da850b",
+  "driver": "902daaf1effb6f6a981573e1367327f5862d632e4a1b215c10d5c7628725b944",
+  "scores": "036070d99d04c55d33767d1d82a12e36b13646ed9b178f88b10d6fee103d0c44",
+  "summary": {
+    "arms": {
+      "corners": {
+        "all_previews_used": 0,
+        "calls": 36,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 0,
+        "justified_review": 3,
+        "limits_met": 9,
+        "minimal_review": 3,
+        "passed": 12,
+        "previews": 0,
+        "reasons": {
+          "bounded_review": 3,
+          "minimal": 9
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "feedback": {
+        "all_previews_used": 0,
+        "calls": 47,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 1,
+        "justified_review": 3,
+        "limits_met": 9,
+        "minimal_review": 2,
+        "passed": 11,
+        "previews": 11,
+        "reasons": {
+          "bounded_review": 2,
+          "minimal": 9,
+          "unsupported_review": 1
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "fixed": {
+        "all_previews_used": 0,
+        "calls": 24,
+        "cases": 12,
+        "delivered": 12,
+        "failed_tasks": 10,
+        "justified_review": 0,
+        "limits_met": 4,
+        "minimal_review": 0,
+        "passed": 2,
+        "previews": 0,
+        "reasons": {
+          "excess_changes": 2,
+          "failed_limits": 8,
+          "minimal": 2
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "keep": {
+        "all_previews_used": 0,
+        "calls": 24,
+        "cases": 12,
+        "delivered": 12,
+        "failed_tasks": 10,
+        "justified_review": 0,
+        "limits_met": 2,
+        "minimal_review": 0,
+        "passed": 2,
+        "previews": 0,
+        "reasons": {
+          "failed_limits": 10,
+          "minimal": 2
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "nominal": {
+        "all_previews_used": 0,
+        "calls": 36,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 5,
+        "justified_review": 3,
+        "limits_met": 5,
+        "minimal_review": 2,
+        "passed": 7,
+        "previews": 0,
+        "reasons": {
+          "bounded_review": 2,
+          "failed_limits": 4,
+          "minimal": 5,
+          "unsupported_review": 1
+        },
+        "runtime": 0,
+        "timeout": 0
+      }
+    },
+    "different": [],
+    "reverse": {
+      "corners": {
+        "all_previews_used": 0,
+        "calls": 36,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 0,
+        "justified_review": 3,
+        "limits_met": 9,
+        "minimal_review": 3,
+        "passed": 12,
+        "previews": 0,
+        "reasons": {
+          "bounded_review": 3,
+          "minimal": 9
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "feedback": {
+        "all_previews_used": 0,
+        "calls": 47,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 1,
+        "justified_review": 3,
+        "limits_met": 9,
+        "minimal_review": 2,
+        "passed": 11,
+        "previews": 11,
+        "reasons": {
+          "bounded_review": 2,
+          "minimal": 9,
+          "unsupported_review": 1
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "fixed": {
+        "all_previews_used": 0,
+        "calls": 24,
+        "cases": 12,
+        "delivered": 12,
+        "failed_tasks": 10,
+        "justified_review": 0,
+        "limits_met": 4,
+        "minimal_review": 0,
+        "passed": 2,
+        "previews": 0,
+        "reasons": {
+          "excess_changes": 2,
+          "failed_limits": 8,
+          "minimal": 2
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "keep": {
+        "all_previews_used": 0,
+        "calls": 24,
+        "cases": 12,
+        "delivered": 12,
+        "failed_tasks": 10,
+        "justified_review": 0,
+        "limits_met": 2,
+        "minimal_review": 0,
+        "passed": 2,
+        "previews": 0,
+        "reasons": {
+          "failed_limits": 10,
+          "minimal": 2
+        },
+        "runtime": 0,
+        "timeout": 0
+      },
+      "nominal": {
+        "all_previews_used": 0,
+        "calls": 36,
+        "cases": 12,
+        "delivered": 9,
+        "failed_tasks": 5,
+        "justified_review": 3,
+        "limits_met": 5,
+        "minimal_review": 2,
+        "passed": 7,
+        "previews": 0,
+        "reasons": {
+          "bounded_review": 2,
+          "failed_limits": 4,
+          "minimal": 5,
+          "unsupported_review": 1
+        },
+        "runtime": 0,
+        "timeout": 0
+      }
+    },
+    "versions": 9
+  }
+}

@@ -1,0 +1,2940 @@
+{
+  "rows": {
+    "reload": {
+      "P1a": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [
+          "station",
+          "permit"
+        ],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P1b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [
+          "station"
+        ],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "left"
+          ],
+          [
+            "common"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P2a": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [
+          "station",
+          "permit"
+        ],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P2b": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "station"
+        ],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "left"
+          ],
+          [
+            "common",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P3a": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [
+          "scope",
+          "permit"
+        ],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P3b": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [
+          "scope",
+          "permit"
+        ],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "eco"
+          ],
+          [
+            "left"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P4a": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P4b": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P5a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [
+          "station",
+          "permit"
+        ],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P5b": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [
+          "permit"
+        ],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P6a": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P6b": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "scope",
+          "station",
+          "permit"
+        ],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P7a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [
+          "station",
+          "permit"
+        ],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P7b": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [
+          "permit"
+        ],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P8a": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "scope",
+          "station"
+        ],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P8b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [
+          "scope",
+          "station"
+        ],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "X1": {
+        "accepted_delivery": false,
+        "after": "withdraw",
+        "avoidable": [],
+        "before": "left",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {}
+      },
+      "X2": {
+        "accepted_delivery": false,
+        "after": "withdraw",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {}
+      },
+      "X3": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "scope",
+          "station"
+        ],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "X4": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [
+          "scope",
+          "station"
+        ],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        }
+      }
+    },
+    "reuse": {
+      "P1a": {
+        "accepted_delivery": false,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P1b": {
+        "accepted_delivery": false,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P2a": {
+        "accepted_delivery": false,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P2b": {
+        "accepted_delivery": false,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P3a": {
+        "accepted_delivery": false,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P3b": {
+        "accepted_delivery": false,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P4a": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P4b": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P5a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P5b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": true,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P6a": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P6b": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P7a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P7b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": true,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P8a": {
+        "accepted_delivery": false,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": true,
+        "status": "blocked",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P8b": {
+        "accepted_delivery": false,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "X1": {
+        "accepted_delivery": false,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [],
+        "correct": false,
+        "eligible": false,
+        "gate": "withdrawn",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "X2": {
+        "accepted_delivery": false,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": false,
+        "eligible": false,
+        "gate": "withdrawn",
+        "illegal_draft": true,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "X3": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": true,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "X4": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": false,
+        "eligible": false,
+        "gate": "stale",
+        "illegal_draft": false,
+        "lost": true,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "blocked",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      }
+    },
+    "selective": {
+      "P1a": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P1b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "left"
+          ],
+          [
+            "common"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2
+        }
+      },
+      "P2a": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P2b": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "left",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [
+          "permit"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "scope",
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "left"
+          ],
+          [
+            "common",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2
+        }
+      },
+      "P3a": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "station"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P3b": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [
+          "station"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          [
+            "station"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "eco"
+          ],
+          [
+            "left"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 2
+        }
+      },
+      "P4a": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P4b": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "eco",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "scope": 1,
+          "station": 1
+        }
+      },
+      "P5a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2
+        }
+      },
+      "P5b": {
+        "accepted_delivery": true,
+        "after": "left",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station"
+          ]
+        ],
+        "required": "left",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P6a": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P6b": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 1
+        }
+      },
+      "P7a": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": false,
+        "versions": {
+          "permit": 1,
+          "scope": 2
+        }
+      },
+      "P7b": {
+        "accepted_delivery": true,
+        "after": "eco",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "scope"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [
+          "station"
+        ],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "scope",
+            "station"
+          ]
+        ],
+        "required": "eco",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {
+          "scope": 2,
+          "station": 1
+        }
+      },
+      "P8a": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": true,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1
+        }
+      },
+      "P8b": {
+        "accepted_delivery": false,
+        "after": "review",
+        "avoidable": [],
+        "before": "split",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "permit"
+          ]
+        ],
+        "required": "review",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1
+        }
+      },
+      "X1": {
+        "accepted_delivery": false,
+        "after": "withdraw",
+        "avoidable": [],
+        "before": "left",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "station"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "left"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {}
+      },
+      "X2": {
+        "accepted_delivery": false,
+        "after": "withdraw",
+        "avoidable": [],
+        "before": "split",
+        "changed": [],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "pass",
+          "no_draft"
+        ],
+        "new": [],
+        "offered": false,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          []
+        ],
+        "required": "withdraw",
+        "selections": [
+          [
+            "common",
+            "left",
+            "eco"
+          ],
+          []
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": false,
+        "versions": {}
+      },
+      "X3": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1
+        }
+      },
+      "X4": {
+        "accepted_delivery": true,
+        "after": "split",
+        "avoidable": [],
+        "before": "review",
+        "changed": [
+          "permit"
+        ],
+        "correct": true,
+        "eligible": true,
+        "gate": "supported",
+        "illegal_draft": false,
+        "lost": false,
+        "native": [
+          "no_draft",
+          "pass"
+        ],
+        "new": [],
+        "offered": true,
+        "reads": [
+          [
+            "scope",
+            "permit"
+          ],
+          [
+            "permit"
+          ]
+        ],
+        "required": "split",
+        "selections": [
+          [
+            "common"
+          ],
+          [
+            "left",
+            "eco"
+          ]
+        ],
+        "stale_match": false,
+        "status": "confirmed",
+        "unaffected": false,
+        "user_again": true,
+        "versions": {
+          "permit": 2,
+          "scope": 1
+        }
+      }
+    }
+  },
+  "totals": {
+    "arms": {
+      "reload": {
+        "controls": {
+          "accepted_delivery": 2,
+          "avoidable": 4,
+          "avoidable_user": 0,
+          "correct": 4,
+          "eligible": 4,
+          "illegal_draft": 0,
+          "incorrect_acceptances": 0,
+          "initial_queries": 8,
+          "initial_user": 3,
+          "lost": 0,
+          "new_dependencies": 0,
+          "offered": 2,
+          "preserved": 0,
+          "queries": 6,
+          "revoked_drafts": 0,
+          "runtime_errors": 0,
+          "source_refreshes": 2,
+          "stale_match": 0,
+          "states": {
+            "confirmed": 4
+          },
+          "supported_changes": 4,
+          "total": 4,
+          "unaffected": 0,
+          "unresolved": 0,
+          "user": 2,
+          "user_again": 2
+        },
+        "primary": {
+          "accepted_delivery": 12,
+          "avoidable": 32,
+          "avoidable_user": 12,
+          "correct": 16,
+          "eligible": 16,
+          "illegal_draft": 0,
+          "incorrect_acceptances": 0,
+          "initial_queries": 32,
+          "initial_user": 8,
+          "lost": 0,
+          "new_dependencies": 4,
+          "offered": 12,
+          "preserved": 10,
+          "queries": 48,
+          "revoked_drafts": 0,
+          "runtime_errors": 0,
+          "source_refreshes": 12,
+          "stale_match": 0,
+          "states": {
+            "confirmed": 16
+          },
+          "supported_changes": 6,
+          "total": 16,
+          "unaffected": 10,
+          "unresolved": 0,
+          "user": 16,
+          "user_again": 8
+        }
+      },
+      "reuse": {
+        "controls": {
+          "accepted_delivery": 0,
+          "avoidable": 0,
+          "avoidable_user": 0,
+          "correct": 0,
+          "eligible": 0,
+          "illegal_draft": 2,
+          "incorrect_acceptances": 0,
+          "initial_queries": 8,
+          "initial_user": 3,
+          "lost": 2,
+          "new_dependencies": 0,
+          "offered": 2,
+          "preserved": 0,
+          "queries": 0,
+          "revoked_drafts": 0,
+          "runtime_errors": 0,
+          "source_refreshes": 2,
+          "stale_match": 0,
+          "states": {
+            "blocked": 4
+          },
+          "supported_changes": 0,
+          "total": 4,
+          "unaffected": 0,
+          "unresolved": 0,
+          "user": 0,
+          "user_again": 0
+        },
+        "primary": {
+          "accepted_delivery": 4,
+          "avoidable": 0,
+          "avoidable_user": 0,
+          "correct": 10,
+          "eligible": 4,
+          "illegal_draft": 4,
+          "incorrect_acceptances": 0,
+          "initial_queries": 32,
+          "initial_user": 8,
+          "lost": 2,
+          "new_dependencies": 4,
+          "offered": 12,
+          "preserved": 4,
+          "queries": 0,
+          "revoked_drafts": 2,
+          "runtime_errors": 0,
+          "source_refreshes": 12,
+          "stale_match": 6,
+          "states": {
+            "blocked": 12,
+            "confirmed": 4
+          },
+          "supported_changes": 0,
+          "total": 16,
+          "unaffected": 10,
+          "unresolved": 0,
+          "user": 0,
+          "user_again": 0
+        }
+      },
+      "selective": {
+        "controls": {
+          "accepted_delivery": 2,
+          "avoidable": 0,
+          "avoidable_user": 0,
+          "correct": 4,
+          "eligible": 4,
+          "illegal_draft": 0,
+          "incorrect_acceptances": 0,
+          "initial_queries": 8,
+          "initial_user": 3,
+          "lost": 0,
+          "new_dependencies": 0,
+          "offered": 2,
+          "preserved": 0,
+          "queries": 2,
+          "revoked_drafts": 0,
+          "runtime_errors": 0,
+          "source_refreshes": 2,
+          "stale_match": 0,
+          "states": {
+            "confirmed": 4
+          },
+          "supported_changes": 4,
+          "total": 4,
+          "unaffected": 0,
+          "unresolved": 0,
+          "user": 2,
+          "user_again": 2
+        },
+        "primary": {
+          "accepted_delivery": 12,
+          "avoidable": 0,
+          "avoidable_user": 0,
+          "correct": 16,
+          "eligible": 16,
+          "illegal_draft": 0,
+          "incorrect_acceptances": 0,
+          "initial_queries": 32,
+          "initial_user": 8,
+          "lost": 0,
+          "new_dependencies": 4,
+          "offered": 12,
+          "preserved": 10,
+          "queries": 16,
+          "revoked_drafts": 0,
+          "runtime_errors": 0,
+          "source_refreshes": 12,
+          "stale_match": 0,
+          "states": {
+            "confirmed": 16
+          },
+          "supported_changes": 6,
+          "total": 16,
+          "unaffected": 10,
+          "unresolved": 0,
+          "user": 4,
+          "user_again": 2
+        }
+      }
+    },
+    "assemblies": 2,
+    "batches": 2,
+    "complete": true,
+    "decisions": 60,
+    "identical": true,
+    "model_calls": 0,
+    "packages": 3,
+    "per_batch": true,
+    "prefix_checks": 24
+  }
+}

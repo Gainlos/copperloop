@@ -1,0 +1,745 @@
+{
+  "protocol": "copperloop-supply-stress-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "plan_sha256": "1f659cf666b2b27ce12c5d8357d19f5659ffeb2f9f3972aaa028035137aa13dc",
+  "accepted": true,
+  "briefs": 1,
+  "models": 0,
+  "counts": {
+    "physical_failure": 1,
+    "electrical_failure": 7,
+    "pass": 2
+  },
+  "probes": 4183,
+  "disagreements": 0,
+  "results": [
+    {
+      "task": "D05",
+      "arm": "blank",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "",
+      "gates": {
+        "erc": false,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": false,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 0,
+        "unit_cents": 0,
+        "trace_mm": 0,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true,
+      "worst": {},
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "link",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -71.84287999999897
+      },
+      "probes": 141,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.6314831703142545e-07,
+        "isupply": 4.999504933309029e-12
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": -30.533832875,
+          "scene": "burst",
+          "corner": "+",
+          "signal": "vout",
+          "us": 500,
+          "value": -0.04541326,
+          "low": 4.84,
+          "high": 5
+        },
+        "early": {
+          "margin": -71.84288,
+          "scene": "sag",
+          "corner": "+",
+          "signal": "vout",
+          "us": 20,
+          "value": 3.178928,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": -24.631244,
+          "scene": "combined",
+          "corner": "+",
+          "signal": "vout",
+          "us": 25,
+          "value": -1.407811,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.024750025,
+          "scene": "near_short",
+          "corner": "+",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.0004950005,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "divider",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": -59.44387999999914
+      },
+      "probes": 235,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.970849976082548e-07,
+        "isupply": 2.0331137190465753e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": -6.1957,
+          "scene": "sag",
+          "corner": "+-",
+          "signal": "vout",
+          "us": 200,
+          "value": 3.488903,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": -59.44388,
+          "scene": "sag",
+          "corner": "+-",
+          "signal": "vout",
+          "us": 20,
+          "value": 3.488903,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": -5.245748,
+          "scene": "combined",
+          "corner": "+-",
+          "signal": "vout",
+          "us": 200,
+          "value": 3.438563,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": -1.5000005,
+          "scene": "near_short",
+          "corner": "--",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.05000001,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,OUT) C(GND,n1) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 4,
+        "unit_cents": 14,
+        "trace_mm": 81.28,
+        "worst_margin": 0.09750800000000126
+      },
+      "probes": 799,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 5.175001778212618e-07,
+        "isupply": 4.391558146646379e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": 0.196319048,
+          "scene": "sag",
+          "corner": "++++",
+          "signal": "vout",
+          "us": 200,
+          "value": 4.958773,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": 0.10248,
+          "scene": "sag",
+          "corner": "--++",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.977562,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.097508,
+          "scene": "combined",
+          "corner": "++--",
+          "signal": "vout",
+          "us": 25,
+          "value": 4.975623,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.4273935,
+          "scene": "near_short",
+          "corner": "----",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.01145213,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": {
+        "corners": 17,
+        "worst": {
+          "corner": "----",
+          "measured": 4.875863,
+          "at_us": 833.025,
+          "predicted": 4.875862547,
+          "predicted_us": 833.0,
+          "gap": 4e-06,
+          "error": 4.53e-07
+        },
+        "max_gap": 8e-06,
+        "max_error": 4.771e-07,
+        "below_limit": 0
+      }
+    },
+    {
+      "task": "D05",
+      "arm": "alternate",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,OUT) C(GND,n1) C(GND,n1) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 5,
+        "unit_cents": 19,
+        "trace_mm": 81.28,
+        "worst_margin": 0.10164000000003026
+      },
+      "probes": 1551,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 5.180075186572708e-07,
+        "isupply": 4.391558144911656e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": 0.201795238,
+          "scene": "sag",
+          "corner": "+++++",
+          "signal": "vout",
+          "us": 200,
+          "value": 4.957623,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": 0.10164,
+          "scene": "sag",
+          "corner": "---++",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.977541,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.108012,
+          "scene": "combined",
+          "corner": "+++--",
+          "signal": "vout",
+          "us": 25,
+          "value": 4.972997,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.4273935,
+          "scene": "near_short",
+          "corner": "-----",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.01145213,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": {
+        "corners": 33,
+        "worst": {
+          "corner": "-----",
+          "measured": 4.872435,
+          "at_us": 720.875,
+          "predicted": 4.8724353508,
+          "predicted_us": 720.9,
+          "gap": 1e-06,
+          "error": 3.508e-07
+        },
+        "max_gap": 7e-06,
+        "max_error": 4.972e-07,
+        "below_limit": 0
+      }
+    },
+    {
+      "task": "D05",
+      "arm": "prior_joint",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 7,
+        "trace_mm": 88.9,
+        "worst_margin": -0.5247599999999789
+      },
+      "probes": 235,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 5.015356165927187e-07,
+        "isupply": 3.8490645358491005e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": 0.201366667,
+          "scene": "sag",
+          "corner": "--",
+          "signal": "vout",
+          "us": 200,
+          "value": 4.832287,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": -0.52476,
+          "scene": "sag",
+          "corner": "-+",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.961881,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.162856,
+          "scene": "combined",
+          "corner": "+-",
+          "signal": "vout",
+          "us": 25,
+          "value": 4.959286,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.4638645,
+          "scene": "near_short",
+          "corner": "--",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.01072271,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "prior_alternate",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "C(GND,OUT) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 9,
+        "trace_mm": 81.28,
+        "worst_margin": -0.6007199999999727
+      },
+      "probes": 423,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 5.056733094477295e-07,
+        "isupply": 3.749320767049147e-10
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": 0.224357143,
+          "scene": "sag",
+          "corner": "+++",
+          "signal": "vout",
+          "us": 4000,
+          "value": 4.945705,
+          "low": 4.93,
+          "high": 5
+        },
+        "early": {
+          "margin": -0.60072,
+          "scene": "sag",
+          "corner": "-++",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.959982,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.169736,
+          "scene": "combined",
+          "corner": "+--",
+          "signal": "vout",
+          "us": 25,
+          "value": 4.957566,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.4492363,
+          "scene": "near_short",
+          "corner": "-++",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.008984726,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "nearest_1",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -59.14123999999915
+      },
+      "probes": 141,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.965034956505576e-07,
+        "isupply": 2.156862743962762e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": -6.159671429,
+          "scene": "sag",
+          "corner": "+",
+          "signal": "vout",
+          "us": 200,
+          "value": 3.496469,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": -59.14124,
+          "scene": "sag",
+          "corner": "+",
+          "signal": "vout",
+          "us": 20,
+          "value": 3.496469,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": -5.21592,
+          "scene": "combined",
+          "corner": "+",
+          "signal": "vout",
+          "us": 200,
+          "value": 3.44602,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": -1.5,
+          "scene": "near_short",
+          "corner": "-",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.05,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "nearest_2",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 7,
+        "trace_mm": 88.9,
+        "worst_margin": -0.49195999999997764
+      },
+      "probes": 235,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 5.333062906842656e-07,
+        "isupply": 4.21477714708518e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": -0.037495238,
+          "scene": "sag",
+          "corner": "--",
+          "signal": "vout",
+          "us": 200,
+          "value": 4.782126,
+          "low": 4.79,
+          "high": 5
+        },
+        "early": {
+          "margin": -0.49196,
+          "scene": "sag",
+          "corner": "--",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.962701,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.040688,
+          "scene": "combined",
+          "corner": "--",
+          "signal": "vout",
+          "us": 200,
+          "value": 4.760172,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.237107,
+          "scene": "near_short",
+          "corner": "--",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.01525786,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    },
+    {
+      "task": "D05",
+      "arm": "nearest_3",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "C(GND,OUT) C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 12,
+        "trace_mm": 88.9,
+        "worst_margin": -0.07787999999997797
+      },
+      "probes": 423,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.977311780507421e-07,
+        "isupply": 4.21477714708518e-09
+      },
+      "accepted": true,
+      "worst": {
+        "prior": {
+          "margin": 0.24205625,
+          "scene": "burst",
+          "corner": "++-",
+          "signal": "vout",
+          "us": 500,
+          "value": 4.961271,
+          "low": 4.84,
+          "high": 5
+        },
+        "early": {
+          "margin": -0.07788,
+          "scene": "sag",
+          "corner": "--+",
+          "signal": "vout",
+          "us": 20,
+          "value": 4.973053,
+          "low": 4.975,
+          "high": 5
+        },
+        "combined": {
+          "margin": 0.113208,
+          "scene": "combined",
+          "corner": "++-",
+          "signal": "vout",
+          "us": 25,
+          "value": 4.971698,
+          "low": 4.75,
+          "high": 5
+        },
+        "near_short": {
+          "margin": 0.237107,
+          "scene": "near_short",
+          "corner": "---",
+          "signal": "isupply",
+          "us": 100,
+          "value": 0.01525786,
+          "low": 0,
+          "high": 0.02
+        }
+      },
+      "diagnostic": null
+    }
+  ],
+  "measurements_sha256": "e5d28166bf69c15661645f8adf3c7ce246c81a4c219f9b91a532c33f3ccc0a12"
+}

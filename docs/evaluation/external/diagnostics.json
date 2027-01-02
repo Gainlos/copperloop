@@ -1,0 +1,155 @@
+{
+  "dataset": "hhhhhhejia/PCBA-Bench",
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "manifest_sha256": "e73a81cfcd8bee09354e2980db0b8ca952dfb18c8112f9aa5e64cac28a5bcbb1",
+  "mode": "docker-final-stage",
+  "platform": "linux/amd64",
+  "runtime_user": "65532:65532",
+  "docker_engine": "29.5.3",
+  "results": [
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "ht-fer-v0.2-change",
+      "zip_sha256": "671ec90c39b8b85093b1444bcf2d6544431edd0cd56e69f2901ea46960df2377",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "2b594d5255b025001b9ce2f5c29020a97accadc89624e5a98ebae8881fa94c15",
+      "image": "sha256:f0a447cd48218926b0bafa59109b260e13e2c6d7050e11a4e01d8c5b843305c6",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 1.634
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": 0.29,
+          "matched": false,
+          "diagnostic_markers": [
+            "build policy could not be installed",
+            "function not implemented",
+            "valueerror",
+            "traceback"
+          ],
+          "seconds": 26.819
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "pf-desk-v2.0-upgrade",
+      "zip_sha256": "c30b06557a28b1a3790005b6ca0f2790d8fd1a17de7a2e80b07859b02a41d354",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "f3cefb85d6dcb5fec02cc56a72bc6492f11be09010224fcb118dacf8d3cbfb46",
+      "image": "sha256:592dd3a714ddb8bfa631ccdc0382d65f868542489328b7b41f7f0eaf94f7c1bd",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 0.833
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": 0.15,
+          "matched": false,
+          "diagnostic_markers": [
+            "no parseable native"
+          ],
+          "seconds": 1.312
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "rf-tab-v0.9-change",
+      "zip_sha256": "6c7f344339da27d851f015b75561a136e72b14a322bf836d234e7a5a7e235a7b",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "d93378195750faa754e7d501d26ba2150e914adb90dbdbd36614e2a3c9ba5ff8",
+      "image": "sha256:f8b51a1546c5869fdab84ddf46b53c5ad1255a0a8ffb96dc7276717f7b51607a",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (failed to map segment)",
+          "phase": "verifier",
+          "seconds": 1.972
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (failed to map segment)",
+          "phase": "verifier",
+          "seconds": 2.676
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "ac-mx-v1-design",
+      "zip_sha256": "78a1196e840891a87df869298b2636bb79401a0b67972f5b662fd7d817c917e7",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "115c10dd195c28165a7537e26ae298ec6d87529f24ab0129210295a3569a496d",
+      "image": "sha256:d9bf47e21dfe697dd1d445583f824618278550d18b4ef97e20f71f4f5318cfe7",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 1.266
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (infrastructure_error)",
+          "phase": "verifier",
+          "seconds": 370.673
+        }
+      ]
+    }
+  ],
+  "purpose": "diagnostic-only"
+}

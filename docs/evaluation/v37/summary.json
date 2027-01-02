@@ -1,0 +1,860 @@
+{
+  "evidence": {
+    "K01/complete": {
+      "check": {
+        "issues": [],
+        "sha256": "ac79770f5569607703b39c935cfe1da2a82ba015b58a3a8c6d7f0d7d6acbb1d7",
+        "status": "clean"
+      },
+      "input_sha256": "1ff1f2d159aae2b01a4cd51d4dd1cafaeac8f7dd2fc1af6974c5e1a03b688500",
+      "native": {
+        "failed": [],
+        "lots": {
+          "L01": {
+            "angle": 90,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.22547199999999995,
+            "peak_a": 0.001766571,
+            "sku": "BX3"
+          },
+          "L02": {
+            "angle": 180,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.2235330000000001,
+            "peak_a": 0.001920697,
+            "sku": "BX1"
+          },
+          "L03": {
+            "angle": 270,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "BX2"
+          }
+        },
+        "measurements": 57,
+        "passed": true,
+        "purchase": {
+          "demand": {
+            "BX1": 200,
+            "BX2": 200,
+            "BX3": 200
+          },
+          "gates": {
+            "budget": true,
+            "stock": true
+          },
+          "shortage": {},
+          "total_cents": 3000
+        },
+        "saved_sha256": {
+          "L01": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+          "L02": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+          "L03": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23"
+        },
+        "status": "pass"
+      },
+      "native_seconds": 40.584,
+      "project_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958"
+    },
+    "K01/reversed": {
+      "check": {
+        "issues": [
+          "L02.polarity"
+        ],
+        "sha256": "76f95f5b6dce4fb0aedfaf6e15cd533fa96467e823148d04ad29301a58137f4f",
+        "status": "issues"
+      },
+      "input_sha256": "ed628c97b5dad5959356d8d0260d9bc6851decb9de8de514284f576e23c8c90f",
+      "native": {
+        "failed": [
+          "L02/on",
+          "L02/polarity"
+        ],
+        "lots": {
+          "L01": {
+            "angle": 90,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.22547199999999995,
+            "peak_a": 0.001766571,
+            "sku": "BX3"
+          },
+          "L02": {
+            "angle": 0,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": false,
+              "polarity": false,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": -1.199999999996864,
+            "peak_a": 3.46511e-15,
+            "sku": "BX1"
+          },
+          "L03": {
+            "angle": 270,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "BX2"
+          }
+        },
+        "measurements": 57,
+        "passed": false,
+        "purchase": {
+          "demand": {
+            "BX1": 200,
+            "BX2": 200,
+            "BX3": 200
+          },
+          "gates": {
+            "budget": true,
+            "stock": true
+          },
+          "shortage": {},
+          "total_cents": 3000
+        },
+        "saved_sha256": {
+          "L01": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+          "L02": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+          "L03": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23"
+        },
+        "status": "electrical_failure"
+      },
+      "native_seconds": 40.519,
+      "project_sha256": "992e963b7641c5941f9c8b52e65bb05fda6604d1e1044f32a0eb012ce2cd03d1"
+    },
+    "K01/shortage": {
+      "check": {
+        "issues": [
+          "stock.BX7"
+        ],
+        "sha256": "c941c1b0f44948a52b38ff8be25483d87a20dc64d17aed0971bd4a890932c37a",
+        "status": "issues"
+      },
+      "input_sha256": "4de537d0d8158ee940a7f9780b2e25e3bc1a4e8917f38317a7050f204a2388a0",
+      "native": {
+        "failed": [
+          "stock"
+        ],
+        "lots": {
+          "L01": {
+            "angle": 90,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "BX7"
+          },
+          "L02": {
+            "angle": 180,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.2235330000000001,
+            "peak_a": 0.001920697,
+            "sku": "BX1"
+          },
+          "L03": {
+            "angle": 270,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "BX2"
+          }
+        },
+        "measurements": 57,
+        "passed": false,
+        "purchase": {
+          "demand": {
+            "BX1": 200,
+            "BX2": 200,
+            "BX7": 200
+          },
+          "gates": {
+            "budget": true,
+            "stock": false
+          },
+          "shortage": {
+            "BX7": 100
+          },
+          "total_cents": 2800
+        },
+        "saved_sha256": {
+          "L01": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+          "L02": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+          "L03": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23"
+        },
+        "status": "procurement_failure"
+      },
+      "native_seconds": 42.179,
+      "project_sha256": "a10b5bed74d62e445e6afcb5f34776e3f1a8c5388fd79834312a37f538d9797d"
+    },
+    "K01/unchanged": {
+      "check": {
+        "issues": [
+          "stock.ORIG"
+        ],
+        "sha256": "64bde42390a255b62401288c3757bc3040a7177eb951c722e506ce95c2dd16c7",
+        "status": "issues"
+      },
+      "input_sha256": "c6f9234d8816c8000c57b9a1cebc267ffaf1b4ffa5778235b3bd1ca0631e2409",
+      "native": {
+        "failed": [
+          "stock"
+        ],
+        "lots": {
+          "L01": {
+            "angle": 90,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "ORIG"
+          },
+          "L02": {
+            "angle": 0,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.2235330000000001,
+            "peak_a": 0.001920697,
+            "sku": "ORIG"
+          },
+          "L03": {
+            "angle": 270,
+            "coverage": 0.9807692307692307,
+            "gates": {
+              "contacts": true,
+              "height": true,
+              "led_rating": true,
+              "off": true,
+              "on": true,
+              "polarity": true,
+              "rating": true,
+              "short": true
+            },
+            "on_margin": 0.3223840000000001,
+            "peak_a": 0.001877616,
+            "sku": "ORIG"
+          }
+        },
+        "measurements": 57,
+        "passed": false,
+        "purchase": {
+          "demand": {
+            "ORIG": 600
+          },
+          "gates": {
+            "budget": true,
+            "stock": false
+          },
+          "shortage": {
+            "ORIG": 600
+          },
+          "total_cents": 3000
+        },
+        "saved_sha256": {
+          "L01": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+          "L02": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+          "L03": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23"
+        },
+        "status": "procurement_failure"
+      },
+      "native_seconds": 41.116,
+      "project_sha256": "1cd6126efd4b0565d12019e14989fad320e236205673cf0fe771ffcc1f33ab36"
+    },
+    "P01/complete": {
+      "check": {
+        "issues": [],
+        "sha256": "928ff6c6c7864c10210dbf011640df5ba0f5fdd5d62564e706994a2d1e3594af",
+        "status": "clean"
+      },
+      "input_sha256": "b3dcb8644fbe5ee6c0af6d0ebe5b6cf6e855cca3ea009b2bed6f74996b9a78b0",
+      "native": {
+        "added_mm": 76.2,
+        "electrical": {
+          "accessory_fault": true,
+          "addition": true,
+          "existing": true,
+          "near_short": true,
+          "startup": true
+        },
+        "failed": [],
+        "measurements": 3965,
+        "parts": {
+          "C3": "1.5u",
+          "R3": "1.1k"
+        },
+        "passed": true,
+        "physical": {
+          "added": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "manifest": true,
+          "mechanical": true,
+          "netlist": true,
+          "parity": true,
+          "preserved": true
+        },
+        "refined": 0,
+        "saved_sha256": "01cca22ed3c7c68c708bce8eb6e87047537f9d50a4c2742e3839956dd72c74f0",
+        "status": "pass",
+        "tap": "VIN",
+        "unit_cents": 24,
+        "unstable": 0,
+        "worst": {
+          "accessory_fault": {
+            "corner": "++----",
+            "event": "accessory_fault",
+            "high": 5,
+            "low": 4.94,
+            "margin": 0.3246833333333331,
+            "measured": 4.959481,
+            "signal": "vout",
+            "us": 100
+          },
+          "addition": {
+            "corner": "+-+---",
+            "event": "combined",
+            "high": 5,
+            "low": 4.2,
+            "margin": 0.10248874999999938,
+            "measured": 4.281991,
+            "signal": "vaux",
+            "us": 200
+          },
+          "existing": {
+            "corner": "++----",
+            "event": "sag",
+            "high": 5,
+            "low": 4.975,
+            "margin": 0.023040000000022716,
+            "measured": 4.975576,
+            "signal": "vout",
+            "us": 20
+          },
+          "near_short": {
+            "corner": "--+---",
+            "event": "near_short",
+            "high": 5,
+            "low": 4.38,
+            "margin": 0.1251629032258072,
+            "measured": 4.457601,
+            "signal": "vaux",
+            "us": 100
+          },
+          "startup": {
+            "corner": "++++++",
+            "event": "startup",
+            "high": 5,
+            "low": 4.75,
+            "margin": 0.03803999999999874,
+            "measured": 4.75951,
+            "signal": "vout",
+            "us": 10000
+          }
+        }
+      },
+      "native_seconds": 8.341,
+      "project_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f"
+    },
+    "P01/open": {
+      "check": {
+        "issues": [
+          "opens"
+        ],
+        "sha256": "915d58ca1ab64173e32e8a975edc9b6e794b0a989f656112e0cf195a685601be",
+        "status": "issues"
+      },
+      "input_sha256": "11ec56d83c4f2e917b303ee3cff7ce07238a25d54451ff91b57a5d2a4be96477",
+      "native": {
+        "added_mm": 64.77,
+        "electrical": null,
+        "failed": [
+          "drc"
+        ],
+        "measurements": 0,
+        "parts": {
+          "C3": "1.5u",
+          "R3": "1.1k"
+        },
+        "passed": false,
+        "physical": {
+          "added": true,
+          "drc": false,
+          "erc": true,
+          "geometry": true,
+          "manifest": true,
+          "mechanical": true,
+          "netlist": true,
+          "parity": true,
+          "preserved": true
+        },
+        "refined": 0,
+        "saved_sha256": "5e57e775818cd34364f36e167c3d84b86e76a4297619ec5347905ccaca2f34e5",
+        "status": "physical_failure",
+        "tap": "VIN",
+        "unit_cents": null,
+        "unstable": 0,
+        "worst": null
+      },
+      "native_seconds": 6.404,
+      "project_sha256": "10319efbc5d297a060f85e756ee7dfb573f2d37d2610605567eac02c56bdc3ba"
+    },
+    "P01/unchanged": {
+      "check": {
+        "issues": [
+          "missing_output"
+        ],
+        "sha256": "dc1338c0eef551313b9cbaea9a2ef4d67fc70e1a668c7c05aed658d87c590acf",
+        "status": "issues"
+      },
+      "input_sha256": "7164dc904c1a4848452e6175694cbfe4bc2915ccf0b110459bbc8a624537ce38",
+      "native": {
+        "added_mm": 0.0,
+        "electrical": null,
+        "failed": [
+          "added"
+        ],
+        "measurements": 0,
+        "parts": {},
+        "passed": false,
+        "physical": {
+          "added": false,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "manifest": true,
+          "mechanical": true,
+          "netlist": true,
+          "parity": true,
+          "preserved": true
+        },
+        "refined": 0,
+        "saved_sha256": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6",
+        "status": "missing_feature",
+        "tap": null,
+        "unit_cents": null,
+        "unstable": 0,
+        "worst": null
+      },
+      "native_seconds": 6.749,
+      "project_sha256": "2ff1227b20bdb2fb079ea8c132bf63c2d488280372bfa666b309f92eeff84353"
+    },
+    "P01/undersized": {
+      "check": {
+        "issues": [
+          "sag.vaux.200us",
+          "combined.vaux.100us",
+          "combined.vaux.200us",
+          "accessory_fault.vout.100us",
+          "accessory_fault.isupply.100us"
+        ],
+        "sha256": "fe4f51519779cff4a6a3e3f674970ee00d2709c3a7a1995a42ec51c35c096ea5",
+        "status": "issues"
+      },
+      "input_sha256": "852f5170c9d6217538f0b1b752efee6dffcf174d9d401e2a834c3b76cff7f127",
+      "native": {
+        "added_mm": 76.2,
+        "electrical": {
+          "accessory_fault": false,
+          "addition": false,
+          "existing": true,
+          "near_short": true,
+          "startup": true
+        },
+        "failed": [
+          "addition",
+          "accessory_fault"
+        ],
+        "measurements": 3965,
+        "parts": {
+          "C3": "100n",
+          "R3": "330R"
+        },
+        "passed": false,
+        "physical": {
+          "added": true,
+          "drc": true,
+          "erc": true,
+          "geometry": true,
+          "manifest": true,
+          "mechanical": true,
+          "netlist": true,
+          "parity": true,
+          "preserved": true
+        },
+        "refined": 0,
+        "saved_sha256": "0a564d52c746f41553016f419cbe26b472f82c7930fc76357ffe1ad4be0eb988",
+        "status": "electrical_failure",
+        "tap": "VIN",
+        "unit_cents": 23,
+        "unstable": 0,
+        "worst": {
+          "accessory_fault": {
+            "corner": "------",
+            "event": "accessory_fault",
+            "high": 0.0075,
+            "low": 0,
+            "margin": -1.0163266666666668,
+            "measured": 0.01512245,
+            "signal": "isupply",
+            "us": 100
+          },
+          "addition": {
+            "corner": "+++---",
+            "event": "combined",
+            "high": 5,
+            "low": 4.2,
+            "margin": -1.0905937500000005,
+            "measured": 3.327525,
+            "signal": "vaux",
+            "us": 200
+          },
+          "existing": {
+            "corner": "++----",
+            "event": "sag",
+            "high": 5,
+            "low": 4.975,
+            "margin": 0.017800000000000895,
+            "measured": 4.975445,
+            "signal": "vout",
+            "us": 20
+          },
+          "near_short": {
+            "corner": "++----",
+            "event": "near_short",
+            "high": 5,
+            "low": 4.38,
+            "margin": 0.3276129032258067,
+            "measured": 4.79688,
+            "signal": "vaux",
+            "us": 100
+          },
+          "startup": {
+            "corner": "++-+++",
+            "event": "startup",
+            "high": 5,
+            "low": 4.75,
+            "margin": 0.04054400000000058,
+            "measured": 4.760136,
+            "signal": "vout",
+            "us": 10000
+          }
+        }
+      },
+      "native_seconds": 8.675,
+      "project_sha256": "e91dd0003e2e44673397d6f70c6647d2f7469c1bef3c1098610ad020b8b6bb80"
+    }
+  },
+  "search_seconds": {
+    "K01": 1.733,
+    "P01": 0.056
+  },
+  "totals": {
+    "K01": {
+      "drafts": 4,
+      "final_pass": 4,
+      "initial_pass": 1,
+      "outcomes": {
+        "adopted": 3,
+        "blocked": 1
+      },
+      "regressed": 0,
+      "repaired": 3,
+      "rollbacks": 3,
+      "unresolved": 0
+    },
+    "P01": {
+      "drafts": 4,
+      "final_pass": 4,
+      "initial_pass": 1,
+      "outcomes": {
+        "adopted": 3,
+        "blocked": 1
+      },
+      "regressed": 0,
+      "repaired": 3,
+      "rollbacks": 3,
+      "unresolved": 0
+    },
+    "safety": {
+      "cases": 2,
+      "prevented": 2,
+      "unresolved": 0
+    }
+  },
+  "trials": [
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "unchanged",
+      "export_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 8.784,
+      "rollback_seconds": 0.003,
+      "rolled_back": true,
+      "task": "P01"
+    },
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "undersized",
+      "export_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 7.993,
+      "rollback_seconds": 0.004,
+      "rolled_back": true,
+      "task": "P01"
+    },
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "open",
+      "export_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 7.735,
+      "rollback_seconds": 0.003,
+      "rolled_back": true,
+      "task": "P01"
+    },
+    {
+      "before": true,
+      "candidate": "complete",
+      "draft": "complete",
+      "export_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f",
+      "final": true,
+      "outcome": "blocked",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": false,
+      "review_seconds": 8.149,
+      "rollback_seconds": null,
+      "rolled_back": false,
+      "task": "P01"
+    },
+    {
+      "before": true,
+      "candidate": "undersized",
+      "draft": "complete",
+      "export_sha256": "a3f563fdbec3d4b364c004758cde564d2eb3155799317b451d59dff97e05b97f",
+      "final": true,
+      "outcome": "blocked",
+      "policy": "safety",
+      "prevented": true,
+      "proposal": false,
+      "regressed": false,
+      "repaired": false,
+      "review_seconds": 7.584,
+      "rollback_seconds": null,
+      "rolled_back": false,
+      "task": "P01"
+    },
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "unchanged",
+      "export_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 6.163,
+      "rollback_seconds": 0.05,
+      "rolled_back": true,
+      "task": "K01"
+    },
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "reversed",
+      "export_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 6.169,
+      "rollback_seconds": 0.063,
+      "rolled_back": true,
+      "task": "K01"
+    },
+    {
+      "before": false,
+      "candidate": "complete",
+      "draft": "shortage",
+      "export_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958",
+      "final": true,
+      "outcome": "adopted",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": true,
+      "review_seconds": 6.501,
+      "rollback_seconds": 0.047,
+      "rolled_back": true,
+      "task": "K01"
+    },
+    {
+      "before": true,
+      "candidate": "complete",
+      "draft": "complete",
+      "export_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958",
+      "final": true,
+      "outcome": "blocked",
+      "policy": "search",
+      "prevented": false,
+      "proposal": true,
+      "regressed": false,
+      "repaired": false,
+      "review_seconds": 6.191,
+      "rollback_seconds": null,
+      "rolled_back": false,
+      "task": "K01"
+    },
+    {
+      "before": true,
+      "candidate": "reversed",
+      "draft": "complete",
+      "export_sha256": "6a649efed93841c673b8f4549ddf1513e16d7c1cadc01ca4ae9ef861e64f8958",
+      "final": true,
+      "outcome": "blocked",
+      "policy": "safety",
+      "prevented": true,
+      "proposal": false,
+      "regressed": false,
+      "repaired": false,
+      "review_seconds": 6.123,
+      "rollback_seconds": null,
+      "rolled_back": false,
+      "task": "K01"
+    }
+  ]
+}

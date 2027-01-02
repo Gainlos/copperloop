@@ -1,0 +1,5 @@
+# Measurement amendment 1 · lot ordering
+
+The first measurement job stopped at the sixth submission during cross-checking. The original grader iterates by project ID, and the v37 replay iterates by placement CSV row order. For the two reversed lots the two lists contain identical failures in different orders. All other fields were equal. The [first lock](lock.json) and [incident evidence](incident.json) retain this failure, the first five completed record hashes, both orderings and the affected measurement payload. The five early grades are excluded from the final totals. No submission or approval changed.
+
+Compare complete verdicts using sorted failure lists on both sides. Require lists of strings, preserve multiplicity, compare every other field exactly and retain original CSV bytes for preservation checks. Re-execute all sixteen submissions from a new output directory under the same engine versions. Pin this revised adapter before replay. Do not change the v37 scorer, experiment inputs or acceptance gates. Report any disagreement with the five initial comparable records. Label this an amended development replay.

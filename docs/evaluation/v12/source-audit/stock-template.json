@@ -1,0 +1,448 @@
+{
+  "protocol": "copperloop-corpus-screen-1",
+  "kicad": "10.0.8",
+  "split": "development",
+  "rows": [
+    {
+      "board": "API_Series-500/API_Series-500.kicad_pcb",
+      "family": "API_Series-500",
+      "hashes": {
+        ".kicad_pcb": "1af6923e18661bd80d52fb848e1c2d588c88361b904393c736d2bf2cee323357",
+        ".kicad_pro": "a21b41bf542397829f2ad0aafda9278c27e2f671c0ab5afa78d52d3b95e0d28d"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 15,
+      "warnings": 31,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "ea6396b78faf2d318ab5fe873048a3f30d7ac7142908a7e204729683eda86ffa",
+      "footprints": 1,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Arduino_Mega/Arduino_Mega.kicad_pcb",
+      "family": "Arduino_Mega",
+      "hashes": {
+        ".kicad_pcb": "143d590e9cf495269f0cd04bb53983a2f61d18d472f6ffd950f76910a251bc22",
+        ".kicad_pro": "c26b8441107454642375d6df255c558fd48a61f2803ee7ac66d33d597c966230"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 8,
+      "warnings": 15,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "66bf4734957d97fb25ada03e05d444f75aa8b971545b38496882ee5d0787f295",
+      "footprints": 13,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Arduino_Micro/Arduino_Micro.kicad_pcb",
+      "family": "Arduino_Micro",
+      "hashes": {
+        ".kicad_pcb": "42821d9ff0671206f08577d2495406db98364b797a7ca62cad0e22f3bdaacaff",
+        ".kicad_pro": "a9576474e0147ba232a910484f0bef47b76b719a5a5b43f46425c6b0837a7a1f"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 2,
+      "warnings": 11,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "41943706428c6732a14c7611744ec0ccce103be2e0b021203b5bca3f8c74510a",
+      "footprints": 6,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Arduino_Nano/Arduino_Nano.kicad_pcb",
+      "family": "Arduino_Nano",
+      "hashes": {
+        ".kicad_pcb": "7b35086e8d679468151367b7d9f310a78862b7c395309b29039c16a5174d0129",
+        ".kicad_pro": "762a060e4b9f6f5f00e7dfc45c2b7a262889be6c621fad00c7d8cc7a12da51dc"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 2,
+      "warnings": 11,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "670b4995af7ea0564275953cb8ac156ede8296838441c1d0d74c5422c9654afa",
+      "footprints": 6,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Arduino_Pro_Mini/Arduino_Pro_Mini.kicad_pcb",
+      "family": "Arduino_Pro_Mini",
+      "hashes": {
+        ".kicad_pcb": "744165c248a84584e175129adf38a99bce46f945499b0e993464f98f53e46040",
+        ".kicad_pro": "1dc30cb1713edec768cac6fd049ffc7ec3eccdd13a0b6e6b566a20090700cd4e"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 7,
+      "warnings": 22,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "e44efed555c4a22ab4b70b50157eaf5e5b02695e63d8b4a8beac150072c7f156",
+      "footprints": 5,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Arduino_Uno/Arduino_Uno.kicad_pcb",
+      "family": "Arduino_Uno",
+      "hashes": {
+        ".kicad_pcb": "502523f84c64aa5c696c83eb414b535f1934bc9b433db0791aa426067f0ea563",
+        ".kicad_pro": "83406dbcd35d18ec8b5867e9fbdcdf68253fcba006786813512c4228c8ae4b84"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 4,
+      "warnings": 10,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "832a8c3416b2ea255b84764242b4257bdf02635ffd0a2ed12cce5401558e0957",
+      "footprints": 8,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "BeagleBone-Black-Cape/BeagleBone-Black-Cape.kicad_pcb",
+      "family": "BeagleBone-Black-Cape",
+      "hashes": {
+        ".kicad_pcb": "b747be778ae7d84275debbb2259495d77c84c43576bfdf0ce7d5144eab5aee11",
+        ".kicad_pro": "b3e4081f636abb1d171fe076ecd512251b047d3a45f90baae7e13651775f55dd"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 10,
+      "warnings": 6,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "982d18e473de15a48fe8fc29cc8682c9f1342b7e8933b0e00afb76bfaeb1fad4",
+      "footprints": 6,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "Edgeberry_Cartridge/Edgeberry_cartridge_template.kicad_pcb",
+      "family": "Edgeberry_Cartridge",
+      "hashes": {
+        ".kicad_pcb": "b2008a2f45d86dbeb090eda07b18d7977f60aa8d720199b3fa206ed85050229e",
+        ".kicad_pro": "67146ba49f03d2a56580e2d4a3367e400eecc6e1857327b16deaf21ad11077ee"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 57,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "ea6396b78faf2d318ab5fe873048a3f30d7ac7142908a7e204729683eda86ffa",
+      "footprints": 1,
+      "status": "no_reference"
+    },
+    {
+      "board": "EuroCard160mmX100mm/EuroCard160mmX100mm.kicad_pcb",
+      "family": "EuroCard160mmX100mm",
+      "hashes": {
+        ".kicad_pcb": "28c416ffed0ab7d5ae6f07fc7263faed552c4f47a222d7884074f7105f255350",
+        ".kicad_pro": "5565ad164aded55b29d7e4b98ff7fb6c02c341bab163c7f1ba3cd96001f227c7"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 4,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "ef1c6aa0a7c18ee21fead6463a2773df12c994c5629ca9bf5a65c48554d6ea05",
+      "footprints": 4,
+      "status": "no_reference"
+    },
+    {
+      "board": "Hammond_1593K_Enclosure/Hammond_1593K_Enclosure.kicad_pcb",
+      "family": "Hammond_1593K_Enclosure",
+      "hashes": {
+        ".kicad_pcb": "bc950f1dbe9f45d5e3b13741eaafbea280f92560e8a04909dd056e259dd7b5bd",
+        ".kicad_pro": "0cadef0746f7e1064f35f22e8ced433a5fd6f792ffde3477aa4f09d3782ba096"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 4,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "e73a42f43fd861a83a3e1bbacfa868600c6e9b0ea843cb7c20a339d640361417",
+      "footprints": 4,
+      "status": "no_reference"
+    },
+    {
+      "board": "KiCad_MR_diagrams_large_parts/mr_diagrams_large_parts.kicad_pcb",
+      "family": "KiCad_MR_diagrams_large_parts",
+      "hashes": {
+        ".kicad_pcb": "586543cc83d40362625d41a2e4c120f742790869cf3d818b3b3e9d93e597c800",
+        ".kicad_pro": "42a010baa981a9d06c7624065f459d2aeaf60fbd3e7a79687389cde28d996970"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 0,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": null,
+      "footprints": 0,
+      "status": "no_reference"
+    },
+    {
+      "board": "KiCad_MR_diagrams_small_parts/mr_diagrams_small_parts.kicad_pcb",
+      "family": "KiCad_MR_diagrams_small_parts",
+      "hashes": {
+        ".kicad_pcb": "136c837df000aa1099eb801c2e57095fe4a69b93fc042306fecc36da5c330aea",
+        ".kicad_pro": "170c13311afa20a7634fb80b6e80bccc459c91bf5841af2682dd0c44e3874e49"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 0,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": null,
+      "footprints": 0,
+      "status": "no_reference"
+    },
+    {
+      "board": "RaspberryPi-HAT/RaspberryPi-HAT.kicad_pcb",
+      "family": "RaspberryPi-HAT",
+      "hashes": {
+        ".kicad_pcb": "8c1e28d1d6dfb021e998b0228cfbc31987134811d2227253433ab5b8268b600d",
+        ".kicad_pro": "2908daaf5042d85f8e84f5c3921e30c5b6e980b29010eda3b694473f085dfaee"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 9,
+      "warnings": 5,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "3ffaf516469d1c601283a85f9e964ea63eb52159caab000751968e3501ab500c",
+      "footprints": 5,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "RaspberryPi-uHAT/RaspberryPi-uHAT.kicad_pcb",
+      "family": "RaspberryPi-uHAT",
+      "hashes": {
+        ".kicad_pcb": "da3e346d9a24903916775d3332337495668b4ee042913b321f517f5ccb34c9f3",
+        ".kicad_pro": "30726ec6963dc6df223344439555ad9bdcb6f0a01b6a8706ed797b30613df825"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 9,
+      "warnings": 5,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "0e8c95222c4f7d20b8ffa2a696e7dbcd0632877659635fe48b3e3c376d6b9c7c",
+      "footprints": 5,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "STM32H7_DevEBox/DevEBox.kicad_pcb",
+      "family": "STM32H7_DevEBox",
+      "hashes": {
+        ".kicad_pcb": "ca148be05a80d91b813ddb9733566c3d070722772a9bb1b1c595b3743cd229ad",
+        ".kicad_pro": "bcd20e8b8964aa02e3555066f0388451c000527447b49802434c33a3d3b26431"
+      },
+      "format": 20241229,
+      "errors": 5,
+      "opens": 10,
+      "warnings": 6,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "538f7e4596d3b2c7d84d7d12b766fe446a48d7e36f567432ef5ad57b7cb80a1c",
+      "footprints": 6,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "STM32_Nucleo-64_Morpho/STM_Nucleo64_Morpho.kicad_pcb",
+      "family": "STM32_Nucleo-64_Morpho",
+      "hashes": {
+        ".kicad_pcb": "0d37fb73b2147ebc8379f6708cf74913335a6cbc2c78aae37d34719bc843d796",
+        ".kicad_pro": "9a3d5113bf9d65523cb0fc751c13daf36c680407989f945dccf5ae693aa4bebe"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 4,
+      "warnings": 5,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "0c1f074addeac16f87f80dbbde779edfbe5ee3432c221b3663321b22849e5412",
+      "footprints": 5,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "TI-LaunchPad-BoosterPack-20pin/TI-LaunchPad-BoosterPack-20pin.kicad_pcb",
+      "family": "TI-LaunchPad-BoosterPack-20pin",
+      "hashes": {
+        ".kicad_pcb": "870579f3fa99d273a3825bcfa233a2df8bd46ed788fab96341a1e49bd1f0ed27",
+        ".kicad_pro": "3adb5c6914745580118d02026ea36aab7886362878e3f400749ad1124f46c3dd"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 2,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "e71d65f8c3ec34f9c55e2c63253dcd77824c300f15cc342255bccbd0e3c4bc7f",
+      "footprints": 3,
+      "status": "no_reference"
+    },
+    {
+      "board": "TI-LaunchPad-BoosterPack-40pin/TI-LaunchPad-BoosterPack-40pin.kicad_pcb",
+      "family": "TI-LaunchPad-BoosterPack-40pin",
+      "hashes": {
+        ".kicad_pcb": "0639be2416f70968ab7a002e530f837db8d4bcb43686c41d0d270f53f7a597ff",
+        ".kicad_pro": "b324f8ebc594716a760e0c930d3a150fbad4e1b6bf093bc9095bde6b3083b50f"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 1,
+      "warnings": 2,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "fc15157551b3ef802db06764ce32b04be0a324f6b21010d9ea926160b2d945d8",
+      "footprints": 3,
+      "status": "drc_or_open"
+    },
+    {
+      "board": "stm32f100-discovery-shield/stm32f100-discovery-shield.kicad_pcb",
+      "family": "stm32f100-discovery-shield",
+      "hashes": {
+        ".kicad_pcb": "722022ae90dfd0015f3c1912daa0d11ec615b5e2d048a42a8c79c1aaba45548d",
+        ".kicad_pro": "fc7baa4a4d032dd2666f60aecdbef910758de92255b60725ad5641da848a32f9"
+      },
+      "format": 20241229,
+      "errors": 0,
+      "opens": 0,
+      "warnings": 3,
+      "excluded": 0,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "geometry": "7f9e1c0ae3cf0740c0d4c6c5f9b5329b8f4fc1720b2a644b4c74de10a111dd78",
+      "footprints": 3,
+      "status": "no_reference"
+    }
+  ],
+  "counts": {
+    "drc_or_open": 12,
+    "no_reference": 7
+  },
+  "groups": [
+    [
+      "API_Series-500/API_Series-500.kicad_pcb",
+      "Edgeberry_Cartridge/Edgeberry_cartridge_template.kicad_pcb"
+    ],
+    [
+      "Arduino_Mega/Arduino_Mega.kicad_pcb"
+    ],
+    [
+      "Arduino_Micro/Arduino_Micro.kicad_pcb"
+    ],
+    [
+      "Arduino_Nano/Arduino_Nano.kicad_pcb"
+    ],
+    [
+      "Arduino_Pro_Mini/Arduino_Pro_Mini.kicad_pcb"
+    ],
+    [
+      "Arduino_Uno/Arduino_Uno.kicad_pcb"
+    ],
+    [
+      "BeagleBone-Black-Cape/BeagleBone-Black-Cape.kicad_pcb"
+    ],
+    [
+      "EuroCard160mmX100mm/EuroCard160mmX100mm.kicad_pcb"
+    ],
+    [
+      "Hammond_1593K_Enclosure/Hammond_1593K_Enclosure.kicad_pcb"
+    ],
+    [
+      "KiCad_MR_diagrams_large_parts/mr_diagrams_large_parts.kicad_pcb"
+    ],
+    [
+      "KiCad_MR_diagrams_small_parts/mr_diagrams_small_parts.kicad_pcb"
+    ],
+    [
+      "RaspberryPi-HAT/RaspberryPi-HAT.kicad_pcb"
+    ],
+    [
+      "RaspberryPi-uHAT/RaspberryPi-uHAT.kicad_pcb"
+    ],
+    [
+      "STM32H7_DevEBox/DevEBox.kicad_pcb"
+    ],
+    [
+      "STM32_Nucleo-64_Morpho/STM_Nucleo64_Morpho.kicad_pcb"
+    ],
+    [
+      "TI-LaunchPad-BoosterPack-20pin/TI-LaunchPad-BoosterPack-20pin.kicad_pcb"
+    ],
+    [
+      "TI-LaunchPad-BoosterPack-40pin/TI-LaunchPad-BoosterPack-40pin.kicad_pcb"
+    ],
+    [
+      "stm32f100-discovery-shield/stm32f100-discovery-shield.kicad_pcb"
+    ]
+  ]
+}

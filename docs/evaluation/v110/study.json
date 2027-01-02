@@ -1,0 +1,1052 @@
+{
+  "payload": "580dee78c6c700a2318d967a78176a4a4bab10a24d05e69ca2d9914067ce377c",
+  "protocol": {
+    "fixture": "1c4c8a5edfdde123d8d5df0717679186c4fe416ebc3eb4ea9dc63e139da83d9a",
+    "plan": "5959f411fa3704b674642c20cbfbb2b32ce436ffd69430b7e05ba2f1e72ca36a",
+    "runs": "9bbb76ae854f1ef188fc17751fe032a4b071d50f79c5207a5609f767484745dc",
+    "sources": {
+      "copperloop.coppercost.archive": "5b8d959b23f2f88eaa86f554f82ee75d9a2d48eda1ccfcfa704a7a4077fc6386",
+      "copperloop.coppercost.geometry": "968724ec670c295a5463e9e5f6f15e778f2aa04c8c32fac72c0f44634115b2a9"
+    }
+  },
+  "results": {
+    "changes": [
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 0.0,
+              "kept": 49.957063454,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 0.0,
+              "kept": 50.190663761,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 2,
+              "via_removed": 0
+            }
+          },
+          "total": {
+            "added": 0.0,
+            "kept": 236.32215716,
+            "removed": 0.0,
+            "via_added": 0,
+            "via_kept": 11,
+            "via_removed": 0
+          }
+        },
+        "geometry": "d60d90cca241a5b1d987fa651a6c870e524c1ff2a41036ebc94c5195ccfa3af1",
+        "mm": 0.0,
+        "topology": [
+          "V5",
+          "GND",
+          "V5"
+        ],
+        "vias": 0
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 21.990663761,
+              "kept": 27.813203436,
+              "removed": 22.143860018,
+              "via_added": 4,
+              "via_kept": 0,
+              "via_removed": 3
+            },
+            "V5": {
+              "added": 23.988939367,
+              "kept": 24.088225099,
+              "removed": 26.102438662,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 2
+            }
+          },
+          "total": {
+            "added": 45.979603128,
+            "kept": 188.07585848,
+            "removed": 48.24629868,
+            "via_added": 6,
+            "via_kept": 6,
+            "via_removed": 5
+          }
+        },
+        "geometry": "53b584ae3926e296165f6c46b0082f3c539469528636940b5c9b76daee2d41cc",
+        "mm": 94.225902,
+        "topology": [
+          "V5",
+          "GND",
+          "V12"
+        ],
+        "vias": 11
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 7.198275606,
+              "kept": 49.116147161,
+              "removed": 7.139696962,
+              "via_added": 2,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 20.349242405,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 0.0,
+              "kept": 49.957063454,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 0.0,
+              "kept": 50.190663761,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 2,
+              "via_removed": 0
+            }
+          },
+          "total": {
+            "added": 27.547518011,
+            "kept": 229.182460198,
+            "removed": 7.139696962,
+            "via_added": 4,
+            "via_kept": 11,
+            "via_removed": 0
+          }
+        },
+        "geometry": "b6eee103be594689bce51c861ebaa9cc9961e461ca1375e04c6dd188aa361809",
+        "mm": 34.687215,
+        "topology": [
+          "V5",
+          "LOW",
+          "V5"
+        ],
+        "vias": 4
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 13.482337649,
+              "kept": 43.032085117,
+              "removed": 13.223759005,
+              "via_added": 3,
+              "via_kept": 4,
+              "via_removed": 1
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 25.665180362,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 18.486500705,
+              "kept": 30.751681067,
+              "removed": 19.205382387,
+              "via_added": 2,
+              "via_kept": 2,
+              "via_removed": 1
+            },
+            "V5": {
+              "added": 35.133304448,
+              "kept": 13.071067812,
+              "removed": 37.119595949,
+              "via_added": 3,
+              "via_kept": 1,
+              "via_removed": 1
+            }
+          },
+          "total": {
+            "added": 92.767323164,
+            "kept": 166.773419818,
+            "removed": 69.548737342,
+            "via_added": 8,
+            "via_kept": 8,
+            "via_removed": 3
+          }
+        },
+        "geometry": "464065955ae89bcbdf79ebe9614d700f347e7bb831b65037427667b52c673aac",
+        "mm": 162.316061,
+        "topology": [
+          "V5",
+          "LOW",
+          "V12"
+        ],
+        "vias": 11
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 17.046803743,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 0.0,
+              "kept": 49.957063454,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 0.0,
+              "kept": 29.713708499,
+              "removed": 20.476955262,
+              "via_added": 0,
+              "via_kept": 2,
+              "via_removed": 0
+            }
+          },
+          "total": {
+            "added": 17.046803743,
+            "kept": 215.845201898,
+            "removed": 20.476955262,
+            "via_added": 2,
+            "via_kept": 11,
+            "via_removed": 0
+          }
+        },
+        "geometry": "8177e1cdd4f323f64ee7476653fc26ac53f3439dc17f0f0341ba193a45525c5b",
+        "mm": 37.523759,
+        "topology": [
+          "HIGH",
+          "GND",
+          "V5"
+        ],
+        "vias": 2
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 17.046803743,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 21.990663761,
+              "kept": 27.813203436,
+              "removed": 22.143860018,
+              "via_added": 4,
+              "via_kept": 0,
+              "via_removed": 3
+            },
+            "V5": {
+              "added": 23.988939367,
+              "kept": 3.611269837,
+              "removed": 46.579393924,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 2
+            }
+          },
+          "total": {
+            "added": 63.026406871,
+            "kept": 167.598903218,
+            "removed": 68.723253942,
+            "via_added": 8,
+            "via_kept": 6,
+            "via_removed": 5
+          }
+        },
+        "geometry": "d7f13826f235cfd0631c55d321730d3af1accd10341d0bf98f850de9708c059c",
+        "mm": 131.749661,
+        "topology": [
+          "HIGH",
+          "GND",
+          "V12"
+        ],
+        "vias": 13
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 32.296046148,
+              "kept": 29.693607486,
+              "removed": 26.562236636,
+              "via_added": 8,
+              "via_kept": 1,
+              "via_removed": 4
+            },
+            "HIGH": {
+              "added": 22.792388155,
+              "kept": 4.472792206,
+              "removed": 5.248528137,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 25.665180362,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 0.0,
+              "kept": 49.957063454,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 3.114213562,
+              "kept": 27.209545443,
+              "removed": 22.981118318,
+              "via_added": 1,
+              "via_kept": 1,
+              "via_removed": 1
+            }
+          },
+          "total": {
+            "added": 83.867828227,
+            "kept": 181.530274068,
+            "removed": 54.791883092,
+            "via_added": 11,
+            "via_kept": 6,
+            "via_removed": 5
+          }
+        },
+        "geometry": "46ef5d47267b56e23803e6d75793de82482afe6e65e67f9a675dd0d62702bf2e",
+        "mm": 138.659711,
+        "topology": [
+          "HIGH",
+          "LOW",
+          "V5"
+        ],
+        "vias": 16
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 38.230360723,
+              "kept": 19.698275606,
+              "removed": 36.557568517,
+              "via_added": 6,
+              "via_kept": 2,
+              "via_removed": 3
+            },
+            "HIGH": {
+              "added": 24.842640687,
+              "kept": 4.472792206,
+              "removed": 5.248528137,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 25.665180362,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 40.784271247,
+              "kept": 6.176955262,
+              "removed": 43.780108191,
+              "via_added": 3,
+              "via_kept": 2,
+              "via_removed": 1
+            },
+            "V5": {
+              "added": 23.433304448,
+              "kept": 4.459797975,
+              "removed": 45.730865787,
+              "via_added": 1,
+              "via_kept": 1,
+              "via_removed": 1
+            }
+          },
+          "total": {
+            "added": 152.955757468,
+            "kept": 105.005086528,
+            "removed": 131.317070632,
+            "via_added": 10,
+            "via_kept": 6,
+            "via_removed": 5
+          }
+        },
+        "geometry": "b66a7a97e07fb156366be39bcdfdff63879639b6fcb0fe1ff511422ca51e2b9e",
+        "mm": 284.272828,
+        "topology": [
+          "HIGH",
+          "LOW",
+          "V12"
+        ],
+        "vias": 15
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 23.806601718,
+              "kept": 24.250966799,
+              "removed": 25.706096654,
+              "via_added": 0,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 0.0,
+              "kept": 29.713708499,
+              "removed": 20.476955262,
+              "via_added": 0,
+              "via_kept": 2,
+              "via_removed": 0
+            }
+          },
+          "total": {
+            "added": 23.806601718,
+            "kept": 190.139105243,
+            "removed": 46.183051917,
+            "via_added": 0,
+            "via_kept": 11,
+            "via_removed": 0
+          }
+        },
+        "geometry": "bfa9597bbe865098bbc3e6c3dd2f97e84e54ed04449f8eb0e9a51d8f0eb63485",
+        "mm": 69.989654,
+        "topology": [
+          "V12",
+          "GND",
+          "V5"
+        ],
+        "vias": 0
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 0.0,
+              "kept": 56.255844123,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 5,
+              "via_removed": 0
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 0.0,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 45.797265479,
+              "kept": 2.107106781,
+              "removed": 47.849956672,
+              "via_added": 4,
+              "via_kept": 0,
+              "via_removed": 3
+            },
+            "V5": {
+              "added": 23.988939367,
+              "kept": 3.611269837,
+              "removed": 46.579393924,
+              "via_added": 2,
+              "via_kept": 0,
+              "via_removed": 2
+            }
+          },
+          "total": {
+            "added": 69.786204846,
+            "kept": 141.892806564,
+            "removed": 94.429350596,
+            "via_added": 6,
+            "via_kept": 6,
+            "via_removed": 5
+          }
+        },
+        "geometry": "16a171ae80c5f2341369626de638db743feddb5fd4d5e731af98fc94625893ed",
+        "mm": 164.215555,
+        "topology": [
+          "V12",
+          "GND",
+          "V12"
+        ],
+        "vias": 11
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 20.662236636,
+              "kept": 35.593607486,
+              "removed": 20.662236636,
+              "via_added": 2,
+              "via_kept": 4,
+              "via_removed": 1
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 25.665180362,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 23.806601718,
+              "kept": 24.250966799,
+              "removed": 25.706096654,
+              "via_added": 2,
+              "via_kept": 3,
+              "via_removed": 0
+            },
+            "V5": {
+              "added": 0.0,
+              "kept": 29.713708499,
+              "removed": 20.476955262,
+              "via_added": 0,
+              "via_kept": 2,
+              "via_removed": 0
+            }
+          },
+          "total": {
+            "added": 70.134018716,
+            "kept": 169.476868607,
+            "removed": 66.845288553,
+            "via_added": 4,
+            "via_kept": 10,
+            "via_removed": 1
+          }
+        },
+        "geometry": "c82969696804f124ba81789112517000941c0f71d1e3e7023a576b98ba579d8f",
+        "mm": 136.979307,
+        "topology": [
+          "V12",
+          "LOW",
+          "V5"
+        ],
+        "vias": 5
+      },
+      {
+        "change": {
+          "nets": {
+            "BRAKE": {
+              "added": 0.0,
+              "kept": 31.574725805,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 1,
+              "via_removed": 0
+            },
+            "GND": {
+              "added": 28.24629868,
+              "kept": 28.268124087,
+              "removed": 27.987720036,
+              "via_added": 3,
+              "via_kept": 3,
+              "via_removed": 2
+            },
+            "HIGH": {
+              "added": 0.0,
+              "kept": 9.721320344,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LEVER": {
+              "added": 0.0,
+              "kept": 15.587005769,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "LOW": {
+              "added": 25.665180362,
+              "kept": 9.1627417,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "SENSE": {
+              "added": 0.0,
+              "kept": 13.872792206,
+              "removed": 0.0,
+              "via_added": 0,
+              "via_kept": 0,
+              "via_removed": 0
+            },
+            "V12": {
+              "added": 42.293102423,
+              "kept": 5.045584412,
+              "removed": 44.911479041,
+              "via_added": 4,
+              "via_kept": 2,
+              "via_removed": 1
+            },
+            "V5": {
+              "added": 23.433304448,
+              "kept": 4.459797975,
+              "removed": 45.730865787,
+              "via_added": 1,
+              "via_kept": 1,
+              "via_removed": 1
+            }
+          },
+          "total": {
+            "added": 119.637885913,
+            "kept": 117.692092296,
+            "removed": 118.630064864,
+            "via_added": 8,
+            "via_kept": 7,
+            "via_removed": 4
+          }
+        },
+        "geometry": "9c625b7b1b6f326fe4ee19d534ca6a9434f7dfe1c6a3f1b851b9d729853efa5c",
+        "mm": 238.267951,
+        "topology": [
+          "V12",
+          "LOW",
+          "V12"
+        ],
+        "vias": 12
+      }
+    ],
+    "decisions": 62,
+    "identities": "77426d9ff557c47804f4b5cb0f88426a6a13b64eaccba01fca53fca2b3a4bf44",
+    "samples": 26,
+    "unique_deliveries": 12
+  }
+}

@@ -1,0 +1,776 @@
+{
+  "controls": {
+    "bad_threshold": true,
+    "broken": true,
+    "identical_weights": true,
+    "isolated_far": true,
+    "isolated_near": true,
+    "missing_order": true,
+    "old_value": true,
+    "pulse": true,
+    "settling": true,
+    "shunt_far": true,
+    "shunt_near": true,
+    "unmodified": true
+  },
+  "rows": {
+    "balanced/carry": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": 0.066404336709,
+      "status": "pass",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 0
+    },
+    "balanced/fixed": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": 0.066404336709,
+      "status": "pass",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 301610
+    },
+    "balanced/joint": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": 0.066404336709,
+      "status": "pass",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 302950
+    },
+    "balanced/middle": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": 0.066404336709,
+      "status": "pass",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 301610
+    },
+    "conflict/carry": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [
+            "fault"
+          ],
+          "key": "76aba02451d28cd23b053d39514070db91d30b31b7c60c9d78c6432730100eb9",
+          "ngspice": 10,
+          "site": 1,
+          "slack": -0.8899349821692841,
+          "status": "electrical_failure",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": -0.889934982169,
+      "status": "electrical_failure",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 0
+    },
+    "conflict/fixed": {
+      "reason": "no_static_candidate",
+      "status": "abstained",
+      "work": 150666
+    },
+    "conflict/joint": {
+      "reason": "no_static_candidate",
+      "status": "abstained",
+      "work": 150666
+    },
+    "conflict/middle": {
+      "reason": "no_static_candidate",
+      "status": "abstained",
+      "work": 150666
+    },
+    "fault/carry": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [
+            "fault"
+          ],
+          "key": "d07528b8bd52af351faebac2e2f9fd7b5c188fe542a4009ff7a9f2c54118231f",
+          "ngspice": 10,
+          "site": 1,
+          "slack": -0.22845773841003458,
+          "status": "electrical_failure",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": -0.22845773841,
+      "status": "electrical_failure",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 0
+    },
+    "fault/fixed": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.025014147096,
+            0.025314731242,
+            0.001071859847
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "77c3d00b60fe42a084c64f6d2d767cdf1b2bcc69b8ba65a099e1885692d0a077",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.00952764308589038,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        39,
+        82,
+        68,
+        100
+      ],
+      "margin": 0.009527643086,
+      "status": "pass",
+      "thresholds": [
+        0.144514147096,
+        0.466391649274,
+        0.789144411406
+      ],
+      "track_mm": 24.375,
+      "work": 194206
+    },
+    "fault/joint": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.025014147096,
+            0.025314731242,
+            0.001071859847
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "77c3d00b60fe42a084c64f6d2d767cdf1b2bcc69b8ba65a099e1885692d0a077",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.00952764308589038,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        39,
+        82,
+        68,
+        100
+      ],
+      "margin": 0.009527643086,
+      "status": "pass",
+      "thresholds": [
+        0.144514147096,
+        0.466391649274,
+        0.789144411406
+      ],
+      "track_mm": 24.375,
+      "work": 194286
+    },
+    "fault/middle": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.025014147096,
+            0.025314731242,
+            0.001071859847
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "77c3d00b60fe42a084c64f6d2d767cdf1b2bcc69b8ba65a099e1885692d0a077",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.00952764308589038,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        39,
+        82,
+        68,
+        100
+      ],
+      "margin": 0.009527643086,
+      "status": "pass",
+      "thresholds": [
+        0.144514147096,
+        0.466391649274,
+        0.789144411406
+      ],
+      "track_mm": 24.375,
+      "work": 194206
+    },
+    "headroom/carry": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.033162050841,
+            0.002115346735
+          ],
+          "extra_pf": 1,
+          "failures": [
+            "headroom"
+          ],
+          "key": "f1090bd1d3adddfa0698171f9af94ea5a27d41271095bef4e335418a0aa315a3",
+          "ngspice": 10,
+          "site": 1,
+          "slack": -0.8448371408173553,
+          "status": "electrical_failure",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 1,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": -0.844837140817,
+      "status": "electrical_failure",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 24.375,
+      "work": 0
+    },
+    "headroom/fixed": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.022731981525,
+            0.046995329681,
+            0.017568955515
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "0ee29daf5fe15aa73a19ebb6cb1b8edd2cd55c9fcbe56b120b58830a109e397d",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.08283757297816885,
+          "status": "pass",
+          "track_mm": 27.675
+        }
+      },
+      "cost": 1,
+      "design": [
+        "shunt",
+        150,
+        330,
+        1800,
+        100
+      ],
+      "margin": 0.082837572978,
+      "status": "pass",
+      "thresholds": [
+        0.142231981525,
+        0.463458640396,
+        0.78510751389
+      ],
+      "track_mm": 27.675,
+      "work": 256980
+    },
+    "headroom/joint": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.021327083699,
+            0.05269980066,
+            0.016811690054
+          ],
+          "extra_pf": 9,
+          "failures": [],
+          "key": "9eccd134e25718a6254a2f1ae1498e19d3037a68efbeb08d9a6c33a2fd4de566",
+          "ngspice": 10,
+          "site": 9,
+          "slack": 0.1041966819939395,
+          "status": "pass",
+          "track_mm": 67.675
+        }
+      },
+      "cost": 9,
+      "design": [
+        "shunt",
+        120,
+        270,
+        1500,
+        100
+      ],
+      "margin": 0.104196681994,
+      "status": "pass",
+      "thresholds": [
+        0.140827083699,
+        0.465787872983,
+        0.79121352282
+      ],
+      "track_mm": 67.675,
+      "work": 259850
+    },
+    "headroom/middle": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.019521306012,
+            0.05045496302,
+            0.014937737147
+          ],
+          "extra_pf": 7,
+          "failures": [],
+          "key": "f5b579a89e9315837fd94511f714cea9dc64cef168d02542fc3f704f210e22bc",
+          "ngspice": 10,
+          "site": 7,
+          "slack": 0.08983816066270456,
+          "status": "pass",
+          "track_mm": 57.675
+        }
+      },
+      "cost": 7,
+      "design": [
+        "shunt",
+        120,
+        270,
+        1200,
+        100
+      ],
+      "margin": 0.089838160663,
+      "status": "pass",
+      "thresholds": [
+        0.139021306012,
+        0.459785786673,
+        0.781026317809
+      ],
+      "track_mm": 57.675,
+      "work": 256980
+    },
+    "shared/carry": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        },
+        "B": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 41,
+          "failures": [
+            "settle"
+          ],
+          "key": "072f286355a6a5a3adb16dafba3c6986e22441b9d4515804d22319787ff7e64a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": -0.7997292807269565,
+          "status": "electrical_failure",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 2,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": -0.799729280727,
+      "status": "electrical_failure",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 48.75,
+      "work": 0
+    },
+    "shared/fixed": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 1,
+          "failures": [],
+          "key": "db8db08ae1de399fd4c5273a41ac993a889aade3991d353b1ebd731ec18c726a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.0664043367090188,
+          "status": "pass",
+          "track_mm": 24.375
+        },
+        "B": {
+          "corners": 2048,
+          "decoder": [
+            0.026355420371,
+            0.035699538763,
+            0.007470487879
+          ],
+          "extra_pf": 41,
+          "failures": [
+            "settle"
+          ],
+          "key": "072f286355a6a5a3adb16dafba3c6986e22441b9d4515804d22319787ff7e64a",
+          "ngspice": 10,
+          "site": 1,
+          "slack": -0.7997292807269565,
+          "status": "electrical_failure",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 2,
+      "design": [
+        "isolated",
+        56,
+        120,
+        33,
+        150
+      ],
+      "margin": -0.799729280727,
+      "status": "electrical_failure",
+      "thresholds": [
+        0.145855420371,
+        0.473750878463,
+        0.802669429713
+      ],
+      "track_mm": 48.75,
+      "work": 301700
+    },
+    "shared/joint": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.026631479884,
+            0.028334598841,
+            0.005329701937
+          ],
+          "extra_pf": 8,
+          "failures": [],
+          "key": "2597df4604b8cbf76b054d7cb9be1eeb7c7648e217a1de4cbbd74e8ddc9e1c40",
+          "ngspice": 10,
+          "site": 8,
+          "slack": 0.013768438608009137,
+          "status": "pass",
+          "track_mm": 59.375
+        },
+        "B": {
+          "corners": 2048,
+          "decoder": [
+            0.026631479884,
+            0.028334598841,
+            0.005329701937
+          ],
+          "extra_pf": 41,
+          "failures": [],
+          "key": "22fce7d1a09b0c0541e9c5be3fd434f023051f912134ff2cc5ffa194763b3955",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.013768438608009137,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 9,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "margin": 0.013768438608,
+      "status": "pass",
+      "thresholds": [
+        0.146131479884,
+        0.470210396533,
+        0.795063253658
+      ],
+      "track_mm": 83.75,
+      "work": 316450
+    },
+    "shared/middle": {
+      "assemblies": {
+        "A": {
+          "corners": 2048,
+          "decoder": [
+            0.022564555735,
+            0.039178266628,
+            0.00128950594
+          ],
+          "extra_pf": 10,
+          "failures": [],
+          "key": "5cc6953422fada33466a7e7fe2e26a21d098aa570183863bacea526baad67fbd",
+          "ngspice": 10,
+          "site": 10,
+          "slack": 0.011462275026544955,
+          "status": "pass",
+          "track_mm": 69.375
+        },
+        "B": {
+          "corners": 2048,
+          "decoder": [
+            0.022564555735,
+            0.039178266628,
+            0.00128950594
+          ],
+          "extra_pf": 41,
+          "failures": [],
+          "key": "c9060485235d55bed16628e7bc3f28860221404daec85fe5948b10ab84c0c545",
+          "ngspice": 10,
+          "site": 1,
+          "slack": 0.011462275026544955,
+          "status": "pass",
+          "track_mm": 24.375
+        }
+      },
+      "cost": 11,
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "margin": 0.011462275027,
+      "status": "pass",
+      "thresholds": [
+        0.142064555735,
+        0.470477017495,
+        0.800544171549
+      ],
+      "track_mm": 93.75,
+      "work": 301700
+    }
+  },
+  "totals": {
+    "batches": 2,
+    "budget_exhausted": 0,
+    "calibrated": true,
+    "conflict_abstentions": {
+      "carry": false,
+      "fixed": true,
+      "joint": true,
+      "middle": true
+    },
+    "controls": 12,
+    "controls_confirmed": 12,
+    "decisions_per_batch": 20,
+    "delivered": {
+      "carry": 1,
+      "fixed": 3,
+      "joint": 4,
+      "middle": 4
+    },
+    "development_carriers": 1,
+    "disputed": [],
+    "failed_controls": [],
+    "feasible_per_strategy": 4,
+    "fresh_native": 0,
+    "holdouts": 0,
+    "model_calls": 0,
+    "native_per_batch": [
+      25,
+      25
+    ],
+    "nodal_corners_first": 43008,
+    "runtime_errors": 0,
+    "spice_cases_first": 210,
+    "statuses": {
+      "abstained": 3,
+      "electrical_failure": 5,
+      "pass": 12
+    },
+    "unresolved": 0
+  }
+}

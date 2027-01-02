@@ -1,0 +1,117 @@
+{
+  "payload": "62a3e3bc5093f57d87cfc712f50c06a9da0b3b156b080627a8b280322c01b6c0",
+  "receipts": "45f38dedfb7513be63f68cbc266149468b59c7d2f6c75279606b4a657efac652",
+  "scores": "91863daa75e10ccdc29f15a48e2d4866070129e533d2e23b2da241533f93fccf",
+  "summary": {
+    "arms": {
+      "hold": {
+        "accepted": 2,
+        "at_cap": 0,
+        "budget_exhausted": 0,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 2,
+        "probes": 0,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 7
+      },
+      "linear": {
+        "accepted": 6,
+        "at_cap": 8,
+        "budget_exhausted": 6,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 6,
+        "probes": 136,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 3
+      },
+      "sample": {
+        "accepted": 2,
+        "at_cap": 10,
+        "budget_exhausted": 10,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 2,
+        "probes": 160,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 7
+      },
+      "walk": {
+        "accepted": 6,
+        "at_cap": 8,
+        "budget_exhausted": 6,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 6,
+        "probes": 137,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 3
+      }
+    },
+    "different": [],
+    "projects": 6,
+    "reverse": {
+      "hold": {
+        "accepted": 2,
+        "at_cap": 0,
+        "budget_exhausted": 0,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 2,
+        "probes": 0,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 7
+      },
+      "linear": {
+        "accepted": 6,
+        "at_cap": 8,
+        "budget_exhausted": 6,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 6,
+        "probes": 136,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 3
+      },
+      "sample": {
+        "accepted": 2,
+        "at_cap": 10,
+        "budget_exhausted": 10,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 2,
+        "probes": 160,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 7
+      },
+      "walk": {
+        "accepted": 6,
+        "at_cap": 8,
+        "budget_exhausted": 6,
+        "feasible": 9,
+        "impossible": 3,
+        "minimal": 6,
+        "probes": 137,
+        "released_impossible": 0,
+        "runtime": 0,
+        "timeout": 0,
+        "unresolved": 3
+      }
+    }
+  }
+}

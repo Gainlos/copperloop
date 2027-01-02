@@ -1,0 +1,396 @@
+{
+  "arms": [
+    "boolean",
+    "counterexample",
+    "joint"
+  ],
+  "code": {
+    "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "estimate": "c79bd5ff7452c9b1958fb3e0bdd3377c8a96177ea2722392cafc390ea2338b68",
+    "intake": "2d828303c9965b8d5d27d5854b9cfc4751f875919551c5b16c97b1c8f234ed37",
+    "interface": "ebd0e4834dbdf7102721e2b9ca7ce4d21c5e8b0541ac6567c4297207ab6cb44f",
+    "matrix": "5e066f341073d76e05b3e639097c8ead4a627a9164e8eee142de73b13ed91f80",
+    "participant": "e3f9ef342b1afb5f98a138a724157f912e106dd0628ab84678207fba40989432",
+    "session": "5baf745389018ee57161df7b4965a5961d0bf487b013810b471119168259c1c3",
+    "solver": "ea7ac52f2bf79ed9c6873d22e615e12c8dc58f32b3fb34ffbd8f55c248a518cf",
+    "study": "a92fd34e6f8e01d92918f949797e9383837726f2a10385ebe22b2ebbb6fc8b94"
+  },
+  "guest": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "guest_code": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "estimate.py": "faab87eab1a46ebe3957567d5ad4dcd43cefcd44403d24c2d94abc072d7d1249",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "matrix.py": "2ed6d6e88136d1d741824389db68f0d7de6ee21c5d6ea2e0d0372a4138311ae7",
+    "participant.py": "e3f9ef342b1afb5f98a138a724157f912e106dd0628ab84678207fba40989432",
+    "solver.py": "74f1d3dd0357e95c486191a0e68cd46f03929a424dd093dfa5342397819938a2"
+  },
+  "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "order_inputs": {
+    "M1": {
+      "actions": 60,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M2": {
+      "actions": 66,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M3": {
+      "actions": 70,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M4": {
+      "actions": 71,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M5": {
+      "actions": 77,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M6": {
+      "actions": 77,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M7": {
+      "actions": 79,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    },
+    "M8": {
+      "actions": 80,
+      "cost": "Prefer fewer diodes then minimize wire grid units plus 18 per via.",
+      "diodes": "One integer per key. Bare 0, column anode +1, reversed -1.",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "keys": 9,
+      "max_diodes": 2,
+      "max_probes": 12,
+      "max_routes": 6,
+      "preview": "Ideal digital only. No voltage, saved copper, or task success guarantee.",
+      "required": "Recover idle, singles, all pairs and triples containing any required group. No history.",
+      "scan": "Drive each row low in order. Sample C0..C2, 0 if low. Pack R0 C0 first (MSB).",
+      "slots": "slots[k] = 3*row + column. Use every slot 0..8 exactly once.",
+      "submissions": 1,
+      "table": "Optional 512 words indexed by scan. Return bit k for key k, 65535 for unsupported. Omit to synthesize."
+    }
+  },
+  "plan": "1cf40a2986069fcb2ee2f3554b7233bcffc8ec3ffe42c871b7152db1448072d2",
+  "rules": "80e5da4baf845dd35cccb416a0458cfc5fe117c18316aa017739185bd960acab",
+  "schema": "panel-tools-1",
+  "tools": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "probe": {
+      "additionalProperties": false,
+      "properties": {
+        "diodes": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "maximum": 8,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        }
+      },
+      "required": [
+        "slots",
+        "diodes"
+      ],
+      "type": "object"
+    },
+    "route": {
+      "additionalProperties": false,
+      "properties": {
+        "diodes": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "maximum": 8,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "table": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 512,
+          "minItems": 512,
+          "type": "array"
+        }
+      },
+      "required": [
+        "slots",
+        "diodes"
+      ],
+      "type": "object"
+    },
+    "submit": {
+      "additionalProperties": false,
+      "properties": {
+        "ticket": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticket"
+      ],
+      "type": "object"
+    }
+  }
+}

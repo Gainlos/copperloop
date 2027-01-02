@@ -1,0 +1,753 @@
+{
+  "protocol": "copperloop-blank-board-1",
+  "accepted": true,
+  "admission": {
+    "D01": true,
+    "D02": true,
+    "D03": true,
+    "D04": true
+  },
+  "plan_sha256": "7970a08af225faa1adcd4ece3c65c2600c8d3cd155ca825e649ce0cffa6b7a6b",
+  "models": 0,
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "passes": {
+    "blank": 0,
+    "link": 0,
+    "divider": 1,
+    "joint": 4,
+    "alternate": 4
+  },
+  "counts": {
+    "physical_failure": 7,
+    "electrical_failure": 7,
+    "pass": 9,
+    "invalid_artifact": 1,
+    "procurement_failure": 1
+  },
+  "probes": 530,
+  "disagreements": 0,
+  "trials": [
+    {
+      "task": "D01",
+      "arm": "blank",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "",
+      "gates": {
+        "erc": false,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": false,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 0,
+        "unit_cents": 0,
+        "trace_mm": 0,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "link",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -16.004925000000004
+      },
+      "probes": 12,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.6314831703142545e-07,
+        "isupply": 4.631483192026487e-12
+      },
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "divider",
+      "status": "pass",
+      "passed": true,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": 0.22298000000000046
+      },
+      "probes": 20,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.277798053564652e-07,
+        "isupply": 3.4612006999650696e-11
+      },
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": 0.22298000000000046
+      },
+      "probes": 20,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.277798053564652e-07,
+        "isupply": 3.4612006999650696e-11
+      },
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "alternate",
+      "status": "pass",
+      "passed": true,
+      "graph": "R(GND,OUT) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 6,
+        "trace_mm": 81.28,
+        "worst_margin": 0.25663499999999956
+      },
+      "probes": 36,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.95546286005677e-07,
+        "isupply": 4.914282354532076e-11
+      },
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "open",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 74.93,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "short",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 96.52,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "collision",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": false,
+        "topology": true,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D01",
+      "arm": "unknown",
+      "status": "invalid_artifact",
+      "passed": false,
+      "reason": "catalogue",
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "blank",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "",
+      "gates": {
+        "erc": false,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": false,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 0,
+        "unit_cents": 0,
+        "trace_mm": 0,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "link",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -4.459509090909091
+      },
+      "probes": 12,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 2.673267323061168e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "divider",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": -3.588725454545454
+      },
+      "probes": 20,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.432758640149359e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 5,
+        "trace_mm": 88.9,
+        "worst_margin": 0.10455400000000002
+      },
+      "probes": 20,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.4776344765296017e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "alternate",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,n1) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 9,
+        "trace_mm": 81.28,
+        "worst_margin": 0.171075175
+      },
+      "probes": 36,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.974101717181156e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D02",
+      "arm": "stock",
+      "status": "procurement_failure",
+      "passed": false,
+      "graph": "C(GND,OUT) C(GND,OUT) C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": false,
+        "behavior": true
+      },
+      "quality": {
+        "components": 4,
+        "unit_cents": 11,
+        "trace_mm": 88.9,
+        "worst_margin": 0.10988672727272733
+      },
+      "probes": 68,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.6584129265170304e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D03",
+      "arm": "blank",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "",
+      "gates": {
+        "erc": false,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": false,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 0,
+        "unit_cents": 0,
+        "trace_mm": 0,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D03",
+      "arm": "link",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -20.784333333333336
+      },
+      "probes": 24,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 3.6842105233247935e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D03",
+      "arm": "divider",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": -2.848837209302326
+      },
+      "probes": 40,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.3987837483605574e-08
+      },
+      "accepted": true
+    },
+    {
+      "task": "D03",
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(OUT,VIN) R(GND,OUT)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 5,
+        "trace_mm": 88.9,
+        "worst_margin": 0.19394186046511605
+      },
+      "probes": 40,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 8.746509858603702e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D03",
+      "arm": "alternate",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(VIN,n1) R(GND,n1) R(OUT,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 7,
+        "trace_mm": 81.28,
+        "worst_margin": 0.18755348837209265
+      },
+      "probes": 72,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 9.250233432567256e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D04",
+      "arm": "blank",
+      "status": "physical_failure",
+      "passed": false,
+      "graph": "",
+      "gates": {
+        "erc": false,
+        "drc": false,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": false,
+        "procurement": true,
+        "behavior": null
+      },
+      "quality": {
+        "components": 0,
+        "unit_cents": 0,
+        "trace_mm": 0,
+        "worst_margin": null
+      },
+      "probes": 0,
+      "disagreements": [],
+      "max_absolute_error": {},
+      "accepted": true
+    },
+    {
+      "task": "D04",
+      "arm": "link",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 1,
+        "unit_cents": 2,
+        "trace_mm": 88.9,
+        "worst_margin": -30.533832874999973
+      },
+      "probes": 15,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.6314831703142545e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D04",
+      "arm": "divider",
+      "status": "electrical_failure",
+      "passed": false,
+      "graph": "R(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 4,
+        "trace_mm": 88.9,
+        "worst_margin": -6.1957
+      },
+      "probes": 25,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.891644262983164e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D04",
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,OUT) R(OUT,VIN)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 2,
+        "unit_cents": 7,
+        "trace_mm": 88.9,
+        "worst_margin": 0.20136666666666653
+      },
+      "probes": 25,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.3821462103466047e-07
+      },
+      "accepted": true
+    },
+    {
+      "task": "D04",
+      "arm": "alternate",
+      "status": "pass",
+      "passed": true,
+      "graph": "C(GND,OUT) R(OUT,n1) R(VIN,n1)",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "netlist": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 9,
+        "trace_mm": 81.28,
+        "worst_margin": 0.22435714285714944
+      },
+      "probes": 45,
+      "disagreements": [],
+      "max_absolute_error": {
+        "vout": 4.784115050782134e-07
+      },
+      "accepted": true
+    }
+  ],
+  "measurements_sha256": "579fd06228415dfb057d47f100c5a135da912d53e0f41ff74ee267b90cf000a4"
+}

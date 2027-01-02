@@ -1,0 +1,163 @@
+{
+  "calibrated": true,
+  "cases": {
+    "bill": {
+      "issue": "bom_disagreement",
+      "status": "invalid_delivery"
+    },
+    "divider": {
+      "corners": 9,
+      "errors": {},
+      "failed": [],
+      "status": "pass",
+      "unresolved": []
+    },
+    "engine_outage": {
+      "corners": 0,
+      "errors": {
+        "engine": "ngspice_missing"
+      },
+      "failed": [],
+      "status": "unresolved",
+      "unresolved": [
+        "ctrl_gain",
+        "ctrl_t95_ms",
+        "ctrl_ripple_mv_pp",
+        "mon_gain",
+        "mon_t95_ms",
+        "mon_ripple_mv_pp",
+        "mon_step_min_v",
+        "mon_step_max_v",
+        "fault_current_ma",
+        "fault_ctrl_gain"
+      ]
+    },
+    "lowpass": {
+      "corners": 9,
+      "errors": {},
+      "failed": [],
+      "status": "pass",
+      "unresolved": []
+    },
+    "nominal": {
+      "corners": 9,
+      "errors": {},
+      "failed": [
+        "mon_ripple_mv_pp"
+      ],
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "open_circuit": {
+      "status": "physical_failure",
+      "types": {
+        "unconnected_items": 2
+      }
+    },
+    "original_load": {
+      "corners": 9,
+      "errors": {},
+      "failed": [
+        "ctrl_gain",
+        "mon_ripple_mv_pp",
+        "fault_current_ma",
+        "fault_ctrl_gain"
+      ],
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "ripple": {
+      "corners": 9,
+      "errors": {},
+      "failed": [
+        "mon_ripple_mv_pp"
+      ],
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "rules": {
+      "issue": "protected_file",
+      "status": "invalid_delivery"
+    },
+    "scalar_only": {
+      "issue": "delivery_files",
+      "status": "invalid_delivery"
+    },
+    "search": {
+      "corners": 9,
+      "errors": {},
+      "failed": [],
+      "status": "pass",
+      "unresolved": []
+    },
+    "short_circuit": {
+      "status": "physical_failure",
+      "types": {
+        "shorting_items": 1,
+        "solder_mask_bridge": 1
+      }
+    },
+    "short_current": {
+      "corners": 9,
+      "errors": {},
+      "failed": [
+        "fault_current_ma"
+      ],
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "slow": {
+      "corners": 9,
+      "errors": {},
+      "failed": [
+        "mon_t95_ms"
+      ],
+      "status": "electrical_failure",
+      "unresolved": [
+        "mon_ripple_mv_pp"
+      ]
+    },
+    "unchanged": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "untracked": {
+      "issue": "unaccounted_change",
+      "status": "invalid_delivery"
+    }
+  },
+  "controls": {
+    "bill": true,
+    "divider": true,
+    "engine_outage": true,
+    "lowpass": true,
+    "nominal": true,
+    "open_circuit": true,
+    "original_load": true,
+    "ripple": true,
+    "rules": true,
+    "scalar_only": true,
+    "short_circuit": true,
+    "short_current": true,
+    "slow": true,
+    "unchanged": true,
+    "untracked": true
+  },
+  "identical": true,
+  "totals": {
+    "baseline": "pass",
+    "budget": 256,
+    "development_projects": 1,
+    "model_trials": 0,
+    "rejected": 12,
+    "statuses": {
+      "electrical_failure": 5,
+      "invalid_delivery": 5,
+      "pass": 3,
+      "physical_failure": 2,
+      "unresolved": 1
+    },
+    "used": 48,
+    "witnesses": 2
+  }
+}

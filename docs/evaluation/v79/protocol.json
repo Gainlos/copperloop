@@ -1,0 +1,135 @@
+{
+  "arms": [
+    "keep",
+    "fixed",
+    "meter",
+    "feedback"
+  ],
+  "calls": 32,
+  "candidates": 4,
+  "code": {
+    "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "decision": "4337fae12ec01e82c67a0a15f3f278cbb001f29794a4d99b36bd5f5ae9465e3c",
+    "participant": "156750d9ae6c2c2bf92d8600341bebd52a83bfebce7ca077ae7d8df88793ec45",
+    "search": "21782260851e9fc1699ab325615cf59e330afe4648cb16c46ad1461da143f55a",
+    "study": "4e0c722528e7577da87325674938e44e6bbfd57f02b0dc9badf58974fad30c95",
+    "workbench": "5c893069e5100faf3b5e61bd5f858ef5675aafe97d4159bfd0c1f3cd1eaee78d"
+  },
+  "guest": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "modules": {
+    "feedback": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "281f1a1b750d2b9fd30f19a0b9c6ab4219b5ed65727a41775339d26a0b276967",
+      "search.py": "21782260851e9fc1699ab325615cf59e330afe4648cb16c46ad1461da143f55a"
+    },
+    "fixed": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "1e95d40e5b86db209dc66ea6b307e9fd3c7562e31cbd3c91c99b81ca64393425",
+      "search.py": "21782260851e9fc1699ab325615cf59e330afe4648cb16c46ad1461da143f55a"
+    },
+    "keep": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "122051ab0ad1ae4781068294a4570359518eba396242c84772251bdd93a2aef2",
+      "search.py": "21782260851e9fc1699ab325615cf59e330afe4648cb16c46ad1461da143f55a"
+    },
+    "meter": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "11dce6c88d378bede426f0eaf2b37acceacaa529357495bdfbfec19c57e93d43",
+      "search.py": "21782260851e9fc1699ab325615cf59e330afe4648cb16c46ad1461da143f55a"
+    }
+  },
+  "plan": "6b8e7973d8073ce4f6d132a1c5544a1967127e7f340469de734f629d7a3ee248",
+  "previous": "e78c03eec975c5c20b849efc7bb94f2ee365d388f7dca88042065e600fb9c980",
+  "timeout": 120,
+  "tools": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "copper": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "deliver": {
+      "additionalProperties": false,
+      "properties": {
+        "ticket": {
+          "maxLength": 64,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticket"
+      ],
+      "type": "object"
+    },
+    "escalate": {
+      "additionalProperties": false,
+      "properties": {
+        "minus": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "plus": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plus",
+        "minus"
+      ],
+      "type": "object"
+    },
+    "measure": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "propose": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "items": {
+            "items": {
+              "maximum": 2000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 24,
+          "minItems": 2,
+          "type": "array"
+        },
+        "side": {
+          "enum": [
+            "plus",
+            "minus"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "side",
+        "path"
+      ],
+      "type": "object"
+    }
+  }
+}

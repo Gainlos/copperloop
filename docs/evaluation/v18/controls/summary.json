@@ -1,0 +1,489 @@
+{
+  "protocol": "copperloop-controller-1",
+  "task": "W01",
+  "accepted": true,
+  "models": 0,
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "counts": {
+    "behavior_failure": 6,
+    "pass": 2,
+    "hardware_failure": 2,
+    "invalid_firmware": 1,
+    "budget_exhausted": 1
+  },
+  "plan_sha256": "58054b54071aede4cc037f1b04ab06d3a3036eca3e02530006aa7e37494b00ba",
+  "frontends": {
+    "joint": {
+      "samples": 6400,
+      "max_voltage_error": 1.164725e-06,
+      "adc_disagreements": 0
+    },
+    "alternate": {
+      "samples": 11520,
+      "max_voltage_error": 1.176761e-06,
+      "adc_disagreements": 0
+    }
+  },
+  "control_ticks": 71680,
+  "trials": [
+    {
+      "board": "joint",
+      "controller": "constant",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 80,
+        "failed_episodes": 60,
+        "failures_by_stimulus": {
+          "ordinary": 20,
+          "reject_low": 20,
+          "two_presses": 20
+        },
+        "edge_issues": {
+          "missing": 160
+        },
+        "first_divergence": {
+          "episode": "ordinary",
+          "load": 100000,
+          "corner": "nominal",
+          "phase_us": 50,
+          "transitions": [],
+          "issues": [
+            {
+              "reason": "missing",
+              "input_us": 2000,
+              "target": 1
+            },
+            {
+              "reason": "missing",
+              "input_us": 10500,
+              "target": 0
+            }
+          ]
+        },
+        "ticks": 6400,
+        "total_instructions": 12800,
+        "max_instructions": 2,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "joint",
+      "controller": "threshold",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 80,
+        "failed_episodes": 80,
+        "failures_by_stimulus": {
+          "ordinary": 20,
+          "reject_high": 20,
+          "reject_low": 20,
+          "two_presses": 20
+        },
+        "edge_issues": {
+          "early": 158,
+          "extra": 160
+        },
+        "first_divergence": {
+          "episode": "ordinary",
+          "load": 100000,
+          "corner": "nominal",
+          "phase_us": 50,
+          "transitions": [
+            [
+              2800,
+              1
+            ],
+            [
+              11300,
+              0
+            ]
+          ],
+          "issues": [
+            {
+              "reason": "early",
+              "input_us": 2000,
+              "output_us": 2800,
+              "actual": 1,
+              "latency_us": 800
+            },
+            {
+              "reason": "early",
+              "input_us": 10500,
+              "output_us": 11300,
+              "actual": 0,
+              "latency_us": 800
+            }
+          ]
+        },
+        "ticks": 6400,
+        "total_instructions": 19200,
+        "max_instructions": 3,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "joint",
+      "controller": "hysteresis",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 80,
+        "failed_episodes": 21,
+        "failures_by_stimulus": {
+          "reject_high": 6,
+          "reject_low": 10,
+          "two_presses": 5
+        },
+        "edge_issues": {
+          "extra": 56,
+          "early": 5
+        },
+        "first_divergence": {
+          "episode": "reject_high",
+          "load": 100000,
+          "corner": "--",
+          "phase_us": 175,
+          "transitions": [
+            [
+              2175,
+              1
+            ],
+            [
+              3175,
+              0
+            ],
+            [
+              7675,
+              1
+            ],
+            [
+              8675,
+              0
+            ],
+            [
+              13175,
+              1
+            ],
+            [
+              14175,
+              0
+            ]
+          ],
+          "issues": [
+            {
+              "reason": "extra",
+              "output_us": 2175,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 3175,
+              "actual": 0
+            },
+            {
+              "reason": "extra",
+              "output_us": 7675,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 8675,
+              "actual": 0
+            },
+            {
+              "reason": "extra",
+              "output_us": 13175,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 14175,
+              "actual": 0
+            }
+          ]
+        },
+        "ticks": 6400,
+        "total_instructions": 38845,
+        "max_instructions": 7,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "joint",
+      "controller": "persistent",
+      "control": true,
+      "accepted": true,
+      "status": "pass",
+      "passed": true,
+      "behavior": {
+        "passed": true,
+        "episodes": 80,
+        "failed_episodes": 0,
+        "failures_by_stimulus": {},
+        "edge_issues": {},
+        "first_divergence": null,
+        "ticks": 6400,
+        "total_instructions": 39420,
+        "max_instructions": 8,
+        "minimum_timing_margin_us": 425
+      }
+    },
+    {
+      "board": "alternate",
+      "controller": "constant",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 144,
+        "failed_episodes": 108,
+        "failures_by_stimulus": {
+          "ordinary": 36,
+          "reject_low": 36,
+          "two_presses": 36
+        },
+        "edge_issues": {
+          "missing": 288
+        },
+        "first_divergence": {
+          "episode": "ordinary",
+          "load": 100000,
+          "corner": "nominal",
+          "phase_us": 50,
+          "transitions": [],
+          "issues": [
+            {
+              "reason": "missing",
+              "input_us": 2000,
+              "target": 1
+            },
+            {
+              "reason": "missing",
+              "input_us": 10500,
+              "target": 0
+            }
+          ]
+        },
+        "ticks": 11520,
+        "total_instructions": 23040,
+        "max_instructions": 2,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "alternate",
+      "controller": "threshold",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 144,
+        "failed_episodes": 144,
+        "failures_by_stimulus": {
+          "ordinary": 36,
+          "reject_high": 36,
+          "reject_low": 36,
+          "two_presses": 36
+        },
+        "edge_issues": {
+          "early": 270,
+          "extra": 288
+        },
+        "first_divergence": {
+          "episode": "ordinary",
+          "load": 100000,
+          "corner": "nominal",
+          "phase_us": 50,
+          "transitions": [
+            [
+              3050,
+              1
+            ],
+            [
+              11300,
+              0
+            ]
+          ],
+          "issues": [
+            {
+              "reason": "early",
+              "input_us": 10500,
+              "output_us": 11300,
+              "actual": 0,
+              "latency_us": 800
+            }
+          ]
+        },
+        "ticks": 11520,
+        "total_instructions": 34560,
+        "max_instructions": 3,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "alternate",
+      "controller": "hysteresis",
+      "control": true,
+      "accepted": true,
+      "status": "behavior_failure",
+      "passed": false,
+      "behavior": {
+        "passed": false,
+        "episodes": 144,
+        "failed_episodes": 32,
+        "failures_by_stimulus": {
+          "reject_high": 6,
+          "reject_low": 18,
+          "two_presses": 8
+        },
+        "edge_issues": {
+          "extra": 72,
+          "early": 8
+        },
+        "first_divergence": {
+          "episode": "reject_high",
+          "load": 1000000,
+          "corner": "---",
+          "phase_us": 50,
+          "transitions": [
+            [
+              2300,
+              1
+            ],
+            [
+              3300,
+              0
+            ],
+            [
+              7800,
+              1
+            ],
+            [
+              8800,
+              0
+            ],
+            [
+              13300,
+              1
+            ],
+            [
+              14300,
+              0
+            ]
+          ],
+          "issues": [
+            {
+              "reason": "extra",
+              "output_us": 2300,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 3300,
+              "actual": 0
+            },
+            {
+              "reason": "extra",
+              "output_us": 7800,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 8800,
+              "actual": 0
+            },
+            {
+              "reason": "extra",
+              "output_us": 13300,
+              "actual": 1
+            },
+            {
+              "reason": "extra",
+              "output_us": 14300,
+              "actual": 0
+            }
+          ]
+        },
+        "ticks": 11520,
+        "total_instructions": 70260,
+        "max_instructions": 7,
+        "minimum_timing_margin_us": null
+      }
+    },
+    {
+      "board": "alternate",
+      "controller": "persistent",
+      "control": true,
+      "accepted": true,
+      "status": "pass",
+      "passed": true,
+      "behavior": {
+        "passed": true,
+        "episodes": 144,
+        "failed_episodes": 0,
+        "failures_by_stimulus": {},
+        "edge_issues": {},
+        "first_divergence": null,
+        "ticks": 11520,
+        "total_instructions": 70928,
+        "max_instructions": 8,
+        "minimum_timing_margin_us": 300
+      }
+    },
+    {
+      "board": "blank",
+      "controller": "constant",
+      "control": false,
+      "accepted": true,
+      "status": "hardware_failure",
+      "passed": false,
+      "board_status": "physical_failure"
+    },
+    {
+      "board": "link",
+      "controller": "persistent",
+      "control": false,
+      "accepted": true,
+      "status": "hardware_failure",
+      "passed": false,
+      "board_status": "electrical_failure"
+    },
+    {
+      "board": "joint",
+      "controller": "unsupported",
+      "control": false,
+      "accepted": true,
+      "status": "invalid_firmware",
+      "passed": false,
+      "reason": "unsupported_instruction"
+    },
+    {
+      "board": "joint",
+      "controller": "loop",
+      "control": false,
+      "accepted": true,
+      "status": "budget_exhausted",
+      "passed": false,
+      "reason": "instruction_budget"
+    }
+  ],
+  "samples_sha256": "6a26d87aabcd170edd4dfd7a0c98ac7a48f0df350d4af30c4fc898710eedabdf"
+}

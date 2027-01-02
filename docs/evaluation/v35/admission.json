@@ -1,0 +1,166 @@
+{
+  "settings": {
+    "caps": [
+      20000,
+      40000,
+      80000
+    ],
+    "concurrency": 2,
+    "fixture": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+    "implementation": "f4250ae720834767a7088694454119c50a09de5f6073773c438e6e36cdb2a69b",
+    "models": [
+      {
+        "api_protocol": "anthropic-messages",
+        "model": "deepseek-flash",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      {
+        "api_protocol": "anthropic-messages",
+        "model": "qwen4-max",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      {
+        "api_protocol": "anthropic-messages",
+        "model": "glm-5.4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      },
+      {
+        "api_protocol": "anthropic-messages",
+        "model": "MiniMax/MiniMax-M4",
+        "provider": "rededa",
+        "reasoning_effort": "provider_default"
+      }
+    ],
+    "retries": 0,
+    "seconds": 120,
+    "system": "Public tool check. Call submit_design once using the supplied T00 fixture unchanged. Pass the four top-level fields directly. Do not preview or explain.",
+    "task": "T00",
+    "tool_choice": "auto",
+    "tool_schema": "855853827b449e27f879d0bd672a93fbeb4640bc0204d285d49dbebcef6ae46e"
+  },
+  "trials": [
+    {
+      "cap": 20000,
+      "http": 200,
+      "model": "deepseek-flash",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        1481,
+        477
+      ]
+    },
+    {
+      "cap": 20000,
+      "http": 200,
+      "model": "qwen4-max",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        787,
+        393
+      ]
+    },
+    {
+      "cap": 20000,
+      "http": 200,
+      "model": "glm-5.4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        599,
+        367
+      ]
+    },
+    {
+      "cap": 20000,
+      "http": 200,
+      "model": "MiniMax/MiniMax-M4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        1636,
+        924
+      ]
+    },
+    {
+      "cap": 40000,
+      "http": 200,
+      "model": "deepseek-flash",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        201,
+        397
+      ]
+    },
+    {
+      "cap": 40000,
+      "http": 200,
+      "model": "qwen4-max",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        19,
+        399
+      ]
+    },
+    {
+      "cap": 40000,
+      "http": 200,
+      "model": "glm-5.4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        87,
+        419
+      ]
+    },
+    {
+      "cap": 40000,
+      "http": 200,
+      "model": "MiniMax/MiniMax-M4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        100,
+        969
+      ]
+    },
+    {
+      "cap": 80000,
+      "http": 200,
+      "model": "deepseek-flash",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        201,
+        440
+      ]
+    },
+    {
+      "cap": 80000,
+      "http": 200,
+      "model": "qwen4-max",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        19,
+        398
+      ]
+    },
+    {
+      "cap": 80000,
+      "http": 200,
+      "model": "glm-5.4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        87,
+        426
+      ]
+    },
+    {
+      "cap": 80000,
+      "http": 200,
+      "model": "MiniMax/MiniMax-M4",
+      "submitted": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+      "tokens": [
+        100,
+        924
+      ]
+    }
+  ]
+}

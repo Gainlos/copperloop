@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopperLoop v1.1.2 · 输出预算消融实验</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f5f6f3;--surface:#ffffff;--surface-2:#f0f2ee;--ink:#141c24;--muted:#52606d;
+  --line:#d8dfe6;--teal:#0f766e;--teal-soft:#e6f4f2;--navy:#1b365d;--navy-soft:#eaf0f7;
+  --amber:#b45309;--amber-soft:#fef3c7;--fail:#b91c1c;--fail-soft:#fee2e2;
+  --inv:#86198f;--inv-soft:#fae8ff;--err:#475569;--err-soft:#e2e8f0;
+  --r:10px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 40px}
+header{border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:18px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--mono);letter-spacing:.04em;color:var(--navy);margin-bottom:6px}
+.tag{background:var(--navy);color:#fff;padding:3px 7px;border-radius:4px}
+.tag-lim{background:var(--amber-soft);color:var(--amber);border:1px solid #f59e0b66;padding:2px 7px;border-radius:4px}
+h1{margin:0 0 8px;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.lead{margin:0 0 6px;font-size:14px;color:var(--ink);font-weight:500}
+.sub{margin:0;font-size:12.5px;color:var(--muted)}
+section{margin-bottom:22px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}
+.sec-h h2{margin:0;font-size:15px;font-weight:700;color:var(--navy)}
+.sec-h .hint{font-size:12px;color:var(--muted)}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 1px 2px rgba(20,28,36,.04)}
+.cap-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cap-title{font:700 16px/1.2 var(--mono);color:var(--amber)}
+.cap-pass{font:700 18px/1 var(--mono);color:var(--teal)}
+.bar{height:7px;background:var(--surface-2);border-radius:99px;overflow:hidden;display:flex;margin-bottom:10px}
+.bar-p{background:var(--teal)}.bar-l{background:var(--amber)}.bar-f{background:#cbd5e1}
+.kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.kv{background:var(--surface-2);border-radius:6px;padding:7px 9px}
+.kv .k{display:block;font-size:11px;color:var(--muted)}
+.kv .v{display:block;font:600 13.5px/1.3 var(--mono);color:var(--ink)}
+.kv .s{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.cap-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:11.5px;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.95fr);gap:14px;align-items:start}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:11.5px;font-weight:700;color:var(--navy);background:var(--surface-2);white-space:nowrap}
+th.cap-col{text-align:center;color:var(--amber);font-family:var(--mono)}
+tr:last-child td{border-bottom:0}
+.arm-cell{min-width:140px}
+.arm-name{font:600 12.5px/1.25 var(--mono);color:var(--ink);word-break:break-word}
+.prod-pill{display:inline-block;margin-top:3px;font:600 11px/1 var(--mono);background:var(--navy-soft);color:var(--navy);padding:2px 6px;border-radius:4px}
+.cell-box{display:flex;flex-direction:column;align-items:center;gap:5px}
+.rep-row{display:flex;gap:5px;justify-content:center}
+.rep-btn{
+  appearance:none;border:1.5px solid transparent;border-radius:6px;min-width:34px;height:28px;
+  padding:0 5px;font:700 11.5px/1 var(--mono);cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:2px;transition:transform .08s,box-shadow .12s;
+}
+.rep-btn:hover{transform:translateY(-1px)}
+.rep-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rep-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy);transform:none}
+.st-pass{background:var(--teal);color:#fff}
+.st-fail{background:var(--fail-soft);color:var(--fail);border-color:#fca5a5}
+.st-inv{background:var(--inv-soft);color:var(--inv);border-color:#e879f9}
+.st-lim{background:var(--amber);color:#fff}
+.st-err{background:var(--err);color:#fff}
+.st-unrun{background:#f8fafc;color:#64748b;border:1.5px dashed #cbd5e1}
+.cell-meta{font:600 11px/1 var(--mono);color:var(--muted)}
+.detail{position:sticky;top:14px}
+.det-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.det-id{font:700 16px/1.2 var(--mono);color:var(--navy)}
+.back-btn{display:none;appearance:none;background:var(--navy-soft);color:var(--navy);border:1px solid #cbd5e1;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font:600 11.5px/1.4 var(--sans)}
+.reason{background:var(--surface-2);border-left:3px solid var(--navy);padding:7px 10px;border-radius:0 6px 6px 0;font-size:12.5px;color:var(--ink);margin-bottom:12px;word-break:break-word}
+.sub-h{font:700 12px/1.2 var(--sans);color:var(--navy);margin:12px 0 6px;letter-spacing:.02em}
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini-kv{background:var(--surface-2);border-radius:6px;padding:6px 8px}
+.mini-kv .k{display:block;font-size:10.5px;color:var(--muted)}
+.mini-kv .v{display:block;font:600 12.5px/1.25 var(--mono)}
+.pair-tbl{width:100%;border-collapse:collapse;font:12px/1.35 var(--mono)}
+.pair-tbl th,.pair-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
+.pair-tbl th:first-child,.pair-tbl td:first-child{text-align:left}
+.d-pos{color:var(--teal);font-weight:700}.d-neg{color:var(--fail);font-weight:700}.d-zero{color:var(--muted)}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.gate{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;border-radius:5px;font:600 11px/1.2 var(--mono);border:1px solid var(--line)}
+.g-ok{background:var(--teal-soft);color:var(--teal);border-color:#99f6e4}
+.g-no{background:var(--fail-soft);color:var(--fail);border-color:#fca5a5}
+.g-na{background:var(--surface-2);color:var(--muted)}
+.diag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.diag-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.diag-item{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface-2)}
+.diag-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.diag-checks{display:flex;flex-direction:column;gap:4px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 10px;font:11.5px/1.35 var(--mono);background:var(--surface);padding:4px 7px;border-radius:5px;border:1px solid var(--line)}
+.empty{font-size:12.5px;color:var(--muted);padding:12px 0;text-align:center}
+footer{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:920px){
+  .caps,.split,.diag-grid{grid-template-columns:1fr}
+  .detail{position:static}
+  .back-btn{display:inline-flex}
+  .mini-grid,.gates{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ #matrix table,#matrix tbody,#matrix tr{display:block}
+ #matrix thead{display:none}
+ #matrix tr+tr{border-top:2px solid var(--line);margin-top:10px}
+ #matrix td{display:flex;align-items:center;justify-content:space-between;padding:8px 2px}
+ #matrix td[data-cap]::before{content:attr(data-cap);font:700 13px var(--mono);color:var(--navy)}
+ #matrix .cell-box{flex:1;flex-direction:row;justify-content:space-between;padding-left:14px}
+ #matrix .rep-row{gap:7px}
+ #matrix .rep-btn{min-width:42px;height:34px;white-space:nowrap}
+ #matrix .arm-cell{background:var(--surface-2);padding:8px}
+ .pair-tbl th,.pair-tbl td{font-size:11px;padding:5px 3px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><span class="tag">CopperLoop v1.1.2</span><span class="tag-lim">H01 / H02</span></div>
+    <h1>提高输出预算，设计通过率会变化吗？</h1>
+    <p class="lead">两道已用过的合成产品题，共用同一载板。四个模型，每题每档各三轮。每场限时 1,200 秒，最多 5 次请求。</p>
+    <p class="sub">三组只改变单场累计输出上限，模型实际内部推理量未知。结果按名称排列，两道题不足以给模型排名。</p>
+  </header>
+
+  <section aria-labelledby="sec-caps">
+    <div class="sec-h">
+      <h2 id="sec-caps">三档输出上限总览</h2>
+      <span class="hint">通过率按实际运行场次计算，包含异常和预算耗尽</span>
+    </div>
+    <div id="caps" class="caps"></div>
+  </section>
+
+  <section aria-labelledby="sec-mat">
+    <div class="sec-h">
+      <h2 id="sec-mat">逐轮结果</h2>
+      <span class="hint">选择一轮查看调用与验收记录</span>
+    </div>
+    <div id="legend" class="legend"></div>
+    <div class="split">
+      <div id="matrix" class="card tbl-wrap"></div>
+      <aside id="detail" class="card detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-diag">
+    <div class="sec-h">
+      <h2 id="sec-diag">仿真异常复核</h2>
+      <span class="hint">仅在仿真副本中加入泄放电阻，与原始电路的节点分析比较。诊断不改变正式得分。</span>
+    </div>
+    <div id="diagnostics" class="diag-grid"></div>
+  </section>
+
+  <footer>
+    <span>CopperLoop 开源印制电路板智能体基准 · 离线单页报告</span>
+    <span>每次请求从剩余预算中扣除输出 Token · 正式用量不含预检</span>
+  </footer>
+</div>
+
+<script>
+const DATA=__DATA__;
+(function(){
+  const ST={
+    pass:{label:"通过",short:"✓",cls:"st-pass"},
+    physical_failure:{label:"物理失败",short:"物",cls:"st-fail"},
+    electrical_failure:{label:"电气失败",short:"电",cls:"st-fail"},
+    procurement_failure:{label:"采购失败",short:"采",cls:"st-fail"},
+    invalid_artifact:{label:"产物无效",short:"产",cls:"st-inv"},
+    invalid_submission:{label:"提交无效",short:"提",cls:"st-inv"},
+    budget_exhausted:{label:"预算耗尽",short:"限",cls:"st-lim"},
+    runtime_error:{label:"运行异常",short:"异",cls:"st-err"},
+    unrun:{label:"未运行",short:"—",cls:"st-unrun"}
+  };
+  const GATES=["erc","drc","parity","agreement","geometry","mechanical","topology","procurement","behavior"];
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+  const fmtInt=v=>v==null?"—":Number(v).toLocaleString("en-US");
+  const fmtTok=v=>{if(v==null)return"—";const n=Number(v);return n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n)};
+  const fmtSec=v=>v==null?"—":Number(v).toFixed(1)+" 秒";
+  const fmtPct=v=>v==null?"—":(Number(v)*100).toFixed(1)+"%";
+  const fmtCap=c=>c>=1000?(c/1000)+"k":String(c);
+  const stOf=s=>ST[s]||{label:String(s||"未知"),short:"?",cls:"st-err"};
+
+  const totals=Array.isArray(DATA&&DATA.totals)?DATA.totals:[];
+  const groups=Array.isArray(DATA&&DATA.groups)?DATA.groups:[];
+  const trials=Array.isArray(DATA&&DATA.trials)?DATA.trials:[];
+  const pairs=Array.isArray(DATA&&DATA.pairs)?DATA.pairs:[];
+  const caps=totals.length?totals.map(t=>t.cap):[20000,40000,80000];
+
+  const groupMap=new Map();
+  groups.forEach(g=>groupMap.set(g.arm+"|"+g.product+"|"+g.cap,g));
+  const trialMap=new Map();
+  trials.forEach(t=>trialMap.set(t.arm+"|"+t.product+"|"+t.cap+"|"+t.repeat,t));
+
+  const rowKeys=[];const rowSeen=new Set();
+  groups.forEach(g=>{const k=g.arm+"|"+g.product;if(!rowSeen.has(k)){rowSeen.add(k);rowKeys.push({arm:g.arm,product:g.product})}});
+  trials.forEach(t=>{const k=t.arm+"|"+t.product;if(!rowSeen.has(k)){rowSeen.add(k);rowKeys.push({arm:t.arm,product:t.product})}});
+
+  let activeKey=null;
+  const btnByKey=new Map();
+
+  function renderCaps(){
+    const host=$("caps");host.replaceChildren();
+    if(!totals.length){host.appendChild(el("div","card empty","暂无汇总数据"));return}
+    totals.forEach(t=>{
+      const c=el("article","card");
+      const top=el("div","cap-top");
+      top.appendChild(el("div","cap-title","上限 "+fmtInt(t.cap)));
+      const obs=t.observed||0,pas=t.passed||0,unr=t.unrun||0;
+      top.appendChild(el("div","cap-pass",pas+"/"+obs+(unr?" (未跑 "+unr+")":"")));
+      c.appendChild(top);
+
+      const bar=el("div","bar");
+      const tot=Math.max(obs,1),lim=t.budget_exhausted||0,oth=Math.max(obs-pas-lim,0);
+      const bp=el("div","bar-p");bp.style.width=(pas/tot*100)+"%";
+      const bl=el("div","bar-l");bl.style.width=(lim/tot*100)+"%";
+      const bf=el("div","bar-f");bf.style.width=(oth/tot*100)+"%";
+      bar.append(bp,bl,bf);c.appendChild(bar);
+
+      const grid=el("div","kv-grid");
+      const req=t.requests||0,miss=t.missing_requests||0,cov=Math.max(req-miss,0);
+      const items=[
+        ["通过场次",pas+" / "+obs,obs?fmtPct(pas/obs):"无观测"],
+        ["已交付",(t.delivered||0)+" / "+obs,obs?fmtPct((t.delivered||0)/obs):"无观测"],
+        ["已报 Token",fmtTok(t.reported_tokens),req?"覆盖 "+cov+"/"+req+" 请求":"无请求记录"],
+        ["中位耗时",fmtSec(t.median_s),"预览 "+fmtInt(t.previews||0)+" 次"]
+      ];
+      items.forEach(([k,v,s])=>{
+        const box=el("div","kv");
+        box.append(el("span","k",k),el("span","v",v),el("span","s",s));
+        grid.appendChild(box);
+      });
+      c.appendChild(grid);
+
+      const foot=el("div","cap-foot");
+      foot.append(
+        el("span",null,"预算耗尽 "+(t.budget_exhausted||0)),
+        el("span",null,"运行异常 "+(t.runtime_errors||0)),
+        el("span",null,"无效提交 "+(t.invalid_submissions||0)),
+        el("span",null,"验收失败 "+(obs-pas-lim-(t.runtime_errors||0)-(t.invalid_submissions||0)))
+      );
+      c.appendChild(foot);
+      host.appendChild(c);
+    });
+    const extra=el("div","sub");
+    extra.style.gridColumn="1 / -1";
+    DATA.comparisons.forEach(p=>{
+      const line=el("div");
+      line.append(el("strong",null,fmtCap(p.left)+" → "+fmtCap(p.right)+"　"),
+                  document.createTextNode("配对 "+p.n+" 场，高预算组由失败转为通过 "+p.wins+" 场，由通过转为失败 "+p.losses+" 场，其余 "+p.ties+" 场结果相同。新增通过中有 "+p.wins_over_lower_cap+" 场实际输出超过 "+fmtCap(p.left)+"。"));
+      extra.appendChild(line);
+    });
+    host.appendChild(extra);
+  }
+
+  function renderLegend(){
+    const host=$("legend");host.replaceChildren();
+    Object.keys(ST).forEach(k=>{
+      const s=ST[k],sp=el("span","lg"),d=el("span","dot "+s.cls);
+      sp.append(d,document.createTextNode(s.label+" ("+s.short+")"));
+      host.appendChild(sp);
+    });
+  }
+
+  function renderMatrix(){
+    const host=$("matrix");host.replaceChildren();btnByKey.clear();
+    if(!rowKeys.length){host.appendChild(el("div","empty","暂无实验场次"));return}
+    const tbl=el("table"),thead=el("thead"),trh=el("tr");
+    trh.appendChild(el("th",null,"模型与题目"));
+    caps.forEach(cap=>trh.appendChild(el("th","cap-col",fmtCap(cap)+" 上限")));
+    thead.appendChild(trh);tbl.appendChild(thead);
+
+    const tbody=el("tbody");
+    rowKeys.forEach(rk=>{
+      const tr=el("tr");
+      const td0=el("td","arm-cell");
+      td0.append(el("div","arm-name",rk.arm),el("span","prod-pill",rk.product));
+      tr.appendChild(td0);
+
+      caps.forEach(cap=>{
+        const td=el("td");
+        td.dataset.cap=fmtCap(cap);
+        const box=el("div","cell-box"),row=el("div","rep-row");
+        const g=groupMap.get(rk.arm+"|"+rk.product+"|"+cap);
+        [1,2,3].forEach(rep=>{
+          const key=rk.arm+"|"+rk.product+"|"+cap+"|"+rep;
+          const trl=trialMap.get(key);
+          const info=stOf(trl?trl.status:"unrun");
+          const b=el("button","rep-btn "+info.cls,"R"+rep+" "+info.short);
+          b.type="button";
+          b.setAttribute("aria-pressed","false");
+          b.setAttribute("aria-label",rk.arm+" "+rk.product+" 上限 "+cap+" 第 "+rep+" 次 "+info.label+(trl&&trl.id?" "+trl.id:""));
+          b.title=(trl&&trl.id?trl.id+" ":"")+info.label;
+          b.addEventListener("click",()=>selectSession(key,true));
+          btnByKey.set(key,b);
+          row.appendChild(b);
+        });
+        const meta=g?((g.passed||0)+"/"+(g.observed||0)+(g.unrun?" 缺"+g.unrun:"")):"—";
+        box.append(row,el("span","cell-meta",meta));
+        td.appendChild(box);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);host.appendChild(tbl);
+  }
+
+  function addKv(parent,k,v){
+    const box=el("div","mini-kv");
+    box.append(el("span","k",k),el("span","v",v));
+    parent.appendChild(box);
+  }
+
+  function selectSession(key,fromClick){
+    if(activeKey&&btnByKey.has(activeKey))btnByKey.get(activeKey).setAttribute("aria-pressed","false");
+    activeKey=key;
+    if(btnByKey.has(key))btnByKey.get(key).setAttribute("aria-pressed","true");
+    renderDetail(key);
+    if(fromClick&&window.innerWidth<=920){
+      const target=$("detail");
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    }
+  }
+
+  function renderDetail(key){
+    const host=$("detail");host.replaceChildren();
+    const trl=key?trialMap.get(key):null;
+    const head=el("div","det-head");
+    head.appendChild(el("div","det-id",trl?(trl.id||"未编号")+" · "+trl.product+" · "+fmtCap(trl.cap)+" R"+trl.repeat:"场次详情"));
+    const back=el("button","back-btn","返回所选轮次");
+    back.type="button";
+    back.addEventListener("click",()=>{
+      const item=btnByKey.get(activeKey);
+      if(item){item.focus({preventScroll:true});item.scrollIntoView({block:"center",inline:"center"});}
+    });
+    head.appendChild(back);host.appendChild(head);
+
+    if(!trl){host.appendChild(el("div","empty","点选左侧任意场次按钮以查看详细指标"));return}
+    const info=stOf(trl.status);
+    const badges=el("div","badges");
+    badges.append(
+      el("span","badge "+info.cls,info.label),
+      el("span","badge","模型 "+trl.arm),
+      el("span","badge",trl.participant==="delivered"?"已交付":"未交付")
+    );
+    host.appendChild(badges);
+    host.appendChild(el("div","reason",({timeout:"超过单场时间限制",output_cap:"达到累计输出上限",invalid_schema:"工具参数格式无效"})[trl.reason]||trl.reason||stOf(trl.status).label));
+
+    const g=groupMap.get(trl.arm+"|"+trl.product+"|"+trl.cap);
+    host.appendChild(el("div","sub-h","同组通过指标 ("+fmtCap(trl.cap)+" 上限)"));
+    const gg=el("div","mini-grid");
+    addKv(gg,"pass@1",g?fmtPct(g.pass_at_1):"—");
+    addKv(gg,"pass@3",g&&g.pass_at_3!=null?String(g.pass_at_3):"—");
+    addKv(gg,"pass^3",g&&g.pass_all_3!=null?String(g.pass_all_3):"—");
+    addKv(gg,"通过与观测",g?(g.passed||0)+" / "+(g.observed||0):"—");
+    addKv(gg,"同组交付",g?String(g.delivered||0):"—");
+    addKv(gg,"同组耗时中位数",g?fmtSec(g.median_s):"—");
+    host.appendChild(gg);
+
+    const mp=pairs.filter(p=>p.arm===trl.arm&&p.product===trl.product);
+    host.appendChild(el("div","sub-h","同题对照 · 高预算组相对低预算组"));
+    if(!mp.length){host.appendChild(el("div","empty","暂无配对记录"))}else{
+      const pt=el("table","pair-tbl"),ph=el("thead"),phr=el("tr");
+      ["预算变化","配对数","胜 / 负 / 平","差值"].forEach(h=>phr.appendChild(el("th",null,h)));
+      ph.appendChild(phr);pt.appendChild(ph);
+      const pb=el("tbody");
+      mp.forEach(p=>{
+        const r=el("tr");
+        r.appendChild(el("td",null,fmtCap(p.left)+" → "+fmtCap(p.right)));
+        r.appendChild(el("td",null,String(p.n)));
+        r.appendChild(el("td",null,p.wins+" / "+p.losses+" / "+p.ties));
+        const dTxt=p.delta==null?"—":(p.delta>0?"+":"")+Number(p.delta).toFixed(3);
+        const dCls=p.delta==null?"d-zero":p.delta>0?"d-pos":p.delta<0?"d-neg":"d-zero";
+        r.appendChild(el("td",dCls,dTxt));
+        pb.appendChild(r);
+      });
+      pt.appendChild(pb);host.appendChild(pt);
+    }
+
+    const evs=Array.isArray(trl.events)?trl.events:[];
+    let inT=0,outT=0,tokCov=0,prevC=0,subC=0,othC=0,limC=0,httpErr=0;
+    const stops={};
+    evs.forEach(e=>{
+      if(e&&Array.isArray(e.tokens)&&e.tokens.length>=2&&e.tokens[0]!=null&&e.tokens[1]!=null){
+        inT+=Number(e.tokens[0]);outT+=Number(e.tokens[1]);tokCov++;
+      }
+      if(e&&e.action==="preview_design")prevC++;
+      else if(e&&e.action==="submit_design")subC++;
+      else othC++;
+      if(e&&e.stop==="max_tokens")limC++;
+      if(e&&e.http!=null&&Number(e.http)>=400)httpErr++;
+      if(e&&e.stop)stops[e.stop]=(stops[e.stop]||0)+1;
+    });
+
+    host.appendChild(el("div","sub-h","用量、耗时与事件计数"));
+    const ug=el("div","mini-grid");
+    addKv(ug,"输入 Token",tokCov?fmtInt(inT):"—");
+    addKv(ug,"输出 Token",tokCov?fmtInt(outT):"—");
+    addKv(ug,"总 Token",tokCov?fmtInt(inT+outT):"—");
+    addKv(ug,"用量覆盖",tokCov+" / "+evs.length+" 请求");
+    addKv(ug,"总耗时",fmtSec(trl.elapsed_s));
+    addKv(ug,"预览次数",trl.previews==null?"—":String(trl.previews));
+    addKv(ug,"请求总数",String(evs.length));
+    addKv(ug,"preview_design",String(prevC));
+    addKv(ug,"submit_design",String(subC));
+    host.appendChild(ug);
+
+    const stopList=Object.keys(stops).map(k=>k+" ×"+stops[k]).join("，");
+    const evNote="无工具调用 "+othC+" · 达到输出上限 "+limC+" · HTTP异常 "+httpErr+(stopList?" · 终止原因 "+stopList:"");
+    host.appendChild(el("p","sub",evNote));
+
+    host.appendChild(el("div","sub-h","工程验收与版图质量"));
+    const nat=trl.native;
+    if(!nat){host.appendChild(el("div","empty","本场无原生验收记录"))}else{
+      const gm=nat.gates||{};
+      const gbox=el("div","gates");
+      GATES.forEach(name=>{
+        const val=gm[name];
+        const cls=val===true?"g-ok":val===false?"g-no":"g-na";
+        const txt=val===true?"通过":val===false?"未过":"未测";
+        const chip=el("div","gate "+cls);
+        chip.append(el("span",null,({erc:"ERC",drc:"DRC",parity:"网表一致",agreement:"器件引脚",geometry:"几何",mechanical:"结构",topology:"连通",procurement:"采购",behavior:"电气表现"})[name]),el("span",null,txt));
+        gbox.appendChild(chip);
+      });
+      host.appendChild(gbox);
+
+      const qg=el("div","mini-grid");qg.style.marginTop="7px";
+      addKv(qg,"观测点数",gm.behavior==null?"—":fmtInt(nat.observations));
+      addKv(qg,"越界点数",gm.behavior==null?"—":fmtInt(nat.outside));
+      const q=nat.quality;
+      addKv(qg,"最差裕度",q&&q.worst_margin!=null?Number(q.worst_margin).toFixed(3):"—");
+      addKv(qg,"走线长度",q&&q.trace_mm!=null?Number(q.trace_mm).toFixed(2)+" mm":"—");
+      addKv(qg,"器件数量",q?fmtInt(q.components):"—");
+      addKv(qg,"单板成本",q&&q.unit_cents!=null?fmtInt(q.unit_cents)+" 美分":"—");
+      host.appendChild(qg);
+    }
+  }
+
+  function renderDiagBlock(title,block){
+    const c=el("article","card");
+    const items=block&&Array.isArray(block.items)?block.items:[];
+    const top=el("div","cap-top");
+    top.append(el("strong",null,title),el("span","cell-meta","共 "+items.length+" 条"));
+    c.appendChild(top);
+    if(!items.length){c.appendChild(el("div","empty","没有需要复核的仿真异常"));return c}
+    const list=el("div","diag-list");
+    items.forEach(it=>{
+      const box=el("div","diag-item");
+      const dt=el("div","diag-top");
+      dt.appendChild(el("strong",null,it.id||"—"));
+      const d=it.diagnostic;
+      if(!d){
+        dt.appendChild(el("span","badge g-na","无诊断结果"));
+        box.appendChild(dt);list.appendChild(box);return;
+      }
+      const fl=el("span","cell-meta","警告复现 "+(d.repeated?"是":"否")+" · 直流悬空 "+(d.dc_floating?"是":"否")+" · 奇异矩阵 "+(d.singular?"是":"否"));
+      dt.appendChild(fl);box.appendChild(dt);
+      const chks=Array.isArray(d.checks)?d.checks:[];
+      if(!chks.length){box.appendChild(el("div","empty","未做泄放电阻对照"))}else{
+        const cl=el("div","diag-checks");
+        chks.forEach(ck=>{
+          const row=el("div","chk");
+          row.append(
+            el("span",null,(ck.ohms/1e12)+" TΩ"),
+            el("span",ck.clean?"d-pos":"d-neg",ck.clean?"无警告":"异常")
+          );
+          if(ck.points!=null)row.appendChild(el("span",null,"点数 "+fmtInt(ck.points)));
+          if(ck.outside!=null)row.appendChild(el("span",null,"越界 "+fmtInt(ck.outside)));
+          if(ck.crossings!=null)row.appendChild(el("span",null,"判定变化 "+fmtInt(ck.crossings)));
+          if(ck.max_abs_delta!=null)row.appendChild(el("span",null,"最大偏差 "+Number(ck.max_abs_delta).toExponential(2)+" V"));
+          cl.appendChild(row);
+        });
+        box.appendChild(cl);
+      }
+      list.appendChild(box);
+    });
+    c.appendChild(list);
+    return c;
+  }
+
+  function renderDiagnostics(){
+    const host=$("diagnostics");host.replaceChildren();
+    host.append(
+      renderDiagBlock("v1.1.1 · 首轮盲测",DATA&&DATA.legacy),
+      renderDiagBlock("v1.1.2 · 预算对照",DATA&&DATA.audit)
+    );
+  }
+
+  renderCaps();
+  renderLegend();
+  renderMatrix();
+  renderDiagnostics();
+  const firstKey=btnByKey.keys().next().value||null;
+  if(firstKey)selectSession(firstKey,false);else renderDetail(null);
+})();
+</script>
+</body>
+</html>

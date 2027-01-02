@@ -1,0 +1,46 @@
+{
+  "anchor": "CTL01-cc/open",
+  "arms": [
+    "report",
+    "restart",
+    "revise"
+  ],
+  "caps": {
+    "frame": 32768,
+    "layout": 131072,
+    "pairs": 289,
+    "proposals": 1,
+    "queries": 32
+  },
+  "drafts": [
+    "alternate",
+    "open",
+    "masked"
+  ],
+  "faults": [
+    "timeout",
+    "partial",
+    "stale"
+  ],
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "ea28e679884df512bb23f35bb0824068e24242b431bdbfc7d647f187c04a3831",
+    "search.py": "8f3abc094e50ab7b82a8b52c1abe0a33167af4668da0b8cd01e8711d2f6a30ee",
+    "values.py": "1b23e9adff0e5c1db2ac07410dcb1bd33b801ee2f8c706cf66356314a556103f"
+  },
+  "jobs": [
+    "CTL01-cc",
+    "PWR10-cc",
+    "CTL01-pull",
+    "PWR05-pull"
+  ],
+  "modules": {
+    "precheck": "418b1d58d63770b5dac848feb350ba6e7e7bfb66783d2b6a0e28c76211b15133",
+    "study": "35a1e5b8c799520de3f92647601c6e8133997d14a5a7798f5bc39d53000ab5f5"
+  },
+  "plan": "0bb164ad55155db776fedb975a85d3a0d880c41e7f32a5b7909212d9150c7c80",
+  "queries": "685e6c8d64b709e32581d69e5c432702c9d0caa52c1e356f78d2b77891cef75c",
+  "results": "895f1574e180abd9d7717b4316e5ce98822d74e5183b6d77c61df4631f9436cb",
+  "schema": "one-preflight-1"
+}

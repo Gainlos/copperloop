@@ -1,0 +1,154 @@
+{
+  "evidence": "analytical preflight only",
+  "status": "rejected_no_robust_witness",
+  "spec": {
+    "key": "N03",
+    "brief": "Retune the abort input to reject a brief contact pulse and meet assertion and driven-low release deadlines.",
+    "parts": [
+      {
+        "ref": "R104",
+        "a": "VIN",
+        "b": "OUT",
+        "stock": [
+          "1k",
+          "1.5k",
+          "2.2k",
+          "3.3k",
+          "4.7k",
+          "6.8k",
+          "10k",
+          "12k",
+          "15k",
+          "18k",
+          "22k",
+          "27k",
+          "33k"
+        ],
+        "start": "1k"
+      },
+      {
+        "ref": "R105",
+        "a": "OUT",
+        "b": "GND",
+        "stock": [
+          "10k",
+          "15k",
+          "20k",
+          "22k",
+          "27k",
+          "33k",
+          "39k",
+          "47k",
+          "56k",
+          "68k",
+          "82k",
+          "100k"
+        ],
+        "start": "20k"
+      },
+      {
+        "ref": "C104",
+        "a": "OUT",
+        "b": "GND",
+        "stock": [
+          "22n",
+          "33n",
+          "47n",
+          "56n",
+          "68n",
+          "82n",
+          "100n",
+          "150n",
+          "220n",
+          "330n",
+          "470n",
+          "680n",
+          "1u"
+        ],
+        "start": "100n"
+      }
+    ],
+    "scenarios": [
+      {
+        "key": "assert",
+        "dc": 0,
+        "level": 3.15,
+        "width_us": 0,
+        "load_ohm": 330000,
+        "sink_a": 0,
+        "checks": [
+          {
+            "signal": "vout",
+            "us": 3200,
+            "low": 2.35,
+            "high": 3.15
+          },
+          {
+            "signal": "vout",
+            "us": 5000,
+            "low": 2.62,
+            "high": 3.15
+          }
+        ]
+      },
+      {
+        "key": "quiescent",
+        "dc": 3.45,
+        "level": 3.45,
+        "width_us": 0,
+        "load_ohm": 1000000.0,
+        "sink_a": 0,
+        "checks": [
+          {
+            "signal": "vout",
+            "us": 100,
+            "low": 2.8,
+            "high": 3.2
+          },
+          {
+            "signal": "isupply",
+            "us": 100,
+            "low": 0,
+            "high": 8.5e-05
+          }
+        ]
+      },
+      {
+        "key": "bounce",
+        "dc": 0,
+        "level": 3.45,
+        "width_us": 200,
+        "load_ohm": 1000000.0,
+        "sink_a": 0,
+        "checks": [
+          {
+            "signal": "vout",
+            "us": 200,
+            "low": 0,
+            "high": 0.48
+          }
+        ]
+      },
+      {
+        "key": "release",
+        "dc": 3.45,
+        "level": 0,
+        "width_us": 0,
+        "load_ohm": 1000000.0,
+        "sink_a": 0,
+        "checks": [
+          {
+            "signal": "vout",
+            "us": 3500,
+            "low": 0,
+            "high": 0.28
+          }
+        ]
+      }
+    ]
+  },
+  "catalogue": 2028,
+  "nominal_passes": 11,
+  "robust_passes": 0,
+  "best_margin": -0.008059065424248505
+}

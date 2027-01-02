@@ -1,0 +1,25 @@
+{
+  "protocol": "copperloop-harbor-controls-1",
+  "verifier_environment_mode": "separate",
+  "trials": [
+    {
+      "track": "expansion",
+      "case": "P01",
+      "agent": "nop",
+      "task_checksum": "7ab6fd7ce98851a7a783d70dd0de2f961639d5a1f8693c189c82395539d4afe7",
+      "reward": 0.0,
+      "status": "missing_feature",
+      "measurements": 0
+    },
+    {
+      "track": "expansion",
+      "case": "P01",
+      "agent": "oracle",
+      "task_checksum": "7ab6fd7ce98851a7a783d70dd0de2f961639d5a1f8693c189c82395539d4afe7",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 3965
+    }
+  ],
+  "measurements": 3965
+}

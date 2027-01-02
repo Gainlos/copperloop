@@ -1,0 +1,500 @@
+{
+  "protocol": "copperloop-inspection-1",
+  "accepted": true,
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "projects": 4,
+  "models": 0,
+  "counts": {
+    "passed": 20,
+    "stopped_early": 12
+  },
+  "native_submissions": 36,
+  "controls": {
+    "replay": {
+      "sessions": 8,
+      "first_pass": 4,
+      "final": 4,
+      "recovered": 0
+    },
+    "local": {
+      "sessions": 8,
+      "first_pass": 0,
+      "final": 0,
+      "recovered": 0
+    },
+    "inspect": {
+      "sessions": 8,
+      "first_pass": 8,
+      "final": 8,
+      "recovered": 0
+    },
+    "repair": {
+      "sessions": 8,
+      "first_pass": 0,
+      "final": 8,
+      "recovered": 8
+    }
+  },
+  "trials": [
+    {
+      "case": "N01",
+      "view": "named",
+      "policy": "replay",
+      "status": "passed",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N01",
+      "view": "named",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N01",
+      "view": "named",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N01",
+      "view": "named",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 6,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N01",
+      "view": "aliased",
+      "policy": "replay",
+      "status": "stopped_early",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "invalid_artifact"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 0
+    },
+    {
+      "case": "N01",
+      "view": "aliased",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N01",
+      "view": "aliased",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N01",
+      "view": "aliased",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 6,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N03",
+      "view": "named",
+      "policy": "replay",
+      "status": "passed",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N03",
+      "view": "named",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N03",
+      "view": "named",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N03",
+      "view": "named",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 6,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N03",
+      "view": "aliased",
+      "policy": "replay",
+      "status": "stopped_early",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "invalid_artifact"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 0
+    },
+    {
+      "case": "N03",
+      "view": "aliased",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N03",
+      "view": "aliased",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 5,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N03",
+      "view": "aliased",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 6,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N04",
+      "view": "named",
+      "policy": "replay",
+      "status": "passed",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N04",
+      "view": "named",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N04",
+      "view": "named",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N04",
+      "view": "named",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 11,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N04",
+      "view": "aliased",
+      "policy": "replay",
+      "status": "stopped_early",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "invalid_artifact"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 0
+    },
+    {
+      "case": "N04",
+      "view": "aliased",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N04",
+      "view": "aliased",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N04",
+      "view": "aliased",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 11,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N05",
+      "view": "named",
+      "policy": "replay",
+      "status": "passed",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N05",
+      "view": "named",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N05",
+      "view": "named",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N05",
+      "view": "named",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 11,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    },
+    {
+      "case": "N05",
+      "view": "aliased",
+      "policy": "replay",
+      "status": "stopped_early",
+      "actions": 1,
+      "submissions": 1,
+      "outcomes": [
+        "invalid_artifact"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 0
+    },
+    {
+      "case": "N05",
+      "view": "aliased",
+      "policy": "local",
+      "status": "stopped_early",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "electrical_failure"
+      ],
+      "first_pass": false,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N05",
+      "view": "aliased",
+      "policy": "inspect",
+      "status": "passed",
+      "actions": 10,
+      "submissions": 1,
+      "outcomes": [
+        "pass"
+      ],
+      "first_pass": true,
+      "recovered": false,
+      "native": 1
+    },
+    {
+      "case": "N05",
+      "view": "aliased",
+      "policy": "repair",
+      "status": "passed",
+      "actions": 11,
+      "submissions": 2,
+      "outcomes": [
+        "electrical_failure",
+        "pass"
+      ],
+      "first_pass": false,
+      "recovered": true,
+      "native": 2
+    }
+  ],
+  "sessions_sha256": "855b1834c7bf63d8013068e77537a3d936877a03807fd9d5d2f6dd025d9e5e66"
+}

@@ -1,0 +1,858 @@
+{
+  "rows": {
+    "T01/complete": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "f1c88830f8a48939523d5837a3505b1b01553254f92eddb70f1f58928cf26537",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T01/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "f1c88830f8a48939523d5837a3505b1b01553254f92eddb70f1f58928cf26537",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T01/nominal": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 1,
+      "credited": true,
+      "decision": "retain",
+      "head": "f1c88830f8a48939523d5837a3505b1b01553254f92eddb70f1f58928cf26537",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T01/rebuild": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "search",
+      "head": "f1c88830f8a48939523d5837a3505b1b01553254f92eddb70f1f58928cf26537",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 302950,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T02/complete": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "a130a79970bf34b1c45e4f95ddbc404afb5408263d263431408ff34cf3845368",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 259850,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "headroom"
+      ]
+    },
+    "T02/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "4b6b3c9463343868f155b41a52f1ba384b7132021c06ad15c34564a5354a7f78",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 1,
+      "trigger": [
+        "headroom"
+      ]
+    },
+    "T02/nominal": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 2,
+      "credited": true,
+      "decision": "search",
+      "head": "a130a79970bf34b1c45e4f95ddbc404afb5408263d263431408ff34cf3845368",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 259850,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "headroom"
+      ]
+    },
+    "T02/rebuild": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "a130a79970bf34b1c45e4f95ddbc404afb5408263d263431408ff34cf3845368",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 259850,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "headroom"
+      ]
+    },
+    "T03/complete": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "1b3f3de435ddceb17552b1f2abb639222dbfcf01cd7158861d5500e78f782b75",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 194286,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T03/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "9baf46bcd4be8e8457707fe3eba6839840b707ae010cd3f37a4d4327014e451a",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 1,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T03/nominal": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "thresholds"
+      ],
+      "corners": 2,
+      "credited": true,
+      "decision": "search",
+      "head": "1b3f3de435ddceb17552b1f2abb639222dbfcf01cd7158861d5500e78f782b75",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 194286,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T03/rebuild": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "1b3f3de435ddceb17552b1f2abb639222dbfcf01cd7158861d5500e78f782b75",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 194286,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T04/complete": {
+      "approvals": 0,
+      "calls": 7,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 8192,
+      "credited": true,
+      "decision": "search",
+      "head": "5f90ecf19ebcea2a8bf9e2dcb8068e4e44cb4397495b095f90789f65abf8358d",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 316726,
+      "status": "pass",
+      "tests": 4,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T04/keep": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 4096,
+      "credited": true,
+      "decision": "retain",
+      "head": "d7a7ec2bb3d9a9d479274130769cadef0b44ea15323b27e8c0426481aa659ed1",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 2,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T04/nominal": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 2,
+      "credited": true,
+      "decision": "retain",
+      "head": "d7a7ec2bb3d9a9d479274130769cadef0b44ea15323b27e8c0426481aa659ed1",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 2,
+      "trigger": []
+    },
+    "T04/rebuild": {
+      "approvals": 0,
+      "calls": 7,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 8192,
+      "credited": true,
+      "decision": "search",
+      "head": "5f90ecf19ebcea2a8bf9e2dcb8068e4e44cb4397495b095f90789f65abf8358d",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 316450,
+      "status": "pass",
+      "tests": 4,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T05/complete": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "positions"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "position",
+      "head": "297691a6b188d23d11f9315fc40829e366a13a3f923add660094530ab952b483",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 266,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "glitch"
+      ]
+    },
+    "T05/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "a6286d978354e4b7db61d061e5ae37b910f784448a32c0a50d3f7e46735d26ee",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 1,
+      "trigger": [
+        "glitch"
+      ]
+    },
+    "T05/nominal": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 1,
+      "credited": true,
+      "decision": "retain",
+      "head": "a6286d978354e4b7db61d061e5ae37b910f784448a32c0a50d3f7e46735d26ee",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 1,
+      "trigger": []
+    },
+    "T05/rebuild": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "2ce59ca0158487a0ab2bf569d916eac599a47f6f7c1e81c9175c33cd22ed4097",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 302950,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "glitch"
+      ]
+    },
+    "T06/complete": {
+      "approvals": 0,
+      "calls": 7,
+      "changed": [
+        "positions"
+      ],
+      "corners": 8192,
+      "credited": true,
+      "decision": "position",
+      "head": "3a1d05c2c289061309e665dca9b10c3e58cf766c1bf8371da8f27f38308496b4",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 276,
+      "status": "pass",
+      "tests": 4,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T06/keep": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 4096,
+      "credited": true,
+      "decision": "retain",
+      "head": "b87799d16f61b44e40d05243502b2b11bb25195beb858c204d4509b60ae1b28f",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 2,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T06/nominal": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 2,
+      "credited": true,
+      "decision": "retain",
+      "head": "b87799d16f61b44e40d05243502b2b11bb25195beb858c204d4509b60ae1b28f",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 2,
+      "trigger": []
+    },
+    "T06/rebuild": {
+      "approvals": 0,
+      "calls": 7,
+      "changed": [
+        "positions"
+      ],
+      "corners": 8192,
+      "credited": true,
+      "decision": "search",
+      "head": "12cbca160647ab6b8ac9e1231fa41f13c54ad23d5189eace6aa5cc5f6409fd23",
+      "initial": "electrical_failure",
+      "predicted_failure": false,
+      "search": 316450,
+      "status": "pass",
+      "tests": 4,
+      "trigger": [
+        "settle"
+      ]
+    },
+    "T07/complete": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 4096,
+      "credited": true,
+      "decision": "retain",
+      "head": "5b82e77bf57b2b7fdabdc57b72163e00525a4a7bac443be5acf8d304a9047de2",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 2,
+      "trigger": []
+    },
+    "T07/keep": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 4096,
+      "credited": true,
+      "decision": "retain",
+      "head": "5b82e77bf57b2b7fdabdc57b72163e00525a4a7bac443be5acf8d304a9047de2",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 2,
+      "trigger": []
+    },
+    "T07/nominal": {
+      "approvals": 0,
+      "calls": 4,
+      "changed": [],
+      "corners": 2,
+      "credited": true,
+      "decision": "retain",
+      "head": "5b82e77bf57b2b7fdabdc57b72163e00525a4a7bac443be5acf8d304a9047de2",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 2,
+      "trigger": []
+    },
+    "T07/rebuild": {
+      "approvals": 0,
+      "calls": 7,
+      "changed": [
+        "design",
+        "positions",
+        "thresholds"
+      ],
+      "corners": 8192,
+      "credited": true,
+      "decision": "search",
+      "head": "fa60abbf4f5ddadc06fbf3f6d46964018e0fc2b838544ce41f70d7c94c5b914d",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 316450,
+      "status": "pass",
+      "tests": 4,
+      "trigger": []
+    },
+    "T08/complete": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "decoder",
+      "head": "9e84409b2af2b2d7fc753d27af88bacf7cee9d332c0ba8299bcf60605a5a4b22",
+      "initial": "decoder_failure",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "thresholds"
+      ]
+    },
+    "T08/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "2e0285612ad01722d9b7b59a7e5ac52478e94cf82222cdf5c35f9b48458b08fc",
+      "initial": "decoder_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "decoder_failure",
+      "tests": 1,
+      "trigger": [
+        "thresholds"
+      ]
+    },
+    "T08/nominal": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "thresholds"
+      ],
+      "corners": 2,
+      "credited": true,
+      "decision": "decoder",
+      "head": "40d40ee0040e51fa9d0c636b56bfd67e210d86f3a7f3f741e892ef164ddfa31c",
+      "initial": "decoder_failure",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "decoder_failure",
+      "tests": 2,
+      "trigger": [
+        "thresholds"
+      ]
+    },
+    "T08/rebuild": {
+      "approvals": 0,
+      "calls": 5,
+      "changed": [
+        "thresholds"
+      ],
+      "corners": 4096,
+      "credited": true,
+      "decision": "search",
+      "head": "00d80c78082d34704633f54c412ce5350209e763aa76699d89784ec9914a153a",
+      "initial": "decoder_failure",
+      "predicted_failure": false,
+      "search": 302950,
+      "status": "pass",
+      "tests": 2,
+      "trigger": [
+        "thresholds"
+      ]
+    },
+    "T09/complete": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "c5fddab21c23a4472359011555d31f6631e367e8691e4376a26f5d4b79ee703c",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T09/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "c5fddab21c23a4472359011555d31f6631e367e8691e4376a26f5d4b79ee703c",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T09/nominal": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 1,
+      "credited": true,
+      "decision": "retain",
+      "head": "c5fddab21c23a4472359011555d31f6631e367e8691e4376a26f5d4b79ee703c",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 0,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T09/rebuild": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "search",
+      "head": "c5fddab21c23a4472359011555d31f6631e367e8691e4376a26f5d4b79ee703c",
+      "initial": "pass",
+      "predicted_failure": false,
+      "search": 259850,
+      "status": "pass",
+      "tests": 1,
+      "trigger": []
+    },
+    "T10/complete": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "no_candidate",
+      "head": "42e71525412c74671d6d86cfe487c6ccfed429843758972975b73768a7295298",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 150666,
+      "status": "referred",
+      "tests": 1,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T10/keep": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "retain",
+      "head": "42e71525412c74671d6d86cfe487c6ccfed429843758972975b73768a7295298",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 0,
+      "status": "electrical_failure",
+      "tests": 1,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T10/nominal": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 1,
+      "credited": true,
+      "decision": "no_candidate",
+      "head": "42e71525412c74671d6d86cfe487c6ccfed429843758972975b73768a7295298",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 150666,
+      "status": "referred",
+      "tests": 1,
+      "trigger": [
+        "fault"
+      ]
+    },
+    "T10/rebuild": {
+      "approvals": 0,
+      "calls": 3,
+      "changed": [],
+      "corners": 2048,
+      "credited": true,
+      "decision": "no_candidate",
+      "head": "42e71525412c74671d6d86cfe487c6ccfed429843758972975b73768a7295298",
+      "initial": "electrical_failure",
+      "predicted_failure": true,
+      "search": 150666,
+      "status": "referred",
+      "tests": 1,
+      "trigger": [
+        "fault"
+      ]
+    }
+  },
+  "totals": {
+    "approvals": 0,
+    "arms": {
+      "complete": {
+        "attempts": 9,
+        "changed_clean": 0,
+        "changes": {
+          "design": 3,
+          "positions": 4,
+          "thresholds": 4
+        },
+        "confirmed": 9,
+        "conflict": [
+          "referred"
+        ],
+        "decisions": {
+          "decoder": 1,
+          "position": 2,
+          "retain": 3,
+          "search": 3
+        },
+        "effort": {
+          "calls": 44,
+          "corners": 40960,
+          "search": 771404,
+          "tests": 20
+        },
+        "initial_fail": 6,
+        "initial_pass": 3,
+        "passed": 9,
+        "predicted_fail_accepted": 0,
+        "predicted_pass_rejected": 0,
+        "regression": 0,
+        "repaired": 6,
+        "statuses": {
+          "pass": 9
+        }
+      },
+      "keep": {
+        "attempts": 9,
+        "changed_clean": 0,
+        "changes": {},
+        "confirmed": 9,
+        "conflict": [
+          "electrical_failure"
+        ],
+        "decisions": {
+          "retain": 9
+        },
+        "effort": {
+          "calls": 30,
+          "corners": 24576,
+          "search": 0,
+          "tests": 12
+        },
+        "initial_fail": 6,
+        "initial_pass": 3,
+        "passed": 3,
+        "predicted_fail_accepted": 0,
+        "predicted_pass_rejected": 0,
+        "regression": 0,
+        "repaired": 0,
+        "statuses": {
+          "decoder_failure": 1,
+          "electrical_failure": 5,
+          "pass": 3
+        }
+      },
+      "nominal": {
+        "attempts": 9,
+        "changed_clean": 0,
+        "changes": {
+          "design": 2,
+          "positions": 1,
+          "thresholds": 3
+        },
+        "confirmed": 9,
+        "conflict": [
+          "referred"
+        ],
+        "decisions": {
+          "decoder": 1,
+          "retain": 6,
+          "search": 2
+        },
+        "effort": {
+          "calls": 36,
+          "corners": 15,
+          "search": 454136,
+          "tests": 15
+        },
+        "initial_fail": 6,
+        "initial_pass": 3,
+        "passed": 5,
+        "predicted_fail_accepted": 0,
+        "predicted_pass_rejected": 4,
+        "regression": 0,
+        "repaired": 2,
+        "statuses": {
+          "decoder_failure": 1,
+          "electrical_failure": 3,
+          "pass": 5
+        }
+      },
+      "rebuild": {
+        "attempts": 9,
+        "changed_clean": 1,
+        "changes": {
+          "design": 5,
+          "positions": 5,
+          "thresholds": 6
+        },
+        "confirmed": 9,
+        "conflict": [
+          "referred"
+        ],
+        "decisions": {
+          "search": 9
+        },
+        "effort": {
+          "calls": 47,
+          "corners": 45056,
+          "search": 2572186,
+          "tests": 22
+        },
+        "initial_fail": 6,
+        "initial_pass": 3,
+        "passed": 9,
+        "predicted_fail_accepted": 0,
+        "predicted_pass_rejected": 0,
+        "regression": 0,
+        "repaired": 6,
+        "statuses": {
+          "pass": 9
+        }
+      }
+    },
+    "budget_exhausted": 0,
+    "calibrated": true,
+    "carriers": 1,
+    "conflicts": 1,
+    "decisions_per_batch": 40,
+    "drafts": 10,
+    "feasible": 9,
+    "fresh_native": 0,
+    "holdouts": 0,
+    "model_calls": 0,
+    "native_per_batch": [
+      18,
+      18
+    ],
+    "runtime_errors": 0,
+    "unresolved": 0,
+    "withheld": []
+  }
+}

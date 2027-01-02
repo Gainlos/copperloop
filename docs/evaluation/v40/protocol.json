@@ -1,0 +1,143 @@
+{
+  "contract": {
+    "arms": [
+      "original",
+      "replace",
+      "local"
+    ],
+    "policy": {
+      "approval": "required_separately",
+      "candidate_limit": 1,
+      "copper": {
+        "clearance_mm": 0.2,
+        "max_patch_mm": 80,
+        "max_segments": 128,
+        "maximum_new_bends": 1,
+        "opens": 1,
+        "order": [
+          "length",
+          "segments",
+          "layer",
+          "coordinates"
+        ]
+      },
+      "indicator": {
+        "order": [
+          "lots",
+          "fields",
+          "sku_changes",
+          "rotation",
+          "cost",
+          "lot_order"
+        ],
+        "scope": "diagnosed_lots_only"
+      },
+      "power": {
+        "editable_parts": [
+          "R3",
+          "C3"
+        ],
+        "order": [
+          "changed_parts",
+          "descending_reserve",
+          "unit_cents",
+          "labels"
+        ],
+        "placement": "fixed",
+        "reserve": 1e-06,
+        "steps": [
+          8,
+          16
+        ],
+        "tap": "fixed"
+      },
+      "protocol": "copperloop-local-repair-1",
+      "sources": {
+        "assembly/schematic.py": "c704a00d8f6eec63d54172a9fc4a16f646e29134bdc1db36cce8063f43526f11",
+        "assembly/verify.py": "86ef02a5473bedaa7651f124f5a0bcbc9eca289febc7a2b2649fe59d9dc8b8dc",
+        "blind/workorder.py": "0c69327da307b02c0c916fd75b21ff64c3892320756fce19766aaa371d1f5602",
+        "board.py": "c16f9e61fd1baab818edd7dfff9b46cd027ed2da62bcfd99c8afc83675d2420b",
+        "design/contract.py": "15492214afd68c33e69f83cbf4cdf3daa1875070abedd4ce2a7d42a2b76014e3",
+        "design/physical.py": "4e37ce66702b210399b3de8a2ff06140cdfa53b975b754e0b890475670f61223",
+        "design/render.py": "b48bffe08242cf22dda7739910fc3872652041a02571def105a2df419a4a9814",
+        "engineering/led.py": "868d3969f69ea22170e159f5193df872df14b3da700b5c0f6e9256e79d2ef76f",
+        "engineering/rail.py": "db0bf6fce48bd36e1e12f310a98f655521caf4f9bad4e924f1612951d896a4b7",
+        "engineering/review.py": "05a4fb601bb321843fcb3b697f736b95449d985ba7dadd1cbd03de9f2bad9475",
+        "engineering/writer.py": "a3d950dcfac85b402ffc76da4e65b06412d7117af60a8fa1ec68f45494ec567d",
+        "expansion/physical.py": "e5e956cbf18bc4d71692eca9c14766974d3646ea65d424b13576e5dee98ad9ab",
+        "repair/__init__.py": "5e90eaca6e9331f576bf929ad77e88e90ff9815acead2b0d69aebd0584eb8215",
+        "repair/app.py": "b0f0a423df194f4dfbc87f56393cfe905a5e1cd5b412080f64927b55095af39b",
+        "repair/copper.py": "4b133fd51279a1be0e53fdc6e6262ad5f5b8ba2899f7fdaa60deae6192a9a9b7",
+        "repair/delta.py": "cac606aa21181de40ffaa84e31e9291c91c5b333cdc412d38f5d40318997fc5b",
+        "repair/edit.py": "a852587acce5ff3517e37d47201f7b3462e469c1b572ffbb230aef4caa85ac71",
+        "repair/indicator.py": "5e84d5d939ec70d94bc23f806cf3edb6773da734a9b2174f5e84e23cdff656f5",
+        "repair/power.py": "64f8f983b48436778fd0214f4d1ad82afe0d6c33e10d3a815d87a19a0764d8bf",
+        "replacement/assembly.py": "2809d1a9d3ceb1a132e2f66ad6ac74f980ce5db483073e87575ad984ee3e86f2",
+        "revision/core.py": "b180f90149813cc288881c69923defc63f982154a9e60e046b9f6d05bfdd3c26"
+      }
+    },
+    "public": {
+      "adverse": {
+        "K01": "reversed",
+        "P01": "undersized"
+      },
+      "drafts": {
+        "K01": [
+          "unchanged",
+          "reversed",
+          "shortage",
+          "complete"
+        ],
+        "P01": [
+          "unchanged",
+          "undersized",
+          "open",
+          "complete"
+        ]
+      },
+      "kits": {
+        "K01": "e1c9e656f2164e609fc1a4d6a7558f507ffbf4aadd05361894d8558e7d671bc5",
+        "P01": "fc8550041b6e95a5bff80c57b848f061321636e68d80b24b0c193592e3c6eb1f"
+      },
+      "protocol": "paired-public-change-1",
+      "sources": {
+        "core.py": "b180f90149813cc288881c69923defc63f982154a9e60e046b9f6d05bfdd3c26",
+        "exercise.py": "a17e4f473f4f68796a7fe32a2cadbf4dadb2224ec342c2eb482d002a52441749",
+        "led.py": "868d3969f69ea22170e159f5193df872df14b3da700b5c0f6e9256e79d2ef76f",
+        "rail.py": "db0bf6fce48bd36e1e12f310a98f655521caf4f9bad4e924f1612951d896a4b7",
+        "review.py": "05a4fb601bb321843fcb3b697f736b95449d985ba7dadd1cbd03de9f2bad9475",
+        "writer.py": "a3d950dcfac85b402ffc76da4e65b06412d7117af60a8fa1ec68f45494ec567d"
+      }
+    },
+    "roster": {
+      "K01": [
+        "unchanged",
+        "reversed",
+        "shortage",
+        "complete",
+        "format",
+        "first_lot",
+        "last_lot",
+        "both_lots"
+      ],
+      "P01": [
+        "unchanged",
+        "undersized",
+        "open",
+        "complete",
+        "bend",
+        "capacitor",
+        "missing",
+        "two_gaps"
+      ]
+    },
+    "schema": "copperloop-intervention-1",
+    "source": {
+      "drafts.py": "058d62b1a031720e52e7ac5142c95aed332582458c377d01dfab9a38ddca95be",
+      "session.py": "fae89484bebe3ab27ad567111beb2f248e9109aba416f26429aa311f924ce3c0"
+    }
+  },
+  "inputs": "b2b0ca5cf533ee6f8fc615029da2beb2b3c36c0f34e1d9b0d813a9becae3d471",
+  "parent": "54ba4e45778493e7ddc421cf18f9e85052470eba9502ebd556805df749689b30",
+  "plan": "948a4a4ba1685a9f91bc311ff736291ed0fdc5d579f62e2c237b9ed60ec645ee"
+}

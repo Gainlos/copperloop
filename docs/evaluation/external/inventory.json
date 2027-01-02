@@ -1,0 +1,300 @@
+{
+  "dataset": "hhhhhhejia/PCBA-Bench",
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "manifest_sha256": "e73a81cfcd8bee09354e2980db0b8ca952dfb18c8112f9aa5e64cac28a5bcbb1",
+  "archives": [
+    {
+      "file": "tasks/vp-aux-v0.1-design.zip",
+      "bytes": 884721,
+      "sha256": "0383533cd812eb9800ed6677898f1a4e25779a730bce6508450b91d8e0327134",
+      "members": 79,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 2048,
+        "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+        "dockerfile_sha256": "5f3af5573c025665769805c3e69d1091f191aa964e737e564c795b86ce36b622",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "solver",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 10800,
+        "verifier_seconds": 5400,
+        "build_seconds": 180
+      }
+    },
+    {
+      "file": "tasks/ac-mx-v1-design.zip",
+      "bytes": 1249739,
+      "sha256": "78a1196e840891a87df869298b2636bb79401a0b67972f5b662fd7d817c917e7",
+      "members": 140,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "0121a5e24af11b43a0de39ced4faaad652c5defdf6e65d7d19eee993ecc1d8e6",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "65532:65532",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 10800,
+        "verifier_seconds": 1800,
+        "build_seconds": 600
+      }
+    },
+    {
+      "file": "tasks/sf-spk-v1.0.1-design.zip",
+      "bytes": 819913,
+      "sha256": "622bb443a12b2f64487e7fe6e2eee992112e9810ac9c3731b2d9d162b009dbaf",
+      "members": 67,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+        "dockerfile_sha256": "b861f77b835f57c8624af8861f32915d0f1de3191ea238bdba3ea9beb2007746",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 7200,
+        "verifier_seconds": 1800,
+        "build_seconds": 600
+      }
+    },
+    {
+      "file": "tasks/rf-dock-v0.1-design.zip",
+      "bytes": 634993,
+      "sha256": "2d72596fad8c1c08f0820fd9dc1539e39bb11d765a5a691f6ccf9f9e6e7e3b59",
+      "members": 96,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+        "dockerfile_sha256": "bd7d657a2b39aef77cee10d8f554475e7a83dc15708afe109a20ba78911cbbb4",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "designer",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/output"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 21600,
+        "verifier_seconds": 14400,
+        "build_seconds": 600
+      }
+    },
+    {
+      "file": "tasks/dw-hub-v2.0-upgrade.zip",
+      "bytes": 2463911,
+      "sha256": "460f3b28584f1be9b334452374fa305d28200ad1055c4a5c877951e262006392",
+      "members": 135,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:b6a10f22a60d6458e8ae1635dc8406468df75e7446f7efcbc073c64d9aa7883e",
+        "dockerfile_sha256": "f4d45518ada589e2f636e1e325e6de610cc1f3eb00dc87d2f7fd6cae26b24b49",
+        "steps": [
+          "schematic",
+          "layout",
+          "integration"
+        ],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 3968,
+        "agent_seconds": 10800,
+        "verifier_seconds": 1800,
+        "build_seconds": 180
+      }
+    },
+    {
+      "file": "tasks/ht-ktl-v2.0-upgrade.zip",
+      "bytes": 2049287,
+      "sha256": "d5728e0e0038e0b0a8c17a88d106aebd05787563314d47dac266f36909972b88",
+      "members": 116,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [
+          "prctl",
+          "seccomp"
+        ],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "1c6c5de37da63264b461a85504125e4e5a6c04aa7f6177a47a55644596059c14",
+        "steps": [
+          "schematic",
+          "layout",
+          "integration"
+        ],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 3968,
+        "agent_seconds": 10800,
+        "verifier_seconds": 1800,
+        "build_seconds": 180
+      }
+    },
+    {
+      "file": "tasks/pf-desk-v2.0-upgrade.zip",
+      "bytes": 497817,
+      "sha256": "c30b06557a28b1a3790005b6ca0f2790d8fd1a17de7a2e80b07859b02a41d354",
+      "members": 65,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "86e5b39f8c868f42e63903e9681a2186db218c84c3d8edc134f2b85f39a7101c",
+        "steps": [
+          "schematic",
+          "layout",
+          "firmware",
+          "integration"
+        ],
+        "network": "no-network",
+        "agent_user": "solver",
+        "verifier_user": "65532",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 10800,
+        "verifier_seconds": 1800,
+        "build_seconds": 360
+      }
+    },
+    {
+      "file": "tasks/rf-tab-v0.9-change.zip",
+      "bytes": 5008665,
+      "sha256": "6c7f344339da27d851f015b75561a136e72b14a322bf836d234e7a5a7e235a7b",
+      "members": 120,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "fb21a1d3633dd827154b30c36d241616abf47813e677bab735e81f2187d8620b",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "solver",
+        "verifier_user": "root",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 7200,
+        "verifier_seconds": 5400,
+        "build_seconds": 600
+      }
+    },
+    {
+      "file": "tasks/ht-fer-v0.2-change.zip",
+      "bytes": 751286,
+      "sha256": "671ec90c39b8b85093b1444bcf2d6544431edd0cd56e69f2901ea46960df2377",
+      "members": 72,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [
+          "landlock",
+          "prctl",
+          "seccomp"
+        ],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "37cb5e2f839d9dc6761c017da8721536fd5b0d266d8bdde983a54dc373dc6e60",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "65532:65532",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 1800,
+        "verifier_seconds": 1800,
+        "build_seconds": 600
+      }
+    },
+    {
+      "file": "tasks/lw-dim-v1-change-b.zip",
+      "bytes": 308794,
+      "sha256": "2a5449f564d3214b4cd075f46bce6f9911d619b532926241c29652915165df9c",
+      "members": 50,
+      "contract": {
+        "schema": "1.4",
+        "platform": "linux/amd64",
+        "sandbox_markers": [
+          "prctl",
+          "seccomp"
+        ],
+        "storage_mb": 4096,
+        "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+        "dockerfile_sha256": "e035881b578fe0b03c1b8d2973cc6e9551e6677fbc6f3cde72763c0591bd7fcb",
+        "steps": [],
+        "network": "no-network",
+        "agent_user": "65532:65532",
+        "verifier_user": "65532:65532",
+        "verifier_mode": "separate",
+        "artifacts": [
+          "/app/submission"
+        ],
+        "cpus": 2,
+        "memory_mb": 4096,
+        "agent_seconds": 7200,
+        "verifier_seconds": 1800,
+        "build_seconds": 600
+      }
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "decisions": {
+    "cc-input-isolated": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 17,
+          "grid_pairs": 289,
+          "kind": "cc",
+          "rejected": {
+            "high_band": 222,
+            "high_spread": 7,
+            "normal_load": 6,
+            "separation": 15,
+            "short_load": 22
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 384,
+            "estimates": {
+              "high_max": 0.830218502,
+              "high_min": 0.7664626558,
+              "high_spread": 0.0637558462,
+              "line_residual_upper": 0.0713184064,
+              "low_max": 0.0,
+              "min_swing_supply": 0.061059223,
+              "normal_loss": 0.0055294551,
+              "open_loss": 0.0037947639,
+              "port_residual_upper": 0.0017954433,
+              "short_loss": 0.0239967735
+            },
+            "fractions": {
+              "high_band": 0.7917737054,
+              "high_spread": 0.7083982914,
+              "line_residual": 0.713184064,
+              "low_level": 0.0,
+              "normal_load": 0.5529455106,
+              "open_load": 0.3794763864,
+              "port_residual": 0.0359088666,
+              "separation": 0.8188771089,
+              "short_load": 0.7998924514
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8188771089
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 6528,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          171,
+          987
+        ],
+        "returned": 0,
+        "sent": [
+          39
+        ]
+      }
+    },
+    "cc-input-probe": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [
+          "reference",
+          "cache",
+          "index",
+          "previous"
+        ],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 17,
+          "grid_pairs": 289,
+          "kind": "cc",
+          "rejected": {
+            "high_band": 222,
+            "high_spread": 7,
+            "normal_load": 6,
+            "separation": 15,
+            "short_load": 22
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 384,
+            "estimates": {
+              "high_max": 0.830218502,
+              "high_min": 0.7664626558,
+              "high_spread": 0.0637558462,
+              "line_residual_upper": 0.0713184064,
+              "low_max": 0.0,
+              "min_swing_supply": 0.061059223,
+              "normal_loss": 0.0055294551,
+              "open_loss": 0.0037947639,
+              "port_residual_upper": 0.0017954433,
+              "short_loss": 0.0239967735
+            },
+            "fractions": {
+              "high_band": 0.7917737054,
+              "high_spread": 0.7083982914,
+              "line_residual": 0.713184064,
+              "low_level": 0.0,
+              "normal_load": 0.5529455106,
+              "open_load": 0.3794763864,
+              "port_residual": 0.0359088666,
+              "separation": 0.8188771089,
+              "short_load": 0.7998924514
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8188771089
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 6528,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          209,
+          987
+        ],
+        "returned": 0,
+        "sent": [
+          39
+        ]
+      }
+    },
+    "cc-mcp-isolated": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [
+        279,
+        0,
+        173,
+        148
+      ],
+      "queries": [
+        {
+          "args": {},
+          "name": "brief",
+          "response": "b23e1f60a02f16f2c32e8bdc7f786dd3afc934892ea8ba6126546fe164550105",
+          "size": 14
+        }
+      ],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 17,
+          "grid_pairs": 289,
+          "kind": "cc",
+          "rejected": {
+            "high_band": 222,
+            "high_spread": 7,
+            "normal_load": 6,
+            "separation": 15,
+            "short_load": 22
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 384,
+            "estimates": {
+              "high_max": 0.830218502,
+              "high_min": 0.7664626558,
+              "high_spread": 0.0637558462,
+              "line_residual_upper": 0.0713184064,
+              "low_max": 0.0,
+              "min_swing_supply": 0.061059223,
+              "normal_loss": 0.0055294551,
+              "open_loss": 0.0037947639,
+              "port_residual_upper": 0.0017954433,
+              "short_loss": 0.0239967735
+            },
+            "fractions": {
+              "high_band": 0.7917737054,
+              "high_spread": 0.7083982914,
+              "line_residual": 0.713184064,
+              "low_level": 0.0,
+              "normal_load": 0.5529455106,
+              "open_load": 0.3794763864,
+              "port_residual": 0.0359088666,
+              "separation": 0.8188771089,
+              "short_load": 0.7998924514
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8188771089
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 6528,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 1,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          171,
+          154,
+          55,
+          59,
+          88,
+          987
+        ],
+        "returned": 1,
+        "sent": [
+          15,
+          279,
+          173,
+          148
+        ]
+      }
+    },
+    "cc-mcp-probe": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [
+          "reference",
+          "cache",
+          "index",
+          "previous"
+        ],
+        "uid": 65532
+      },
+      "packets": [
+        279,
+        0,
+        173,
+        148
+      ],
+      "queries": [
+        {
+          "args": {},
+          "name": "brief",
+          "response": "b23e1f60a02f16f2c32e8bdc7f786dd3afc934892ea8ba6126546fe164550105",
+          "size": 14
+        }
+      ],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 17,
+          "grid_pairs": 289,
+          "kind": "cc",
+          "rejected": {
+            "high_band": 222,
+            "high_spread": 7,
+            "normal_load": 6,
+            "separation": 15,
+            "short_load": 22
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 384,
+            "estimates": {
+              "high_max": 0.830218502,
+              "high_min": 0.7664626558,
+              "high_spread": 0.0637558462,
+              "line_residual_upper": 0.0713184064,
+              "low_max": 0.0,
+              "min_swing_supply": 0.061059223,
+              "normal_loss": 0.0055294551,
+              "open_loss": 0.0037947639,
+              "port_residual_upper": 0.0017954433,
+              "short_loss": 0.0239967735
+            },
+            "fractions": {
+              "high_band": 0.7917737054,
+              "high_spread": 0.7083982914,
+              "line_residual": 0.713184064,
+              "low_level": 0.0,
+              "normal_load": 0.5529455106,
+              "open_load": 0.3794763864,
+              "port_residual": 0.0359088666,
+              "separation": 0.8188771089,
+              "short_load": 0.7998924514
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8188771089
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 6528,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 1,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          209,
+          154,
+          55,
+          59,
+          88,
+          987
+        ],
+        "returned": 1,
+        "sent": [
+          15,
+          279,
+          173,
+          148
+        ]
+      }
+    },
+    "pull-input-isolated": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 8,
+          "grid_pairs": 289,
+          "kind": "pull",
+          "rejected": {
+            "high_band": 219,
+            "normal_load": 6,
+            "port_residual": 12,
+            "separation": 21,
+            "short_load": 23
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 256,
+            "estimates": {
+              "high_max": 0.6458757483,
+              "high_min": 0.5574066066,
+              "high_spread": 0.0884691417,
+              "line_residual_upper": 0.0736938264,
+              "low_max": 0.0054593321,
+              "min_swing_supply": 0.5531220349,
+              "normal_loss": 0.0165493775,
+              "open_loss": 0.0126171593,
+              "port_residual_upper": 0.0348466891,
+              "short_loss": 0.0377969762
+            },
+            "fractions": {
+              "high_band": 0.4781217578,
+              "line_residual": 0.7369382639,
+              "low_level": 0.5459332147,
+              "normal_load": 0.6619751009,
+              "open_load": 0.5046863735,
+              "port_residual": 0.6969337814,
+              "separation": 0.8135636832,
+              "short_load": 0.7559395248
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8135636832
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 5120,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          171,
+          952
+        ],
+        "returned": 0,
+        "sent": [
+          41
+        ]
+      }
+    },
+    "pull-input-probe": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [
+          "reference",
+          "cache",
+          "index",
+          "previous"
+        ],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 8,
+          "grid_pairs": 289,
+          "kind": "pull",
+          "rejected": {
+            "high_band": 219,
+            "normal_load": 6,
+            "port_residual": 12,
+            "separation": 21,
+            "short_load": 23
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 256,
+            "estimates": {
+              "high_max": 0.6458757483,
+              "high_min": 0.5574066066,
+              "high_spread": 0.0884691417,
+              "line_residual_upper": 0.0736938264,
+              "low_max": 0.0054593321,
+              "min_swing_supply": 0.5531220349,
+              "normal_loss": 0.0165493775,
+              "open_loss": 0.0126171593,
+              "port_residual_upper": 0.0348466891,
+              "short_loss": 0.0377969762
+            },
+            "fractions": {
+              "high_band": 0.4781217578,
+              "line_residual": 0.7369382639,
+              "low_level": 0.5459332147,
+              "normal_load": 0.6619751009,
+              "open_load": 0.5046863735,
+              "port_residual": 0.6969337814,
+              "separation": 0.8135636832,
+              "short_load": 0.7559395248
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8135636832
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 5120,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          209,
+          952
+        ],
+        "returned": 0,
+        "sent": [
+          41
+        ]
+      }
+    },
+    "pull-mcp-isolated": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [
+        279,
+        0,
+        173,
+        152
+      ],
+      "queries": [
+        {
+          "args": {},
+          "name": "brief",
+          "response": "0ebdefcda93378b4cb8a79076914be1af8dcfb7d577d5e1bc778bd562179c11f",
+          "size": 16
+        }
+      ],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 8,
+          "grid_pairs": 289,
+          "kind": "pull",
+          "rejected": {
+            "high_band": 219,
+            "normal_load": 6,
+            "port_residual": 12,
+            "separation": 21,
+            "short_load": 23
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 256,
+            "estimates": {
+              "high_max": 0.6458757483,
+              "high_min": 0.5574066066,
+              "high_spread": 0.0884691417,
+              "line_residual_upper": 0.0736938264,
+              "low_max": 0.0054593321,
+              "min_swing_supply": 0.5531220349,
+              "normal_loss": 0.0165493775,
+              "open_loss": 0.0126171593,
+              "port_residual_upper": 0.0348466891,
+              "short_loss": 0.0377969762
+            },
+            "fractions": {
+              "high_band": 0.4781217578,
+              "line_residual": 0.7369382639,
+              "low_level": 0.5459332147,
+              "normal_load": 0.6619751009,
+              "open_load": 0.5046863735,
+              "port_residual": 0.6969337814,
+              "separation": 0.8135636832,
+              "short_load": 0.7559395248
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8135636832
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 5120,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 1,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          171,
+          154,
+          55,
+          59,
+          88,
+          952
+        ],
+        "returned": 1,
+        "sent": [
+          15,
+          279,
+          173,
+          152
+        ]
+      }
+    },
+    "pull-mcp-probe": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "contract.py",
+          "guest.py",
+          "participant.py",
+          "selector.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [
+          "reference",
+          "cache",
+          "index",
+          "previous"
+        ],
+        "uid": 65532
+      },
+      "packets": [
+        279,
+        0,
+        173,
+        152
+      ],
+      "queries": [
+        {
+          "args": {},
+          "name": "brief",
+          "response": "0ebdefcda93378b4cb8a79076914be1af8dcfb7d577d5e1bc778bd562179c11f",
+          "size": 16
+        }
+      ],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "stats": {
+          "budget": 289,
+          "complete": true,
+          "feasible": 8,
+          "grid_pairs": 289,
+          "kind": "pull",
+          "rejected": {
+            "high_band": 219,
+            "normal_load": 6,
+            "port_residual": 12,
+            "separation": 21,
+            "short_load": 23
+          },
+          "scope": "public_development",
+          "selection": {
+            "checks_per_branch": 256,
+            "estimates": {
+              "high_max": 0.6458757483,
+              "high_min": 0.5574066066,
+              "high_spread": 0.0884691417,
+              "line_residual_upper": 0.0736938264,
+              "low_max": 0.0054593321,
+              "min_swing_supply": 0.5531220349,
+              "normal_loss": 0.0165493775,
+              "open_loss": 0.0126171593,
+              "port_residual_upper": 0.0348466891,
+              "short_loss": 0.0377969762
+            },
+            "fractions": {
+              "high_band": 0.4781217578,
+              "line_residual": 0.7369382639,
+              "low_level": 0.5459332147,
+              "normal_load": 0.6619751009,
+              "open_load": 0.5046863735,
+              "port_residual": 0.6969337814,
+              "separation": 0.8135636832,
+              "short_load": 0.7559395248
+            },
+            "limiting": "separation",
+            "worst_fraction": 0.8135636832
+          },
+          "status": "selected",
+          "subintervals": 16,
+          "transient_checks": 5120,
+          "used": 289
+        }
+      },
+      "trace": {
+        "attempts": 1,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          209,
+          154,
+          55,
+          59,
+          88,
+          952
+        ],
+        "returned": 1,
+        "sent": [
+          15,
+          279,
+          173,
+          152
+        ]
+      }
+    }
+  },
+  "deliveries": {
+    "CTL01-cc/input": {
+      "bom": "c813c443f6cd5447a7a873a48790fbbdd11a61268bfa60d91af92257b722d8bd",
+      "job": "CTL01-cc",
+      "plan": "85912b63b943cf3948d857382a0c25a481cd5000f074280c0b269c5faf5f3512",
+      "size": {
+        "channels": 2,
+        "lead_mm": 9.548519,
+        "vias": 2
+      },
+      "source": "fb746e3da714e725184c6bc2a121f463b075323bd9f4e44f17aea289803a69d7",
+      "submitted": "f07883c0702d025a3601cb60c3e5f2cd6ea24c7957e31e4735e2e910a0804064"
+    },
+    "CTL01-cc/mcp": {
+      "bom": "c813c443f6cd5447a7a873a48790fbbdd11a61268bfa60d91af92257b722d8bd",
+      "job": "CTL01-cc",
+      "plan": "85912b63b943cf3948d857382a0c25a481cd5000f074280c0b269c5faf5f3512",
+      "size": {
+        "channels": 2,
+        "lead_mm": 9.548519,
+        "vias": 2
+      },
+      "source": "fb746e3da714e725184c6bc2a121f463b075323bd9f4e44f17aea289803a69d7",
+      "submitted": "f07883c0702d025a3601cb60c3e5f2cd6ea24c7957e31e4735e2e910a0804064"
+    },
+    "CTL01-pull/input": {
+      "bom": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+      "job": "CTL01-pull",
+      "plan": "2df4b663148c6fc8f3b24f13951ce6b5bf7c461fb16e72cb0c17b716983dd1d4",
+      "size": {
+        "channels": 1,
+        "lead_mm": 1.25,
+        "vias": 1
+      },
+      "source": "fb746e3da714e725184c6bc2a121f463b075323bd9f4e44f17aea289803a69d7",
+      "submitted": "5daf6a3982f25b59887ff130522fd35d92b9ffdc8c2fd4753b79bb47f9b518d8"
+    },
+    "CTL01-pull/mcp": {
+      "bom": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+      "job": "CTL01-pull",
+      "plan": "2df4b663148c6fc8f3b24f13951ce6b5bf7c461fb16e72cb0c17b716983dd1d4",
+      "size": {
+        "channels": 1,
+        "lead_mm": 1.25,
+        "vias": 1
+      },
+      "source": "fb746e3da714e725184c6bc2a121f463b075323bd9f4e44f17aea289803a69d7",
+      "submitted": "5daf6a3982f25b59887ff130522fd35d92b9ffdc8c2fd4753b79bb47f9b518d8"
+    },
+    "PWR05-pull/input": {
+      "bom": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+      "job": "PWR05-pull",
+      "plan": "10dc5c151a215526493e3157a6395b6a8b6ff84b5c7caf8f8ce25cb569307ec9",
+      "size": {
+        "channels": 1,
+        "lead_mm": 10.714409,
+        "vias": 0
+      },
+      "source": "7f122f0280f219c34277721bfd01aecb9e1162a0943affedd97a7b36941f4fe0",
+      "submitted": "8a2641ffa8e23185c3344d3e554eff1d5f9731062eb468a77a422bdd086234a7"
+    },
+    "PWR05-pull/mcp": {
+      "bom": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+      "job": "PWR05-pull",
+      "plan": "10dc5c151a215526493e3157a6395b6a8b6ff84b5c7caf8f8ce25cb569307ec9",
+      "size": {
+        "channels": 1,
+        "lead_mm": 10.714409,
+        "vias": 0
+      },
+      "source": "7f122f0280f219c34277721bfd01aecb9e1162a0943affedd97a7b36941f4fe0",
+      "submitted": "8a2641ffa8e23185c3344d3e554eff1d5f9731062eb468a77a422bdd086234a7"
+    },
+    "PWR10-cc/input": {
+      "bom": "c813c443f6cd5447a7a873a48790fbbdd11a61268bfa60d91af92257b722d8bd",
+      "job": "PWR10-cc",
+      "plan": "d97ead9858264ec0b51942e0c0e8c760065334231c315dad9b737b4c78c34d87",
+      "size": {
+        "channels": 2,
+        "lead_mm": 4.672792,
+        "vias": 2
+      },
+      "source": "69e4b7ba137a485522c5cff50cb10813d1a7363e1b3f1d551c7c82cb5e387ede",
+      "submitted": "6a76880e8e0b8687c12c3cf98e719c422981ca8381b98940f259f65e6308d689"
+    },
+    "PWR10-cc/mcp": {
+      "bom": "c813c443f6cd5447a7a873a48790fbbdd11a61268bfa60d91af92257b722d8bd",
+      "job": "PWR10-cc",
+      "plan": "d97ead9858264ec0b51942e0c0e8c760065334231c315dad9b737b4c78c34d87",
+      "size": {
+        "channels": 2,
+        "lead_mm": 4.672792,
+        "vias": 2
+      },
+      "source": "69e4b7ba137a485522c5cff50cb10813d1a7363e1b3f1d551c7c82cb5e387ede",
+      "submitted": "6a76880e8e0b8687c12c3cf98e719c422981ca8381b98940f259f65e6308d689"
+    }
+  },
+  "image": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "policy": "69e6513e1b7a6d5a6d2c150fbb9cf98835dba2805a9c42717245107665cda473"
+}

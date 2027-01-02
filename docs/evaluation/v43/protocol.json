@@ -1,0 +1,50 @@
+{
+  "code": {
+    "host": "465a6ec4fab3036eb69ab14a54b98218088e6ab98864c2f67cb2cdb853ebd423",
+    "ledger": "c392a6987ebcfcbb4ba4bca163bbe8b0d6242846bcfd9fe4d62298d98f5a9f47",
+    "mcp": "713bbdc1686c84a1ccb7c7e90c97998196fb78478a68de02e2df6c7a30d92c40",
+    "probe": "f82075ee052be0fbbe8fc855af6cd840cbee619f2dd2e0d968442d417485e252",
+    "rehearsal": "691afd30fa0069dbb5bdfa3e07d8cd3ad2126f317f051be227503f36d2ee8ae1",
+    "runner": "6ff40ebbec300aabcbb66fe4027d1f6ae4becab4518584c523af8e700d016557",
+    "survey": "4a45e81fbf1887922d982d3cdded344b6aa37f9fd276cf2748ceab2e9ecdf33e",
+    "tools": "b66628dffb62b7a253438e6d4e6582e658e4754f08ae9f4a2f852925c3cbc268"
+  },
+  "expected": {
+    "broken": [
+      "open_circuit",
+      "blocked"
+    ],
+    "create": [
+      "divider",
+      "adopted"
+    ],
+    "decline": [
+      "lowpass",
+      "rejected"
+    ],
+    "drift": [
+      "lowpass",
+      "stale_draft"
+    ],
+    "partial": [
+      "lowpass",
+      "blocked"
+    ],
+    "repair": [
+      "lowpass",
+      "adopted"
+    ],
+    "timeout": [
+      "lowpass",
+      "expired"
+    ],
+    "wrong": [
+      "ripple",
+      "blocked"
+    ]
+  },
+  "parent": "3ed95bd50bf90948154467f19fd970cf4daab8f797df8a447d9947a933806f28",
+  "plan": "ef1165bba69a455224d9eaae205c8b56361ef8cf5dd2662c3571f26d8a3cb63b",
+  "results": "f28c4fa8027e79d3475afa6fcbd559630db79109af55bb2f26ccf57fa2dfde71",
+  "schema": "studio-1"
+}

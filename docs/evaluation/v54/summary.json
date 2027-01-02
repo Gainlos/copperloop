@@ -1,0 +1,648 @@
+{
+  "rows": {
+    "CTL01-cc/full": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "b7971d44c7a7885bf4999df33d5ad4628e9e2ad8862ef72ba8f53aae72010fec",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "saved": "a4b29c5f71b68d452072307b5197075c20168294298b7e9a0167bcc7ce12a532",
+        "semantic": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "status": "pass"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "b7971d44c7a7885bf4999df33d5ad4628e9e2ad8862ef72ba8f53aae72010fec",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "saved": "a4b29c5f71b68d452072307b5197075c20168294298b7e9a0167bcc7ce12a532",
+        "semantic": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "status": "pass"
+      },
+      "strict": true
+    },
+    "CTL01-cc/masked": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 4,
+        "historical": [
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "1b44097e125b0594ec3bd997970b23d2c938c2f1c2f7d6398ad0a9a1e3fc64c5",
+        "orientation": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "orientations": 32,
+        "pairs": 5,
+        "raw": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+        "saved": "92ab76169fe35b2fa27b742e9a23f478fb5f6782093d63fd4e726fff36f31001",
+        "semantic": "b2213f162b73f8d810daf00387ce210177db0af648b48ae3d2513b4cdd17bcfb",
+        "status": "physical_failure"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 4,
+        "historical": [
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "1b44097e125b0594ec3bd997970b23d2c938c2f1c2f7d6398ad0a9a1e3fc64c5",
+        "orientation": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "orientations": 32,
+        "pairs": 5,
+        "raw": "2c6276378cb6748bfda4181244ad46155645977845ae12310611ca833293cd62",
+        "saved": "92ab76169fe35b2fa27b742e9a23f478fb5f6782093d63fd4e726fff36f31001",
+        "semantic": "b2213f162b73f8d810daf00387ce210177db0af648b48ae3d2513b4cdd17bcfb",
+        "status": "physical_failure"
+      },
+      "strict": true
+    },
+    "CTL01-pull/full": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "c211dc70cd77dda01f3166c41c07e4911a1192cbd42bb38630faf7c77fd5a404",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "saved": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+        "semantic": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "status": "pass"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "c211dc70cd77dda01f3166c41c07e4911a1192cbd42bb38630faf7c77fd5a404",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "saved": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+        "semantic": "78edd84ec1de499c686c0c341e54363b41755641f348d386da3f71ebd7fcc851",
+        "status": "pass"
+      },
+      "strict": true
+    },
+    "CTL01-pull/masked": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 1,
+        "historical": [
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "f7388a04a3adb68317b777096a9a709561416d19a0573e49614ed9a98055daba",
+        "orientation": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "orientations": 64,
+        "pairs": 6,
+        "raw": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+        "saved": "0d0443a91bdbef96034eadbc7bbac967220a360c65169afe2a02b91918933349",
+        "semantic": "7331d62370e0f17c40a50995ad3b729b70985d283ec9f1559bfda1f07fcf4e4f",
+        "status": "physical_failure"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 1,
+        "historical": [
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "f7388a04a3adb68317b777096a9a709561416d19a0573e49614ed9a98055daba",
+        "orientation": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "orientations": 64,
+        "pairs": 6,
+        "raw": "9f4ccef617f14798ae50f8e011d59f5900dc2f55ac76ab6b5ed5e2e073a589de",
+        "saved": "0d0443a91bdbef96034eadbc7bbac967220a360c65169afe2a02b91918933349",
+        "semantic": "7331d62370e0f17c40a50995ad3b729b70985d283ec9f1559bfda1f07fcf4e4f",
+        "status": "physical_failure"
+      },
+      "strict": true
+    },
+    "PWR05-pull/full": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "587ba00ab212db7b12b60b831b302b80d25f511367e8e538a22d000dbf696bb9",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+        "saved": "b93eb8f6e675507ed8a31bb00bb67a40542ed0d419e24c3935011b19482e539d",
+        "semantic": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+        "status": "pass"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "587ba00ab212db7b12b60b831b302b80d25f511367e8e538a22d000dbf696bb9",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+        "saved": "b93eb8f6e675507ed8a31bb00bb67a40542ed0d419e24c3935011b19482e539d",
+        "semantic": "eb58534c4f15502066d5d374e1a01e7efca474cc0bbc2d777ed38996cdb960e4",
+        "status": "pass"
+      },
+      "strict": true
+    },
+    "PWR05-pull/masked": {
+      "changed_pairs": 1,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 1,
+        "historical": [
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5b021132485e75d36995116521e2a58a9bc9c41f4ebfbf2853db42df4d76264d",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "e84c80fd19ca0d3b5898128789105f922cc53106d4a2553a21e3d073eb62bc19",
+        "orientation": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orientations": 128,
+        "pairs": 7,
+        "raw": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+        "saved": "03480846e62697f15132b061414724a9ab2bad4ed88dc63fa6efaaf9875f1fd1",
+        "semantic": "34496798e2c3128cd784dd3e5f02493d1d2f961bc02c0a48d009c45abefe71b8",
+        "status": "physical_failure"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 2,
+        "historical": [
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "00fb027039d7201c416552efbfb4f4c09ec86eaf1ed6a7e2416e01ab56fb3198",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5b021132485e75d36995116521e2a58a9bc9c41f4ebfbf2853db42df4d76264d",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "e84c80fd19ca0d3b5898128789105f922cc53106d4a2553a21e3d073eb62bc19",
+        "orientation": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "orientations": 128,
+        "pairs": 7,
+        "raw": "5b021132485e75d36995116521e2a58a9bc9c41f4ebfbf2853db42df4d76264d",
+        "saved": "03480846e62697f15132b061414724a9ab2bad4ed88dc63fa6efaaf9875f1fd1",
+        "semantic": "34496798e2c3128cd784dd3e5f02493d1d2f961bc02c0a48d009c45abefe71b8",
+        "status": "physical_failure"
+      },
+      "strict": false
+    },
+    "PWR10-cc/full": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "b2fe70b0448f166558f634c292c5a919770fde10a8eec22489df053a00194e5a",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+        "saved": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+        "semantic": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+        "status": "pass"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 0,
+        "historical": [
+          {
+            "digest": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+            "kind": "grade",
+            "matched": true
+          }
+        ],
+        "normalized": "b2fe70b0448f166558f634c292c5a919770fde10a8eec22489df053a00194e5a",
+        "orientation": [],
+        "orientations": 1,
+        "pairs": 0,
+        "raw": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+        "saved": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+        "semantic": "4b845fa9a06460078e9c6ee343d0518606dfd5f0b1d68605276189c65de82fd4",
+        "status": "pass"
+      },
+      "strict": true
+    },
+    "PWR10-cc/masked": {
+      "changed_pairs": 0,
+      "confirmed": true,
+      "equivalent": true,
+      "first": {
+        "flipped": 1,
+        "historical": [
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "332f8c899365ff0a8e6452e6dcbfcbcc94bb359ef10d3e52b29697140c02d0ba",
+        "orientation": [
+          1
+        ],
+        "orientations": 2,
+        "pairs": 1,
+        "raw": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+        "saved": "23c7ec7719da14d0d58df0ddcc5353fdd3769f423298ca1f288fe68aaa92c9fe",
+        "semantic": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+        "status": "physical_failure"
+      },
+      "linked": true,
+      "repeat": {
+        "flipped": 1,
+        "historical": [
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "scan",
+            "matched": true
+          },
+          {
+            "digest": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+            "kind": "grade",
+            "matched": true
+          },
+          {
+            "digest": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+            "kind": "scan",
+            "matched": true
+          }
+        ],
+        "normalized": "332f8c899365ff0a8e6452e6dcbfcbcc94bb359ef10d3e52b29697140c02d0ba",
+        "orientation": [
+          1
+        ],
+        "orientations": 2,
+        "pairs": 1,
+        "raw": "f1b9f0352d2c6c35b3564206afccfd2402445bb27098d880eb3032ee84eb395d",
+        "saved": "23c7ec7719da14d0d58df0ddcc5353fdd3769f423298ca1f288fe68aaa92c9fe",
+        "semantic": "5722f7e9eeb4c476e1c1990c33fb4c9f0f9106df60ff4c82e7464ec9ddc9637a",
+        "status": "physical_failure"
+      },
+      "strict": true
+    }
+  },
+  "totals": {
+    "cases": 8,
+    "changed_pairs": 1,
+    "confirmed": 8,
+    "equivalent": 8,
+    "holdouts": 0,
+    "identical": 7,
+    "matched": 32,
+    "model_calls": 0,
+    "orders": 4,
+    "pending": [],
+    "prior_records": 32,
+    "projects": 3
+  }
+}

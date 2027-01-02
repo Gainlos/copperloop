@@ -1,0 +1,7 @@
+# Retrospective evidence index
+
+No new model runs. Derive every aggregate from recorded studies. Keep the initial v34 sessions and each v35 output cap in separate strata because time limits and scheduling differ. Within each stratum use the four registered model IDs, both products and repeat ordinals 1, 2 and 3. All initiated sessions count, including output limits, timeouts, invalid tools and grader errors. Report empirical single-run frequency, any of three and all of three. Match repeat ordinals within the budget experiment only. Neither ordering nor a win count establishes a causal effect.
+
+Bind a v36 second opinion only by the complete original identity, including hashes of the delivery and native outcome. Never rewrite a primary label. Any-pass sensitivity is a separate readout. Missing previews, stale final fingerprints and measured physical failures each have their own denominator. The two tasks share a carrier. Reject gaps, duplicate identities, stale receipts and inconsistent accounting.
+
+Show developer studies in their own units. Preserve all disputed outcomes and the unsuccessful reader revision. The ten public PCBA tasks are an environment check of reference and empty controls, including partial and missing rewards. Do not merge them with participant scores. Validate source commitments before rendering. This index is retrospective and contains no reserved designs or new engine executions.

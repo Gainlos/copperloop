@@ -1,0 +1,45 @@
+{
+  "client": "075cb7bfc1a8ddc6a9cf5a107c156ba859112e7b85299b8898207ed075693365",
+  "driver": "6fdecdc2aa128fb1ffbef38cdedd547144a2665196bca44d3e4334e1a9eb566f",
+  "limit": 28,
+  "methods": [
+    "free8",
+    "free12",
+    "balanced",
+    "directed",
+    "forecast",
+    "minimal"
+  ],
+  "pairs": [
+    [
+      "free8",
+      "balanced"
+    ],
+    [
+      "balanced",
+      "directed"
+    ],
+    [
+      "free8",
+      "directed"
+    ],
+    [
+      "free12",
+      "directed"
+    ],
+    [
+      "directed",
+      "forecast"
+    ],
+    [
+      "forecast",
+      "minimal"
+    ],
+    [
+      "free8",
+      "minimal"
+    ]
+  ],
+  "plan": "d063b6f4f0030cf926ef4cc8d29723b330de53729524e9800d7b72ebc3daf004",
+  "prior": "706b5dfe7e1659708eb99ddab2b9453c02e3d02f52a157d8093afe75e8b6ae84"
+}

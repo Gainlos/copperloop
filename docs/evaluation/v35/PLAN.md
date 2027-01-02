@@ -1,0 +1,11 @@
+# Cumulative output budget study · preregistration
+
+Use the same two issued kits and four RedEDA model IDs as v34. These are exposed products. Only the participant-facing kit may enter a fresh conversation. No historical prompts, grades, witnesses or solutions. No claim of a second blind holdout. The previous 20k results are historical only.
+
+Run 72 new sessions. Within each model and product, rotate the three caps over three repeats so each occupies each position once. Run one sequential lane per model. Each session gets 20,000, 40,000 or 80,000 cumulative output tokens, five requests, four optional previews, one submission, 1,200 seconds and a common 250,000 reported-token pre-dispatch guard. The last input may overshoot the guard. Keep tools, system, provider-default reasoning and CAD writer fixed. These are requested output ceilings. Provider acceptance does not guarantee an effective internal reasoning budget. Keep the 12 v34 deterministic controls as shared context only.
+
+Each model must submit the exact public T00 fixture with each requested limit before the formal run. No automatic retries. Shared HTTP 401, 403 or 429 stops new sessions across lanes. Two consecutive participant runtime errors stop that model. Existing reservations cannot be resent. Record interrupted calls as missing usage. Wait for closure before grading. Report skipped slots, measured failures, simulator errors, API faults, timeouts and output limits separately. No reruns to replace failed attempts.
+
+Primary outcome is full delivery and acceptance by the original v1.1.0 verifier. Aggregate by cap, model and product. Include observed errors and budget stops in the denominator. Show pass@1, pass@3 and pass^3 for complete groups and matched wins, losses and ties by repeat index. Compare coverage, actual reported usage and median session time. No seed pairing or statistical significance claim.
+
+A separate sensitivity audit may rerun a failing AC deck and add 1 or 10 teraohms of resistance from DC-floating nodes to ground only in temporary copies. Compare each result with the original unmodified nodal equations and count threshold crossings. This audit cannot award credit or change any original result. Preserve all raw artifacts privately. Regrade in two fresh directories and compare summaries.

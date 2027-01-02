@@ -1,0 +1,297 @@
+{
+  "protocol": "copperloop-sense-1",
+  "project_sha256": "400574d7a004df725120fafb1ac5af534477cd25ce9115236aae81578f69283c",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "evidence": "local recorded native checks with analytical reference, sampled designs",
+  "independent_projects": 1,
+  "population": {
+    "N01": {
+      "catalogue": 3584,
+      "predicted_nominal": 33,
+      "predicted_robust": 21,
+      "selected": 84
+    },
+    "N02": {
+      "catalogue": 3584,
+      "predicted_nominal": 12,
+      "predicted_robust": 8,
+      "selected": 63
+    }
+  },
+  "limits": {
+    "vout": 0.0005,
+    "isupply": 5e-07
+  },
+  "counts": {
+    "expected": 147,
+    "measured": 147,
+    "missing": 0,
+    "runtime_error": 0,
+    "archive_error": 0,
+    "warnings": 0,
+    "probes": 7938,
+    "nominal_passes": 45,
+    "passes": 29,
+    "error_limit_exceeded": 0,
+    "probe_disagreements": 0,
+    "verdict_disagreements": 0
+  },
+  "tasks": {
+    "N01": {
+      "controls": {
+        "unchanged": {
+          "id": "N01-0894",
+          "choices": {
+            "R1": "10k",
+            "R2": "100k",
+            "C2": "100n"
+          },
+          "passed": false
+        },
+        "nominal": {
+          "id": "N01-0992",
+          "choices": {
+            "R1": "12k",
+            "R2": "18k",
+            "C2": "100n"
+          },
+          "passed": true
+        },
+        "alternate": {
+          "id": "N01-1229",
+          "choices": {
+            "R1": "15k",
+            "R2": "22k",
+            "C2": "82n"
+          },
+          "passed": true
+        },
+        "robust": {
+          "id": "N01-1466",
+          "choices": {
+            "R1": "18k",
+            "R2": "27k",
+            "C2": "68n"
+          },
+          "passed": true
+        },
+        "opposite": {
+          "id": "N01-2805",
+          "choices": {
+            "R1": "56k",
+            "R2": "27k",
+            "C2": "22n"
+          },
+          "passed": false
+        },
+        "dc": {
+          "id": "N01-3134",
+          "choices": {
+            "R1": "68k",
+            "R2": "100k",
+            "C2": "100n"
+          },
+          "passed": false
+        }
+      },
+      "counts": {
+        "expected": 84,
+        "measured": 84,
+        "missing": 0,
+        "runtime_error": 0,
+        "archive_error": 0,
+        "warnings": 0,
+        "probes": 4536,
+        "nominal_passes": 33,
+        "passes": 21,
+        "error_limit_exceeded": 0,
+        "probe_disagreements": 0,
+        "verdict_disagreements": 0
+      },
+      "passing": [
+        "N01-0991",
+        "N01-0992",
+        "N01-1228",
+        "N01-1229",
+        "N01-1230",
+        "N01-1465",
+        "N01-1466",
+        "N01-1467",
+        "N01-1702",
+        "N01-1703",
+        "N01-1704",
+        "N01-1940",
+        "N01-2177",
+        "N01-2191",
+        "N01-2192",
+        "N01-2428",
+        "N01-2429",
+        "N01-2665",
+        "N01-2666",
+        "N01-2903",
+        "N01-2904"
+      ],
+      "nominal_only": [
+        "N01-1939",
+        "N01-1941",
+        "N01-1953",
+        "N01-1954",
+        "N01-1955",
+        "N01-2176",
+        "N01-2178",
+        "N01-2190",
+        "N01-2413",
+        "N01-2414",
+        "N01-2415",
+        "N01-2667"
+      ],
+      "worst_points": {
+        "vout": {
+          "id": "N01-0813",
+          "scenario": "glitch",
+          "corner": "-++",
+          "signal": "vout",
+          "us": 120,
+          "actual": 3.943557,
+          "predicted": 3.943556216068002,
+          "low": 0,
+          "high": 0.65,
+          "error": 7.839319979829895e-07
+        },
+        "isupply": {
+          "id": "N01-2475",
+          "scenario": "quiescent",
+          "corner": "+--",
+          "signal": "isupply",
+          "us": 200,
+          "actual": 0.000100765,
+          "predicted": 0.00010076495018326395,
+          "low": 0,
+          "high": 0.0002,
+          "error": 4.981673604989752e-11
+        }
+      },
+      "exceptions": []
+    },
+    "N02": {
+      "controls": {
+        "unchanged": {
+          "id": "N02-0894",
+          "choices": {
+            "R1": "10k",
+            "R2": "100k",
+            "C2": "100n"
+          },
+          "passed": false
+        },
+        "opposite": {
+          "id": "N02-1466",
+          "choices": {
+            "R1": "18k",
+            "R2": "27k",
+            "C2": "68n"
+          },
+          "passed": false
+        },
+        "alternate": {
+          "id": "N02-2567",
+          "choices": {
+            "R1": "47k",
+            "R2": "22k",
+            "C2": "22n"
+          },
+          "passed": true
+        },
+        "nominal": {
+          "id": "N02-2805",
+          "choices": {
+            "R1": "56k",
+            "R2": "27k",
+            "C2": "22n"
+          },
+          "passed": true
+        },
+        "robust": {
+          "id": "N02-2805",
+          "choices": {
+            "R1": "56k",
+            "R2": "27k",
+            "C2": "22n"
+          },
+          "passed": true
+        },
+        "dc": {
+          "id": "N02-3526",
+          "choices": {
+            "R1": "100k",
+            "R2": "47k",
+            "C2": "100n"
+          },
+          "passed": false
+        }
+      },
+      "counts": {
+        "expected": 63,
+        "measured": 63,
+        "missing": 0,
+        "runtime_error": 0,
+        "archive_error": 0,
+        "warnings": 0,
+        "probes": 3402,
+        "nominal_passes": 12,
+        "passes": 8,
+        "error_limit_exceeded": 0,
+        "probe_disagreements": 0,
+        "verdict_disagreements": 0
+      },
+      "passing": [
+        "N02-2330",
+        "N02-2331",
+        "N02-2567",
+        "N02-2568",
+        "N02-2805",
+        "N02-3042",
+        "N02-3280",
+        "N02-3517"
+      ],
+      "nominal_only": [
+        "N02-2329",
+        "N02-2804",
+        "N02-3279",
+        "N02-3518"
+      ],
+      "worst_points": {
+        "vout": {
+          "id": "N02-0589",
+          "scenario": "glitch",
+          "corner": "---",
+          "signal": "vout",
+          "us": 40,
+          "actual": 3.247952,
+          "predicted": 3.2479500448762684,
+          "low": 0,
+          "high": 0.24,
+          "error": 1.955123731800512e-06
+        },
+        "isupply": {
+          "id": "N02-0725",
+          "scenario": "quiescent",
+          "corner": "---",
+          "signal": "isupply",
+          "us": 200,
+          "actual": 0.0002664576,
+          "predicted": 0.00026645755027764084,
+          "low": 0,
+          "high": 0.0001,
+          "error": 4.9722359151023465e-11
+        }
+      },
+      "exceptions": []
+    }
+  },
+  "accepted": true,
+  "measurements_sha256": "e4403e08ec332a7c1a006abf212ebc2f21c369bfb24479d6a3f4550f2b05f3a9"
+}

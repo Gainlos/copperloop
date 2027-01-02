@@ -1,0 +1,30 @@
+{
+  "arms": [
+    "keep",
+    "forced",
+    "nominal_nearest",
+    "full_nearest",
+    "nominal",
+    "no_short",
+    "full"
+  ],
+  "budget": 1,
+  "gates": [
+    "ctrl_gain",
+    "mon_gain",
+    "ctrl_t95_ms",
+    "mon_t95_ms",
+    "ctrl_ripple_mv_pp",
+    "mon_ripple_mv_pp",
+    "mon_step_v",
+    "short_ctrl_gain",
+    "short_ma"
+  ],
+  "grid": "0359cf3e21b1dcc293a0cd5fe19b183700b695c06a40c87c8f198a4b0dd47484",
+  "parent": "3ed95bd50bf90948154467f19fd970cf4daab8f797df8a447d9947a933806f28",
+  "plan": "1727f84ce299f77c2dff676c706eb6bbac6a4bd8072b49beb32c8c891304b224",
+  "probe": "f82075ee052be0fbbe8fc855af6cd840cbee619f2dd2e0d968442d417485e252",
+  "runner": "446b04dff8645345c5362c24be96d3668f7696428d1504c0b1418e47488c362d",
+  "schema": "one-step-1",
+  "strategies": "b103a10fe0eb67279b4240b7677bcb41d000622c6d4ae73d6616cbc5b65c6d49"
+}

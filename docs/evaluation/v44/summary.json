@@ -1,0 +1,901 @@
+{
+  "analytical": {
+    "divider": {
+      "clean": 41,
+      "forced/damage": 19,
+      "forced/edit": 4046,
+      "forced/pass": 40,
+      "forced/repair": 18,
+      "full/damage": 0,
+      "full/edit": 3921,
+      "full/pass": 107,
+      "full/repair": 66,
+      "full_nearest/damage": 0,
+      "full_nearest/edit": 4005,
+      "full_nearest/pass": 59,
+      "full_nearest/repair": 18,
+      "keep/damage": 0,
+      "keep/edit": 0,
+      "keep/pass": 41,
+      "keep/repair": 0,
+      "no_short/damage": 0,
+      "no_short/edit": 3884,
+      "no_short/pass": 97,
+      "no_short/repair": 56,
+      "nominal/damage": 0,
+      "nominal/edit": 3877,
+      "nominal/pass": 68,
+      "nominal/repair": 27,
+      "nominal_misses": 44,
+      "nominal_nearest/damage": 0,
+      "nominal_nearest/edit": 3961,
+      "nominal_nearest/pass": 45,
+      "nominal_nearest/repair": 4,
+      "reachable": 72,
+      "total": 4046
+    },
+    "single": {
+      "clean": 12,
+      "forced/damage": 6,
+      "forced/edit": 238,
+      "forced/pass": 11,
+      "forced/repair": 5,
+      "full/damage": 0,
+      "full/edit": 226,
+      "full/pass": 28,
+      "full/repair": 16,
+      "full_nearest/damage": 0,
+      "full_nearest/edit": 226,
+      "full_nearest/pass": 17,
+      "full_nearest/repair": 5,
+      "keep/damage": 0,
+      "keep/edit": 0,
+      "keep/pass": 12,
+      "keep/repair": 0,
+      "no_short/damage": 0,
+      "no_short/edit": 221,
+      "no_short/pass": 26,
+      "no_short/repair": 14,
+      "nominal/damage": 0,
+      "nominal/edit": 213,
+      "nominal/pass": 16,
+      "nominal/repair": 4,
+      "nominal_misses": 13,
+      "nominal_nearest/damage": 0,
+      "nominal_nearest/edit": 213,
+      "nominal_nearest/pass": 12,
+      "nominal_nearest/repair": 0,
+      "reachable": 17,
+      "total": 238
+    }
+  },
+  "native": {
+    "against_full": {
+      "forced": {
+        "both": 3,
+        "comparison_only": 0,
+        "full_only": 12,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "full": {
+        "both": 15,
+        "comparison_only": 0,
+        "full_only": 0,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "full_nearest": {
+        "both": 6,
+        "comparison_only": 0,
+        "full_only": 9,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "keep": {
+        "both": 4,
+        "comparison_only": 0,
+        "full_only": 11,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "no_short": {
+        "both": 11,
+        "comparison_only": 0,
+        "full_only": 4,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "nominal": {
+        "both": 11,
+        "comparison_only": 0,
+        "full_only": 4,
+        "neither": 9,
+        "unresolved": 0
+      },
+      "nominal_nearest": {
+        "both": 5,
+        "comparison_only": 0,
+        "full_only": 10,
+        "neither": 9,
+        "unresolved": 0
+      }
+    },
+    "by_family": {
+      "divider": {
+        "forced": {
+          "damage": 2,
+          "edits": 12,
+          "passed": 2,
+          "preserved": 0,
+          "repair": 2,
+          "still_failing": 8,
+          "tests": 0,
+          "unresolved": 0
+        },
+        "full": {
+          "damage": 0,
+          "edits": 10,
+          "passed": 7,
+          "preserved": 2,
+          "repair": 5,
+          "still_failing": 5,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "full_nearest": {
+          "damage": 0,
+          "edits": 10,
+          "passed": 4,
+          "preserved": 2,
+          "repair": 2,
+          "still_failing": 8,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "keep": {
+          "damage": 0,
+          "edits": 0,
+          "passed": 2,
+          "preserved": 2,
+          "repair": 0,
+          "still_failing": 10,
+          "tests": 0,
+          "unresolved": 0
+        },
+        "no_short": {
+          "damage": 0,
+          "edits": 9,
+          "passed": 5,
+          "preserved": 2,
+          "repair": 3,
+          "still_failing": 7,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "nominal": {
+          "damage": 0,
+          "edits": 8,
+          "passed": 5,
+          "preserved": 2,
+          "repair": 3,
+          "still_failing": 7,
+          "tests": 12,
+          "unresolved": 0
+        },
+        "nominal_nearest": {
+          "damage": 0,
+          "edits": 8,
+          "passed": 3,
+          "preserved": 2,
+          "repair": 1,
+          "still_failing": 9,
+          "tests": 12,
+          "unresolved": 0
+        }
+      },
+      "single": {
+        "forced": {
+          "damage": 1,
+          "edits": 12,
+          "passed": 1,
+          "preserved": 1,
+          "repair": 0,
+          "still_failing": 10,
+          "tests": 0,
+          "unresolved": 0
+        },
+        "full": {
+          "damage": 0,
+          "edits": 10,
+          "passed": 8,
+          "preserved": 2,
+          "repair": 6,
+          "still_failing": 4,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "full_nearest": {
+          "damage": 0,
+          "edits": 10,
+          "passed": 2,
+          "preserved": 2,
+          "repair": 0,
+          "still_failing": 10,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "keep": {
+          "damage": 0,
+          "edits": 0,
+          "passed": 2,
+          "preserved": 2,
+          "repair": 0,
+          "still_failing": 10,
+          "tests": 0,
+          "unresolved": 0
+        },
+        "no_short": {
+          "damage": 0,
+          "edits": 9,
+          "passed": 6,
+          "preserved": 2,
+          "repair": 4,
+          "still_failing": 6,
+          "tests": 108,
+          "unresolved": 0
+        },
+        "nominal": {
+          "damage": 0,
+          "edits": 8,
+          "passed": 6,
+          "preserved": 2,
+          "repair": 4,
+          "still_failing": 6,
+          "tests": 12,
+          "unresolved": 0
+        },
+        "nominal_nearest": {
+          "damage": 0,
+          "edits": 8,
+          "passed": 2,
+          "preserved": 2,
+          "repair": 0,
+          "still_failing": 10,
+          "tests": 12,
+          "unresolved": 0
+        }
+      }
+    },
+    "decisions": {
+      "forced": {
+        "damage": 3,
+        "edits": 24,
+        "passed": 3,
+        "preserved": 1,
+        "repair": 2,
+        "still_failing": 18,
+        "tests": 0,
+        "unresolved": 0
+      },
+      "full": {
+        "damage": 0,
+        "edits": 20,
+        "passed": 15,
+        "preserved": 4,
+        "repair": 11,
+        "still_failing": 9,
+        "tests": 216,
+        "unresolved": 0
+      },
+      "full_nearest": {
+        "damage": 0,
+        "edits": 20,
+        "passed": 6,
+        "preserved": 4,
+        "repair": 2,
+        "still_failing": 18,
+        "tests": 216,
+        "unresolved": 0
+      },
+      "keep": {
+        "damage": 0,
+        "edits": 0,
+        "passed": 4,
+        "preserved": 4,
+        "repair": 0,
+        "still_failing": 20,
+        "tests": 0,
+        "unresolved": 0
+      },
+      "no_short": {
+        "damage": 0,
+        "edits": 18,
+        "passed": 11,
+        "preserved": 4,
+        "repair": 7,
+        "still_failing": 13,
+        "tests": 216,
+        "unresolved": 0
+      },
+      "nominal": {
+        "damage": 0,
+        "edits": 16,
+        "passed": 11,
+        "preserved": 4,
+        "repair": 7,
+        "still_failing": 13,
+        "tests": 24,
+        "unresolved": 0
+      },
+      "nominal_nearest": {
+        "damage": 0,
+        "edits": 16,
+        "passed": 5,
+        "preserved": 4,
+        "repair": 1,
+        "still_failing": 19,
+        "tests": 24,
+        "unresolved": 0
+      }
+    },
+    "mismatches": {},
+    "observations": {
+      "100k-22n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "100k-470n-100k": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "100k-470n-150k": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "100k-47n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "10k-10n-470k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "10k-10n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "10k-22n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-10n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-150n": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-180n": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-330n-100k": {
+        "failed": [
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-470n-100k": {
+        "failed": [
+          "mon_t95_ms",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "15k-470n-82k": {
+        "failed": [
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "1M-120n-33k": {
+        "failed": [
+          "mon_gain"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "1M-120n-39k": {
+        "failed": [
+          "mon_gain"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "22k-150n": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "22k-330n": {
+        "failed": [
+          "mon_t95_ms",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "22k-470n": {
+        "failed": [
+          "mon_t95_ms",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "22k-470n-100k": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-150n": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-150n-470k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-150n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-180n": {
+        "failed": [
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-180n-470k": {
+        "failed": [
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-180n-680k": {
+        "failed": [
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "27k-470n": {
+        "failed": [
+          "mon_t95_ms",
+          "fault_current_ma"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "33k-100n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "33k-100n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "33k-150n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "33k-150n-470k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "33k-180n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "33k-180n-470k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "33k-180n-680k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "33k-220n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "39k-100n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "39k-100n-680k": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "39k-120n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "39k-120n-680k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "39k-180n-470k": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "39k-220n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "470k-68n": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "47k-100n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "47k-100n-470k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "47k-120n-330k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "47k-150n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "47k-180n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "47k-82n-470k": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "56k-100n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "56k-120n-330k": {
+        "failed": [
+          "mon_gain"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "56k-120n-470k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "56k-180n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "56k-82n-470k": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "680k-68n": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "680k-82n": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "68k-100n-470k": {
+        "failed": [
+          "mon_gain"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "68k-100n-680k": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "68k-120n-470k": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "68k-47n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "68k-68n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "68k-82n": {
+        "failed": [],
+        "missing": [],
+        "status": "pass"
+      },
+      "82k-22n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "82k-470n-100k": {
+        "failed": [
+          "mon_gain",
+          "mon_t95_ms"
+        ],
+        "missing": [
+          "mon_ripple_mv_pp"
+        ],
+        "status": "electrical_failure"
+      },
+      "82k-47n": {
+        "failed": [
+          "mon_ripple_mv_pp"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      },
+      "82k-82n": {
+        "failed": [
+          "mon_t95_ms"
+        ],
+        "missing": [],
+        "status": "electrical_failure"
+      }
+    }
+  },
+  "strata": {
+    "divider/adjacent_missed": {
+      "selected": [
+        "39k-100n-680k",
+        "47k-82n-470k"
+      ],
+      "size": 39
+    },
+    "divider/adjacent_other": {
+      "selected": [
+        "68k-100n-470k",
+        "56k-120n-330k"
+      ],
+      "size": 23
+    },
+    "divider/adjacent_short": {
+      "selected": [
+        "27k-180n-680k",
+        "27k-150n-470k"
+      ],
+      "size": 10
+    },
+    "divider/far_other": {
+      "selected": [
+        "1M-120n-33k",
+        "100k-470n-100k"
+      ],
+      "size": 2991
+    },
+    "divider/far_short": {
+      "selected": [
+        "10k-10n-680k",
+        "15k-470n-100k"
+      ],
+      "size": 942
+    },
+    "divider/passing": {
+      "selected": [
+        "56k-82n-470k",
+        "33k-180n-470k"
+      ],
+      "size": 41
+    },
+    "single/adjacent_missed": {
+      "selected": [
+        "39k-100n",
+        "33k-220n"
+      ],
+      "size": 13
+    },
+    "single/adjacent_other": {
+      "selected": [
+        "68k-47n",
+        "100k-22n"
+      ],
+      "size": 2
+    },
+    "single/adjacent_short": {
+      "selected": [
+        "27k-150n",
+        "27k-180n"
+      ],
+      "size": 2
+    },
+    "single/far_other": {
+      "selected": [
+        "47k-180n",
+        "680k-68n"
+      ],
+      "size": 155
+    },
+    "single/far_short": {
+      "selected": [
+        "15k-150n",
+        "22k-470n"
+      ],
+      "size": 54
+    },
+    "single/passing": {
+      "selected": [
+        "47k-100n",
+        "68k-82n"
+      ],
+      "size": 12
+    }
+  },
+  "totals": {
+    "audit_assignments": 168,
+    "audit_starts": 24,
+    "development_projects": 1,
+    "distinct_filesets": 64,
+    "electrical_disagreements": 0,
+    "identical": true,
+    "matches_fixed_plan": true,
+    "missing_metrics": 6,
+    "model_calls": 0,
+    "native_status": {
+      "electrical_failure": 48,
+      "pass": 16
+    },
+    "policies": 7,
+    "population": 4284,
+    "topologies": 2
+  }
+}

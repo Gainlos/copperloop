@@ -1,0 +1,34 @@
+{
+  "arms": [
+    "separate",
+    "keep",
+    "first",
+    "lower",
+    "shortlist",
+    "diverse"
+  ],
+  "groups": {
+    "M1": "01 34",
+    "M2": "01 02 34",
+    "M3": "01 02 13 23",
+    "M4": "01 12 23 34",
+    "M5": "01 02 03 12 45",
+    "M6": "03 06 36 37 48",
+    "M7": "01 02 12 34 56",
+    "M8": "01 02 34 56 78"
+  },
+  "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+  "limit": 6,
+  "modules": {
+    "../chord/audit": "5a13f4d8708e4c20fe666d1dcb5d7a1ca3de92f99c9e40ccc6d8e27772d35a01",
+    "estimate": "faab87eab1a46ebe3957567d5ad4dcd43cefcd44403d24c2d94abc072d7d1249",
+    "orders": "55c240b71a1fcff84b0f1de2ffa5613ebfb726a0c36228dafc6109fedb803b67",
+    "planner": "1f8ac50ccaf089cbb0406df4f75bed23f6d2c228cba15c0bdf74676c92665fb0",
+    "solver": "74f1d3dd0357e95c486191a0e68cd46f03929a424dd093dfa5342397819938a2",
+    "study": "e6d7f5322bfbe8592ff38c9aa059953823ea60ba95c8e8e408a528c061e70273"
+  },
+  "plan": "1684fa2515b735e7322edf64821a287ede6c196eb302d8122ea089ed99aad903",
+  "single": "d3715b868c7e416af176933ca730d25870712ce3e996e99b51c35225549d735f",
+  "version": "multi-1",
+  "via": 18
+}

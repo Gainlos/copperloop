@@ -1,0 +1,658 @@
+{
+  "calibration": {
+    "counts": {
+      "0": 36,
+      "1": 86,
+      "2": 206,
+      "review": 968
+    },
+    "designs": 778,
+    "digest": "28a05757c98a748125fe0372f81340ee8b91c780621d804dfe55169bed23ef38",
+    "distinct": 35,
+    "orders": 1296
+  },
+  "code": {
+    "__init__.py": "0e40b416515473872aca1b827b43d663affcb20ea66879b4a0dfb4be1025c6dd",
+    "evidence.py": "7dd7a01e774a8f4e39708df0ac56a40c28d15f3b22140a99c42215f8d7989f33",
+    "matrix.py": "85dd892e30c7882a0c3adbaf5353b40f2741139550b3d4e25a7adf58de3a720a",
+    "policy.py": "ebd8c8e9bb0d86ec622eb3e60d382ea93abf52067dfbe5c39eef14ccebfda3c2",
+    "referee.py": "e8c03a2b433353ea083447ab797928786af9299cf1eb80bf7a26edf83f9f0016",
+    "revision.py": "7f0852b765be65083c31acf1a8c966d21e3408320ab529754914ab3609089ea0"
+  },
+  "driver": "119ffaa18b27114827e6a371674ad50d14c4e91f82ab15bbb2232ce3350378df",
+  "native": "9430c73c317b624f7a9f50ee57a7ded2dcd313692b61e5b1a0c6a9776854a4e9",
+  "plan": "1a6e903434099644fd3111c83d2154de5e81c893262ac9c1deeb3de4721dd9bb",
+  "projects": {
+    "772569f2a2458fcdc7107a4ebb8bdd2d3e1fb0b54e2939cf4257416ee494256a": {
+      "changes": {
+        "R30": 10000,
+        "R31": 590
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "7ae11e239b809275e93eba9262cd16940f0bafca467034bcbbbb0c6756fb55dc",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "eccf7b2f5775f4b968f87b9192fc8d4a86ed628379d8c480494045e1cfd7fce1",
+        "bom.csv": "276afb0d08ad96217a3a457606c258ca8a46b948750fdef1c3b26b10b4e6c800",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "231bd22aa54a289671786a08c4f0b4b452e6ee962873b657016b87bee3687f8d"
+    },
+    "8ddb3f98ff045a4f32c4c274e0344e2387bebf6d374cbfa35a3240b26115155e": {
+      "changes": {
+        "R34": 15000,
+        "R35": 590
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "0f3b056cebe0624d3086b1619d53ed64629cb8fbab5634418c6e1da172e7bee5",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "3132640349d846c0ed54f4cd1acaf804f75d43776903085589b6716b7d193710",
+        "bom.csv": "81969774df5f00546480ab4798a343f921b225412307ee9be53485cc8ab21d8d",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "15917ab86db8df7b9b4f971fbf9ee96c09f57ffe9aa81c5747335c4a4a58c6a0"
+    },
+    "8f4266a1ea7f1959ab5012af16c0e33d96ed635b025a25cb2238b7b3ed5aaeb8": {
+      "changes": {
+        "R35": 2490
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "7969bc158c6c00899e8d1fc26b514e6a77921b49392d579df52c6705d169290c",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "7c99f847e13efe59cb2f5cbd98f5f083792ddd2475398cabcee6b345510c5b6d",
+        "bom.csv": "a6bfef6bb57e9a63f1fbe307a867dbcf96db740a0de19441965978cb545eb057",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "7d481efae941f98a1c2d4da994a49090aeb9304210c8898e355e456bd3c2bfcf"
+    },
+    "a9b241592a897656ce629014b6a9ee3e53075acdd7f765113cede69bf0893019": {
+      "changes": {
+        "R35": 1000
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "15b8b5087e7d689890ce9cc9662a3c191abd5ace638508e4ad3d7d0ee089032c",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "020a170edac3e871787352a53d68b8b41f554b582bb7fa9fe729a3f5687625fd",
+        "bom.csv": "1ef7b77444fef622140fd225b114846272ac83087c03fb0de3d3bb9567b4fcca",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "e76f1388bc7743a3ad8a1a3a78e11b0449f919beba88949300432d44121442ed"
+    },
+    "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356": {
+      "changes": {},
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "16033a7a9b010c77ab8904b1969e71d1e84e07f007419d16bbac1b6821b123ea",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "35abdf85f593cf09e448c1f274feb2e94119f5a73f5fe6e1e3a9326a40b76b49",
+        "bom.csv": "57daef8c34b51c55b166191cf9537c372100e8fddfb7218c9f3a0cae211ccc3c",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "5b6c69c406a0f09f7dce47355e527ed4d5a9ded4e97102f2904fecf711fc14aa"
+    },
+    "cfd380be59dd6f37eced7e9de6a93dc9fc7259ffa24b680a248eaa0153921ef2": {
+      "changes": {
+        "R30": 36500,
+        "R35": 590
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "b6cbefd58e991064183327f3514e2fb197aff5dccdbee1012d8e25af4494101d",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "c8f5cce5d233277aa2f0714da11d51cec1733372384710f39d6dbc873c00681d",
+        "bom.csv": "51b2b2333e7c805c9231596dcec0c6049af4486d02689f7c4fe33899ac2fc562",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "5d62d732552ad0eff9954ef195458b2892a8f923d094c6d176df56f66a496464"
+    },
+    "f741443398b95996946ae843e38a9795192198e5e87f48db0a5378a693615bec": {
+      "changes": {
+        "R31": 590,
+        "R35": 2490
+      },
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "be9bfbfbf55603a5424537e60b01ad26610cc02077f164518488c3b3bb5f6fb5",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "a3ccbb72c64679418697f14fdf71993e885869706fad51d30183c5052485f502",
+        "bom.csv": "bfed2ac21ea75eacab312d713f3814a9a9d7dcd14b273505ec88aabd69e4a780",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      },
+      "receipt": "fea1da55a251831782905b0b0796e4a163b000cc4474f5b3ef3c28bbc2ea9bba"
+    }
+  },
+  "tasks": {
+    "B01": {
+      "budget": 0,
+      "conflicts": [],
+      "coverage": "4f82d09f6896a85bcb9d758fe47c66d070664057caf417aaf9b860cab5310715",
+      "feasible": 49,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": 246.464646,
+        "recover": 12.451935,
+        "reference": 3.100298,
+        "shed": 131.662852,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 0,
+        "feed_ua": 600,
+        "guard_mv": 15,
+        "leak_ua": 50,
+        "recovery_us": 5000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {}
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 108,
+        "recover": 392,
+        "reference": 212,
+        "shed": 335,
+        "short": 60
+      }
+    },
+    "B02": {
+      "budget": 2,
+      "conflicts": [],
+      "coverage": "d0f853e1ce894e590a156e1758330cad758244d93a8606cae1233739899d67c7",
+      "feasible": 1,
+      "initial": {
+        "active": 2091.010409,
+        "bleed": 4696.969697,
+        "ceiling": 73.721193,
+        "feed": -153.535354,
+        "recover": -55.048653,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 76.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 200,
+        "guard_mv": 5,
+        "leak_ua": 50,
+        "recovery_us": 500,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R30": 36500,
+          "R35": 590
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 380,
+        "feed": 670,
+        "recover": 613,
+        "reference": 212,
+        "shed": 335,
+        "short": 27
+      }
+    },
+    "B03": {
+      "budget": 1,
+      "conflicts": [],
+      "coverage": "78dda10da99059253aefc3dadfa29f007ae4c87b7c3b62b82732c9898a9c4083",
+      "feasible": 10,
+      "initial": {
+        "active": 2091.010409,
+        "bleed": 4696.969697,
+        "ceiling": 73.721193,
+        "feed": 46.464646,
+        "recover": -69.193924,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 76.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 400,
+        "guard_mv": 5,
+        "leak_ua": 150,
+        "recovery_us": 500,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R35": 1000
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 380,
+        "feed": 144,
+        "recover": 638,
+        "reference": 212,
+        "shed": 335,
+        "short": 27
+      }
+    },
+    "B04": {
+      "budget": null,
+      "conflicts": [
+        [
+          "shed",
+          "recover"
+        ]
+      ],
+      "coverage": "43b74232e99f3ee8bf443379c18df658f1858bd60bf71a98c4a2d2268c54517f",
+      "feasible": 0,
+      "initial": {
+        "active": 2056.010409,
+        "bleed": 4696.969697,
+        "ceiling": 38.721193,
+        "feed": 46.464646,
+        "recover": -82.976017,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 41.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 400,
+        "guard_mv": 40,
+        "leak_ua": 0,
+        "recovery_us": 500,
+        "shed_us": 5000
+      },
+      "solutions": [],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 416,
+        "feed": 144,
+        "recover": 674,
+        "reference": 212,
+        "shed": 335,
+        "short": 92
+      }
+    },
+    "B05": {
+      "budget": 2,
+      "conflicts": [],
+      "coverage": "60a90995372cbcf853a8d84cb10deab5845af5d3be2f9a8bcbfcb3a9fa0585d0",
+      "feasible": 1,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": 246.464646,
+        "recover": -33.062289,
+        "reference": 3.100298,
+        "shed": -9.47051,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 500,
+        "feed_ua": 600,
+        "guard_mv": 15,
+        "leak_ua": 150,
+        "recovery_us": 5000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R31": 590,
+          "R35": 2490
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 108,
+        "recover": 480,
+        "reference": 212,
+        "shed": 658,
+        "short": 60
+      }
+    },
+    "B06": {
+      "budget": 1,
+      "conflicts": [],
+      "coverage": "06fc8c26d58459dc335be9e23bd7604c427652b7701dec9136dba597e94f6238",
+      "feasible": 23,
+      "initial": {
+        "active": 2091.010409,
+        "bleed": 4696.969697,
+        "ceiling": 73.721193,
+        "feed": 46.464646,
+        "recover": -40.712344,
+        "reference": 3.100298,
+        "shed": 131.662852,
+        "short": 76.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 0,
+        "feed_ua": 400,
+        "guard_mv": 5,
+        "leak_ua": 0,
+        "recovery_us": 500,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R35": 1000
+        },
+        {
+          "R35": 2490
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 380,
+        "feed": 144,
+        "recover": 603,
+        "reference": 212,
+        "shed": 335,
+        "short": 27
+      }
+    },
+    "B07": {
+      "budget": null,
+      "conflicts": [
+        [
+          "recover",
+          "feed"
+        ]
+      ],
+      "coverage": "368377791d00595dc879eda8b8d9ef3d3bbcd477eda823ea1a9c6c216fe85b8e",
+      "feasible": 0,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": -153.535354,
+        "recover": -65.048653,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 200,
+        "guard_mv": 15,
+        "leak_ua": 50,
+        "recovery_us": 500,
+        "shed_us": 5000
+      },
+      "solutions": [],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 670,
+        "recover": 631,
+        "reference": 212,
+        "shed": 335,
+        "short": 60
+      }
+    },
+    "B08": {
+      "budget": 0,
+      "conflicts": [],
+      "coverage": "cd959ce4b9b32654965db043bd327bdf3d91ef248d499dc41b5cdd85d300ed45",
+      "feasible": 49,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": 46.464646,
+        "recover": 6.335585,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 400,
+        "guard_mv": 15,
+        "leak_ua": 0,
+        "recovery_us": 2000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {}
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 144,
+        "recover": 406,
+        "reference": 212,
+        "shed": 335,
+        "short": 60
+      }
+    },
+    "B09": {
+      "budget": 1,
+      "conflicts": [],
+      "coverage": "27f91bc5a6bc11dd945c87125b36f127048a1496f5c0afddcee001301632f01b",
+      "feasible": 9,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": 246.464646,
+        "recover": -52.878704,
+        "reference": 3.100298,
+        "shed": 131.662852,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 0,
+        "feed_ua": 600,
+        "guard_mv": 15,
+        "leak_ua": 200,
+        "recovery_us": 5000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R35": 2490
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 108,
+        "recover": 498,
+        "reference": 212,
+        "shed": 335,
+        "short": 60
+      }
+    },
+    "B10": {
+      "budget": 2,
+      "conflicts": [],
+      "coverage": "04c3c1c28a234814777baae798b9904c2ae8d8ac618b27fe72ee0c0ae3fbeab9",
+      "feasible": 1,
+      "initial": {
+        "active": 2056.010409,
+        "bleed": 4696.969697,
+        "ceiling": 38.721193,
+        "feed": 46.464646,
+        "recover": -18.664415,
+        "reference": 3.100298,
+        "shed": 72.183132,
+        "short": 41.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 250,
+        "feed_ua": 400,
+        "guard_mv": 40,
+        "leak_ua": 0,
+        "recovery_us": 2000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R34": 15000,
+          "R35": 590
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 416,
+        "feed": 144,
+        "recover": 480,
+        "reference": 212,
+        "shed": 335,
+        "short": 92
+      }
+    },
+    "B11": {
+      "budget": null,
+      "conflicts": [
+        [
+          "shed",
+          "recover"
+        ]
+      ],
+      "coverage": "60791bdad13f6dd8cfe34554985980d2ebfe6966b19a94f50bfe339dee7b8d91",
+      "feasible": 0,
+      "initial": {
+        "active": 2081.010409,
+        "bleed": 4696.969697,
+        "ceiling": 63.721193,
+        "feed": 246.464646,
+        "recover": -75.417217,
+        "reference": 3.100298,
+        "shed": -9.47051,
+        "short": 66.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 500,
+        "feed_ua": 600,
+        "guard_mv": 15,
+        "leak_ua": 250,
+        "recovery_us": 5000,
+        "shed_us": 5000
+      },
+      "solutions": [],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 415,
+        "feed": 108,
+        "recover": 620,
+        "reference": 212,
+        "shed": 658,
+        "short": 60
+      }
+    },
+    "B12": {
+      "budget": 2,
+      "conflicts": [],
+      "coverage": "f9530c436cb6bee753a8285e227a8bbdbd9e8a82736ace825adddb230dae8386",
+      "feasible": 1,
+      "initial": {
+        "active": 2066.010409,
+        "bleed": 4696.969697,
+        "ceiling": 48.721193,
+        "feed": 246.464646,
+        "recover": 9.831156,
+        "reference": 3.100298,
+        "shed": -217.772318,
+        "short": 51.481472
+      },
+      "settings": {
+        "bleed_ua": 10000,
+        "extra_nf": 1000,
+        "feed_ua": 600,
+        "guard_mv": 30,
+        "leak_ua": 0,
+        "recovery_us": 5000,
+        "shed_us": 5000
+      },
+      "solutions": [
+        {
+          "R30": 10000,
+          "R31": 590
+        }
+      ],
+      "violated": {
+        "active": 0,
+        "bleed": 0,
+        "ceiling": 416,
+        "feed": 108,
+        "recover": 396,
+        "reference": 212,
+        "shed": 745,
+        "short": 91
+      }
+    }
+  },
+  "upstream": "75a08cac4a7af5118190b9554d59723dbebc4a31614cc6b6f423f0d174e89f68"
+}

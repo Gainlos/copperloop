@@ -1,0 +1,295 @@
+{
+  "protocol": "copperloop-shared-supply-1",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "case": "P01",
+  "census": true,
+  "models": 0,
+  "project_sha256": "349c9efb51ab8c43b45334ee4e4caa568495443b49240e80be1bbf52467f4430",
+  "plan_sha256": "fe1c2fe40ad53fb463407de77697a27846eda7e30470ecacffbb22c1d53df13a",
+  "count": 672,
+  "measured": 672,
+  "status": {
+    "electrical_failure": 644,
+    "pass": 27,
+    "verification_conflict": 1
+  },
+  "runtime_errors": 0,
+  "unscored": 1,
+  "passes": 27,
+  "failed_tasks": 644,
+  "disagreements": 1,
+  "max_error": {
+    "vout": 1.1413e-06,
+    "vaux": 1.08271e-05,
+    "isupply": 5e-09
+  },
+  "probes": 2664480,
+  "available": 624,
+  "nominal": 31,
+  "robust": 27,
+  "accessory_only": 292,
+  "co_failures": 214,
+  "by_tap": {
+    "VIN": {
+      "available": 208,
+      "nominal": 31,
+      "robust": 27,
+      "accessory_only": 78,
+      "co_failures": 0
+    },
+    "A": {
+      "available": 208,
+      "nominal": 0,
+      "robust": 0,
+      "accessory_only": 123,
+      "co_failures": 123
+    },
+    "OUT": {
+      "available": 208,
+      "nominal": 0,
+      "robust": 0,
+      "accessory_only": 91,
+      "co_failures": 91
+    }
+  },
+  "disagreements_by_case": [
+    "0400"
+  ],
+  "failures_by_gate": {
+    "addition": 351,
+    "accessory_fault": 518,
+    "startup": 517,
+    "near_short": 504,
+    "existing": 448
+  },
+  "accepted": false,
+  "unmeasured": [],
+  "passing_options": [
+    {
+      "id": "0077",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "1u",
+      "unit_cents": 24,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0078",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0079",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0080",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "1.8u",
+      "unit_cents": 24,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0081",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "2.2u",
+      "unit_cents": 25,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0082",
+      "tap": "VIN",
+      "r": "680R",
+      "c": "2.7u",
+      "unit_cents": 25,
+      "marginal": 0.010446399999999972
+    },
+    {
+      "id": "0091",
+      "tap": "VIN",
+      "r": "750R",
+      "c": "1u",
+      "unit_cents": 24,
+      "marginal": 0.020720000000018206
+    },
+    {
+      "id": "0092",
+      "tap": "VIN",
+      "r": "750R",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.020720000000018206
+    },
+    {
+      "id": "0093",
+      "tap": "VIN",
+      "r": "750R",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.020720000000018206
+    },
+    {
+      "id": "0094",
+      "tap": "VIN",
+      "r": "750R",
+      "c": "1.8u",
+      "unit_cents": 24,
+      "marginal": 0.020720000000018206
+    },
+    {
+      "id": "0095",
+      "tap": "VIN",
+      "r": "750R",
+      "c": "2.2u",
+      "unit_cents": 25,
+      "marginal": 0.020720000000018206
+    },
+    {
+      "id": "0105",
+      "tap": "VIN",
+      "r": "820R",
+      "c": "1u",
+      "unit_cents": 24,
+      "marginal": 0.02120000000001424
+    },
+    {
+      "id": "0106",
+      "tap": "VIN",
+      "r": "820R",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.02120000000001424
+    },
+    {
+      "id": "0107",
+      "tap": "VIN",
+      "r": "820R",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.02120000000001424
+    },
+    {
+      "id": "0108",
+      "tap": "VIN",
+      "r": "820R",
+      "c": "1.8u",
+      "unit_cents": 24,
+      "marginal": 0.02120000000001424
+    },
+    {
+      "id": "0109",
+      "tap": "VIN",
+      "r": "820R",
+      "c": "2.2u",
+      "unit_cents": 25,
+      "marginal": 0.02120000000001424
+    },
+    {
+      "id": "0119",
+      "tap": "VIN",
+      "r": "910R",
+      "c": "1u",
+      "unit_cents": 24,
+      "marginal": 0.02092749999999977
+    },
+    {
+      "id": "0120",
+      "tap": "VIN",
+      "r": "910R",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.021800000000027044
+    },
+    {
+      "id": "0121",
+      "tap": "VIN",
+      "r": "910R",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.021800000000027044
+    },
+    {
+      "id": "0122",
+      "tap": "VIN",
+      "r": "910R",
+      "c": "1.8u",
+      "unit_cents": 24,
+      "marginal": 0.021800000000027044
+    },
+    {
+      "id": "0133",
+      "tap": "VIN",
+      "r": "1k",
+      "c": "1u",
+      "unit_cents": 24,
+      "marginal": 0.004338750000000281
+    },
+    {
+      "id": "0134",
+      "tap": "VIN",
+      "r": "1k",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.02240000000000432
+    },
+    {
+      "id": "0135",
+      "tap": "VIN",
+      "r": "1k",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.02240000000000432
+    },
+    {
+      "id": "0136",
+      "tap": "VIN",
+      "r": "1k",
+      "c": "1.8u",
+      "unit_cents": 24,
+      "marginal": 0.009831000000000145
+    },
+    {
+      "id": "0148",
+      "tap": "VIN",
+      "r": "1.1k",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.023040000000022716
+    },
+    {
+      "id": "0149",
+      "tap": "VIN",
+      "r": "1.1k",
+      "c": "1.5u",
+      "unit_cents": 24,
+      "marginal": 0.023040000000022716
+    },
+    {
+      "id": "0162",
+      "tap": "VIN",
+      "r": "1.2k",
+      "c": "1.2u",
+      "unit_cents": 24,
+      "marginal": 0.011392499999999252
+    }
+  ],
+  "nominal_misses": [
+    "0096",
+    "0123",
+    "0147",
+    "0163"
+  ],
+  "readings_sha256": "8a323199d2a9dbce81502390d5d6ad0181b531a680936def12cfbf2b524da38a"
+}

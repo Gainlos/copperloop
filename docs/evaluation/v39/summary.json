@@ -1,0 +1,742 @@
+{
+  "admitted_tasks": 0,
+  "blockers": {
+    "components": 6,
+    "connections": 4,
+    "drc": 11,
+    "erc": 9,
+    "opens": 1,
+    "parity": 14
+  },
+  "counts": {
+    "dev": {
+      "blocked": 10,
+      "structural": 6
+    },
+    "holdout": {
+      "blocked": 9,
+      "structural": 7
+    }
+  },
+  "families": {
+    "digital_controller": {
+      "dev": {
+        "blocked": 3,
+        "structural": 1
+      },
+      "holdout": {
+        "blocked": 3,
+        "structural": 1
+      }
+    },
+    "indicator_display": {
+      "dev": {
+        "blocked": 4
+      },
+      "holdout": {
+        "blocked": 2,
+        "structural": 2
+      }
+    },
+    "power": {
+      "dev": {
+        "blocked": 2,
+        "structural": 2
+      },
+      "holdout": {
+        "blocked": 1,
+        "structural": 3
+      }
+    },
+    "sensing_interface": {
+      "dev": {
+        "blocked": 1,
+        "structural": 3
+      },
+      "holdout": {
+        "blocked": 3,
+        "structural": 1
+      }
+    }
+  },
+  "projects": 32,
+  "records": [
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "erc",
+        "parity"
+      ],
+      "family": "digital_controller",
+      "id": "CTL05",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 141,
+        "erc": 607,
+        "opens": 0,
+        "parity": 176
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "digital_controller",
+      "id": "CTL07",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 53,
+        "erc": 97,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc"
+      ],
+      "family": "digital_controller",
+      "id": "CTL04",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 54,
+        "erc": 150,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "drc",
+        "erc",
+        "parity"
+      ],
+      "family": "digital_controller",
+      "id": "CTL06",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 168,
+        "erc": 233,
+        "opens": 0,
+        "parity": 68
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "digital_controller",
+      "id": "CTL01",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 68,
+        "erc": 77,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "erc",
+        "parity"
+      ],
+      "family": "digital_controller",
+      "id": "CTL02",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 62,
+        "erc": 149,
+        "opens": 0,
+        "parity": 2
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "erc"
+      ],
+      "family": "digital_controller",
+      "id": "CTL03",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 44,
+        "erc": 121,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "connections",
+        "drc",
+        "parity"
+      ],
+      "family": "digital_controller",
+      "id": "CTL08",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 60,
+        "erc": 165,
+        "opens": 0,
+        "parity": 3
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED07",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 105,
+        "erc": 210,
+        "opens": 0,
+        "parity": 105
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "indicator_display",
+      "id": "LED06",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 10,
+        "erc": 10,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED10",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 0,
+        "erc": 185,
+        "opens": 0,
+        "parity": 76
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "indicator_display",
+      "id": "LED09",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 200,
+        "erc": 679,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc"
+      ],
+      "family": "indicator_display",
+      "id": "LED11",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 116,
+        "erc": 340,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "erc",
+        "opens",
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED08",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 55,
+        "erc": 150,
+        "opens": 0,
+        "parity": 6
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED05",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 18,
+        "erc": 18,
+        "opens": 0,
+        "parity": 1
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED04",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 188,
+        "erc": 417,
+        "opens": 0,
+        "parity": 171
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "power",
+      "id": "PWR05",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 43,
+        "erc": 107,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "power",
+      "id": "PWR08",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 8,
+        "erc": 5,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "power",
+      "id": "PWR10",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 73,
+        "erc": 97,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "connections",
+        "drc",
+        "parity"
+      ],
+      "family": "power",
+      "id": "PWR07",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 175,
+        "erc": 508,
+        "opens": 0,
+        "parity": 169
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "erc",
+        "parity"
+      ],
+      "family": "power",
+      "id": "PWR11",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 21,
+        "erc": 159,
+        "opens": 0,
+        "parity": 3
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "power",
+      "id": "PWR09",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 63,
+        "erc": 59,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "connections"
+      ],
+      "family": "power",
+      "id": "PWR04",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 63,
+        "erc": 126,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "power",
+      "id": "PWR06",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 34,
+        "erc": 92,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "sensing_interface",
+      "id": "SNS11",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 65,
+        "erc": 184,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "sensing_interface",
+      "id": "SNS04",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural",
+      "warnings": {
+        "drc": 40,
+        "erc": 48,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "sensing_interface",
+      "id": "SNS05",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 43,
+        "erc": 77,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "components",
+        "connections",
+        "erc",
+        "parity"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS10",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 42,
+        "erc": 50,
+        "opens": 0,
+        "parity": 9
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [],
+      "family": "sensing_interface",
+      "id": "SNS07",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "structural",
+      "warnings": {
+        "drc": 37,
+        "erc": 58,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "erc"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS09",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 73,
+        "erc": 209,
+        "opens": 0,
+        "parity": 0
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "erc",
+        "parity"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS08",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked",
+      "warnings": {
+        "drc": 26,
+        "erc": 124,
+        "opens": 0,
+        "parity": 30
+      }
+    },
+    {
+      "acquisition": null,
+      "blockers": [
+        "drc",
+        "parity"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS06",
+      "issues": [
+        null,
+        null
+      ],
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked",
+      "warnings": {
+        "drc": 54,
+        "erc": 69,
+        "opens": 0,
+        "parity": 3
+      }
+    }
+  ],
+  "structural_pairs": [
+    "digital_controller",
+    "power",
+    "sensing_interface"
+  ]
+}

@@ -1,0 +1,5 @@
+# Expected outcomes before rerunning KiCad
+
+The analytical screen checked all 32 board choices per project. With contact fit, height, polarity, rating and branch performance, 5, 4 and 6 choices remain respectively, including the obsolete part. This yields 120 locally acceptable assignments out of 32,768. Of these, 17 are stocked and 50 are affordable. Their intersection has one member. Keep the single solution, with no change to the catalogue.
+
+For the measured controls expect shortages on the original, local and scarce assignments, a budget overrun for sequential and over_budget, and blocked contacts for cheapest on all three boards, perpendicular on L02 and contacts on L01. Expect the backwards control to fail both direction and on current. Expect single failures on height, device rating and L02 on current respectively for height, rating and dim. The joint selection must pass and the malformed submission must be rejected before fitting. Preserve co-failures. Require agreement with an independent continuous diode model and a geometric check at all four placement extremes.

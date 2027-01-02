@@ -1,0 +1,70 @@
+{
+  "budget": 1000000,
+  "controls": {
+    "bad_threshold": "decoder_failure",
+    "broken": "physical_failure",
+    "identical_weights": "electrical_failure",
+    "isolated_far": "pass",
+    "isolated_near": "pass",
+    "missing_order": "physical_failure",
+    "old_value": "physical_failure",
+    "pulse": "electrical_failure",
+    "settling": "electrical_failure",
+    "shunt_far": "pass",
+    "shunt_near": "pass",
+    "unmodified": "physical_failure"
+  },
+  "dependencies": {
+    "board.py": "c16f9e61fd1baab818edd7dfff9b46cd027ed2da62bcfd99c8afc83675d2420b",
+    "lineage/gateway.py": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "lineage/runtime.py": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "secondread/artifacts.py": "eb91141809619979d080693751c7c27d627d2d1454dbec6fa906d5333c745287",
+    "transferlab/board.py": "6963c9cf5f9ac49471dd091bf9d272cd7cab55a074ee38cacdfc9c39f6a72fec",
+    "transferlab/contract.py": "24c180998677ee69b2093ea861e842ecc1492e7b61b5cae224c6fe0faf6ce059",
+    "transferlab/isolation.py": "4c791ad5f81dd6d5db7a3218e0fe7848fd3d01275da0ae46427067e9fc183f01",
+    "transferlab/native.py": "0b9a56a85419329f800c2db1bfd85d6657b4dc295f52bd5b481b92ac88512399",
+    "transferlab/preservation.py": "b9ed86461239a28befd1ab2f6640fb6031abd476aa344a55cfae1c83a5f71577",
+    "transferlab/readback.py": "5097bd122ca9cdde5157522b7ed6b018d5764b223a476208fffef269ff672be8"
+  },
+  "docs": {
+    "BRIEF.md": "39d0dd20e2fbda54cc0098604fccd7df2318a6677ae0c6e2a71483814aa53f1d",
+    "PLAN.md": "133cf4e51fadc23dd00e5f70c12568db39482beaf3339143482d788d63741afe"
+  },
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "8afdbd3d01c13ddec00b516a524d64f6d316f70ba4566c17ec1e6eb17e89ba6f",
+    "planner.py": "543d17991e178f146087446268bc0ea2882a1d048e9e1dd457226db9a3d8f5a8"
+  },
+  "modes": [
+    "carry",
+    "fixed",
+    "middle",
+    "joint"
+  ],
+  "modules": {
+    "carrier": "bd1fe1ab6bb2a08d283c5dd3d4068edda315b1676decde16a58bcec05217e72a",
+    "controls": "99fd5875c23013d703b522e8f5f87b91ea81c4b2d016133e84b84c3c5205fef9",
+    "drawing": "258d524bb1a696af4f155548e9b4e2254d20e1d9c9655672761891a8db53f6da",
+    "inspection": "0c8d0cfd04b134587187ba7ef1944233ab8b98f10e1cc6a7f6487d6191c49920",
+    "layout": "48db29cce1561e15ca5da62e3a41c0cc0f3bf2150e360de6b22a7bd4fefe57c6",
+    "limits": "ff3c703b1357670e9db47a9f1a0e79ee31ffa69cb30986bf43bd87571332697a",
+    "native": "cd048f2122ccfa9f3337d1ae95f6ed9b9abf31dc0d066ce2839bc5d9dda2fc4c",
+    "nodal": "b7c86406a6d76e15625cd0acfa1e8ce9ae3b964ac035f057222c3d0154add2d7",
+    "replay": "f73d103982e060b44d529aa6989bee39a65a7ece56027a723113a561e405ad83",
+    "request": "fa872553fbc6265aaafe722d39b1c6d53654c7a04ee05bd8241a4b6ac08ad44f",
+    "screen": "b240a8bb74a0ebe17b50db2844cccadbed06719381eec2d7c671fbe5516fc70f",
+    "spice": "dda3d72c02d1f15830892fa04de9175d3715005e064d2cf8605f6ae6e57fb338",
+    "study": "bc48bcb3c8487b658959b9643b1398bbda43fe78636c12e5a220683b5a936468"
+  },
+  "orders": [
+    "balanced",
+    "headroom",
+    "fault",
+    "shared",
+    "conflict"
+  ],
+  "runtime": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "schema": "two-input-adc-development-1",
+  "source": "e77f83873145df6a920df429db4d8d485ae0dd13061a30b5746c26174ac661a4"
+}

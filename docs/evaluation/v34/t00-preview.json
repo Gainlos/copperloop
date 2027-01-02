@@ -1,0 +1,208 @@
+{
+  "action": "preview_design",
+  "design": {
+    "bom": {
+      "C1": "10n",
+      "R1": "10k",
+      "R2": "10k"
+    },
+    "netlist": {
+      "C1": [
+        "OUT",
+        "GND"
+      ],
+      "R1": [
+        "VIN",
+        "OUT"
+      ],
+      "R2": [
+        "VIN",
+        "A"
+      ]
+    },
+    "place": {
+      "C1": [
+        31,
+        8,
+        "V"
+      ],
+      "R1": [
+        9,
+        8,
+        "H"
+      ],
+      "R2": [
+        9,
+        17,
+        "H"
+      ]
+    },
+    "tracks": [
+      {
+        "layer": "F.Cu",
+        "net": "VIN",
+        "points": [
+          [
+            3,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "net": "VIN",
+        "points": [
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            9,
+            17
+          ]
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "net": "A",
+        "points": [
+          [
+            15,
+            17
+          ],
+          [
+            21,
+            17
+          ]
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "net": "OUT",
+        "points": [
+          [
+            15,
+            8
+          ],
+          [
+            31,
+            8
+          ],
+          [
+            41,
+            8
+          ]
+        ]
+      },
+      {
+        "layer": "B.Cu",
+        "net": "GND",
+        "points": [
+          [
+            3,
+            14
+          ],
+          [
+            31,
+            14
+          ],
+          [
+            41,
+            14
+          ]
+        ]
+      },
+      {
+        "layer": "B.Cu",
+        "net": "GND",
+        "points": [
+          [
+            31,
+            14
+          ],
+          [
+            31,
+            23
+          ],
+          [
+            21,
+            23
+          ]
+        ]
+      }
+    ]
+  },
+  "result": {
+    "copper": "unchecked",
+    "estimate": [
+      {
+        "case": 0,
+        "inside": true,
+        "maximum": 0.028878366928287016,
+        "minimum": 0.023168150675844768,
+        "signal": "diff"
+      },
+      {
+        "case": 0,
+        "inside": false,
+        "maximum": 0.9099181073703366,
+        "minimum": 0.9082652134423251,
+        "signal": "a"
+      },
+      {
+        "case": 1,
+        "inside": false,
+        "maximum": 0.22809831153470983,
+        "minimum": 0.18544543086932125,
+        "signal": "diff"
+      },
+      {
+        "case": 2,
+        "inside": false,
+        "maximum": 0.7801043346824922,
+        "minimum": 0.755486117952076,
+        "signal": "diff"
+      },
+      {
+        "case": 2,
+        "inside": false,
+        "maximum": 0.8260105448154657,
+        "minimum": 0.8231173380035025,
+        "signal": "a"
+      },
+      {
+        "case": 3,
+        "inside": false,
+        "maximum": 0.49738477623480265,
+        "minimum": 0.48983674282012907,
+        "signal": "diff"
+      },
+      {
+        "case": 3,
+        "inside": false,
+        "maximum": 0.5025125628140704,
+        "minimum": 0.49751243781094523,
+        "signal": "a"
+      }
+    ],
+    "mechanical": [],
+    "purchase": {
+      "lot": 50,
+      "shortage": {},
+      "unit_cents": 7,
+      "within_budget": true
+    }
+  }
+}

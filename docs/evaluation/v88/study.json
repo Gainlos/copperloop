@@ -1,0 +1,196 @@
+{
+  "client": "c830201701976df5fc3811d6242153ad0ac3d38807d326954b860ea97f040ecb",
+  "code": {
+    "check.py": "fd27d5b6b810c02a106b89cdb39c661c72e64f3dd29c0824c53b90e3f05ac7be",
+    "fixture.py": "19ac81c0cec5e9eead3efd0e55807f7672ecf6342d3ac9b2add616bc4f9f2b23",
+    "model.py": "cbaa7334571581914a7d04ac1e1f3e583a6b0acc82d4172e435ebf46a796eb17",
+    "spice.py": "86154d48449071f91a0824ac9357a57bd1d4ea34a0658ec60acf06fecc09811d"
+  },
+  "context": "6b19625e857ee82ad214dfef4c442ad26ab3bcf31427831751a152656c417cdc",
+  "controls": [
+    {
+      "current_na": 0.49423,
+      "failures": [
+        "pressed_high",
+        "contact",
+        "power"
+      ],
+      "reserves": [
+        1455.272751,
+        -791.717415,
+        2006.579388,
+        3338.997663,
+        479.056316,
+        439.155112,
+        3964.693077,
+        -2954.545455,
+        3382.296566,
+        -0.227273
+      ],
+      "values": [
+        1600,
+        51000,
+        10700
+      ],
+      "voltage_nv": 0.499195
+    },
+    {
+      "current_na": 0.497805,
+      "failures": [
+        "contact"
+      ],
+      "reserves": [
+        463.070553,
+        346.916296,
+        855.429252,
+        2473.440246,
+        992.216414,
+        963.53694,
+        3236.328733,
+        -707.297187,
+        3377.95076,
+        28.088055
+      ],
+      "values": [
+        2230,
+        22000,
+        6040
+      ],
+      "voltage_nv": 0.497988
+    },
+    {
+      "current_na": 0.494064,
+      "failures": [],
+      "reserves": [
+        292.873104,
+        591.264916,
+        486.598842,
+        2705.202143,
+        479.056316,
+        466.051551,
+        3975.313435,
+        2418.403098,
+        3371.659545,
+        67.471879
+      ],
+      "values": [
+        4930,
+        51000,
+        10700
+      ],
+      "voltage_nv": 0.489156
+    },
+    {
+      "current_na": 0.496768,
+      "failures": [],
+      "reserves": [
+        153.178554,
+        684.405339,
+        297.751505,
+        2613.393669,
+        479.056316,
+        468.437512,
+        4063.194367,
+        2892.835641,
+        3370.678437,
+        73.449729
+      ],
+      "values": [
+        6040,
+        51000,
+        11500
+      ],
+      "voltage_nv": 0.498874
+    },
+    {
+      "current_na": 0.495868,
+      "failures": [
+        "pressed_low"
+      ],
+      "reserves": [
+        -2443.695268,
+        24.421959,
+        430.866383,
+        2488.22314,
+        2336.25,
+        2333.331122,
+        5531.106251,
+        4421.487603,
+        3367.468414,
+        92.710744
+      ],
+      "values": [
+        22000,
+        6040,
+        82000
+      ],
+      "voltage_nv": 0.498575
+    }
+  ],
+  "driver": "1ef55fc4239aba7d69f7a4623ca4749148ed4c018271b3e77c4ef4d2e978c7a1",
+  "grid": {
+    "conditions": 2097152,
+    "feed": {
+      "10700": 3,
+      "11500": 3,
+      "1600": 0,
+      "19100": 0,
+      "22000": 0,
+      "2230": 0,
+      "4930": 9,
+      "6040": 12
+    },
+    "limiting": {
+      "contact": 128,
+      "power": 64,
+      "pressed_high": 216,
+      "pressed_low": 352,
+      "released": 144
+    },
+    "passed": 27,
+    "table": "b1604d97e0d6453516bdb849bfbe0ecb0f325238e568c6e673c17c8f4755a36d",
+    "total": 512
+  },
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "payload": "d557aa9affa094cd27444e218f6dc22c84e0eca8c8e41eb23e1c916ab12533aa",
+  "plan": "4cc952db1265bc2cbb4fa3b27ef81a2e88c64e61a7e6aeed647a4bd7d1d90249",
+  "replication": [
+    "16fa27366a7e49310796177421d81905b227049c997f4799212126f1a7154202",
+    "16fa27366a7e49310796177421d81905b227049c997f4799212126f1a7154202"
+  ],
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "source": {
+    "comparator": "b0b4c3599f038b24980ac8854ed5a7bf1de5ecb295613447dcab540da8e5c33e",
+    "files": {
+      "customer_requirements.md": "e4d539cd77a826480d8b0de1a8bf0ec99a70e83fb0e2b6726b3fda7969b5a826",
+      "instruction.md": "a02787ea0ac032a7c799de9e161b3b99f9e0d8f6db30aa506960529b4f4985a9",
+      "interfaces/bench-fixtures.md": "efa9acc454f0d1bc768961189f63c2cf3b945810346eb0d7fae94ce6ba7bf738",
+      "interfaces/mating-and-installation.md": "40485ffbaf47ffb71ed5eb2c703d046a6ae99d3a20e14332456c8b346aa74287",
+      "parts/capacitors.csv": "1c0fba28fff5b4976569eb30faa7cd0aa7fcfd3a76be3c6853923d151dd30b64",
+      "parts/connectors_mechanics.csv": "26dade23c9157c69443b17c170a0dc9c824099c20c52bb25c34dac7e05149759",
+      "parts/diodes_protection.csv": "83313b502c8330eede57ea0fa1cb52dbefd58e13c425e7189c9db309c922d05f",
+      "parts/ics_analog_signal.csv": "4b03b87b4e776c5d8e862ecde9a58048fa48ef9283a511b13db22730c25ee7e7",
+      "parts/ics_mcu_interface.csv": "1ff77312ef8d5e774535504af62654cc1c00f848d57b44c679b64052852c5382",
+      "parts/ics_power.csv": "b75568aba0c9e7a1bc25626f37a3395c5a822b3074c193280ab05fd013c61b21",
+      "parts/magnetics_inductors.csv": "39a3d8490e7a74b6e70ef29fca95d99d6315272d232f5cab1a60b44cbbd2f386",
+      "parts/mosfets_transistors.csv": "72c0bcc15bc927b760ec47e129cd1259a8992473d2e2adeac09de529ccca6893",
+      "parts/opto_sensors.csv": "0b31d5c45349c01d75719c63bfa13e237e0421e4908cb4b34d7ca9728d25fddb",
+      "parts/resistors_shunts.csv": "5d4a0180cab415069c3e3fdfd4180f87b399ba3df5a0165d269f40300ac61d15"
+    },
+    "parts": {
+      "CRCW060311K5FKEAHP": "2e9593e24b59bba6394db43fccabb10469b00917c7f65655edd3a60a061125f3",
+      "CRCW060319K1FKEA": "9e8864132f671f3df19fd4be5258a00f10d9b7f7764a9a54a4514cf1907f901c",
+      "CRCW06031K60FKEAHP": "df5aa5df7add07f67ff132e0ce7d8489c4fe5e4f612bd69cadc881f36e082972",
+      "CRCW06036K04FKED": "61a9fed20b10ecb4fbe2399a593c25bb419b483dc8ddaa5614a654aff702b704",
+      "CRCW060382K0FKEAHP": "79422ba3f8a70061f8f51d0efa9b817fb6b62c35c96b1cb2939c4f8a2f891618",
+      "RC0603FR-0710K7L": "554282dd7c1be5e2be2de8f5ef282f2614ccb94da208f6d331d716201d1dacc3",
+      "RC0603FR-0722KL": "8d700495412289ea30b554f50a1e942db8c66fb6b36d2d61a54a5767520c1625",
+      "RC0603FR-0743K2L": "cbac69870a92af525be5353bf6114e70840427228c0ca41e34c13e0922a6ddd7",
+      "RC0603FR-0751KL": "2c75083348f1940c88add5984bab6e8cfc13e61c93da28a90cd3f0a6ffd28382",
+      "TNPW06032K23BEEA": "7ab1571bddab6cdc0b96b5049c9dd20e3d2e6f7126d20dc8286408c7074d0461",
+      "TNPW06034K93BEEA": "811d998051c2a36b9b36f4d69cb4e549d3fe196aa0ab9a7cc67528c33acbf3b3"
+    }
+  },
+  "task": "vp-aux-v0.1-design",
+  "zip": "0383533cd812eb9800ed6677898f1a4e25779a730bce6508450b91d8e0327134"
+}

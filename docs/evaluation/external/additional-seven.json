@@ -1,0 +1,249 @@
+{
+  "dataset": "hhhhhhejia/PCBA-Bench",
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "manifest_sha256": "e73a81cfcd8bee09354e2980db0b8ca952dfb18c8112f9aa5e64cac28a5bcbb1",
+  "mode": "docker-final-stage",
+  "platform": "linux/amd64",
+  "runtime_user": "65532:65532",
+  "docker_engine": "29.5.3",
+  "results": [
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "pf-desk-v2.0-upgrade",
+      "zip_sha256": "c30b06557a28b1a3790005b6ca0f2790d8fd1a17de7a2e80b07859b02a41d354",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "f3cefb85d6dcb5fec02cc56a72bc6492f11be09010224fcb118dacf8d3cbfb46",
+      "image": "sha256:592dd3a714ddb8bfa631ccdc0382d65f868542489328b7b41f7f0eaf94f7c1bd",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 0.716
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": 0.15,
+          "matched": false,
+          "seconds": 1.063
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "rf-tab-v0.9-change",
+      "zip_sha256": "6c7f344339da27d851f015b75561a136e72b14a322bf836d234e7a5a7e235a7b",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "d93378195750faa754e7d501d26ba2150e914adb90dbdbd36614e2a3c9ba5ff8",
+      "image": "sha256:f8b51a1546c5869fdab84ddf46b53c5ad1255a0a8ffb96dc7276717f7b51607a",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (traceback)",
+          "phase": "verifier",
+          "seconds": 2.02
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (traceback)",
+          "phase": "verifier",
+          "seconds": 2.362
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "sf-spk-v1.0.1-design",
+      "zip_sha256": "622bb443a12b2f64487e7fe6e2eee992112e9810ac9c3731b2d9d162b009dbaf",
+      "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+      "context_sha256": "d4c118425c1fb64395a0aaf86d5ec683fc2f57db642bbe349c4d35bac935707d",
+      "image": "sha256:32a4584dab39bf80951630fe15bb87930654b2581944add44f5e06cb3db12b65",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "absent",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 1.767
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (timeout)",
+          "phase": "verifier",
+          "seconds": 46.516
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "vp-aux-v0.1-design",
+      "zip_sha256": "0383533cd812eb9800ed6677898f1a4e25779a730bce6508450b91d8e0327134",
+      "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+      "context_sha256": "6b19625e857ee82ad214dfef4c442ad26ab3bcf31427831751a152656c417cdc",
+      "image": "sha256:5ee6eab246f5d27771448aca9a946930ec2869815dea758cf7e0d3e1443ee4c1",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "absent",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 2.209
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": 1.0,
+          "matched": true,
+          "seconds": 761.839
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "rf-dock-v0.1-design",
+      "zip_sha256": "2d72596fad8c1c08f0820fd9dc1539e39bb11d765a5a691f6ccf9f9e6e7e3b59",
+      "base": "ghcr.io/xiaomaotou147/rf-dock-toolchain@sha256:efaf83b9d0fc8dd953f883db7803a6beaf66ed462fc1b4ce1d65507404bfe485",
+      "context_sha256": "4665abfdb7aa6ba30d33b5c859c11629a45284102c9a277fe5be0e343e306030",
+      "image": "sha256:f14e4e604bd6ddad938c4928e0dcbf797671c5c8b42398ec05b08ad5b25a51cc",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "absent",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 2.136
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": 1.0,
+          "matched": true,
+          "seconds": 27.898
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "lw-dim-v1-change-b",
+      "zip_sha256": "2a5449f564d3214b4cd075f46bce6f9911d619b532926241c29652915165df9c",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "e0801cfa0e3e3ae902642f5a1405d4aa41bf60fea141f8846cf7da1bf00dc359",
+      "image": "sha256:c14b89fb2702d2bc505a1cb1a707cdea4ef0f77dc573480dd2fabc2cb74edc8a",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": 0.0,
+          "matched": true,
+          "seconds": 0.914
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (infrastructure_error)",
+          "phase": "verifier",
+          "seconds": 6.439
+        }
+      ]
+    },
+    {
+      "runtime_uid": 65532,
+      "landlock_abi": null,
+      "landlock_errno": 38,
+      "task": "ht-ktl-v2.0-upgrade",
+      "zip_sha256": "d5728e0e0038e0b0a8c17a88d106aebd05787563314d47dac266f36909972b88",
+      "base": "ghcr.io/xiaomaotou147/dw-air-toolchain@sha256:1445cef19b926fc815aedfa6611461cb812a33f371a4feba9b23dc1d778a4859",
+      "context_sha256": "0afe97634791ce8d0e9293064b922ed791df96415cb103574e6f1d802b89fc00",
+      "image": "sha256:d217411cb102b40500f555a2ae76d3b01bd750b7cb45f99e03429826fe30825e",
+      "tools": {
+        "kicad-cli": "9.0.8",
+        "ngspice": "ngspice-44.2",
+        "arm-none-eabi-gcc": "14.2.1",
+        "python": "Python 3.13.5"
+      },
+      "runs": [
+        {
+          "arm": "noop",
+          "expected": 0,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (unknown)",
+          "diagnostic": "verifier_requires_uid_zero",
+          "phase": "verifier",
+          "seconds": 0.598
+        },
+        {
+          "arm": "reference",
+          "expected": 1,
+          "reward": null,
+          "matched": false,
+          "error": "docker run exited 1 (unknown)",
+          "diagnostic": "verifier_requires_uid_zero",
+          "phase": "verifier",
+          "seconds": 1.022
+        }
+      ]
+    }
+  ]
+}

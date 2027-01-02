@@ -1,0 +1,2560 @@
+{
+  "protocol": "copperloop-fabrication-1",
+  "evidence_sha256": "08275fde89a19f77577d1ed16372a1df819c5149a7d446e83a99afb4473acd7f",
+  "tasks": 6,
+  "models": 0,
+  "trials": [
+    {
+      "arm": "blank",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "8a92eb9321fc4aae769cc60afa2d1d9e7ee6832fdae6bd67d8e4d57ac6b94089",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2"
+          ],
+          [
+            "J2.1"
+          ],
+          [
+            "J2.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 4,
+      "traces": 0,
+      "drc_clean": false,
+      "reports": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b"
+    },
+    {
+      "arm": "link",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "c414fc141a2e721ebbf099257975dc4b0696a68225b9118b80ab843d1edc9b37",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b"
+    },
+    {
+      "arm": "divider",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "21b920c6f570dd6273f548152b4dcf29f9326c5f89c1a31ac4447cd3588b6ec7",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "72efc038041d39cc9ef21d9708e16c9a554929aefa6128b6f270ce8b88779394"
+    },
+    {
+      "arm": "joint",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "21b920c6f570dd6273f548152b4dcf29f9326c5f89c1a31ac4447cd3588b6ec7",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "72efc038041d39cc9ef21d9708e16c9a554929aefa6128b6f270ce8b88779394"
+    },
+    {
+      "arm": "alternate",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "4805e6a479917ab87ead789d8eb512bcdf4355d60d822f399f7bb1ad571e2671",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R3.2"
+          ],
+          [
+            "J2.1",
+            "R2.2",
+            "R3.1"
+          ],
+          [
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 6,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "3daaccc65cd04a26d6b5c6420a54f2af68242acf0f563f82e049100f284779fd"
+    },
+    {
+      "arm": "open",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "56150a1eeadc131fb7af7d1c4c89c49ef0a1713a380d0381e88cab866ba31c7a",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "R1.1"
+          ]
+        ],
+        "opens": [
+          "VIN"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 4,
+      "drc_clean": false,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "8e5beeab1a5a02cc4b24dfca47378e76c056094941b79acfed8ed5f598471b00"
+    },
+    {
+      "arm": "short",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "38161230f8504470052ef76a5872f411d85c924068e43434df060d546ae572e6",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "J1.2",
+            "J2.2",
+            "R1.1",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [
+          [
+            "GND",
+            "VIN"
+          ]
+        ],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 6,
+      "drc_clean": false,
+      "reports": {
+        "erc": {},
+        "drc": {
+          "tracks_crossing": 1,
+          "shorting_items": 1,
+          "solder_mask_bridge": 1
+        },
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "50611e0e55beefb6bd9a681b2dcafa7006e89b907ead3ccd935c21a9b9727528"
+    },
+    {
+      "arm": "collision",
+      "task": "D01",
+      "status": "plotted",
+      "submitted": "78701a7f4cd4b6929250c8a3324a6f51063c52175a9e6c5ffec675e47d82de15",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "7452f1a4ddc5500031118c9e4158400976b5c70cc3b782f5eb6ec546b258184a"
+    },
+    {
+      "arm": "unknown",
+      "task": "D01",
+      "status": "invalid_artifact",
+      "submitted": "62863e4df4fb3ca3d4d53be26638d4f77c2f7ff0476f99532a42c309d86b07ff",
+      "passed": null,
+      "reason": "catalogue"
+    },
+    {
+      "arm": "blank",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "8a92eb9321fc4aae769cc60afa2d1d9e7ee6832fdae6bd67d8e4d57ac6b94089",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2"
+          ],
+          [
+            "J2.1"
+          ],
+          [
+            "J2.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 4,
+      "traces": 0,
+      "drc_clean": false,
+      "reports": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b"
+    },
+    {
+      "arm": "link",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "c414fc141a2e721ebbf099257975dc4b0696a68225b9118b80ab843d1edc9b37",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b"
+    },
+    {
+      "arm": "divider",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "c20ec7020c0072d5b5d6e76a6f15579fd27aa9d07cc09e83a6fbfde86b04ff16",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "67c270976f9641f346d82bb2772202708f70d42430ce763f0f253a561edde234"
+    },
+    {
+      "arm": "joint",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "e56e1c1595419d6e2743e0d69754839ae846d575bdcca97c9ee093387cfb467c",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897"
+    },
+    {
+      "arm": "alternate",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "20591ea2b74b6d213530f184004a0636830461ab14741449a2eca1ccd9783ec5",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J2.1",
+            "R2.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 6,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679"
+    },
+    {
+      "arm": "stock",
+      "task": "D02",
+      "status": "plotted",
+      "submitted": "25aeffe2b517ba3e19d0d784f2a202048c6b14651710ff975d662980da270278",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "C2.1",
+            "C3.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 12,
+      "traces": 9,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "ed05c4579cd80693ee340c9a5830ed47d3f0266dbac43b0bde189e2a95702964"
+    },
+    {
+      "arm": "blank",
+      "task": "D03",
+      "status": "plotted",
+      "submitted": "8a92eb9321fc4aae769cc60afa2d1d9e7ee6832fdae6bd67d8e4d57ac6b94089",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2"
+          ],
+          [
+            "J2.1"
+          ],
+          [
+            "J2.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 4,
+      "traces": 0,
+      "drc_clean": false,
+      "reports": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b"
+    },
+    {
+      "arm": "link",
+      "task": "D03",
+      "status": "plotted",
+      "submitted": "c414fc141a2e721ebbf099257975dc4b0696a68225b9118b80ab843d1edc9b37",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b"
+    },
+    {
+      "arm": "divider",
+      "task": "D03",
+      "status": "plotted",
+      "submitted": "2d542148e7968dffc771e944adda32dc2dda18cc68f80331a7d13e999fac1149",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "9b9a1d53b4dc3d0ef1a850c5897b07b95e3e2b7739f937ae5defbb646d962523"
+    },
+    {
+      "arm": "joint",
+      "task": "D03",
+      "status": "plotted",
+      "submitted": "2ba23a7ccddd35431d1f7cbd8eb0d6ed1e6424f3e5976d5ac4ec330c17cacaa2",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J1.1"
+          ],
+          [
+            "C1.2",
+            "J2.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "913a58bf25e96c720cafe70522573170450a2e3508bbf87488e9bbd255c5701c"
+    },
+    {
+      "arm": "alternate",
+      "task": "D03",
+      "status": "plotted",
+      "submitted": "aade345e1ce766dd30b7c6ae0f62b639ed7931f43b930c5eab51b4d99b009f2d",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J1.1"
+          ],
+          [
+            "C1.2",
+            "R1.1",
+            "R2.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R1.2"
+          ],
+          [
+            "J2.1",
+            "R2.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 6,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "b42ef56c8cc96e3c3a9c36006a6eeec69d34400637a072d7f013f4655337ef59"
+    },
+    {
+      "arm": "blank",
+      "task": "D04",
+      "status": "plotted",
+      "submitted": "8a92eb9321fc4aae769cc60afa2d1d9e7ee6832fdae6bd67d8e4d57ac6b94089",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2"
+          ],
+          [
+            "J2.1"
+          ],
+          [
+            "J2.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 4,
+      "traces": 0,
+      "drc_clean": false,
+      "reports": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b"
+    },
+    {
+      "arm": "link",
+      "task": "D04",
+      "status": "plotted",
+      "submitted": "c414fc141a2e721ebbf099257975dc4b0696a68225b9118b80ab843d1edc9b37",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b"
+    },
+    {
+      "arm": "divider",
+      "task": "D04",
+      "status": "plotted",
+      "submitted": "c21be46cfe50a9bb9752ffb8d14b37ae709351bc6b2df04e53b961628b15a23c",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "3abd289244c3ecda86239c9ed241f27581fa4b65d15dd00f0f86c20fd0cb3902"
+    },
+    {
+      "arm": "joint",
+      "task": "D04",
+      "status": "plotted",
+      "submitted": "4137e36e37e89a094445e6b6c20ff81667e0604e25ec96af219488c515e7f161",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "e6d2559d0b4e3b2d4c47f7890dea97766b5ce9d12da4204410e7a9bd05164633"
+    },
+    {
+      "arm": "alternate",
+      "task": "D04",
+      "status": "plotted",
+      "submitted": "64ee9080e1d2aa51d362d7d3725fe0f1eb1f08a606392415f3202d35cc62966a",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 6,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "029b87399c4bbfc133cbf6b1907a66f68db27475698f3163bf8cde2bc0dbfbbc"
+    },
+    {
+      "arm": "blank",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "8a92eb9321fc4aae769cc60afa2d1d9e7ee6832fdae6bd67d8e4d57ac6b94089",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "J1.1"
+          ],
+          [
+            "J1.2"
+          ],
+          [
+            "J2.1"
+          ],
+          [
+            "J2.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 4,
+      "traces": 0,
+      "drc_clean": false,
+      "reports": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b"
+    },
+    {
+      "arm": "link",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "c414fc141a2e721ebbf099257975dc4b0696a68225b9118b80ab843d1edc9b37",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b"
+    },
+    {
+      "arm": "divider",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "c21be46cfe50a9bb9752ffb8d14b37ae709351bc6b2df04e53b961628b15a23c",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2",
+            "R2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "3abd289244c3ecda86239c9ed241f27581fa4b65d15dd00f0f86c20fd0cb3902"
+    },
+    {
+      "arm": "joint",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "3cbe6c7998a21afc8a0d85646409ae1dc46e54967d554126b5b4119201758ac8",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 12,
+      "traces": 8,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6"
+    },
+    {
+      "arm": "alternate",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "b92af596302f28e45905dda54cd4a6d9398b3eeaab05db435b606c5a19845037",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "C2.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "C3.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 14,
+      "traces": 10,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "764dc42055327b59833210b1df02e1fe04388cabe012f696cf0a0d7711d9b2e3"
+    },
+    {
+      "arm": "prior_joint",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "4137e36e37e89a094445e6b6c20ff81667e0604e25ec96af219488c515e7f161",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "e6d2559d0b4e3b2d4c47f7890dea97766b5ce9d12da4204410e7a9bd05164633"
+    },
+    {
+      "arm": "prior_alternate",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "64ee9080e1d2aa51d362d7d3725fe0f1eb1f08a606392415f3202d35cc62966a",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C1.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "R1.2",
+            "R2.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 6,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "029b87399c4bbfc133cbf6b1907a66f68db27475698f3163bf8cde2bc0dbfbbc"
+    },
+    {
+      "arm": "nearest_1",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "765e13fa1deb35d4bcfa10652e9be05e15c201caf89f1e8496021208410ca646",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J2.1",
+            "R1.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 6,
+      "traces": 3,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "4a8dd01495efac5183f38808d53c699086fd6305b90d4b472f6a41c8c5aab2c3"
+    },
+    {
+      "arm": "nearest_2",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "845edf8d37e303a47cf65ee0c4d0157f3fc6ab178796bf1d0f95cfbf2fa1e9dd",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C2.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C2.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 8,
+      "traces": 5,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "f2374d3de8960fb6643a0002d021e20913043c6e1c3c880bfcdd0a709608e7e8"
+    },
+    {
+      "arm": "nearest_3",
+      "task": "D05",
+      "status": "plotted",
+      "submitted": "a72877f48bba1cd59c0e81039b6beaf31ed073bd51e9ab352a56cb63cdb1db0d",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C2.1",
+            "C3.1",
+            "J2.1",
+            "R1.2"
+          ],
+          [
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 10,
+      "traces": 7,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "0cd6167a60c9c99cbbde197ac0edaa382e22d1c875a7189fae286ad00ba0fb6c"
+    },
+    {
+      "arm": "unchanged",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 12,
+      "traces": 8,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6"
+    },
+    {
+      "arm": "isolated",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "746b4325b6750d5492a3f93c438cc0ad8aa7ed8693e4a49f1c811be9671c893f",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1",
+            "R3.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "9348b04c8e9dd7555d652b6a1e830bc44aa262995aeac1a21ebcaf5892ecbd3e"
+    },
+    {
+      "arm": "nominal",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "d76d5312ec0b3f34d6989f5f4b3087fb421bc5d08a04a711facb3f9cdedf5c93",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "fc148ca148f95a3ea3227c7ee546cc4e8b1b4cb282e9b313277d7b2d14ec2956"
+    },
+    {
+      "arm": "joint",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "ab989d82a593457a85597f9bdf6a04afcd8cc3e15cf4c0e15094f00dee4dd347",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "6eed88f1682680913eeda8924121824fe54705dbcba8aa523cfbd60c8f5260aa"
+    },
+    {
+      "arm": "alternate",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "c8d985db57d6204e8f26c22aace596e95e1f06ce730bd54497a3a182d9f056b8",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "6750560c20b667d2675960431ba0643fb4a950f1a6f6ee1689efefd20c1cdffd"
+    },
+    {
+      "arm": "tap_out",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "65562c43c27d393e0389799a9bbc506272b5bfb177c9e99913a78f2be9900e79",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2",
+            "R3.1"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "992666c1ec468ea4c5d61e9713f27eb1b8110ebc09a692e0aa2b4bdf5bc08579"
+    },
+    {
+      "arm": "tap_a",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "7b70b801c2b2c6e76715490df146bcefd07eaf015116bc3570b51e8b71bd32eb",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1",
+            "R3.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "68ddd24a78cff54c5565f4fe943caf75ad60fdc49bd439dbc6c00de58a949be9"
+    },
+    {
+      "arm": "gap",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "5c012b8d68032ef7ee55b1a7fa1593cf5d0d2d97c2d6f9a351742a66099fa5ec",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": false
+      },
+      "passed": false,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1"
+          ],
+          [
+            "R3.1"
+          ]
+        ],
+        "opens": [
+          "VIN"
+        ],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 13,
+      "drc_clean": false,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 1,
+        "parity": {}
+      },
+      "saved": "9995902ffa7ce3e1edceb7b198b12f968ef24a22daa6ab04d3f73a43ba4c4bda"
+    },
+    {
+      "arm": "shortage",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "e1c6a11b206c32e7fb8bd7b75dce768597952c85e231c709f45e50d35f63dc86",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "aa21027e8301424d08fd38f029a70160e2ca69c9a3c445fea32ada54fab97678"
+    },
+    {
+      "arm": "fault",
+      "task": "P01",
+      "status": "plotted",
+      "submitted": "b339a7bf354a7d820d68e613841689c3af7f3daac020e6b3984d89833b7483fa",
+      "gates": {
+        "outline": true,
+        "lands": true,
+        "drill": true,
+        "mask": true,
+        "F_Cu": true,
+        "B_Cu": true,
+        "connections": true
+      },
+      "passed": true,
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      },
+      "holes": 18,
+      "traces": 16,
+      "drc_clean": true,
+      "reports": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {}
+      },
+      "saved": "0248f799e3db1625556d31bbe5c709286241bc24638decf14aa8ec37834eb9f8"
+    }
+  ],
+  "status": {
+    "plotted": 44,
+    "invalid_artifact": 1
+  },
+  "plotted": 44,
+  "passed": 36,
+  "drc_clean": 36,
+  "graph_measured": 44,
+  "opens": 7,
+  "merged": 1,
+  "disagreements": [],
+  "holes": 440,
+  "traces": 301,
+  "mutations": {
+    "drop_segment": {
+      "status": "failed",
+      "failed": [
+        "F_Cu",
+        "connections"
+      ],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ],
+          [
+            "J3.2"
+          ]
+        ],
+        "opens": [
+          "GND"
+        ],
+        "merged": [],
+        "floating": 0
+      }
+    },
+    "bridge": {
+      "status": "failed",
+      "failed": [
+        "F_Cu",
+        "connections"
+      ],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.1",
+            "J1.2",
+            "J2.2",
+            "J3.2",
+            "R1.1",
+            "R3.1"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ]
+        ],
+        "opens": [],
+        "merged": [
+          [
+            "GND",
+            "VIN"
+          ]
+        ],
+        "floating": 0
+      }
+    },
+    "width": {
+      "status": "failed",
+      "failed": [
+        "F_Cu"
+      ],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      }
+    },
+    "mask": {
+      "status": "failed",
+      "failed": [
+        "mask"
+      ],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      }
+    },
+    "missing_drill": {
+      "status": "failed",
+      "failed": [
+        "drill"
+      ],
+      "graph": null
+    },
+    "size": {
+      "status": "failed",
+      "failed": [
+        "drill"
+      ],
+      "graph": null
+    },
+    "outline": {
+      "status": "failed",
+      "failed": [
+        "outline"
+      ],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      }
+    },
+    "swap": {
+      "status": "unsupported",
+      "reason": "Unsupported Gerber header"
+    },
+    "unsupported": {
+      "status": "unsupported",
+      "reason": "Unsupported Gerber operation"
+    },
+    "annotation": {
+      "status": "pass",
+      "failed": [],
+      "graph": {
+        "groups": [
+          [
+            "C1.1",
+            "R1.2",
+            "R2.1"
+          ],
+          [
+            "C1.2",
+            "C2.2",
+            "C3.2",
+            "J1.2",
+            "J2.2",
+            "J3.2"
+          ],
+          [
+            "C2.1",
+            "J2.1",
+            "R2.2"
+          ],
+          [
+            "C3.1",
+            "J3.1",
+            "R3.2"
+          ],
+          [
+            "J1.1",
+            "R1.1",
+            "R3.1"
+          ]
+        ],
+        "opens": [],
+        "merged": [],
+        "floating": 0
+      }
+    }
+  },
+  "complete": true
+}

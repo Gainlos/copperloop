@@ -1,0 +1,1162 @@
+{
+  "protocol": "copperloop-assembly-change-1",
+  "task": "K01",
+  "models": 0,
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "work_orders": 1,
+  "projects": 3,
+  "trials": [
+    {
+      "arm": "unchanged",
+      "status": "procurement_failure",
+      "passed": false,
+      "failed": [
+        "stock"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3000,
+        "shortage": {
+          "ORIG": 600
+        },
+        "demand": {
+          "ORIG": 600
+        },
+        "gates": {
+          "stock": false,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "ORIG",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "ORIG",
+          "angle": 0,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "ORIG",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "cheapest",
+      "status": "assembly_failure",
+      "passed": false,
+      "failed": [
+        "L01/contacts",
+        "L02/contacts",
+        "L03/contacts"
+      ],
+      "measurements": 0,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 1200,
+        "shortage": {},
+        "demand": {
+          "BX5": 600
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX5",
+          "angle": 90,
+          "coverage": 0.6538461538461539,
+          "gates": {
+            "height": true,
+            "contacts": false
+          }
+        },
+        "L02": {
+          "sku": "BX5",
+          "angle": 0,
+          "coverage": 0.6538461538461539,
+          "gates": {
+            "height": true,
+            "contacts": false
+          }
+        },
+        "L03": {
+          "sku": "BX5",
+          "angle": 270,
+          "coverage": 0.6538461538461539,
+          "gates": {
+            "height": true,
+            "contacts": false
+          }
+        }
+      }
+    },
+    {
+      "arm": "local",
+      "status": "procurement_failure",
+      "passed": false,
+      "failed": [
+        "stock"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 2400,
+        "shortage": {
+          "BX1": 400
+        },
+        "demand": {
+          "BX1": 600
+        },
+        "gates": {
+          "stock": false,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX1",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX1",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "sequential",
+      "status": "procurement_failure",
+      "passed": false,
+      "failed": [
+        "budget"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3200,
+        "shortage": {},
+        "demand": {
+          "BX1": 200,
+          "BX6": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": false
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX1",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX6",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "joint",
+      "status": "pass",
+      "passed": true,
+      "failed": [],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3000,
+        "shortage": {},
+        "demand": {
+          "BX3": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX3",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001766571,
+          "on_margin": 0.22547199999999995,
+          "agreement": true,
+          "max_error_a": 7.2989e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "perpendicular",
+      "status": "assembly_failure",
+      "passed": false,
+      "failed": [
+        "L02/contacts"
+      ],
+      "measurements": 38,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3000,
+        "shortage": {},
+        "demand": {
+          "BX3": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX3",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001766571,
+          "on_margin": 0.22547199999999995,
+          "agreement": true,
+          "max_error_a": 7.2989e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 270,
+          "coverage": 0.0,
+          "gates": {
+            "height": true,
+            "contacts": false
+          }
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "backwards",
+      "status": "electrical_failure",
+      "passed": false,
+      "failed": [
+        "L02/on",
+        "L02/polarity"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3000,
+        "shortage": {},
+        "demand": {
+          "BX3": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX3",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001766571,
+          "on_margin": 0.22547199999999995,
+          "agreement": true,
+          "max_error_a": 7.2989e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 0,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": false,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": false,
+            "led_rating": true
+          },
+          "peak_a": 3.46511e-15,
+          "on_margin": -1.199999999996864,
+          "agreement": true,
+          "max_error_a": 4.4385e-10
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "height",
+      "status": "assembly_failure",
+      "passed": false,
+      "failed": [
+        "L01/height"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 2800,
+        "shortage": {},
+        "demand": {
+          "BX2": 400,
+          "BX1": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX2",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": false,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "rating",
+      "status": "electrical_failure",
+      "passed": false,
+      "failed": [
+        "L01/led_rating"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 2400,
+        "shortage": {},
+        "demand": {
+          "BX4": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX4",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": false
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "contacts",
+      "status": "assembly_failure",
+      "passed": false,
+      "failed": [
+        "L01/contacts"
+      ],
+      "measurements": 38,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 2200,
+        "shortage": {},
+        "demand": {
+          "BX5": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX5",
+          "angle": 90,
+          "coverage": 0.6538461538461539,
+          "gates": {
+            "height": true,
+            "contacts": false
+          }
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "scarce",
+      "status": "procurement_failure",
+      "passed": false,
+      "failed": [
+        "stock"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 2800,
+        "shortage": {
+          "BX7": 100
+        },
+        "demand": {
+          "BX7": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": false,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX7",
+          "angle": 90,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "over_budget",
+      "status": "procurement_failure",
+      "passed": false,
+      "failed": [
+        "budget"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3200,
+        "shortage": {},
+        "demand": {
+          "BX6": 200,
+          "BX1": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": false
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX6",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX1",
+          "angle": 180,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001920697,
+          "on_margin": 0.2235330000000001,
+          "agreement": true,
+          "max_error_a": 1.03364e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "dim",
+      "status": "electrical_failure",
+      "passed": false,
+      "failed": [
+        "L02/on"
+      ],
+      "measurements": 57,
+      "conflicts": 0,
+      "purchase": {
+        "total_cents": 3000,
+        "shortage": {},
+        "demand": {
+          "BX1": 200,
+          "BX3": 200,
+          "BX2": 200
+        },
+        "gates": {
+          "stock": true,
+          "budget": true
+        }
+      },
+      "accepted": true,
+      "lots": {
+        "L01": {
+          "sku": "BX1",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        },
+        "L02": {
+          "sku": "BX3",
+          "angle": 0,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": false,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001683328,
+          "on_margin": -0.006473999999999801,
+          "agreement": true,
+          "max_error_a": 1.17712e-09
+        },
+        "L03": {
+          "sku": "BX2",
+          "angle": 270,
+          "coverage": 0.9807692307692307,
+          "gates": {
+            "height": true,
+            "contacts": true,
+            "on": true,
+            "off": true,
+            "short": true,
+            "rating": true,
+            "polarity": true,
+            "led_rating": true
+          },
+          "peak_a": 0.001877616,
+          "on_margin": 0.3223840000000001,
+          "agreement": true,
+          "max_error_a": 8.5639e-10
+        }
+      }
+    },
+    {
+      "arm": "unlinked",
+      "status": "invalid_artifact",
+      "passed": false,
+      "accepted": true,
+      "failed": [
+        "unlinked_order"
+      ]
+    }
+  ],
+  "census": {
+    "method": "factorized_analytical",
+    "catalogue": 8,
+    "combinations": 32768,
+    "eligible": {
+      "L01": [
+        [
+          "ORIG",
+          90
+        ],
+        [
+          "BX1",
+          270
+        ],
+        [
+          "BX3",
+          90
+        ],
+        [
+          "BX6",
+          270
+        ],
+        [
+          "BX7",
+          90
+        ]
+      ],
+      "L02": [
+        [
+          "ORIG",
+          0
+        ],
+        [
+          "BX1",
+          180
+        ],
+        [
+          "BX6",
+          180
+        ],
+        [
+          "BX7",
+          0
+        ]
+      ],
+      "L03": [
+        [
+          "ORIG",
+          270
+        ],
+        [
+          "BX1",
+          90
+        ],
+        [
+          "BX2",
+          270
+        ],
+        [
+          "BX3",
+          270
+        ],
+        [
+          "BX6",
+          90
+        ],
+        [
+          "BX7",
+          270
+        ]
+      ]
+    },
+    "local": 120,
+    "stock": 17,
+    "budget": 50,
+    "solutions": [
+      {
+        "total_cents": 3000,
+        "allocation": {
+          "L01": [
+            "BX3",
+            90
+          ],
+          "L02": [
+            "BX1",
+            180
+          ],
+          "L03": [
+            "BX2",
+            270
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "procurement_failure": 5,
+    "assembly_failure": 4,
+    "pass": 1,
+    "electrical_failure": 3,
+    "invalid_artifact": 1
+  },
+  "accepted": true,
+  "conflicts": 0,
+  "passed": 1,
+  "failed_tasks": 13,
+  "ungraded": 0,
+  "physical_boards": 39,
+  "blocked": 5,
+  "measurements": 646,
+  "evidence_sha256": "4af55d5a85a3f7a406a7ffdee2ca7b74dd4728deca88a60e6ee9a97b15d9c741"
+}

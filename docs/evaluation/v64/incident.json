@@ -1,0 +1,2456 @@
+{
+  "events": {
+    "CTL01-cc-0-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-0-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          360
+        ]
+      }
+    },
+    "CTL01-cc-0-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.005998122556788744,
+          "max_kick": 0.0016473647466129127,
+          "old": "passed",
+          "slack": 0.17631762669354367
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          394
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-0-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.005998122556788744,
+          "max_kick": 0.0016473647466129127,
+          "old": "passed",
+          "slack": 0.17631762669354367
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          394
+        ],
+        "returned": 0,
+        "sent": [
+          357
+        ]
+      }
+    },
+    "CTL01-cc-0-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.005998122556788744,
+          "max_kick": 0.0016473647466129127,
+          "old": "passed",
+          "slack": 0.17631762669354367
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          394
+        ],
+        "returned": 0,
+        "sent": [
+          362
+        ]
+      }
+    },
+    "CTL01-cc-0-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.005998122556788744,
+          "max_kick": 0.0016473647466129127,
+          "old": "passed",
+          "slack": 0.17631762669354367
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          394
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-1-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-1-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          360
+        ]
+      }
+    },
+    "CTL01-cc-1-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.01642190900646241,
+          "max_kick": 0.00031012288856353533,
+          "old": "passed",
+          "slack": 0.6715618198707518
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 3072,
+          "used": 3073
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          395
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-1-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.025143110635012057,
+          "max_kick": 0.005077487284606705,
+          "old": "passed",
+          "slack": -1.5387436423033525
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          393
+        ],
+        "returned": 0,
+        "sent": [
+          357
+        ]
+      }
+    },
+    "CTL01-cc-1-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 3840,
+          "used": 4129
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          134
+        ],
+        "returned": 0,
+        "sent": [
+          362
+        ]
+      }
+    },
+    "CTL01-cc-1-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.01642190900646241,
+          "max_kick": 0.00031012288856353533,
+          "old": "passed",
+          "slack": 0.6715618198707518
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 3072,
+          "used": 3073
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          395
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-2-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-2-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          361
+        ]
+      }
+    },
+    "CTL01-cc-2-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.03640248098456012,
+          "max_kick": 0.0008013741695062091,
+          "old": "passed",
+          "slack": 0.2719503803087976
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 8448,
+          "used": 8737
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          396
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-2-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.09775252071825646,
+          "max_kick": 0.0018034108463133424,
+          "old": "passed",
+          "slack": -0.9550504143651293
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          394
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-2-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.03640248098456012,
+          "max_kick": 0.0008013741695062091,
+          "old": "passed",
+          "slack": 0.2719503803087976
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 3840,
+          "used": 4129
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          396
+        ],
+        "returned": 0,
+        "sent": [
+          363
+        ]
+      }
+    },
+    "CTL01-cc-2-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 3072,
+          "used": 3073
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          360
+        ]
+      }
+    },
+    "CTL01-cc-3-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-3-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          361
+        ]
+      }
+    },
+    "CTL01-cc-3-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.03640248098456012,
+          "max_kick": 0.0008013741695062091,
+          "old": "passed",
+          "slack": 0.2719503803087976
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 15360,
+          "used": 15649
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          398
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-3-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.14402716556623704,
+          "max_kick": 0.017015798877154494,
+          "old": "passed",
+          "slack": -7.507899438577246
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          392
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-3-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 3840,
+          "used": 4129
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          134
+        ],
+        "returned": 0,
+        "sent": [
+          363
+        ]
+      }
+    },
+    "CTL01-cc-3-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 3072,
+          "used": 3073
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          360
+        ]
+      }
+    },
+    "CTL01-cc-4-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-4-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          361
+        ]
+      }
+    },
+    "CTL01-cc-4-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 15360,
+          "used": 15649
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          136
+        ],
+        "returned": 0,
+        "sent": [
+          359
+        ]
+      }
+    },
+    "CTL01-cc-4-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.5115442912112682,
+          "max_kick": 0.03781584539812521,
+          "old": "passed",
+          "slack": -17.907922699062603
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 48,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 768,
+          "used": 769
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          391
+        ],
+        "returned": 0,
+        "sent": [
+          358
+        ]
+      }
+    },
+    "CTL01-cc-4-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 3840,
+          "used": 4129
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          134
+        ],
+        "returned": 0,
+        "sent": [
+          363
+        ]
+      }
+    },
+    "CTL01-cc-4-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 3072,
+          "used": 3073
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          360
+        ]
+      }
+    },
+    "CTL01-pull-0-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-0-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          326
+        ]
+      }
+    },
+    "CTL01-pull-0-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          359
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-0-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          359
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-0-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          359
+        ],
+        "returned": 0,
+        "sent": [
+          328
+        ]
+      }
+    },
+    "CTL01-pull-0-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          359
+        ],
+        "returned": 0,
+        "sent": [
+          325
+        ]
+      }
+    },
+    "CTL01-pull-1-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-1-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          325
+        ]
+      }
+    },
+    "CTL01-pull-1-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 2048,
+          "used": 2049
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          361
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-1-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04103136269987357,
+          "max_kick": 0.004484164906164204,
+          "old": "passed",
+          "slack": -1.242082453082102
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          357
+        ],
+        "returned": 0,
+        "sent": [
+          322
+        ]
+      }
+    },
+    "CTL01-pull-1-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 4096,
+          "used": 4385
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          134
+        ],
+        "returned": 0,
+        "sent": [
+          327
+        ]
+      }
+    },
+    "CTL01-pull-1-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.04056312318598714,
+          "max_kick": 0.001045454961576197,
+          "old": "passed",
+          "slack": 0.18873753628025725
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 2048,
+          "used": 2049
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          361
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-2-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-2-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          326
+        ]
+      }
+    },
+    "CTL01-pull-2-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.041269030556827596,
+          "max_kick": 0.001382099611037322,
+          "old": "passed",
+          "slack": 0.17461938886344808
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 33,
+          "trials": 4096,
+          "used": 4129
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          363
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-2-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.06076508011067427,
+          "max_kick": 0.0015513597437556775,
+          "old": "passed",
+          "slack": -0.21530160221348527
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          361
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-2-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.041269030556827596,
+          "max_kick": 0.001382099611037322,
+          "old": "passed",
+          "slack": 0.17461938886344808
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 33,
+          "trials": 2560,
+          "used": 2593
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          363
+        ],
+        "returned": 0,
+        "sent": [
+          328
+        ]
+      }
+    },
+    "CTL01-pull-2-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 2048,
+          "used": 2049
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          325
+        ]
+      }
+    },
+    "CTL01-pull-3-fixed": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-3-guarded": {
+      "issue": "lost_frame",
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 1,
+        "phase": "session",
+        "received": [
+          159
+        ],
+        "returned": 0,
+        "sent": [
+          325
+        ]
+      }
+    },
+    "CTL01-pull-3-joint": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.041269030556827596,
+          "max_kick": 0.001382099611037322,
+          "old": "passed",
+          "slack": 0.17461938886344808
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 33,
+          "trials": 10240,
+          "used": 10273
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          365
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-3-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.06442554130745133,
+          "max_kick": 0.005676453065522847,
+          "old": "passed",
+          "slack": -1.8382265327614236
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          358
+        ],
+        "returned": 0,
+        "sent": [
+          322
+        ]
+      }
+    },
+    "CTL01-pull-3-resistors": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 289,
+          "trials": 4096,
+          "used": 4385
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          134
+        ],
+        "returned": 0,
+        "sent": [
+          327
+        ]
+      }
+    },
+    "CTL01-pull-3-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 2048,
+          "used": 2049
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          324
+        ]
+      }
+    },
+    "CTL01-pull-4-keep": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "diagnostics": {
+          "max_error": 0.1554010637830312,
+          "max_kick": 0.008414587109578204,
+          "old": "passed",
+          "slack": -3.2072935547891017
+        },
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "proposed",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 512,
+          "used": 513
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          358
+        ],
+        "returned": 0,
+        "sent": [
+          323
+        ]
+      }
+    },
+    "CTL01-pull-4-timing": {
+      "environment": {
+        "empty": true,
+        "modules": [
+          "__init__.py",
+          "electrical.py",
+          "guest.py",
+          "participant.py"
+        ],
+        "package": false,
+        "project": false,
+        "readable": [],
+        "uid": 65532
+      },
+      "packets": [],
+      "queries": [],
+      "submission": {
+        "channels": null,
+        "schedule": null,
+        "status": "review",
+        "work": {
+          "budget": 10000000,
+          "screens": 1,
+          "trials": 2048,
+          "used": 2049
+        }
+      },
+      "trace": {
+        "attempts": 0,
+        "closed": true,
+        "exit": 0,
+        "phase": "done",
+        "received": [
+          159,
+          132
+        ],
+        "returned": 0,
+        "sent": [
+          325
+        ]
+      }
+    }
+  },
+  "native": 0,
+  "protocol": {
+    "arms": [
+      "keep",
+      "timing",
+      "resistors",
+      "fixed",
+      "guarded",
+      "joint"
+    ],
+    "guest": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "electrical.py": "ab40ef9f8e8fb50d223b497547cd4083647b93f3c223cd27b05a6b079c31f98d",
+      "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+      "participant.py": "e87313f087d4b291bb387a5b835937f865b73c5178940d83c94f2f498f947d25"
+    },
+    "history": "ff2f88c2778800dadb7ea29fee27fbf316a3377c88fe7c27eef378c71aa181d4",
+    "jobs": [
+      "CTL01-cc",
+      "CTL01-pull",
+      "PWR05-pull",
+      "PWR10-cc"
+    ],
+    "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+    "limits": [
+      0.05,
+      0.002,
+      10000000
+    ],
+    "modules": {
+      "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+      "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+      "../transferlab/archive": "5477bacd4ff2b94e2b118db931c73c6ea9de29920e46b9c5490c5a235a957613",
+      "../transferlab/native": "0b9a56a85419329f800c2db1bfd85d6657b4dc295f52bd5b481b92ac88512399",
+      "analytic": "967e22596c9ee3ec6bc0c0f52ad6758458c3d99c9cb10d5a4e71d16eee31799b",
+      "changes": "303d46c9607328a5401611cfb4c3a9a5cff6e24979671c229836b4c9f2b37c48",
+      "contract": "064acb5be60d7f1f294a19ab15c9edabf16583270c7fbd1792d5a4d9ce2000a3",
+      "instrument": "95583d167252fdaeb1128838ef5b1fd746a466d8108875e22c1adc96a12a87d1",
+      "inventory": "0fa956d8aa12f73f775bc697619e5008fdbc8cb2a8d79ca1641ae4f3e23ae0ab",
+      "native": "c0d64c9a85b66d1e26a4e32931291f56c7e775b57f00d53d5bf4877dfb8b2462",
+      "participant": "e87313f087d4b291bb387a5b835937f865b73c5178940d83c94f2f498f947d25",
+      "study": "a05d365a6c69b2e88ecd6c0d7bfb77fe164ae9c02204ee004b5259452babf533"
+    },
+    "plan": "3dda3c440c30c2149de9bb5ab4ff49a06e2dc1d6fe009bfebc5b16efc8854328",
+    "schema": "sampling-replacement-1",
+    "source": "63f3a73ee18ab278b26f62af14d61ae170bc0d8eeaa32e838fe093b99f406c8d"
+  },
+  "uncollected": 64
+}

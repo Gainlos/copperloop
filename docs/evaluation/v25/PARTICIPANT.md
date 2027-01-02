@@ -1,0 +1,5 @@
+# A public-only feasibility check
+
+The original controls know the generator and the shared-stock solver. Run two additional deterministic participants in fresh offline containers. Use exactly the two public CSVs, the three board projects, instructions and catalogue. Do not expose a solution directory, verifier code or numerical feedback. Provide the same program with a strategy switch and the same budget of one submission per run.
+
+Recover electrode positions and resistor values from the actual saved boards. Derive candidate rotations from the catalogue and terminal positions. Evaluate fit, height and current under nominal and tolerance conditions without invoking the grader. The first participant reserves stock in project order and chooses the lowest-cost viable part for each lot. The second searches for an affordable combination over all three lots. Compare the two results with the earlier direct controls. Recheck exact submitted bytes, measurements, board identities and verifier isolation. These programs were written with knowledge of the earlier study. Their purpose is to show that the public information suffices for a solution.

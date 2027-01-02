@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "CTL01-cc/full",
+    "CTL01-cc/masked",
+    "PWR10-cc/full",
+    "PWR10-cc/masked",
+    "CTL01-pull/full",
+    "CTL01-pull/masked",
+    "PWR05-pull/full",
+    "PWR05-pull/masked"
+  ],
+  "max_alternatives": 1024,
+  "modules": {
+    "proof": "d0d42b5dd4d65784328409c987aaf14497db1fe8eb245cf1c9290a2b3296e71e",
+    "study": "d0f16e23ff57ca42171213bf4846f2672746835b1cd2a18e568f423eb6beebb1",
+    "worker": "b373ac0d1ec8c552b70012aa826aedfedf3ac7ec477eaad8c446bcd069193c01"
+  },
+  "plan": "ed58c281810604f1fc8347d215f5c3b672f37445333d59c1c54d343db53972a3",
+  "prior": [
+    "895f1574e180abd9d7717b4316e5ce98822d74e5183b6d77c61df4631f9436cb",
+    "ee48358ff13706d4d37e9643d000db90f293ad5050af4f0a144c3b54e9358a31"
+  ],
+  "schema": "paired-bridge-evidence-1"
+}

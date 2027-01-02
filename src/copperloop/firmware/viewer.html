@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>输入毛刺与控制程序 · CopperLoop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172d31;font:15px/1.56 system-ui,sans-serif}
+main{width:min(1160px,94%);margin:23px auto 55px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:0 0 13px;border-bottom:1px solid #b2c8c5}small,output,.mono{font:13px/1.45 ui-monospace,monospace}
+small{color:#476263}h1{font-size:clamp(23px,3.15vw,38px);line-height:1.25;letter-spacing:-.025em;margin:19px 0 6px}
+p{margin:7px 0 12px}.filters{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;margin:19px 0}
+label{font-size:13px;color:#456262;flex:1 1 125px}select,button{display:block;font:inherit;font-size:14px;height:37px;border:1px solid #b8cccb;border-radius:6px;color:#163439;background:white}
+select{width:100%;padding:0 7px;margin-top:4px}button{padding:0 12px;background:#16615d;color:white;border-color:#16615d;cursor:pointer}
+button:hover{background:#104948}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db8533}
+.scope{background:#102931;color:#f0f9f5;padding:15px 19px;border-radius:10px}.scope small{color:#b7cdce}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.legend span:before{content:"";display:inline-block;width:12px;height:4px;background:var(--key);vertical-align:middle;margin-right:5px}
+canvas{display:block;width:100%;height:340px;cursor:crosshair;margin:6px 0;touch-action:pan-y}
+input{accent-color:#e0c06f;cursor:ew-resize;flex:1;min-width:85px}
+#readout{min-width:22ch;text-align:right;color:#fae1ae}.table{border-radius:9px;background:white;overflow:hidden;margin-top:15px;border:1px solid #d6e2df}
+.line{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 2.2fr;gap:10px;padding:10px 16px;border-bottom:1px solid #e0e9e6;align-items:center}
+.line:last-child{border:0}.line:first-child{font-size:13px;color:#466465;background:#e8efed}.bad{color:#8d3f19}.ok{color:#126149}
+aside{margin-top:18px;border-left:3px solid #469787;padding:0 16px}footer{margin-top:22px;color:#4f686b;font-size:13px}
+@media(max-width:640px){body{font-size:14px}main{margin-top:14px}.scope{padding:11px 9px}canvas{height:300px}.line{font-size:12px;grid-template-columns:1.1fr .55fr .62fr .65fr 1.6fr;gap:4px;padding:9px 6px}label{flex:1 1 42%}.filters button{flex:1 1 42%}.mono,output,small{font-size:11px}.legend{gap:7px;font-size:11px}#readout{text-align:left}.line span{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><strong>CopperLoop &nbsp; / &nbsp; W01</strong><small>离线回放 · KiCad 10.0.8 · ngspice 44.2</small></header>
+<h1>同一段毛刺，程序会当作按键吗？</h1>
+<p>选择前端电路和输入条件，横向移动光标，对比四个程序在同一次采样后的输出。</p>
+<section class="filters">
+<label>模拟前端<select id="board"></select></label><label>输入波形<select id="trace"></select></label>
+<label>负载<select id="load"></select></label><label>元件容差<select id="corner"></select></label>
+<label>采样相位<select id="phase"></select></label>
+<button id="next">下一处双阈值失效</button>
+</section>
+<div class="scope">
+<div class="row"><div class="legend"><span style="--key:#b8c7cd">输入</span><span style="--key:#6fdcd5">采样电压</span><span style="--key:#32635e">允许切换区间</span><span style="--key:#f09a73">未通过</span></div><small id="number"></small></div>
+<canvas id="scope" aria-label="模拟电压与四个程序输出的时间对照"></canvas>
+<div class="row"><small>采样点</small><input type="range" id="cursor" value="9" min="0" max="79" aria-label="采样点"><output id="readout"></output></div>
+</div>
+<section class="table" id="rows" aria-live="polite"></section>
+<aside id="explain"></aside>
+<footer id="foot"></footer>
+</main>
+<script id="data" type="application/json">__CONTROLLER_DATA__</script>
+<script>
+const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent),spec=d.spec, all=d.episodes
+const labels={joint:'双元件',alternate:'三元件',ordinary:'正常按下',reject_high:'高电平毛刺',reject_low:'低电平毛刺',two_presses:'连续按键与抖动',constant:'常量',threshold:'单阈值',hysteresis:'双阈值',persistent:'连续确认',nominal:'标称值',extra:'多余切换',missing:'漏检',early:'切换过早',late:'切换过晚'}
+const fields=['board','trace','load','corner','phase'],canvas=el('scope'),slider=el('cursor'),ctx=canvas.getContext('2d')
+let cur=all.find(r=>r.trace==='reject_high'&&r.controllers.hysteresis.issues.length)||all[0], axis
+const tick=i=>cur.phase+i*spec.sample_period_us
+const ms=x=>(x/1000).toFixed(3)
+function init(){
+ for(const f of fields){
+  const options=[...new Set(all.filter(r=>f!=='corner'||r.board===cur.board).map(r=>r[f]))]
+  el(f).replaceChildren()
+  for(const x of options)el(f).add(new Option(labels[x]||(f==='load'? x/1000+' kΩ':f==='phase'?x+' µs':x),x))
+  el(f).value=cur[f]
+ }
+ const bad=cur.controllers.hysteresis.issues[0]||cur.controllers.threshold.issues[0]
+ const focus=bad?.output_us??bad?.input_us??2000
+ slider.value=Math.max(0,Math.round((focus-cur.phase)/spec.sample_period_us))
+ el('number').textContent='工况 '+(all.indexOf(cur)+1)+' / '+all.length
+ update()
+}
+for(const f of fields)el(f).onchange=()=>{
+ const wanted={...cur,[f]:el(f).value}
+ if(f==='board')wanted.corner='nominal'
+ cur=all.find(r=>fields.every(k=>String(r[k])===String(wanted[k])))
+ init()
+}
+el('next').onclick=()=>{
+ const i=all.indexOf(cur)
+ cur=all.slice(i+1).concat(all.slice(0,i+1)).find(r=>r.controllers.hysteresis.issues.length)||cur
+ init()
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr)
+ const pad=w<570?59:83,end=w-12,top=16,bottom=h*.39,mid=bottom+32,step=(h-mid-19)/4
+ axis={pad,end};const x=t=>pad+(end-pad)*t/spec.stop_us,y=v=>bottom-(bottom-top)*v/3.3
+ const scene=spec.stimulus.find(t=>t.name===cur.trace)
+ function path(points,color,size=1.5){ctx.beginPath();points.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.lineWidth=size;ctx.strokeStyle=color;ctx.stroke()}
+ function text(t,x,y,color='#bbced2'){ctx.fillStyle=color;ctx.font=(w<570?'11px':'12px')+' system-ui';ctx.fillText(t,x,y)}
+ ctx.fillStyle='#214b49'
+ for(const t of scene.valid_edges_us)ctx.fillRect(x(t+1000),bottom+10,x(2600)-x(1000),h-bottom-33)
+ for(const t of [0,5000,10000,15000,20000]){path([[x(t),top],[x(t),h-20]],'#355059',1);text(t===20000?'20 ms':t/1000,x(t)-(t===20000?25:3),h-2)}
+ for(const v of [0,1.65,3.3]){path([[pad,y(v)],[end,y(v)]],'#36555b',1);text(v+' V',1,y(v)+4)}
+ let input=[[pad,y(0)]],level=0
+ for(const edge of scene.transitions_us){input.push([x(edge),y(level)]);level=3.3-level;input.push([x(edge+1),y(level)])}
+ input.push([end,y(level)]);path(input,'#b8c7cd',1.1)
+ path(cur.volts.map((v,i)=>[x(tick(i)),y(v)]),'#6fdcd5',2)
+ d.policies.forEach((k,j)=>{
+  const ctrl=cur.controllers[k],base=mid+j*step
+  const color=ctrl.issues.length?'#f09a73':'#8ae2b6'
+  text(labels[k],1,base+2,color);let bit=0,pts=[[pad,base]]
+  ctrl.ticks.forEach((row,i)=>{const value=row[1]&1;if(value!==bit){pts.push([x(tick(i)),base-bit*step*.38]);bit=value;pts.push([x(tick(i)),base-bit*step*.38])}})
+  pts.push([end,base-bit*step*.38]);path(pts,color,1.8)
+ })
+ const i=Number(slider.value),point=x(tick(i));path([[point,5],[point,h-18]],'#ecd189',1.3)
+ ctx.fillStyle='#ecd189';ctx.beginPath();ctx.arc(point,y(cur.volts[i]),4,0,Math.PI*2);ctx.fill()
+}
+function update(){
+ const i=Number(slider.value),adc=cur.controllers.constant.ticks[i][0]
+ el('readout').textContent=ms(tick(i))+' ms  ·  '+cur.volts[i].toFixed(4)+' V  ·  ADC '+adc
+ const table=el('rows');table.replaceChildren()
+ function line(items,cls=''){const row=document.createElement('div');row.className='line';items.forEach((x,j)=>{const c=document.createElement('span');c.textContent=x;if(j===4)c.className=cls;row.append(c)});table.append(row)}
+ line(['控制程序','输出','状态值','指令数','整段波形结果'])
+ for(const k of d.policies){
+   const obs=cur.controllers[k], [,state,count]=obs.ticks[i],err=obs.issues[0]
+   line([labels[k],state&1,state,count,err?labels[err.reason]+' · '+ms(err.output_us??err.input_us)+' ms':'通过'],err?'bad':'ok')
+ }
+ const marks=spec.stimulus.find(t=>t.name===cur.trace).valid_edges_us
+ const expected=marks.length?'应切换 '+marks.length+' 次，每次应在有效边沿后 1.0 至 2.6 ms 内完成。':'三段高电平各持续 1.25 ms，输出应始终为低。'
+ el('explain').textContent=expected+' 单阈值程序比较 ADC 与 512。双阈值程序在读数达到 710 时置高，在降至 310 时复位。连续确认程序要求连续三个采样点满足切换条件。'
+ draw()
+}
+function point(e){const x=e.clientX-canvas.getBoundingClientRect().left;slider.value=Math.round(((x-axis.pad)*spec.stop_us/(axis.end-axis.pad)-cur.phase)/spec.sample_period_us);update()}
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)point(e)})
+canvas.addEventListener('pointerdown',point)
+slider.oninput=update;window.addEventListener('resize',draw)
+el('foot').textContent='W01 开发任务 · 两种前端共 '+all.length+' 组输入条件，四个程序共执行 '+d.total_ticks.toLocaleString('zh-CN')+' 次采样控制。曲线连接实际采样点。容差符号按元件位号排序，减号为下限，加号为上限。本页仅回放本地对照，未调用模型。'
+init()
+</script>
+</html>

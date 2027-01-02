@@ -1,0 +1,940 @@
+{
+  "protocol": "copperloop-board-reuse-1",
+  "scope": "development_controls",
+  "cards_sha256": "9428f0389b95880afa17f8841921a26a5ebf4138cba7d7dcb0b27770b083b4ea",
+  "plots_sha256": "e85f20ccd092dcec22835d2dea32719614392e1596e9e8b6093319c2d17956d4",
+  "submissions": 57,
+  "matched": 55,
+  "missing": [
+    "D01/unknown",
+    "W01/joint-unsupported"
+  ],
+  "direct": 44,
+  "distinct": 31,
+  "mixed": 5,
+  "mixed_programs": 2,
+  "mixed_briefs": 3,
+  "fabrication_met": 27,
+  "splits": {
+    "components": [
+      [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "P01",
+        "W01"
+      ]
+    ],
+    "valid": 0,
+    "possible": 126
+  },
+  "without_starters": {
+    "components": [
+      [
+        "D01"
+      ],
+      [
+        "D02",
+        "W01"
+      ],
+      [
+        "D03"
+      ],
+      [
+        "D04",
+        "D05",
+        "P01"
+      ]
+    ],
+    "valid": 14,
+    "possible": 126
+  },
+  "files": [
+    {
+      "saved": "0248f799e3db1625556d31bbe5c709286241bc24638decf14aa8ec37834eb9f8",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/fault",
+          "saved": "0248f799e3db1625556d31bbe5c709286241bc24638decf14aa8ec37834eb9f8",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 9,
+          "task": "P01",
+          "arm": "fault",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "029b87399c4bbfc133cbf6b1907a66f68db27475698f3163bf8cde2bc0dbfbbc",
+      "cam": true,
+      "mixed": true,
+      "mixed_programs": false,
+      "mixed_briefs": true,
+      "members": [
+        {
+          "id": "D04/alternate",
+          "saved": "029b87399c4bbfc133cbf6b1907a66f68db27475698f3163bf8cde2bc0dbfbbc",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 24,
+          "task": "D04",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "D05/prior_alternate",
+          "saved": "029b87399c4bbfc133cbf6b1907a66f68db27475698f3163bf8cde2bc0dbfbbc",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 6,
+          "task": "D05",
+          "arm": "prior_alternate",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "0cd6167a60c9c99cbbde197ac0edaa382e22d1c875a7189fae286ad00ba0fb6c",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D05/nearest_3",
+          "saved": "0cd6167a60c9c99cbbde197ac0edaa382e22d1c875a7189fae286ad00ba0fb6c",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 9,
+          "task": "D05",
+          "arm": "nearest_3",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "3abd289244c3ecda86239c9ed241f27581fa4b65d15dd00f0f86c20fd0cb3902",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D04/divider",
+          "saved": "3abd289244c3ecda86239c9ed241f27581fa4b65d15dd00f0f86c20fd0cb3902",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 22,
+          "task": "D04",
+          "arm": "divider",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "D05/divider",
+          "saved": "3abd289244c3ecda86239c9ed241f27581fa4b65d15dd00f0f86c20fd0cb3902",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 2,
+          "task": "D05",
+          "arm": "divider",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "3daaccc65cd04a26d6b5c6420a54f2af68242acf0f563f82e049100f284779fd",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/alternate",
+          "saved": "3daaccc65cd04a26d6b5c6420a54f2af68242acf0f563f82e049100f284779fd",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 4,
+          "task": "D01",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "4a8dd01495efac5183f38808d53c699086fd6305b90d4b472f6a41c8c5aab2c3",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D05/nearest_1",
+          "saved": "4a8dd01495efac5183f38808d53c699086fd6305b90d4b472f6a41c8c5aab2c3",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 7,
+          "task": "D05",
+          "arm": "nearest_1",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "50611e0e55beefb6bd9a681b2dcafa7006e89b907ead3ccd935c21a9b9727528",
+      "cam": false,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/short",
+          "saved": "50611e0e55beefb6bd9a681b2dcafa7006e89b907ead3ccd935c21a9b9727528",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 6,
+          "task": "D01",
+          "arm": "short",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+      "cam": false,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/blank",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 0,
+          "task": "D01",
+          "arm": "blank",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        },
+        {
+          "id": "D02/blank",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 9,
+          "task": "D02",
+          "arm": "blank",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        },
+        {
+          "id": "D03/blank",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 15,
+          "task": "D03",
+          "arm": "blank",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        },
+        {
+          "id": "D04/blank",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 20,
+          "task": "D04",
+          "arm": "blank",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        },
+        {
+          "id": "D05/blank",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 0,
+          "task": "D05",
+          "arm": "blank",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        },
+        {
+          "id": "W01/blank-constant",
+          "saved": "641ef85460c2817f8d6fd1905ca617ee95ad5732533642bdd674e080f31c3c6b",
+          "file": "v18/controls/samples.json",
+          "ordinal": 8,
+          "task": "W01",
+          "arm": "blank-constant",
+          "passed": false,
+          "status": "hardware_failure",
+          "direct": false
+        }
+      ]
+    },
+    {
+      "saved": "6750560c20b667d2675960431ba0643fb4a950f1a6f6ee1689efefd20c1cdffd",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/alternate",
+          "saved": "6750560c20b667d2675960431ba0643fb4a950f1a6f6ee1689efefd20c1cdffd",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 4,
+          "task": "P01",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "67c270976f9641f346d82bb2772202708f70d42430ce763f0f253a561edde234",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D02/divider",
+          "saved": "67c270976f9641f346d82bb2772202708f70d42430ce763f0f253a561edde234",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 11,
+          "task": "D02",
+          "arm": "divider",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "68ddd24a78cff54c5565f4fe943caf75ad60fdc49bd439dbc6c00de58a949be9",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/tap_a",
+          "saved": "68ddd24a78cff54c5565f4fe943caf75ad60fdc49bd439dbc6c00de58a949be9",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 6,
+          "task": "P01",
+          "arm": "tap_a",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "6eed88f1682680913eeda8924121824fe54705dbcba8aa523cfbd60c8f5260aa",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/joint",
+          "saved": "6eed88f1682680913eeda8924121824fe54705dbcba8aa523cfbd60c8f5260aa",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 3,
+          "task": "P01",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "72efc038041d39cc9ef21d9708e16c9a554929aefa6128b6f270ce8b88779394",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/divider",
+          "saved": "72efc038041d39cc9ef21d9708e16c9a554929aefa6128b6f270ce8b88779394",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 2,
+          "task": "D01",
+          "arm": "divider",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "D01/joint",
+          "saved": "72efc038041d39cc9ef21d9708e16c9a554929aefa6128b6f270ce8b88779394",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 3,
+          "task": "D01",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "7452f1a4ddc5500031118c9e4158400976b5c70cc3b782f5eb6ec546b258184a",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/collision",
+          "saved": "7452f1a4ddc5500031118c9e4158400976b5c70cc3b782f5eb6ec546b258184a",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 7,
+          "task": "D01",
+          "arm": "collision",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "764dc42055327b59833210b1df02e1fe04388cabe012f696cf0a0d7711d9b2e3",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D05/alternate",
+          "saved": "764dc42055327b59833210b1df02e1fe04388cabe012f696cf0a0d7711d9b2e3",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 4,
+          "task": "D05",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "8e5beeab1a5a02cc4b24dfca47378e76c056094941b79acfed8ed5f598471b00",
+      "cam": false,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/open",
+          "saved": "8e5beeab1a5a02cc4b24dfca47378e76c056094941b79acfed8ed5f598471b00",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 5,
+          "task": "D01",
+          "arm": "open",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "913a58bf25e96c720cafe70522573170450a2e3508bbf87488e9bbd255c5701c",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D03/joint",
+          "saved": "913a58bf25e96c720cafe70522573170450a2e3508bbf87488e9bbd255c5701c",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 18,
+          "task": "D03",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "9348b04c8e9dd7555d652b6a1e830bc44aa262995aeac1a21ebcaf5892ecbd3e",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/isolated",
+          "saved": "9348b04c8e9dd7555d652b6a1e830bc44aa262995aeac1a21ebcaf5892ecbd3e",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 1,
+          "task": "P01",
+          "arm": "isolated",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D01/link",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 1,
+          "task": "D01",
+          "arm": "link",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "D02/link",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 10,
+          "task": "D02",
+          "arm": "link",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "D03/link",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 16,
+          "task": "D03",
+          "arm": "link",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "D04/link",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 21,
+          "task": "D04",
+          "arm": "link",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "D05/link",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 1,
+          "task": "D05",
+          "arm": "link",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        },
+        {
+          "id": "W01/link-persistent",
+          "saved": "93e7f2e66ea43dd553123c04de4581736a6dcc487b7161f10b6ecbbb5eacc90b",
+          "file": "v18/controls/samples.json",
+          "ordinal": 9,
+          "task": "W01",
+          "arm": "link-persistent",
+          "passed": false,
+          "status": "hardware_failure",
+          "direct": false
+        }
+      ]
+    },
+    {
+      "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+      "cam": true,
+      "mixed": true,
+      "mixed_programs": true,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D02/joint",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 12,
+          "task": "D02",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "W01/joint-constant",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v18/controls/samples.json",
+          "ordinal": 0,
+          "task": "W01",
+          "arm": "joint-constant",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/joint-threshold",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v18/controls/samples.json",
+          "ordinal": 1,
+          "task": "W01",
+          "arm": "joint-threshold",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/joint-hysteresis",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v18/controls/samples.json",
+          "ordinal": 2,
+          "task": "W01",
+          "arm": "joint-hysteresis",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/joint-persistent",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v18/controls/samples.json",
+          "ordinal": 3,
+          "task": "W01",
+          "arm": "joint-persistent",
+          "passed": true,
+          "status": "pass",
+          "direct": false
+        },
+        {
+          "id": "W01/joint-loop",
+          "saved": "98e8448cf649378e60072a6149a2149a83269f69d04e14a47180a9c19c0d6897",
+          "file": "v18/controls/samples.json",
+          "ordinal": 11,
+          "task": "W01",
+          "arm": "joint-loop",
+          "passed": false,
+          "status": "budget_exhausted",
+          "direct": false
+        }
+      ]
+    },
+    {
+      "saved": "992666c1ec468ea4c5d61e9713f27eb1b8110ebc09a692e0aa2b4bdf5bc08579",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/tap_out",
+          "saved": "992666c1ec468ea4c5d61e9713f27eb1b8110ebc09a692e0aa2b4bdf5bc08579",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 5,
+          "task": "P01",
+          "arm": "tap_out",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "9995902ffa7ce3e1edceb7b198b12f968ef24a22daa6ab04d3f73a43ba4c4bda",
+      "cam": false,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/gap",
+          "saved": "9995902ffa7ce3e1edceb7b198b12f968ef24a22daa6ab04d3f73a43ba4c4bda",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 7,
+          "task": "P01",
+          "arm": "gap",
+          "passed": false,
+          "status": "physical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "9b9a1d53b4dc3d0ef1a850c5897b07b95e3e2b7739f937ae5defbb646d962523",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D03/divider",
+          "saved": "9b9a1d53b4dc3d0ef1a850c5897b07b95e3e2b7739f937ae5defbb646d962523",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 17,
+          "task": "D03",
+          "arm": "divider",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+      "cam": true,
+      "mixed": true,
+      "mixed_programs": true,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D02/alternate",
+          "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 13,
+          "task": "D02",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "W01/alternate-constant",
+          "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+          "file": "v18/controls/samples.json",
+          "ordinal": 4,
+          "task": "W01",
+          "arm": "alternate-constant",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/alternate-threshold",
+          "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+          "file": "v18/controls/samples.json",
+          "ordinal": 5,
+          "task": "W01",
+          "arm": "alternate-threshold",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/alternate-hysteresis",
+          "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+          "file": "v18/controls/samples.json",
+          "ordinal": 6,
+          "task": "W01",
+          "arm": "alternate-hysteresis",
+          "passed": false,
+          "status": "behavior_failure",
+          "direct": false
+        },
+        {
+          "id": "W01/alternate-persistent",
+          "saved": "a6c6bed2878efefdb3ced87b3ef812847c18d194147db628504fa21b84ad9679",
+          "file": "v18/controls/samples.json",
+          "ordinal": 7,
+          "task": "W01",
+          "arm": "alternate-persistent",
+          "passed": true,
+          "status": "pass",
+          "direct": false
+        }
+      ]
+    },
+    {
+      "saved": "aa21027e8301424d08fd38f029a70160e2ca69c9a3c445fea32ada54fab97678",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/shortage",
+          "saved": "aa21027e8301424d08fd38f029a70160e2ca69c9a3c445fea32ada54fab97678",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 8,
+          "task": "P01",
+          "arm": "shortage",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "b42ef56c8cc96e3c3a9c36006a6eeec69d34400637a072d7f013f4655337ef59",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D03/alternate",
+          "saved": "b42ef56c8cc96e3c3a9c36006a6eeec69d34400637a072d7f013f4655337ef59",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 19,
+          "task": "D03",
+          "arm": "alternate",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "e6d2559d0b4e3b2d4c47f7890dea97766b5ce9d12da4204410e7a9bd05164633",
+      "cam": true,
+      "mixed": true,
+      "mixed_programs": false,
+      "mixed_briefs": true,
+      "members": [
+        {
+          "id": "D04/joint",
+          "saved": "e6d2559d0b4e3b2d4c47f7890dea97766b5ce9d12da4204410e7a9bd05164633",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 23,
+          "task": "D04",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "D05/prior_joint",
+          "saved": "e6d2559d0b4e3b2d4c47f7890dea97766b5ce9d12da4204410e7a9bd05164633",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 5,
+          "task": "D05",
+          "arm": "prior_joint",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "ed05c4579cd80693ee340c9a5830ed47d3f0266dbac43b0bde189e2a95702964",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D02/stock",
+          "saved": "ed05c4579cd80693ee340c9a5830ed47d3f0266dbac43b0bde189e2a95702964",
+          "file": "v16/controls/measurements.json",
+          "ordinal": 14,
+          "task": "D02",
+          "arm": "stock",
+          "passed": false,
+          "status": "procurement_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "f2374d3de8960fb6643a0002d021e20913043c6e1c3c880bfcdd0a709608e7e8",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "D05/nearest_2",
+          "saved": "f2374d3de8960fb6643a0002d021e20913043c6e1c3c880bfcdd0a709608e7e8",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 8,
+          "task": "D05",
+          "arm": "nearest_2",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6",
+      "cam": true,
+      "mixed": true,
+      "mixed_programs": false,
+      "mixed_briefs": true,
+      "members": [
+        {
+          "id": "D05/joint",
+          "saved": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6",
+          "file": "v17/controls/measurements.json",
+          "ordinal": 3,
+          "task": "D05",
+          "arm": "joint",
+          "passed": true,
+          "status": "pass",
+          "direct": true
+        },
+        {
+          "id": "P01/unchanged",
+          "saved": "fb44908e038c56efe83363173cce978ebc143efb7cb058df46844fb4a2d3f7c6",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 0,
+          "task": "P01",
+          "arm": "unchanged",
+          "passed": false,
+          "status": "missing_feature",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "saved": "fc148ca148f95a3ea3227c7ee546cc4e8b1b4cb282e9b313277d7b2d14ec2956",
+      "cam": true,
+      "mixed": false,
+      "mixed_programs": false,
+      "mixed_briefs": false,
+      "members": [
+        {
+          "id": "P01/nominal",
+          "saved": "fc148ca148f95a3ea3227c7ee546cc4e8b1b4cb282e9b313277d7b2d14ec2956",
+          "file": "v23/controls/readings.json.gz",
+          "ordinal": 2,
+          "task": "P01",
+          "arm": "nominal",
+          "passed": false,
+          "status": "electrical_failure",
+          "direct": true
+        }
+      ]
+    }
+  ]
+}

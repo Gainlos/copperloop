@@ -1,0 +1,34 @@
+{
+  "batches": [
+    "2c37b3aa26080591bf7f4683af9bdc3e31873ebf8a61fd71eb28253bb1464abc",
+    "2c37b3aa26080591bf7f4683af9bdc3e31873ebf8a61fd71eb28253bb1464abc"
+  ],
+  "code": {
+    "copperloop.holdbench.events": "59148e2c4b5cb8dddacad85e529390619d8dd77ec2be3cb91d07f3d4af2df25a",
+    "copperloop.holdbench.judge": "a4f580a91d50da525cd95a43ae668dd46989a1a05ad094f37c4ed62847cbdece",
+    "copperloop.holdbench.schedule": "493c7b7069aed2b75aca902d853820abfdb7551ecae24c66c0940166a68975c8"
+  },
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "parent": "952646c60ae111f06d91186dfc3c9f271292970df3c7de403164dad37d324453",
+  "payload": "d2aa008feef51c24245fc12e84c22d443c8b4de0ad81c5df4492e14a4d20f2bc",
+  "plan": "1221f1f413d6d0e4fed30ab03a2f57dcd027ebdd2142d604622638690b233c46",
+  "result": {
+    "cases": 12,
+    "contact": 2.434076,
+    "cycles": 61422,
+    "drift": 0.000299,
+    "isolated": 5.381163,
+    "negative": [
+      [
+        "contact"
+      ],
+      [
+        "contact"
+      ]
+    ],
+    "passed": 12,
+    "post": 6693883,
+    "samples": 13295319,
+    "slowest": 32.507533
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "admitted_tasks": 0,
+  "counts": {
+    "dev": {
+      "blocked": 2,
+      "unresolved": 1
+    },
+    "holdout": {
+      "blocked": 2,
+      "structural": 1
+    },
+    "reserve": {
+      "structural": 1,
+      "unresolved": 2
+    }
+  },
+  "records": [
+    {
+      "blockers": [
+        "drc",
+        "parity"
+      ],
+      "family": "indicator_display",
+      "id": "LED01",
+      "observations": {
+        "id": "LED01",
+        "issue": null,
+        "saved_sha256": "23a260e9c4a95c98ee2b83d4cf013f758dc4ef4f0b36967116216c86abd6570c",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "dc40f4a499b168d1281f66910497ed8fdf6b7f415c5566ef7d2726508b04f06d",
+          "differences": 0,
+          "layout_sha256": "dc40f4a499b168d1281f66910497ed8fdf6b7f415c5566ef7d2726508b04f06d",
+          "linked": 68,
+          "nets": 66,
+          "parts": 68,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 7,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 70
+          },
+          "erc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 68
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 2
+          }
+        }
+      },
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked"
+    },
+    {
+      "blockers": [
+        "erc",
+        "drc",
+        "opens",
+        "parity",
+        "connections"
+      ],
+      "family": "indicator_display",
+      "id": "LED02",
+      "observations": {
+        "id": "LED02",
+        "issue": null,
+        "saved_sha256": "c4556c3946dca6b846a435849752ae820181b18d0616f84a8690eb87eb00bc08",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "d5706c5b1df8a97543b6618fadadf018328ff525ed2cbd2fc6f883ef49d3e2f1",
+          "differences": 4,
+          "layout_sha256": "b9a92d9eeea298582cd5e42ee9b60e64110507018a767a84b648dfa715257569",
+          "linked": 38,
+          "nets": 28,
+          "parts": 38,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 1,
+            "excluded_error": 0,
+            "excluded_other": 8,
+            "other": 0,
+            "warning": 42
+          },
+          "erc": {
+            "error": 2,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 125
+          },
+          "opens": {
+            "error": 1,
+            "excluded_error": 5,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 110
+          }
+        }
+      },
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked"
+    },
+    {
+      "blockers": [
+        "drc",
+        "opens",
+        "parity",
+        "replay"
+      ],
+      "family": "power",
+      "id": "PWR01",
+      "observations": {
+        "id": "PWR01",
+        "issue": null,
+        "saved_sha256": "134232846551c58edf1ab25e303e49d9296716e6568749e312f4fab9c9634a35",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "d50d11b2c44936321456b837dea35cd1825127bbafead1d72218adfdbc587eb8",
+          "differences": 0,
+          "layout_sha256": "d50d11b2c44936321456b837dea35cd1825127bbafead1d72218adfdbc587eb8",
+          "linked": 41,
+          "nets": 17,
+          "parts": 41,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 30,
+            "excluded_error": 9,
+            "excluded_other": 6,
+            "other": 0,
+            "warning": 49
+          },
+          "erc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 109
+          },
+          "opens": {
+            "error": 2,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 61
+          }
+        }
+      },
+      "repeat": false,
+      "split": "dev",
+      "status": "unresolved"
+    },
+    {
+      "blockers": [],
+      "family": "power",
+      "id": "PWR02",
+      "observations": {
+        "id": "PWR02",
+        "issue": null,
+        "saved_sha256": "c023284acb4bcbbd864bdaa16cbe6196e1cd2ac117949815f44883b8438d0ea8",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "ac710b40f16a4acd4f597f415e71093b0cc40936f15c5e4985685d640d94e215",
+          "differences": 0,
+          "layout_sha256": "ac710b40f16a4acd4f597f415e71093b0cc40936f15c5e4985685d640d94e215",
+          "linked": 22,
+          "nets": 10,
+          "parts": 22,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 22
+          },
+          "erc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 62
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          }
+        }
+      },
+      "repeat": true,
+      "split": "holdout",
+      "status": "structural"
+    },
+    {
+      "blockers": [
+        "erc",
+        "parity"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS01",
+      "observations": {
+        "id": "SNS01",
+        "issue": null,
+        "saved_sha256": "4942cb447bbf209abed3afbd94f575f96c69b6425c5927213e43141695539f86",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "57428879cf84882725d925be7383014fcb9642838f11488bac019810c0b486ce",
+          "differences": 0,
+          "layout_sha256": "57428879cf84882725d925be7383014fcb9642838f11488bac019810c0b486ce",
+          "linked": 32,
+          "nets": 16,
+          "parts": 32,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 36
+          },
+          "erc": {
+            "error": 3,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 104
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 33
+          }
+        }
+      },
+      "repeat": true,
+      "split": "dev",
+      "status": "blocked"
+    },
+    {
+      "blockers": [
+        "erc",
+        "drc",
+        "parity",
+        "connections"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS02",
+      "observations": {
+        "id": "SNS02",
+        "issue": null,
+        "saved_sha256": "8cc185ba61e5c4e8b7b6f28b67d14419a7bef8d1d3e17259daa22901dfddc807",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "2261fbfa53bf6be0f9077e74ffac60484036cb66b07716afb6159d6ccc7caa00",
+          "differences": 2,
+          "layout_sha256": "6d109089c02a2bfdaf8da8eec652a8fb417a77f39ddeae736e9d4a1ae84ae0c2",
+          "linked": 17,
+          "nets": 8,
+          "parts": 17,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 15,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 35
+          },
+          "erc": {
+            "error": 6,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 63
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 5
+          }
+        }
+      },
+      "repeat": true,
+      "split": "holdout",
+      "status": "blocked"
+    },
+    {
+      "blockers": [],
+      "family": "indicator_display",
+      "id": "LED03",
+      "observations": {
+        "id": "LED03",
+        "issue": null,
+        "saved_sha256": "55c1fc1f453485b43c2d115d0e3ec56e018be78b7f13ff09d548a43625d5ecdd",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "2d361893860feb90c36016ffa4b2d699a755c10c4b25554898d9fe800c4ad86f",
+          "differences": 0,
+          "layout_sha256": "2d361893860feb90c36016ffa4b2d699a755c10c4b25554898d9fe800c4ad86f",
+          "linked": 100,
+          "nets": 64,
+          "parts": 100,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 108
+          },
+          "erc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 4,
+            "other": 0,
+            "warning": 110
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          }
+        }
+      },
+      "repeat": true,
+      "split": "reserve",
+      "status": "structural"
+    },
+    {
+      "blockers": [
+        "erc",
+        "parity",
+        "replay"
+      ],
+      "family": "power",
+      "id": "PWR03",
+      "observations": {
+        "id": "PWR03",
+        "issue": null,
+        "saved_sha256": "9aa7ce9db66b3ff31d21bb214ddc1e16e00092c6581054e019190622cc452289",
+        "structure": {
+          "changed": 0,
+          "circuit_sha256": "9559a7a666322490546d3c940ad89c5ea0ea71e0fc96aa0822d41fc4231a27a1",
+          "differences": 0,
+          "layout_sha256": "9559a7a666322490546d3c940ad89c5ea0ea71e0fc96aa0822d41fc4231a27a1",
+          "linked": 37,
+          "nets": 18,
+          "parts": 37,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 37
+          },
+          "erc": {
+            "error": 2,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 74
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 10
+          }
+        }
+      },
+      "repeat": false,
+      "split": "reserve",
+      "status": "unresolved"
+    },
+    {
+      "blockers": [
+        "erc",
+        "drc",
+        "parity",
+        "components",
+        "replay"
+      ],
+      "family": "sensing_interface",
+      "id": "SNS03",
+      "observations": {
+        "id": "SNS03",
+        "issue": null,
+        "saved_sha256": "fa27a6c360289bc7b38c8147886def789b770c9ceb6f864b21137602e47bb8b4",
+        "structure": {
+          "changed": 1,
+          "circuit_sha256": "793254cb2844c8c1ac13bf773b9bdaa75a162638c900ed0a96ecd344c0bb5619",
+          "differences": 0,
+          "layout_sha256": "9b24c22cc9e3f4426189c050132784cb8a2de8c8ec5413b7c93be17d37847ddb",
+          "linked": 20,
+          "nets": 13,
+          "parts": 20,
+          "unmatched": 0
+        },
+        "violations": {
+          "drc": {
+            "error": 2,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 25
+          },
+          "erc": {
+            "error": 4,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 49
+          },
+          "opens": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 0
+          },
+          "parity": {
+            "error": 0,
+            "excluded_error": 0,
+            "excluded_other": 0,
+            "other": 0,
+            "warning": 25
+          }
+        }
+      },
+      "repeat": false,
+      "split": "reserve",
+      "status": "unresolved"
+    }
+  ]
+}

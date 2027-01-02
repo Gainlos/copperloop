@@ -1,0 +1,517 @@
+{
+  "rows": {
+    "CTL01-cc/floating": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_dangling"
+        ],
+        "receipt": "a0544d822ac663fc09c1a1b4da14818accbe643b91d08564cb684ac4db3586fe",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/order_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "bill_content"
+        ],
+        "receipt": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/order_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/rail": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_value"
+        ],
+        "receipt": "83371e4bcdd64c71aa924abab6b6cc81b0aab34fb349051d9c2f8df89ec51a32",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/split_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "legacy_component_changed"
+        ],
+        "receipt": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/split_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/uuid_bad": {
+      "before": "extra_reason",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "receipt": "67fc9a29aaf7746cb13e9119880c08d2900237e3f1da18ac7a1e9f1f3d5da180",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-cc/uuid_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/floating": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_dangling"
+        ],
+        "receipt": "7b2f8a17af1edfe2ac16f1b06d41a8efe2055795611793171e2919554fc96db0",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/order_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "bill_content"
+        ],
+        "receipt": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/order_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/rail": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_value"
+        ],
+        "receipt": "6aa55a70bc6d6f68d34eae201d8fbe211255a0a66c3b75fdf70e7ee6caddd02d",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/split_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "legacy_component_changed"
+        ],
+        "receipt": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/split_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/uuid_bad": {
+      "before": "extra_reason",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "receipt": "4a09f4f6dba6ac9ba16b64ba9f658dd4f31f69b5e948d2739f4167f2b71a0b98",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "CTL01-pull/uuid_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/floating": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_dangling"
+        ],
+        "receipt": "7b2f8a17af1edfe2ac16f1b06d41a8efe2055795611793171e2919554fc96db0",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/order_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "bill_content"
+        ],
+        "receipt": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/order_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/rail": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_value"
+        ],
+        "receipt": "6aa55a70bc6d6f68d34eae201d8fbe211255a0a66c3b75fdf70e7ee6caddd02d",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/split_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "legacy_component_changed"
+        ],
+        "receipt": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/split_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/uuid_bad": {
+      "before": "extra_reason",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "receipt": "4a09f4f6dba6ac9ba16b64ba9f658dd4f31f69b5e948d2739f4167f2b71a0b98",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR05-pull/uuid_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "7fe0216b749114bcfa822d0fb2a50004aadac4cee2594dbd79626cda11930543",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/floating": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_dangling"
+        ],
+        "receipt": "a0544d822ac663fc09c1a1b4da14818accbe643b91d08564cb684ac4db3586fe",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/order_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "bill_content"
+        ],
+        "receipt": "81f92114eb34ba6933a6e04de5383127df78644ac89ef8ad7d7f397548214c16",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/order_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/rail": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "ground_value"
+        ],
+        "receipt": "83371e4bcdd64c71aa924abab6b6cc81b0aab34fb349051d9c2f8df89ec51a32",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/split_bad": {
+      "before": "correct_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "legacy_component_changed"
+        ],
+        "receipt": "69bf908c5a28a268434fc06d9fcc51d6b2897c6f79f5743a518b81aa4c446568",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/split_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/uuid_bad": {
+      "before": "extra_reason",
+      "confirmed": true,
+      "current": {
+        "decision": "fail",
+        "label": "correct_reject",
+        "reasons": [
+          "fixture_nominal",
+          "fixture_endpoints"
+        ],
+        "receipt": "67fc9a29aaf7746cb13e9119880c08d2900237e3f1da18ac7a1e9f1f3d5da180",
+        "unchanged": true
+      },
+      "native": "correct_reject",
+      "repeat": null,
+      "stable": true
+    },
+    "PWR10-cc/uuid_ok": {
+      "before": "false_reject",
+      "confirmed": true,
+      "current": {
+        "decision": "pass",
+        "label": "correct_accept",
+        "reasons": [],
+        "receipt": "e1e03b0dc4e7df149615361d9544de24749c826c62a139b07c5f4f90b0fd152a",
+        "unchanged": true
+      },
+      "native": "correct_accept",
+      "repeat": null,
+      "stable": true
+    }
+  },
+  "totals": {
+    "by_result": {
+      "correct_accept": 12,
+      "correct_reject": 20
+    },
+    "calibrated": true,
+    "cases": 32,
+    "confirmed": 32,
+    "defects": 20,
+    "equivalents": 12,
+    "fresh_native": 0,
+    "holdouts": 0,
+    "model_calls": 0,
+    "orders": 4,
+    "pending": [],
+    "prior_confirmed": 16,
+    "projects": 3,
+    "regressions": [],
+    "stable": 32,
+    "unchanged_other_checks": 32
+  }
+}

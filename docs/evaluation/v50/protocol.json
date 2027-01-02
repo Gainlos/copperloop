@@ -1,0 +1,27 @@
+{
+  "archive": "ff2f88c2778800dadb7ea29fee27fbf316a3377c88fe7c27eef378c71aa181d4",
+  "base": "63f3a73ee18ab278b26f62af14d61ae170bc0d8eeaa32e838fe093b99f406c8d",
+  "guest_files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contract.py": "0c55175386fa69fcf467cf19b6f6073e944302e3a88cb77ab38d5389a28e79c6",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "6a2443bc66d6428768860d7c9ee78e4c9d753c276afbbecebaa615bc1369816a",
+    "selector.py": "a78db1f07cdea5a3f1607ca4e5a9435bed42b3edf0eae579a6be2c85accb3261"
+  },
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "modules": {
+    "boundary": "a2ff1f39211a201aaa89929c8e8b787d4d60105e1df32486e1ce015e02c7e7b7",
+    "gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "guest": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987"
+  },
+  "plan": "ff8fd2517399c89df5e2a21fa8d2ec8d9965723d85632dabc6bd5e46494d8b06",
+  "schema": "isolated-values-1",
+  "schemas": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    }
+  }
+}

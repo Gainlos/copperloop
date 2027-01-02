@@ -1,0 +1,3286 @@
+[
+  {
+    "task": "L01",
+    "arm": "unchanged",
+    "evidence": {
+      "patch": {},
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": null,
+        "gates": {
+          "added": false,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": false,
+          "placement": false,
+          "copper": false,
+          "readback": false
+        },
+        "saved_sha256": "9b4113753e60b0a4b9dc4dfc5c35498464a56b2de32d1215efabb177fb132f6d",
+        "trace_mm": 0
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "one_k",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "f0d94723c27be802eed0bf455aef5719abe9c79dac5a75c23441cfed89ba5f75",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.003021713,
+        0.002771054,
+        0.002841331,
+        0.002717808,
+        0.00278671,
+        0.003261641,
+        0.003332107,
+        0.003198797,
+        0.003267885,
+        3.495468e-16,
+        3.285133e-16,
+        4.007211e-16,
+        3.268327e-16,
+        3.989864e-16,
+        0.005,
+        0.00479798,
+        0.00470297,
+        0.00530303,
+        0.00519802
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "joint",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "a731e530182ece0e28457ca528107483e85de85687196623aa55166a1ba01faf",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001703977,
+        0.001564202,
+        0.001603461,
+        0.001533982,
+        0.001572469,
+        0.001838254,
+        0.001877616,
+        0.001802644,
+        0.001841233,
+        3.503057e-16,
+        3.258028e-16,
+        3.979564e-16,
+        3.271851e-16,
+        3.993659e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "alternate",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            106.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            106.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              107.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              105.76
+            ],
+            [
+              118.11,
+              105.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              107.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "2k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "2k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "982f36a6d24e6b9cdd1374f4e445b12d046c64cb17813ee1e43ea27c22dc21d7",
+        "trace_mm": 10.54
+      },
+      "values": [
+        0.001537243,
+        0.001411393,
+        0.001446751,
+        0.001384107,
+        0.001418769,
+        0.001658212,
+        0.001693663,
+        0.001626069,
+        0.001660822,
+        3.493842e-16,
+        3.275646e-16,
+        3.997182e-16,
+        3.267243e-16,
+        3.98878e-16,
+        0.0025,
+        0.00239899,
+        0.002351485,
+        0.002651515,
+        0.00259901
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "open",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 1,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "12ee1726a46b32a1ce792054fb447e49c94943a184f2ee4556fa4b42d97e922d",
+        "trace_mm": 6.0
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "crossed",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "error/shorting_items": 2,
+            "error/solder_mask_bridge": 2,
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 2,
+          "errors": 4
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "07b296518cadd44599a4bfdeb0fd011969f9728aa9386000e1a163e192a00d57"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": false,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "404ea2eb465101af3ded45b41b533a9ff8b575ef2409e605ff7d6794f149b912",
+        "trace_mm": 8.54
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "reverse",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "139a73a80dc247323cde0a5ed3b96103774c84592fefd75248b2c89d72500b00",
+        "trace_mm": 8.54
+      },
+      "values": [
+        4.999473e-15,
+        4.749673e-15,
+        4.750107e-15,
+        4.750107e-15,
+        4.75054e-15,
+        5.249707e-15,
+        5.250141e-15,
+        5.249707e-15,
+        5.250574e-15,
+        3.001343e-16,
+        3.000801e-16,
+        3.00324e-16,
+        3.000801e-16,
+        3.00324e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "supply",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED-TRAY",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED-TRAY",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "d963259ed76ad72a4e0358430df96eee03cfed37e06792a2836f3cbe717d00b6",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001703977,
+        0.001564202,
+        0.001603461,
+        0.001533982,
+        0.001572469,
+        0.001838254,
+        0.001877616,
+        0.001802644,
+        0.001841233,
+        3.503057e-16,
+        3.258028e-16,
+        3.979564e-16,
+        3.271851e-16,
+        3.993659e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "margin",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "2.4k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "2.4k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "d0841c9caa22925f50f9857070b323882b973516f8735bde88af4631875fa486",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001286136,
+        0.0011812,
+        0.001210696,
+        0.00115834,
+        0.001187255,
+        0.0013871,
+        0.001416673,
+        0.001360184,
+        0.001389175,
+        3.479476e-16,
+        3.260467e-16,
+        3.982004e-16,
+        3.280796e-16,
+        4.002332e-16,
+        0.002083333,
+        0.001999158,
+        0.001959571,
+        0.002209596,
+        0.002165842
+      ]
+    }
+  },
+  {
+    "task": "L01",
+    "arm": "short_current",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            115.57,
+            107.76,
+            "N"
+          ],
+          "D910": [
+            118.11,
+            107.76,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              115.57,
+              111.76
+            ],
+            [
+              115.57,
+              108.76
+            ]
+          ],
+          [
+            [
+              115.57,
+              106.76
+            ],
+            [
+              118.11,
+              106.76
+            ]
+          ],
+          [
+            [
+              118.11,
+              108.76
+            ],
+            [
+              118.11,
+              111.76
+            ]
+          ]
+        ],
+        "resistor": "1.5k",
+        "led": "AMBER",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 41
+          },
+          "erc": {
+            "warning/footprint_link_issues": 44
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "readback": {
+          "board": "4d90df5166d807de19e27778045fe6048d5a2a0e643722689f09c9eb3ff7f830",
+          "objects": 473,
+          "rules": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3",
+          "parts": "b7bb10c60373b9ad4451ee0cd1f913683384eb5119dc190e21cda87a985a53dd",
+          "pins": "696a6f5053de30b8eab41bc6dfbb5e2a30291eae96563c7b7840bbd0d5704aef",
+          "warnings": "6d616e7eb9eb0f425b5d04ec96f7a16d6d76f04662e153cc71c2a2f7a4cd310b"
+        },
+        "devices": {
+          "resistor": "1.5k",
+          "led": "AMBER",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "f80c858e96778e7689874320f5a924ad65ddd1a27341d8b5d0e9ff04969fec5a",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001904422,
+        0.001735756,
+        0.001782737,
+        0.001702314,
+        0.001748372,
+        0.002063776,
+        0.0021109,
+        0.002023891,
+        0.00207009,
+        2.979659e-16,
+        3.014624e-16,
+        3.02655e-16,
+        3.031158e-16,
+        3.042813e-16,
+        0.003333333,
+        0.003198653,
+        0.003135314,
+        0.003535354,
+        0.003465347
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "unchanged",
+    "evidence": {
+      "patch": {},
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": null,
+        "gates": {
+          "added": false,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": false,
+          "placement": false,
+          "copper": false,
+          "readback": false
+        },
+        "saved_sha256": "d90042040a400820f86bb51b1b99214c58d96dd303f22da64317e8247764715c",
+        "trace_mm": 0
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "one_k",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "1k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "1k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "eefec664fcbc6f4f5a17088368dd9073379df0b3c5bfe83efac6029350e798c5",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001381864,
+        0.001202382,
+        0.001271083,
+        0.001179811,
+        0.00124717,
+        0.001519634,
+        0.001588903,
+        0.001490863,
+        0.001558777,
+        3.495468e-16,
+        3.285133e-16,
+        4.007211e-16,
+        3.268327e-16,
+        3.989864e-16,
+        0.0033,
+        0.003166667,
+        0.00310396,
+        0.0035,
+        0.003430693
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "joint",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "820R",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "820R",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "e2411c869902b504c3d20be989372627a16c1c38bb3a7a589f21afd21aaba21e",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001669083,
+        0.001450686,
+        0.001534222,
+        0.001423533,
+        0.001505441,
+        0.001836462,
+        0.001920697,
+        0.001801789,
+        0.001884382,
+        3.49601e-16,
+        3.262906e-16,
+        3.984443e-16,
+        3.26887e-16,
+        3.989864e-16,
+        0.00402439,
+        0.003861789,
+        0.003785318,
+        0.004268293,
+        0.004183772
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "alternate",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            218.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            218.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              219.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              217.52,
+              63.5
+            ],
+            [
+              217.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              219.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "910R",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "910R",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "f60de22b0c63e76355c19ffc141827e53adb9e03c3a60e40666236202be2990d",
+        "trace_mm": 10.54
+      },
+      "values": [
+        0.001511714,
+        0.001314676,
+        0.001390071,
+        0.00129003,
+        0.001363954,
+        0.001662849,
+        0.00173887,
+        0.001631406,
+        0.001705943,
+        3.480831e-16,
+        3.25098e-16,
+        3.971975e-16,
+        3.247728e-16,
+        3.968722e-16,
+        0.003626374,
+        0.003479853,
+        0.003410945,
+        0.003846154,
+        0.003769992
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "open",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "820R",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 1,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "820R",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "8008d040ae88dc34d8fff58b9bacfcb1f73d11be479b535562267fea0da64161",
+        "trace_mm": 6.0
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "crossed",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "820R",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "error/shorting_items": 2,
+            "warning/lib_footprint_issues": 103,
+            "warning/solder_mask_bridge": 2
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 2,
+          "errors": 2
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "b1ae2b8aa248c912e9b38046430e9af31e8a8183d719e939ac56dfec9e44964f"
+        },
+        "devices": {
+          "resistor": "820R",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": false,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "6628e0336598b60f162b22b7c4f6b47a6c34aa808e20439bb067b5e15cbf7a85",
+        "trace_mm": 8.54
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "reverse",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "W"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "820R",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "820R",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "2f7470446a1772992094732ee6960cbda3ee8ff37bf4cd9c7fdebe12b6af377f",
+        "trace_mm": 8.54
+      },
+      "values": [
+        3.300311e-15,
+        3.135513e-15,
+        3.135946e-15,
+        3.135513e-15,
+        3.135946e-15,
+        3.46511e-15,
+        3.46511e-15,
+        3.46511e-15,
+        3.46511e-15,
+        3.001614e-16,
+        3.00053e-16,
+        3.00324e-16,
+        3.00053e-16,
+        3.002698e-16,
+        0.00402439,
+        0.003861789,
+        0.003785318,
+        0.004268293,
+        0.004183772
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "supply",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "820R",
+        "led": "RED-TRAY",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "820R",
+          "led": "RED-TRAY",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "b663201ff3a9b8293891b0cac7c502c8734d74d8db5abad4e47f5d07c3bd2b83",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001669083,
+        0.001450686,
+        0.001534222,
+        0.001423533,
+        0.001505441,
+        0.001836462,
+        0.001920697,
+        0.001801789,
+        0.001884382,
+        3.49601e-16,
+        3.262906e-16,
+        3.984443e-16,
+        3.26887e-16,
+        3.989864e-16,
+        0.00402439,
+        0.003861789,
+        0.003785318,
+        0.004268293,
+        0.004183772
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "margin",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "1.1k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "1.1k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "9a5fc724703fd42c84b98d93dafc31148415793fc19ff96aabdbec71426db330",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001261823,
+        0.001098511,
+        0.001161044,
+        0.001077865,
+        0.001139174,
+        0.001387273,
+        0.001450319,
+        0.001360977,
+        0.001422789,
+        3.510105e-16,
+        3.279712e-16,
+        4.001248e-16,
+        3.275917e-16,
+        3.997453e-16,
+        0.003,
+        0.002878788,
+        0.002821782,
+        0.003181818,
+        0.003118812
+      ]
+    }
+  },
+  {
+    "task": "L02",
+    "arm": "short_current",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            219.52,
+            63.5,
+            "W"
+          ],
+          "D910": [
+            219.52,
+            66.04,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              223.52,
+              63.5
+            ],
+            [
+              220.52,
+              63.5
+            ]
+          ],
+          [
+            [
+              218.52,
+              63.5
+            ],
+            [
+              218.52,
+              66.04
+            ]
+          ],
+          [
+            [
+              220.52,
+              66.04
+            ],
+            [
+              223.52,
+              66.04
+            ]
+          ]
+        ],
+        "resistor": "750R",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "warning/lib_footprint_issues": 103
+          },
+          "erc": {
+            "warning/footprint_link_issues": 103
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "readback": {
+          "board": "885e529fb52df2c1ee6d331755a99da9f4fd96e0b2384c40b0bb3934da0cfdf8",
+          "objects": 3368,
+          "rules": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0",
+          "parts": "53961fa2459f12795efe7348428e4d30a55de00af718d8b3df6e64201f049c6e",
+          "pins": "005ddeb105d2dafc8a773de2696d9b57119019a8600b53c12292c8eb8d5297ac",
+          "warnings": "3e1d5f1c6de07e17ec8902bd85e915936f8dabc064395a2fe8c730cc28a02710"
+        },
+        "devices": {
+          "resistor": "750R",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "904dc51b212e5b7fd1705ec45b990f274908565e951a6e991780b3ca480d5683",
+        "trace_mm": 8.54
+      },
+      "values": [
+        0.001816659,
+        0.001578156,
+        0.001669351,
+        0.001548661,
+        0.001638081,
+        0.001999314,
+        0.002091277,
+        0.00196162,
+        0.002051793,
+        3.510105e-16,
+        3.263449e-16,
+        3.984985e-16,
+        3.255317e-16,
+        3.976311e-16,
+        0.0044,
+        0.004222222,
+        0.004138614,
+        0.004666667,
+        0.004574257
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "unchanged",
+    "evidence": {
+      "patch": {},
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": null,
+        "gates": {
+          "added": false,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": false,
+          "placement": false,
+          "copper": false,
+          "readback": false
+        },
+        "saved_sha256": "c359b75162299c9eb27aba39251c1bd2a03771b4704acc59409ebdfa1a3581c5",
+        "trace_mm": 0
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "one_k",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "0ee3b247e2abb9cf79d36177daba4277df06622faab0d5bf3c2c2c7a00cf481b",
+        "trace_mm": 14.89
+      },
+      "values": [
+        0.003021713,
+        0.002771054,
+        0.002841331,
+        0.002717808,
+        0.00278671,
+        0.003261641,
+        0.003332107,
+        0.003198797,
+        0.003267885,
+        3.495468e-16,
+        3.285133e-16,
+        4.007211e-16,
+        3.268327e-16,
+        3.989864e-16,
+        0.005,
+        0.00479798,
+        0.00470297,
+        0.00530303,
+        0.00519802
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "joint",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "355a5d4707866bcb74ff729cdf3805faba1fa9a09021ef4db24cacf2c9178b23",
+        "trace_mm": 14.89
+      },
+      "values": [
+        0.001703977,
+        0.001564202,
+        0.001603461,
+        0.001533982,
+        0.001572469,
+        0.001838254,
+        0.001877616,
+        0.001802644,
+        0.001841233,
+        3.503057e-16,
+        3.258028e-16,
+        3.979564e-16,
+        3.271851e-16,
+        3.993659e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "alternate",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            81.09,
+            135.89,
+            "W"
+          ],
+          "D910": [
+            81.09,
+            147.955,
+            "E"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              135.89
+            ],
+            [
+              82.09,
+              135.89
+            ]
+          ],
+          [
+            [
+              80.09,
+              135.89
+            ],
+            [
+              80.09,
+              147.955
+            ]
+          ],
+          [
+            [
+              82.09,
+              147.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "2k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "2k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "106bab8aee2ee3d8c1cf24d25c7670e257f2878b4031d73bc74183a4a96d1e82",
+        "trace_mm": 21.875
+      },
+      "values": [
+        0.001537243,
+        0.001411393,
+        0.001446751,
+        0.001384107,
+        0.001418769,
+        0.001658212,
+        0.001693663,
+        0.001626069,
+        0.001660822,
+        3.493842e-16,
+        3.275646e-16,
+        3.997182e-16,
+        3.267243e-16,
+        3.98878e-16,
+        0.0025,
+        0.00239899,
+        0.002351485,
+        0.002651515,
+        0.00259901
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "open",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 1,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "b951953d45a5155c4c41de26576f02adbd58bc8c779bbcf57b76dc58d0e24af1",
+        "trace_mm": 11.08
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "crossed",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {
+            "error/shorting_items": 2,
+            "warning/solder_mask_bridge": 2
+          },
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 2,
+          "errors": 2
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "5990a8c3ba2fcc1ef0b388e8a2a2dca86de9171fa2529926e6798916e50f9031"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": false,
+          "protected": true,
+          "warnings": false,
+          "terminals": true,
+          "placement": true,
+          "copper": false,
+          "readback": true
+        },
+        "saved_sha256": "f60f0b052762249afe9e363a11d12507d7d0dd85bcd3327ff69a8b6e5d36c0c8",
+        "trace_mm": 14.89
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "reverse",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "S"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED",
+        "reverse": true
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED",
+          "reverse": true
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "202838adb3c05fb24636f078ad4b456393cd040294fe6d3a68f08e744506d708",
+        "trace_mm": 14.89
+      },
+      "values": [
+        4.999473e-15,
+        4.749673e-15,
+        4.750107e-15,
+        4.750107e-15,
+        4.75054e-15,
+        5.249707e-15,
+        5.250141e-15,
+        5.249707e-15,
+        5.250574e-15,
+        3.001343e-16,
+        3.000801e-16,
+        3.00324e-16,
+        3.000801e-16,
+        3.00324e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "supply",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.8k",
+        "led": "RED-TRAY",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1.8k",
+          "led": "RED-TRAY",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "18fc9f063d9bd61701f8230050335e236b59e2daf6fac54d7958048d714081f0",
+        "trace_mm": 14.89
+      },
+      "values": [
+        0.001703977,
+        0.001564202,
+        0.001603461,
+        0.001533982,
+        0.001572469,
+        0.001838254,
+        0.001877616,
+        0.001802644,
+        0.001841233,
+        3.503057e-16,
+        3.258028e-16,
+        3.979564e-16,
+        3.271851e-16,
+        3.993659e-16,
+        0.002777778,
+        0.002665544,
+        0.002612761,
+        0.002946128,
+        0.002887789
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "margin",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "2.4k",
+        "led": "RED",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "2.4k",
+          "led": "RED",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "7350bd2324eb5c2c62294145007e021039e3638f069820fddf2a8ace9153b03f",
+        "trace_mm": 14.89
+      },
+      "values": [
+        0.001286136,
+        0.0011812,
+        0.001210696,
+        0.00115834,
+        0.001187255,
+        0.0013871,
+        0.001416673,
+        0.001360184,
+        0.001389175,
+        3.479476e-16,
+        3.260467e-16,
+        3.982004e-16,
+        3.280796e-16,
+        4.002332e-16,
+        0.002083333,
+        0.001999158,
+        0.001959571,
+        0.002209596,
+        0.002165842
+      ]
+    }
+  },
+  {
+    "task": "L03",
+    "arm": "short_current",
+    "evidence": {
+      "patch": {
+        "place": {
+          "R910": [
+            85.09,
+            151.955,
+            "S"
+          ],
+          "D910": [
+            88.9,
+            151.955,
+            "N"
+          ]
+        },
+        "paths": [
+          [
+            [
+              85.09,
+              142.875
+            ],
+            [
+              85.09,
+              150.955
+            ]
+          ],
+          [
+            [
+              85.09,
+              152.955
+            ],
+            [
+              88.9,
+              152.955
+            ]
+          ],
+          [
+            [
+              88.9,
+              150.955
+            ],
+            [
+              88.9,
+              147.955
+            ]
+          ]
+        ],
+        "resistor": "1.5k",
+        "led": "AMBER",
+        "reverse": false
+      },
+      "physical": {
+        "report": {
+          "drc": {},
+          "erc": {
+            "warning/lib_symbol_issues": 18
+          },
+          "parity": 0,
+          "opens": 0,
+          "errors": 0
+        },
+        "original": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "readback": {
+          "board": "d4b23778a7a5549f8ba2db1a5d0907adcb77b17d6cc42412453a549cd4384cc9",
+          "objects": 8979,
+          "rules": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9",
+          "parts": "eb3b27a1d22b64ffcd180b94860bd61e406299daadb941661b54337e6571d4b8",
+          "pins": "4d4f4aa9a4a0278b19a90c28d386428c2db28333ed11d4cbf8574c31c16cddab",
+          "warnings": "c1a660dbe2d70131b1a48ad9135a0084e6eb65b56d56b86954afc6ac89c4a5d3"
+        },
+        "devices": {
+          "resistor": "1.5k",
+          "led": "AMBER",
+          "reverse": false
+        },
+        "gates": {
+          "added": true,
+          "native_clean": true,
+          "protected": true,
+          "warnings": true,
+          "terminals": true,
+          "placement": true,
+          "copper": true,
+          "readback": true
+        },
+        "saved_sha256": "09eaec53e90b66fd9b344af14a9e544272f0be04b70c3a39453ef575341a2789",
+        "trace_mm": 14.89
+      },
+      "values": [
+        0.001904422,
+        0.001735756,
+        0.001782737,
+        0.001702314,
+        0.001748372,
+        0.002063776,
+        0.0021109,
+        0.002023891,
+        0.00207009,
+        2.979659e-16,
+        3.014624e-16,
+        3.02655e-16,
+        3.031158e-16,
+        3.042813e-16,
+        0.003333333,
+        0.003198653,
+        0.003135314,
+        0.003535354,
+        0.003465347
+      ]
+    }
+  }
+]

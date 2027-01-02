@@ -1,0 +1,735 @@
+{
+  "candidate_boards": 28,
+  "constant": {
+    "covered": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "maximum": 4,
+    "positive_histogram": {
+      "1": 36,
+      "2": 19,
+      "3": 0,
+      "4": 9,
+      "5": 0,
+      "6": 0
+    },
+    "witness": {
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "positions": {
+        "A": 10,
+        "B": 2
+      },
+      "timing": [
+        24,
+        40,
+        2
+      ]
+    }
+  },
+  "contrasts": {
+    "S0": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.000906913391,
+          "min_margin": 0.11442116444,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 27,
+        "passing_boards": 27,
+        "passing_boms": 3,
+        "passing_schedules": 1,
+        "tested": 162
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.001122309203,
+          "min_margin": 0.114007297043,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 1,
+        "passing_boards": 1,
+        "passing_boms": 1,
+        "passing_schedules": 1,
+        "tested": 6
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.001265332778,
+          "min_margin": 0.114313463946,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 27,
+        "passing_boards": 27,
+        "passing_boms": 3,
+        "passing_schedules": 1,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.001524706227,
+          "min_margin": 0.11371440328,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 1,
+        "passing_boards": 1,
+        "passing_boms": 1,
+        "passing_schedules": 1,
+        "tested": 1
+      }
+    },
+    "S1": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.00137596382,
+          "min_margin": 0.114286642171,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 27,
+        "passing_boards": 27,
+        "passing_boms": 3,
+        "passing_schedules": 1,
+        "tested": 162
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.001676763488,
+          "min_margin": 0.11363926343,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 1,
+        "passing_boards": 1,
+        "passing_boms": 1,
+        "passing_schedules": 1,
+        "tested": 6
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.002138730612,
+          "min_margin": 0.114056415878,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.002526377438,
+          "min_margin": 0.113011043919,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 1
+      }
+    },
+    "S2": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.002886184825,
+          "min_margin": 0.113835121488,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 162
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.003375685293,
+          "min_margin": 0.112403799912,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 6
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.001782620126,
+          "min_margin": 0.114169165048,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 9,
+        "passing_boards": 9,
+        "passing_boms": 2,
+        "passing_schedules": 1,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.002152688075,
+          "min_margin": 0.113317278147,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 1
+      }
+    },
+    "S3": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.001782620126,
+          "min_margin": 0.114169165048,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 9,
+        "passing_boards": 9,
+        "passing_boms": 2,
+        "passing_schedules": 1,
+        "tested": 162
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.002152688075,
+          "min_margin": 0.113317278147,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 6
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.002886184825,
+          "min_margin": 0.113835121488,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.003375685293,
+          "min_margin": 0.112403799912,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 1
+      }
+    },
+    "S4": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.002258916388,
+          "min_margin": 0.114030840746,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 162
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.002705988047,
+          "min_margin": 0.112937578208,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            40,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 6
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.003750276824,
+          "min_margin": 0.113578206559,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.004350945057,
+          "min_margin": 0.111697302202,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 1
+      }
+    },
+    "X": {
+      "both": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.001783528258,
+          "min_margin": 0.11417758143,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            24,
+            32,
+            2
+          ]
+        },
+        "passed": 8,
+        "passing_boards": 8,
+        "passing_boms": 2,
+        "passing_schedules": 1,
+        "tested": 108
+      },
+      "firmware": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.002167778074,
+          "min_margin": 0.113316513157,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            24,
+            32,
+            2
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 4
+      },
+      "hardware": {
+        "best": {
+          "design": [
+            "isolated",
+            68,
+            150,
+            33,
+            100
+          ],
+          "max_error": 0.010195286577,
+          "min_margin": 0.109585260771,
+          "positions": {
+            "A": 10,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            1
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 27
+      },
+      "keep": {
+        "best": {
+          "design": [
+            "isolated",
+            39,
+            82,
+            56,
+            100
+          ],
+          "max_error": 0.011619916013,
+          "min_margin": 0.106323781541,
+          "positions": {
+            "A": 8,
+            "B": 1
+          },
+          "timing": [
+            40,
+            32,
+            1
+          ]
+        },
+        "passed": 0,
+        "passing_boards": 0,
+        "passing_boms": 0,
+        "passing_schedules": 0,
+        "tested": 1
+      }
+    }
+  },
+  "fixtures": {
+    "12": {
+      "deadline_us": 112,
+      "nearest_error_boundary": 0.000433087614,
+      "options": 7,
+      "tested": 196
+    },
+    "22": {
+      "deadline_us": 112,
+      "nearest_error_boundary": 0.000138730612,
+      "options": 7,
+      "tested": 196
+    },
+    "29": {
+      "deadline_us": 112,
+      "nearest_error_boundary": 1.5352187e-05,
+      "options": 7,
+      "tested": 196
+    },
+    "36": {
+      "deadline_us": 112,
+      "nearest_error_boundary": 0.000258916388,
+      "options": 7,
+      "tested": 196
+    },
+    "4": {
+      "deadline_us": 96,
+      "nearest_error_boundary": 2.0051546e-05,
+      "options": 5,
+      "tested": 140
+    }
+  },
+  "min_static_clearance": 0.000171115032,
+  "unique_boms": 3,
+  "unique_combinations": 924
+}

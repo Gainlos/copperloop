@@ -1,0 +1,639 @@
+{
+  "protocol": "copperloop-catalogue-sensitivity-1",
+  "designs": 672,
+  "accepted": 27,
+  "failed": 645,
+  "omissions": {
+    "existing": {
+      "violations": 448,
+      "sole_failure": 0,
+      "witness": null
+    },
+    "addition": {
+      "violations": 351,
+      "sole_failure": 44,
+      "witness": "0071"
+    },
+    "startup": {
+      "violations": 517,
+      "sole_failure": 20,
+      "witness": "0083"
+    },
+    "near_short": {
+      "violations": 504,
+      "sole_failure": 0,
+      "witness": null
+    },
+    "accessory_fault": {
+      "violations": 518,
+      "sole_failure": 30,
+      "witness": "0009"
+    },
+    "purchase": {
+      "violations": 48,
+      "sole_failure": 0,
+      "witness": null
+    }
+  },
+  "subsets": [
+    {
+      "retain": [],
+      "false_accepts": 645,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing"
+      ],
+      "false_accepts": 197,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "addition"
+      ],
+      "false_accepts": 294,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "startup"
+      ],
+      "false_accepts": 128,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "near_short"
+      ],
+      "false_accepts": 141,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "accessory_fault"
+      ],
+      "false_accepts": 127,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "purchase"
+      ],
+      "false_accepts": 597,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition"
+      ],
+      "false_accepts": 63,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup"
+      ],
+      "false_accepts": 128,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "near_short"
+      ],
+      "false_accepts": 141,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "accessory_fault"
+      ],
+      "false_accepts": 127,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "purchase"
+      ],
+      "false_accepts": 181,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup"
+      ],
+      "false_accepts": 32,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "near_short"
+      ],
+      "false_accepts": 63,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "accessory_fault"
+      ],
+      "false_accepts": 27,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "addition",
+        "purchase"
+      ],
+      "false_accepts": 265,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "startup",
+        "near_short"
+      ],
+      "false_accepts": 110,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "startup",
+        "accessory_fault"
+      ],
+      "false_accepts": 62,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "startup",
+        "purchase"
+      ],
+      "false_accepts": 126,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 71,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 129,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 116,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup"
+      ],
+      "false_accepts": 32,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "near_short"
+      ],
+      "false_accepts": 63,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "accessory_fault"
+      ],
+      "false_accepts": 27,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "purchase"
+      ],
+      "false_accepts": 51,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "near_short"
+      ],
+      "false_accepts": 110,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "accessory_fault"
+      ],
+      "false_accepts": 62,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "purchase"
+      ],
+      "false_accepts": 126,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 71,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 129,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 116,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "near_short"
+      ],
+      "false_accepts": 32,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "accessory_fault"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "purchase"
+      ],
+      "false_accepts": 30,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 27,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "addition",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 51,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 20,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "startup",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 44,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "startup",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 108,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "startup",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 62,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 64,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "near_short"
+      ],
+      "false_accepts": 32,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "accessory_fault"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "purchase"
+      ],
+      "false_accepts": 30,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 27,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 51,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 20,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 44,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 108,
+      "witness": "0001"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 62,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 64,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 30,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "addition",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 20,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "startup",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 44,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "near_short",
+        "accessory_fault"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "near_short",
+        "purchase"
+      ],
+      "false_accepts": 30,
+      "witness": "0009"
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 20,
+      "witness": "0083"
+    },
+    {
+      "retain": [
+        "existing",
+        "startup",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 44,
+      "witness": "0071"
+    },
+    {
+      "retain": [
+        "addition",
+        "startup",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    },
+    {
+      "retain": [
+        "existing",
+        "addition",
+        "startup",
+        "near_short",
+        "accessory_fault",
+        "purchase"
+      ],
+      "false_accepts": 0,
+      "witness": null
+    }
+  ],
+  "matching": 8,
+  "minimum": [
+    [
+      "addition",
+      "startup",
+      "accessory_fault"
+    ]
+  ],
+  "nominal_only_false_accepts": [
+    "0096",
+    "0123",
+    "0147",
+    "0163"
+  ],
+  "reference": {
+    "id": "0149",
+    "false_rejects": 26,
+    "matching_values": {
+      "0": 20,
+      "1": 6,
+      "2": 1
+    }
+  },
+  "review_sha256": "46c8e553a4c28b106f49addebb4850f0b604090a85e4a6ab56ca52a02f177a79"
+}

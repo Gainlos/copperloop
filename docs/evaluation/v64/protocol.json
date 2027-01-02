@@ -1,0 +1,47 @@
+{
+  "arms": [
+    "keep",
+    "timing",
+    "resistors",
+    "fixed",
+    "guarded",
+    "joint"
+  ],
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "electrical.py": "ab40ef9f8e8fb50d223b497547cd4083647b93f3c223cd27b05a6b079c31f98d",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "231f7f4161d64d1d20f20f9c7e64a9506d8a5c9c5813a63330e84f9408a4f2b3"
+  },
+  "history": "ff2f88c2778800dadb7ea29fee27fbf316a3377c88fe7c27eef378c71aa181d4",
+  "incident": "94c5dce329cfc0c68a7835af7addc16af6df3950c12f56f005df93d4f67572c7",
+  "jobs": [
+    "CTL01-cc",
+    "CTL01-pull",
+    "PWR05-pull",
+    "PWR10-cc"
+  ],
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "limits": [
+    0.05,
+    0.002,
+    10000000
+  ],
+  "modules": {
+    "../lineage/gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+    "../lineage/runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+    "../transferlab/archive": "5477bacd4ff2b94e2b118db931c73c6ea9de29920e46b9c5490c5a235a957613",
+    "../transferlab/native": "0b9a56a85419329f800c2db1bfd85d6657b4dc295f52bd5b481b92ac88512399",
+    "analytic": "967e22596c9ee3ec6bc0c0f52ad6758458c3d99c9cb10d5a4e71d16eee31799b",
+    "changes": "303d46c9607328a5401611cfb4c3a9a5cff6e24979671c229836b4c9f2b37c48",
+    "contract": "064acb5be60d7f1f294a19ab15c9edabf16583270c7fbd1792d5a4d9ce2000a3",
+    "instrument": "95583d167252fdaeb1128838ef5b1fd746a466d8108875e22c1adc96a12a87d1",
+    "inventory": "0fa956d8aa12f73f775bc697619e5008fdbc8cb2a8d79ca1641ae4f3e23ae0ab",
+    "native": "c0d64c9a85b66d1e26a4e32931291f56c7e775b57f00d53d5bf4877dfb8b2462",
+    "participant": "231f7f4161d64d1d20f20f9c7e64a9506d8a5c9c5813a63330e84f9408a4f2b3",
+    "study": "87f2da95c537ee0a8c02aa977b3e8419bae2c3e4aefa877f14434b3dc894aadd"
+  },
+  "plan": "b199f7f3e67bb8408eabbbea1c0ed2e06d2697bd4823b5db9291cc42ca712b06",
+  "schema": "sampling-replacement-1",
+  "source": "63f3a73ee18ab278b26f62af14d61ae170bc0d8eeaa32e838fe093b99f406c8d"
+}

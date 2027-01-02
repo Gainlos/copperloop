@@ -1,0 +1,33 @@
+{
+  "accepted": "ff2f88c2778800dadb7ea29fee27fbf316a3377c88fe7c27eef378c71aa181d4",
+  "jobs": [
+    "CTL01-cc",
+    "PWR10-cc",
+    "CTL01-pull",
+    "PWR05-pull"
+  ],
+  "modules": {
+    "artifacts": "eb91141809619979d080693751c7c27d627d2d1454dbec6fa906d5333c745287",
+    "guard": "39df7956c3fde8dc656335e30ef4fbd7ce7bb216275872813fc758ecee3f0785",
+    "judge": "9a5f41678af51e7d3cfa5b0a87bdc1a4f96a12fe78afec3c09218fac9dde1b52",
+    "native": "22536959133d045a549cdd08e2dc421b7e283573eb543070ef026bcb134489ec",
+    "reader": "ad1ec7b8dbedd7fe49d5ba84157507d57b2204ecf76efabca7269b17f85192cf",
+    "study": "d543275abef92dc764c97a5e2cc011b1b84efbe65dfe0ce3f48fbfd3263648c1",
+    "variants": "8af4e72557f503ba1641c01989877028f87b899b9d2ed1d6164364f40cfa5d86"
+  },
+  "plan": "8e5bb7dae43b83f43e18a38f38e669323bae1f8a60bd02c9a285580007272df2",
+  "readers": [
+    "native",
+    "reader"
+  ],
+  "schema": "recipe-free-paired-audit-1",
+  "source": "63f3a73ee18ab278b26f62af14d61ae170bc0d8eeaa32e838fe093b99f406c8d",
+  "variants": [
+    "uuid_ok",
+    "uuid_bad",
+    "order_ok",
+    "order_bad",
+    "split_ok",
+    "split_bad"
+  ]
+}

@@ -1,0 +1,1910 @@
+{
+  "audit": "4d4460bf744aecf197ebf747b89379827d7507ffa8092a2ebed21a9bba3f90d3",
+  "batches": [
+    "a2e885ebac76b5c9c6b198b8a1baad1d31f4e3c24c850b8586d77e3de0df1e04",
+    "a2e885ebac76b5c9c6b198b8a1baad1d31f4e3c24c850b8586d77e3de0df1e04"
+  ],
+  "parents": [
+    "0d55de386d77b6cbef90ef505b2e90687cee68de8c3f3286586f5e082104a834",
+    "0d20a9cc87ca48ae6b0ea936e86ff60c54882e6afbfd0036ca08900ca8b11a9c"
+  ],
+  "payload": "914bb491cface420c14a9c15d7d42d7ce7cc4e127c538aedca3db3bd07803f31",
+  "protocol": {
+    "check": "fd27d5b6b810c02a106b89cdb39c661c72e64f3dd29c0824c53b90e3f05ac7be",
+    "client": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f",
+    "driver": "2dd319878f260e68434c6e54aa5335f670950c571526a32de07de60f95ff9503",
+    "hub": "ebd8c8e9bb0d86ec622eb3e60d382ea93abf52067dfbe5c39eef14ccebfda3c2",
+    "lever": "19ac81c0cec5e9eead3efd0e55807f7672ecf6342d3ac9b2add616bc4f9f2b23",
+    "meter": "4f79594f96d05acbeee39a68b7c72d9303901f525d4ba6cfbef8b954e631c406",
+    "plan": "79e4be0f3222e81d38045fc33732cd6bcd17e88c5b063208019c3b47b9099335",
+    "referee": "e8c03a2b433353ea083447ab797928786af9299cf1eb80bf7a26edf83f9f0016"
+  },
+  "results": {
+    "hub": {
+      "arms": {
+        "adaptive": {
+          "0": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 228,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 52,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 733,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 69,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 49,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 1082,
+            "released": 193,
+            "violations": 22245
+          },
+          "12": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "released": 144,
+            "violations": 22245
+          },
+          "16": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escape_examples": [],
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "omission_examples": [],
+            "released": 144,
+            "violations": 22245
+          },
+          "4": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 211,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 31,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 69,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 22,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 311,
+            "released": 166,
+            "violations": 22245
+          },
+          "8": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 211,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 31,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 69,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 22,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 311,
+            "released": 166,
+            "violations": 22245
+          }
+        },
+        "orthogonal": {
+          "0": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 228,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 52,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 733,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 69,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 49,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 1082,
+            "released": 193,
+            "violations": 22245
+          },
+          "12": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 6,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 4,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 10,
+            "released": 144,
+            "violations": 22245
+          },
+          "16": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 6,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 4,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escape_examples": [],
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 10,
+            "omission_examples": [
+              "B01.407",
+              "B04.153",
+              "B04.345",
+              "B05.407",
+              "B06.066",
+              "B07.407",
+              "B08.407",
+              "B09.407"
+            ],
+            "released": 144,
+            "violations": 22245
+          },
+          "4": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 24,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 66,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 16,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 98,
+            "released": 160,
+            "violations": 22245
+          },
+          "8": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 6,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 4,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 10,
+            "released": 144,
+            "violations": 22245
+          }
+        },
+        "sample": {
+          "0": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 228,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 52,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 733,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 69,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 49,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 1082,
+            "released": 193,
+            "violations": 22245
+          },
+          "12": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 7,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 25,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 66,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 16,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 98,
+            "released": 160,
+            "violations": 22245
+          },
+          "16": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 7,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 24,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 66,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escape_examples": [
+              "B03.022",
+              "B03.337",
+              "B03.634",
+              "B03.682",
+              "B03.683",
+              "B03.684",
+              "B03.685",
+              "B03.686"
+            ],
+            "escaped": 16,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 97,
+            "omission_examples": [
+              "B01.407",
+              "B02.022",
+              "B02.337",
+              "B02.344",
+              "B02.351",
+              "B02.358",
+              "B02.365",
+              "B02.372"
+            ],
+            "released": 160,
+            "violations": 22245
+          },
+          "4": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 7,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 29,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 66,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 16,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 102,
+            "released": 160,
+            "violations": 22245
+          },
+          "8": {
+            "by_requirement": {
+              "active": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "bleed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "ceiling": {
+                "false_alarm": 0,
+                "missed": 7,
+                "violations": 4878
+              },
+              "feed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2600
+              },
+              "recover": {
+                "false_alarm": 0,
+                "missed": 29,
+                "violations": 6431
+              },
+              "reference": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 2544
+              },
+              "shed": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 5076
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 66,
+                "violations": 716
+              }
+            },
+            "defective": 9192,
+            "escaped": 16,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 102,
+            "released": 160,
+            "violations": 22245
+          }
+        }
+      },
+      "designs": 9336,
+      "sampling": {
+        "0": {
+          "escaped": {
+            "max": 49,
+            "mean": 49.0,
+            "median": 49.0,
+            "min": 49
+          },
+          "missed": {
+            "max": 1082,
+            "mean": 1082.0,
+            "median": 1082.0,
+            "min": 1082
+          }
+        },
+        "12": {
+          "escaped": {
+            "max": 21,
+            "mean": 5.4688,
+            "median": 0.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 223,
+            "mean": 70.375,
+            "median": 34.0,
+            "min": 0
+          }
+        },
+        "16": {
+          "escaped": {
+            "max": 16,
+            "mean": 2.5312,
+            "median": 0.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 207,
+            "mean": 42.4219,
+            "median": 22.5,
+            "min": 0
+          }
+        },
+        "4": {
+          "escaped": {
+            "max": 48,
+            "mean": 20.1562,
+            "median": 21.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 1050,
+            "mean": 274.0312,
+            "median": 254.0,
+            "min": 10
+          }
+        },
+        "8": {
+          "escaped": {
+            "max": 31,
+            "mean": 9.7188,
+            "median": 7.5,
+            "min": 0
+          },
+          "missed": {
+            "max": 302,
+            "mean": 105.9062,
+            "median": 93.0,
+            "min": 3
+          }
+        }
+      }
+    },
+    "lever": {
+      "arms": {
+        "adaptive": {
+          "0": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 7,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 112,
+            "released": 34,
+            "violations": 904
+          },
+          "12": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "released": 27,
+            "violations": 904
+          },
+          "16": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escape_examples": [],
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "omission_examples": [],
+            "released": 27,
+            "violations": 904
+          },
+          "4": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 7,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 104,
+            "released": 34,
+            "violations": 904
+          },
+          "8": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 24,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 4,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 96,
+            "released": 31,
+            "violations": 904
+          }
+        },
+        "orthogonal": {
+          "0": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 7,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 112,
+            "released": 34,
+            "violations": 904
+          },
+          "12": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "released": 27,
+            "violations": 904
+          },
+          "16": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escape_examples": [],
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "omission_examples": [],
+            "released": 27,
+            "violations": 904
+          },
+          "4": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 4,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 96,
+            "released": 31,
+            "violations": 904
+          },
+          "8": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 4,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 96,
+            "released": 31,
+            "violations": 904
+          }
+        },
+        "sample": {
+          "0": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 64,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 32,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 7,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 112,
+            "released": 34,
+            "violations": 904
+          },
+          "12": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "released": 27,
+            "violations": 904
+          },
+          "16": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escape_examples": [],
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "omission_examples": [],
+            "released": 27,
+            "violations": 904
+          },
+          "4": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 8,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 3,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 8,
+            "released": 30,
+            "violations": 904
+          },
+          "8": {
+            "by_requirement": {
+              "bridge": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "common": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "contact": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 128
+              },
+              "injected": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "open": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              },
+              "power": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 64
+              },
+              "pressed_high": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 216
+              },
+              "pressed_low": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 352
+              },
+              "released": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 144
+              },
+              "short": {
+                "false_alarm": 0,
+                "missed": 0,
+                "violations": 0
+              }
+            },
+            "defective": 485,
+            "escaped": 0,
+            "false_alarm": 0,
+            "false_reject": 0,
+            "missed": 0,
+            "released": 27,
+            "violations": 904
+          }
+        }
+      },
+      "designs": 512,
+      "sampling": {
+        "0": {
+          "escaped": {
+            "max": 7,
+            "mean": 7.0,
+            "median": 7.0,
+            "min": 7
+          },
+          "missed": {
+            "max": 112,
+            "mean": 112.0,
+            "median": 112.0,
+            "min": 112
+          }
+        },
+        "12": {
+          "escaped": {
+            "max": 4,
+            "mean": 0.0938,
+            "median": 0.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 64,
+            "mean": 3.625,
+            "median": 0.0,
+            "min": 0
+          }
+        },
+        "16": {
+          "escaped": {
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0
+          }
+        },
+        "4": {
+          "escaped": {
+            "max": 7,
+            "mean": 2.4219,
+            "median": 3.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 104,
+            "mean": 41.375,
+            "median": 32.0,
+            "min": 0
+          }
+        },
+        "8": {
+          "escaped": {
+            "max": 4,
+            "mean": 0.5781,
+            "median": 0.0,
+            "min": 0
+          },
+          "missed": {
+            "max": 72,
+            "mean": 10.625,
+            "median": 0.0,
+            "min": 0
+          }
+        }
+      }
+    }
+  },
+  "source": "a2e885ebac76b5c9c6b198b8a1baad1d31f4e3c24c850b8586d77e3de0df1e04"
+}

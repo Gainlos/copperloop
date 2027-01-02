@@ -1,0 +1,416 @@
+{
+  "assembly-f01": {
+    "nop": {
+      "grade_sha256": "8afcc995cd24345d58895fbf1e1d4175b70573d98c094010e66704d6d2722c91",
+      "status": "delivery_failure",
+      "passed": false,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "4eed7547bbe05cfb99007c41c6a99ca0d8890371921fe453e6135c4f9a129a36"
+    },
+    "oracle": {
+      "grade_sha256": "0384267125e04e058aaaadb10d715bb332a6485b76d88adcf0296589f7f72099",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "556a59bce94e491da523c942a17f07f29d0e409c5fb78cf713078fb691f902ef"
+    }
+  },
+  "assembly-f02": {
+    "nop": {
+      "grade_sha256": "49fce91673020a5276e11b1c71ce1b814ac71847c44363f4c99d3e80a7372dd9",
+      "status": "delivery_failure",
+      "passed": false,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "a424931e0fcbaccbb912c6f6a1b1f12e9a56f73517bc80e9bbd89128597419aa"
+    },
+    "oracle": {
+      "grade_sha256": "8752b8621c67c04b9fb092331a0163213d4bb73e8bec9e05b76b848e7f80eca0",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "7ff3d40c109902a333dc05d154bba7559d61fc36b5b2d1f5981b3687f2132c0c"
+    }
+  },
+  "assembly-f03": {
+    "nop": {
+      "grade_sha256": "d32a2573c6938fa0386798840daea74c1382393a32363421a69d0335bc89e71f",
+      "status": "delivery_failure",
+      "passed": false,
+      "measurements": 40,
+      "ticks": 0,
+      "artifact_sha256": "5b1132de21c287b591ee6c09d9ce7c4bdc7eb307a43e98ca0fbf0959e6ce75b3"
+    },
+    "oracle": {
+      "grade_sha256": "1f62ce3ffdb728ff6768c31c51fbe7c93139011cd820d472fb9c2d87a2ae353d",
+      "status": "pass",
+      "passed": true,
+      "measurements": 40,
+      "ticks": 0,
+      "artifact_sha256": "d5f272e02deaaf7c84318bb883e023ce4a00156e2f2ab572526bc4d936bd4b62"
+    }
+  },
+  "assembly-f04": {
+    "nop": {
+      "grade_sha256": "d9e02ac2538849f2b89c28e71e49d9cd926cbd45db9bae7fc623b8a69d7197e4",
+      "status": "delivery_failure",
+      "passed": false,
+      "measurements": 85,
+      "ticks": 0,
+      "artifact_sha256": "1a5978e61727ec2499aa6dcbcdc4a8ecafee8ce490d1f7b001c1ab0bce475ea0"
+    },
+    "oracle": {
+      "grade_sha256": "0f228f8737ec3d2722c311bfacafd0ba173ef71ba6b6e46a2db632451d1e8058",
+      "status": "pass",
+      "passed": true,
+      "measurements": 85,
+      "ticks": 0,
+      "artifact_sha256": "0442bd4602d1361021dce1783cf727f9ecba3e67296113e2914ccaede6ba4935"
+    }
+  },
+  "circuit-f01": {
+    "nop": {
+      "grade_sha256": "f52c3593037fbb2077828e39d4fe9f6e1ca812fe5464d5b46fc834d7116b6f16",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "e5323e107e39031751dfadd771168524299e1848605557d3d025f564827b7af4"
+    },
+    "oracle": {
+      "grade_sha256": "6356364fd02cf233bbae5b44093c8806a4146f4b0da971ff0f84907e3b4531b2",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "eeb24fb5c7678b88f58de9ba667f704370127647724870cb9d9fb89633b99a3f"
+    }
+  },
+  "circuit-f02": {
+    "nop": {
+      "grade_sha256": "d68783ad07337adb1e58ba920f14f79ea12a2a2468be8c04152c0ef515bd54fd",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "7c93c39d3dd16e861091fc0a1e7d209b112a82a3d8f1f60420d05b2f9fc7d622"
+    },
+    "oracle": {
+      "grade_sha256": "4bb749e81acfac4c0b2284b40d78ffce25fb0bdccaf981037bb8ca128e823fd4",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "6117217e6b4e5d39a27c4b19c85bad76ede014f2958439e8ac6d9ffea1b34e03"
+    }
+  },
+  "circuit-f03": {
+    "nop": {
+      "grade_sha256": "5192865721f1b4d529c48ebc0f974e4af0250d59fedf10d54dd1a2103e5a925f",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 40,
+      "ticks": 0,
+      "artifact_sha256": "48118ac7876daa29146e5d35790b7b9f47655c87990f240045fef8ea06bd9ad5"
+    },
+    "oracle": {
+      "grade_sha256": "76db10ac1859d76908f6bc2ec4e92dafca9b2047e5b3d3e4bf0d80d7fb794201",
+      "status": "pass",
+      "passed": true,
+      "measurements": 40,
+      "ticks": 0,
+      "artifact_sha256": "cc140f09117df2dc66781851ab5e7ba5282f5f934607c80ae56dfcce824c6b2f"
+    }
+  },
+  "circuit-f04": {
+    "nop": {
+      "grade_sha256": "98175f02e9d0beb87c5a8ee0e035211d0af71e33347c7b86d169101cde42ed60",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 85,
+      "ticks": 0,
+      "artifact_sha256": "a294be746fb6aa5ee556e4c3feca972d74fa4b0bf98b4f94bc99a4abd4e8095a"
+    },
+    "oracle": {
+      "grade_sha256": "e89654d401ccd05e9c02b1190c46660959facf39d2659aef9118bb0a09004271",
+      "status": "pass",
+      "passed": true,
+      "measurements": 85,
+      "ticks": 0,
+      "artifact_sha256": "4a6d9c6335c21ffe67c1b7e26fba4b7c4b0b4a9b95af99391446b020ea7b3e88"
+    }
+  },
+  "design-d01": {
+    "nop": {
+      "grade_sha256": "039242b5be8d0689cb3e44b4abf4a94ee7b41c48c68551211dab06f1ac160dbc",
+      "status": "physical_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "b3a37daf58d44fd92a2cb714e2ff9e2c3ead964d81d8a28f5e600e9b45a97404"
+    },
+    "oracle": {
+      "grade_sha256": "86dce958fa98a4590da42b33d91095e9e6472d01193c981c9d35b4069e9cb311",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "f829026ee82f485e1a45435a348e018b8c439756fec56d84cfe003fb07d9b417"
+    }
+  },
+  "design-d02": {
+    "nop": {
+      "grade_sha256": "b55cdf5ad584a0aba811359a93a06456082395375ef8c3bafce911a4e6d10d86",
+      "status": "physical_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "b3a37daf58d44fd92a2cb714e2ff9e2c3ead964d81d8a28f5e600e9b45a97404"
+    },
+    "oracle": {
+      "grade_sha256": "34378645797f5e0f4a5686690556e0008612c229a02c44ea82ac906739600f7a",
+      "status": "pass",
+      "passed": true,
+      "measurements": 20,
+      "ticks": 0,
+      "artifact_sha256": "6471783c53e6d7599dbb3c72a5e32c5aff25730143e6659afcc2226e0565c287"
+    }
+  },
+  "design-d03": {
+    "nop": {
+      "grade_sha256": "3e67a775db4a54fa4bc1582a245ff296aab8652b5b786545d467f9552f22315f",
+      "status": "physical_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "b3a37daf58d44fd92a2cb714e2ff9e2c3ead964d81d8a28f5e600e9b45a97404"
+    },
+    "oracle": {
+      "grade_sha256": "3b62fa0e276d8b43a8aa3a4490d5392c84b0d6c74128a0608afbcef93c23c9cd",
+      "status": "pass",
+      "passed": true,
+      "measurements": 40,
+      "ticks": 0,
+      "artifact_sha256": "9e26e7c5735e0cd34f4a25ea41a43efbbf4f0cde65db4c16529d6be9c9249ce0"
+    }
+  },
+  "design-d04": {
+    "nop": {
+      "grade_sha256": "f92b82cc9b8dc3b44f990396d2ed89fd319da42d920bb8a322a9083858f2ce3b",
+      "status": "physical_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "b3a37daf58d44fd92a2cb714e2ff9e2c3ead964d81d8a28f5e600e9b45a97404"
+    },
+    "oracle": {
+      "grade_sha256": "a0ee0fad157a72600c9f53be56e328089b5328c4096999fae843630e0de912d1",
+      "status": "pass",
+      "passed": true,
+      "measurements": 25,
+      "ticks": 0,
+      "artifact_sha256": "ec133edbf44b77f2a4fd6d9985b1bc916b57e9d127954fcf8a0aaaecd85d18de"
+    }
+  },
+  "design-d05": {
+    "nop": {
+      "grade_sha256": "552b8e23d2e5fb350c602de993da21f4daf104d4e60efe48f731a0f3524b06a0",
+      "status": "physical_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "b3a37daf58d44fd92a2cb714e2ff9e2c3ead964d81d8a28f5e600e9b45a97404"
+    },
+    "oracle": {
+      "grade_sha256": "a961f25e4e1122682018f7c6627a3646c1644d3209439a581b6bdbe13d8b96bb",
+      "status": "pass",
+      "passed": true,
+      "measurements": 799,
+      "ticks": 0,
+      "artifact_sha256": "0d09cca0ca4ea347f15e6311345b6f298270f1861b2c924a52b23f880e267351"
+    }
+  },
+  "firmware-w01": {
+    "nop": {
+      "grade_sha256": "d02b25b470d48821cc4894fe08fb2aaf2d978112ed64569972063d3a769b06cb",
+      "status": "hardware_failure",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "42dfc192cd33a07da0122d606312e5b0128185f04ac6e7ddaffe025b0eba2f26"
+    },
+    "oracle": {
+      "grade_sha256": "ea002758d8e08908459239fb1b765efd869fa474e622a0714f3ab8f76b1f9fb7",
+      "status": "pass",
+      "passed": true,
+      "measurements": 0,
+      "ticks": 6400,
+      "artifact_sha256": "d8c28497b491c80245d1a9d3b833b1f1dc24f6d196dadd291a1008fabf64bd55"
+    }
+  },
+  "indicator-l01": {
+    "nop": {
+      "grade_sha256": "d27ec50fd26e8be68e623e75e1cdb9abc4126e711491381be83de049345b50ff",
+      "status": "missing_feature",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "0b9c1b9632687493f610f2a8ea7b104cc0aa6171c4e6be4166eb9e387a50c965"
+    },
+    "oracle": {
+      "grade_sha256": "e91ddef15f5938bb9a61171faf66b02ea54ab06ed3b56b97835fb25c7f892ca6",
+      "status": "pass",
+      "passed": true,
+      "measurements": 19,
+      "ticks": 0,
+      "artifact_sha256": "3fb7ff69a5665d9fc21d71c734f91058c2b12fe9e6a7ed824ebcc1beacb13b03"
+    }
+  },
+  "indicator-l02": {
+    "nop": {
+      "grade_sha256": "5437ed2fd35fd5b1cbfa0b7d095d1c2985c812622e290940a82a078743b7664f",
+      "status": "missing_feature",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "0b9c1b9632687493f610f2a8ea7b104cc0aa6171c4e6be4166eb9e387a50c965"
+    },
+    "oracle": {
+      "grade_sha256": "758126f54a7bf93ea0021518ca0c62c5123a0d27ffc7f4173e30f65812b62f67",
+      "status": "pass",
+      "passed": true,
+      "measurements": 19,
+      "ticks": 0,
+      "artifact_sha256": "c8421a74281d29c99984f555d20d72a8da9a042ccef56d9297846d712ca30454"
+    }
+  },
+  "indicator-l03": {
+    "nop": {
+      "grade_sha256": "b7a88f358f3ef171d61587787ca3866cb3b2fd77560d4921d2b74f091a0a266f",
+      "status": "missing_feature",
+      "passed": false,
+      "measurements": 0,
+      "ticks": 0,
+      "artifact_sha256": "0b9c1b9632687493f610f2a8ea7b104cc0aa6171c4e6be4166eb9e387a50c965"
+    },
+    "oracle": {
+      "grade_sha256": "36e509f9eb3f1000d41efedb0b4e0fd5018385d14b72f31dc4777d4a7128db86",
+      "status": "pass",
+      "passed": true,
+      "measurements": 19,
+      "ticks": 0,
+      "artifact_sha256": "d369f49a055e4311e610006b8efa24ab86fcb27697c1f621bf692856077891c1"
+    }
+  },
+  "receivers-n01": {
+    "nop": {
+      "grade_sha256": "3da13a7f299b616654cc6233416b3b92005f28e8721ffd0736298f596cad10b7",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "890592b983bc3e4abceb87b093055d362a29335d18740f664da66ffff612b5df",
+      "status": "pass",
+      "passed": true,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "a61e2c8c018ad70cc826f4af0bb5832d5d712eab095de15638111fe08a25f74f"
+    }
+  },
+  "receivers-n03": {
+    "nop": {
+      "grade_sha256": "0e19f40b82c74f0218ca666927b5dcfb02719caa302547f7d7b0ae32e94f31d4",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "842bd293cc2db8b91a94e2bde73fadea9db652310d339810ddd60574da136577",
+      "status": "pass",
+      "passed": true,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "1d56468225cd5c4af6b2ea375a85d5e095bddcdbb67b160e1318580b7013a635"
+    }
+  },
+  "receivers-n04": {
+    "nop": {
+      "grade_sha256": "66f39579b15bdf3f7140deb0911920839c02ccdc886894be9d8667711af40208",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 520,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "616e4f440cc8bcdc51a46e5dad76d0013ce36a13e5dd643d8132ad84d8af4a01",
+      "status": "pass",
+      "passed": true,
+      "measurements": 520,
+      "ticks": 0,
+      "artifact_sha256": "82731f43fe4f7a39dd771120ce9e9aef77be375f9d0f11344eb1c177adb74cd6"
+    }
+  },
+  "receivers-n05": {
+    "nop": {
+      "grade_sha256": "2b422632859b2a888af36128c7b9199ae63ef8e258987258bacbb82ed60bde4c",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 520,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "c8dffb40e6291b36e7bb1d76d7f8252b2d45c55dd82388fde76d06309daa3670",
+      "status": "pass",
+      "passed": true,
+      "measurements": 520,
+      "ticks": 0,
+      "artifact_sha256": "460cda72275f6ed53be233bdb14fd5de6d09afcbd02f794c31282b03bac1adc0"
+    }
+  },
+  "sense-n01": {
+    "nop": {
+      "grade_sha256": "bfac177269f52b75c9d1802ac7668a577578d31fc333f12304dc56ebc8f9bb0c",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "d034933dd99b1bffd224c3e3abda5bd44f1289735c36c344041a7eb6517d2c45",
+      "status": "pass",
+      "passed": true,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "a61e2c8c018ad70cc826f4af0bb5832d5d712eab095de15638111fe08a25f74f"
+    }
+  },
+  "sense-n02": {
+    "nop": {
+      "grade_sha256": "b824f7aee4ba1b549d90c04252e7fcabb61133a11ffeac09ed0b9b67484c90f5",
+      "status": "electrical_failure",
+      "passed": false,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "4249360b598e69d61a05a7b4a80841774491aaca43c9139c856b07afd8aa8bca"
+    },
+    "oracle": {
+      "grade_sha256": "11dc91986695fff054c856d014a1b2386059bce683cd5bc5295c485bce952973",
+      "status": "pass",
+      "passed": true,
+      "measurements": 54,
+      "ticks": 0,
+      "artifact_sha256": "9d6422e22b63233477231c4e77821bc355a5ff178761555a6c1666a03da15320"
+    }
+  }
+}

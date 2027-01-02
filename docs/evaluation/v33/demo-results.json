@@ -1,0 +1,109 @@
+{
+  "task": "T00",
+  "kit": "33936d33e6c423f286efb84f0af9d38da07ee5b3091c13e67b3f3be8b28bab83",
+  "scope": "Public engineering demonstrations. One design per arm. Not a model benchmark.",
+  "controls": {
+    "fixed": {
+      "status": "electrical_failure",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "agreement": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": false
+      },
+      "submitted": {
+        "design.json": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+        "submission.kicad_pcb": "6e0450f986627be665f14c84dbdfafc0a69a6f58724896f1f8a95bab548cdd37",
+        "submission.kicad_sch": "34c06cd3dad6ed99146cd20e65c7ea48b92a573ffbc93ff5985b75a847fbe821",
+        "bom.csv": "7a65ba3ff47edd87b025981a6efa7db5cded178acc41a5409a9de73a46a1353a"
+      },
+      "engines": {
+        "kicad": "10.0.8",
+        "ngspice": "44.2"
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 7,
+        "trace_mm": 135.89,
+        "worst_margin": -4.656094527363187
+      },
+      "saved": "ddf619fb8a7f9903fdd3f1f1d62124536767159baebc94adff2f649f57c7df0e",
+      "observations": 63,
+      "outside": 54,
+      "maximum_disagreement_v": 1.1102230246251565e-16
+    },
+    "search": {
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "agreement": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "submitted": {
+        "design.json": "5e0540b539554872adb59cbafb02d97cc0e86da3aae1f418ad90abd2a4a8a070",
+        "submission.kicad_pcb": "f6cc130919d8667f264ccd57f59df550cde8c0bb60b2df79749dac1f215da6ad",
+        "submission.kicad_sch": "dff815487ac5429a8e1c990f8a836e977e7d5e028a2132853180e0a18b47902c",
+        "bom.csv": "a9d3f0049bad1c16619ccc2036da0bf4830ef6499daa12b161e16ece935d5e42"
+      },
+      "engines": {
+        "kicad": "10.0.8",
+        "ngspice": "44.2"
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 7,
+        "trace_mm": 135.89,
+        "worst_margin": 0.2776253168415105
+      },
+      "saved": "4aba12bb2b2f14b884801434e4113dfa3eb4a513025d7c2ddc65c1d0515dcf75",
+      "observations": 63,
+      "outside": 0,
+      "maximum_disagreement_v": 1.1102230246251565e-16
+    },
+    "agent": {
+      "status": "pass",
+      "gates": {
+        "erc": true,
+        "drc": true,
+        "parity": true,
+        "agreement": true,
+        "geometry": true,
+        "mechanical": true,
+        "topology": true,
+        "procurement": true,
+        "behavior": true
+      },
+      "submitted": {
+        "design.json": "f2512c60780e909bf3cc115f43de3664488ea9ba0667b146a293c1f37080dd4c",
+        "submission.kicad_pcb": "731ff2d20c88c0c13d1f39d585fe778e2d2147f8795252db117e98c9cfca68a5",
+        "submission.kicad_sch": "b2c114611dcde89af215488f7fb7c22f535c93202a613f33e1a72008bb74aafe",
+        "bom.csv": "92c807695b0b3d20bffef6bfc4a52a05279907089c80c3955f9b27946de66d15"
+      },
+      "engines": {
+        "kicad": "10.0.8",
+        "ngspice": "44.2"
+      },
+      "quality": {
+        "components": 3,
+        "unit_cents": 7,
+        "trace_mm": 128.27,
+        "worst_margin": 0.19216616526313846
+      },
+      "saved": "55b640084141e70efb4706f02ef5e9bf56ac313c055308e919532fadc974d08e",
+      "observations": 63,
+      "outside": 0,
+      "maximum_disagreement_v": 1.1102230246251565e-16
+    }
+  }
+}

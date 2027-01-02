@@ -1,0 +1,385 @@
+{
+  "code": {
+    "copperloop.probework.projects": "9085f47ae438b302e2ffc830f679bd3506cc8fa9f0bb5443643900a6ba2037c9",
+    "copperloop.probework.transport": "5e5ac1c84a3c612dcb48213957b7020088359ae0ca62abc40bd051148cd5b1c0"
+  },
+  "image": "sha256:f6636d89e7a76f760dcae9ecc53a5a074e87f4d4f6762d07cb2f744aa167ab68",
+  "inputs": {
+    "B01.000": {
+      "case": [
+        "hub",
+        "B01.000",
+        [
+          15000,
+          1000,
+          137000,
+          10000,
+          10000,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "16033a7a9b010c77ab8904b1969e71d1e84e07f007419d16bbac1b6821b123ea",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "35abdf85f593cf09e448c1f274feb2e94119f5a73f5fe6e1e3a9326a40b76b49",
+        "bom.csv": "57daef8c34b51c55b166191cf9537c372100e8fddfb7218c9f3a0cae211ccc3c",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "B01.004": {
+      "case": [
+        "hub",
+        "B01.004",
+        [
+          10000,
+          1000,
+          137000,
+          10000,
+          10000,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "488285e96484161eaf9cd52e2970550355e2135bd2f328b8e0a2d3e25859f4b7",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "9ddb9ee4e65727d263d5b0d73dac32a78d6a8f9acf1ae0dd7e785b903d6feb5b",
+        "bom.csv": "4e206a5425bba92f420c1460df6e436d776aa10309672590430f74d93fe88b5a",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "B01.407": {
+      "case": [
+        "hub",
+        "B01.407",
+        [
+          15000,
+          15000,
+          137000,
+          10000,
+          590,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "72742a095d8314964cf2292ee893342696df9de9ac2ffdd4614673bb96dfda24",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "f1a1ff27ec60f3d2362f3e5de955e9e42dbc963ba64b181d55a00a2abd57cc04",
+        "bom.csv": "7983a1a58082c7a47d92ddd2c8ec2fd6c2ac3c189cc04b85c3d8af6307087ea5",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "B03.022": {
+      "case": [
+        "hub",
+        "B03.022",
+        [
+          15000,
+          1000,
+          137000,
+          590,
+          10000,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "cde03fb1faa93c5ca42cbae997f2e09fd33dabeac2793f8a5c87f68528eb963e",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "a44385d498eba532468ee42dcb3788818893c6a3b258dbf728939d5637a198c9",
+        "bom.csv": "ef49f04bf474fc17249b4096e5f606f8eca2a5b40e5fe66a1f361cb37b37d01f",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "B04.153": {
+      "case": [
+        "hub",
+        "B04.153",
+        [
+          1000,
+          1000,
+          137000,
+          100000,
+          10000,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "b6a614148d162abf154cba9c7a0d1078275a316404416d1150c2b061e91a8631",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "9fac2294626535e637ec85208beff6f8b3cf37f7202b93f43b1aa6de5e4df12d",
+        "bom.csv": "edc0562823ada5422a57f31f95da4ddf261eef6f3d06963bd09ba545b23f38a7",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "B05.000": {
+      "case": [
+        "hub",
+        "B05.000",
+        [
+          15000,
+          1000,
+          137000,
+          10000,
+          10000,
+          2490
+        ]
+      ],
+      "files": {
+        "Dockwright.kicad_sym": "f193fd1e70041bd414568a40d445239928c719d0b1fa5d9d947f9ec3c3aa1738",
+        "Dockwright.pretty/Pololu_4082_top.kicad_mod": "33a57cdc1894a3410a36f19c2a5e7ff5df48717a924a8acef2559e92ab9a0e03",
+        "Dockwright.pretty/TI_RPW0010A.kicad_mod": "76f0ffb52e8e1f00a9c23751ee37b2dbe942a3ef6bedc2925cb1c0ea78b75c34",
+        "board.kicad_pcb": "16033a7a9b010c77ab8904b1969e71d1e84e07f007419d16bbac1b6821b123ea",
+        "board.kicad_pro": "9c2a7f0eb9896769c964533e71fd6c358cec467eef3470d0df81b651e51f3616",
+        "board.kicad_sch": "35abdf85f593cf09e448c1f274feb2e94119f5a73f5fe6e1e3a9326a40b76b49",
+        "bom.csv": "57daef8c34b51c55b166191cf9537c372100e8fddfb7218c9f3a0cae211ccc3c",
+        "fp-lib-table": "e749c6dda1ad81b058ab7314abc1ae76059a40f7add7bdf1634f2367ac57ba23",
+        "hub.c": "25e06450dbbd01f414ad7c9b501fc537908d182caface7d06fe27a04527a1e8d",
+        "hub.h": "c89968952bbc8deb622361118faa71f32ff10965671159cf5e5aaaabda259c6e",
+        "ports.json": "5df9d0740e6f20669ac601d05ef149349dfa37ccd4256273691caa82d1da91ad",
+        "sym-lib-table": "420d46d9855bad48bbc30cc62f9c623d13f116579c45840044340b5daf7c2e48"
+      }
+    },
+    "L049": {
+      "case": [
+        "lever",
+        "L049",
+        [
+          1600,
+          51000,
+          10700
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "1e11ca7d1d08384707aa2c8cd92034b02322242728b686f7f9097ac12f13e95d",
+        "board.kicad_pcb": "7a7e4c9a3ed097704a6af021d63f0d0034a9624cfb44f945373a0717c5c8ca9b",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "670b9241588581468296e09b4fd08567a4ab0e56bf8b8de164380b959eae0f7a",
+        "bom.csv": "afe3aeabed8ef6b167f10d589f0f2d28ee814cf32ed63d09d3a301d9e3e000ca",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    },
+    "L168": {
+      "case": [
+        "lever",
+        "L168",
+        [
+          4930,
+          43200,
+          6040
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "8a4ce5adb6b7f5e8507db483f216ec5a161d37e730c5dfa0f68eb6314cf96ce0",
+        "board.kicad_pcb": "fb8972f40c41bdb48bbfa243c081782bd585e3701f6a1a84af0eff50dab755bb",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "bea119729bc06d6b23b6df3f51dc023de507028af9552729e34652a6c46aa84b",
+        "bom.csv": "31283f9857e59eaafb2c16fced2586abcb22a2fb5520a0437abf72abf618735e",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    },
+    "L176": {
+      "case": [
+        "lever",
+        "L176",
+        [
+          4930,
+          51000,
+          6040
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "878489572caa2c0ad890e353c93a02e0b37cc42dda1e29a68c265a52afedb581",
+        "board.kicad_pcb": "9cf24863e40469a20b5cf08fc0b41ff4ae625a959d73b5a2a2e56b2f4d707414",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "3fa2a7a201eb0c8c97e8b60453fbf816f524532523b8af4a74596e4ee19f261f",
+        "bom.csv": "8065650107bc6fab705d0dda2b414a9170e76d9cb8d2d345df3d2351d3432499",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    },
+    "L177": {
+      "case": [
+        "lever",
+        "L177",
+        [
+          4930,
+          51000,
+          10700
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "1c5aafc1eda1140dd5aa46c432a32a65364327750c48a6a2b4cf75cd7d2028ce",
+        "board.kicad_pcb": "34f6be6bf8e1c17e726ceac214e4cf5021f86f8bf79be7f4661b37c4e2237bdc",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "65b22d3b9cd7aef29a904fdb7154c12caf0313f15881a12453c39d4934661d47",
+        "bom.csv": "d5cb360d0fed53a7613460438dec0b2fbdfc66abdd198b0757540da46a3d4afc",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    },
+    "L242": {
+      "case": [
+        "lever",
+        "L242",
+        [
+          6040,
+          51000,
+          11500
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "069d7e6145722507d6b65141b12af27a77523a557e7e105a385bf98146f3c8b9",
+        "board.kicad_pcb": "1b7e16c08850d69e37dd5d059cbe117b43d47eb6ef25b7ce9ec9e7b36406646a",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "bfc50dd115c978aeecb7f771758e97625ec1e98471f4f26fe53bf18262a20ccc",
+        "bom.csv": "98ef2ade72a0d8770d27a727943256cc73d7fa670b8fea3abbe23dda902430f3",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    },
+    "L382": {
+      "case": [
+        "lever",
+        "L382",
+        [
+          11500,
+          82000,
+          51000
+        ]
+      ],
+      "files": {
+        "Sense.kicad_sym": "dbec1049242658d7c3b8ab2809951ab2856495133bb4b002a5fef9aa2a330e42",
+        "board.kicad_pcb": "94d5284f17a0f605932edb8c1ece07d8abda0526f24935a35d9f200b54954c53",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "31e907d4395dafe3220ddcef31be5ca9f0e9ce763f31eae51be7404a23b0e3f4",
+        "bom.csv": "2bc7702f168e38f76db01cfa38385f894509c88a04f2d3f2e7634fd80a6c7830",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      }
+    }
+  },
+  "order": [
+    "L049",
+    "L177",
+    "L242",
+    "L168",
+    "L176",
+    "L382",
+    "B01.000",
+    "B05.000",
+    "B01.004",
+    "B01.407",
+    "B03.022",
+    "B04.153"
+  ],
+  "plan": "45ddf7c954723a1a68eedd5a0b7949fcad9f66bc0e8d35c35971f8d862ac07bd",
+  "prior": "bbc154416d0a599ac5829cf1dd138cf1e14ca34d84a51820bb9fbb295c1af455",
+  "program": {
+    "arms": [
+      "sample",
+      "orthogonal",
+      "adaptive"
+    ],
+    "clients": {
+      "adaptive": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "18741bf244fbe5869c44cd3ba273ee599685bf16503c9f963e953bb3a84932d1"
+      },
+      "orthogonal": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "82d97f81098ada81e927edccf6cac4cb505d1c64b0fbe2181f92a320669e292a"
+      },
+      "sample": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+        "participant.py": "ae9a01babfa81c90d510bbd780e8298b53f474a8ea6530ad3891db51cce9d668"
+      }
+    },
+    "code": {
+      "copperloop.lineage.gateway": "b8fd89bd55800a2193f253be86fd7531a1ceb1837ea5bac9f7ef14f2fe7b216d",
+      "copperloop.lineage.runtime": "e60c2c05aba9d59cd258c1ab3aa145b50e7d673e32f3d066304ec46266877987",
+      "copperloop.probework.instrument": "dd4ce680db0f13793d3d706c85693795a12eb062d7e4af0d4bb76c330f52eb5e",
+      "copperloop.stresstest.participant": "c28bbdbc8994d6fd9b386283e57295cb5d4e645bd716830d8b23b7b55926ef6f"
+    },
+    "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+    "protocol": {
+      "conclude": {
+        "additionalProperties": false,
+        "properties": {
+          "violations": {
+            "items": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 10,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "violations"
+        ],
+        "type": "object"
+      },
+      "measure": {
+        "additionalProperties": false,
+        "properties": {
+          "point": {
+            "items": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "maxItems": 9,
+            "minItems": 9,
+            "type": "array"
+          }
+        },
+        "required": [
+          "point"
+        ],
+        "type": "object"
+      },
+      "specification": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "timeout": 120
+  }
+}

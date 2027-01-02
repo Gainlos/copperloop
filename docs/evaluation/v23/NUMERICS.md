@@ -1,0 +1,9 @@
+# Post-run numerical review
+
+The initial 672-case scan marked one design ungraded. For 0400 a nominally formatted measurement at 250 µs printed exactly 4.200000 V at the lower limit. The independent prediction was about 30 nV below that limit. Changing only the time step or printing the scalar measurement again still yielded the rounded value. An exploratory export of the underlying transient at five step sizes converged below the limit. Keep the initial result and the follow-up separate.
+
+The original offline import also found a difference of about 4e-15 V between the two BLAS builds for the predicted value in the conflict record. Compare only this derived number to 1e-11 absolute tolerance, requiring identical threshold and error-bound decisions and an exact native measurement. The original native record stays unchanged.
+
+Before checking all close probes, define the following diagnostic. Include every initial reading within 25 µV or 10 nA of either bound, regardless of original verdict or analytical model. These screening windows exceed the maximum residuals observed in the initial run. They are chosen after that run. They do not widen any acceptance range.
+
+Rebuild the individual independent circuit and isolate its corner at maximum steps 0.1, 0.05 and 0.025 µs. Use ngspice 44.2 waveform export with 16 digits. Keep the bracketing time and value pairs and interpolate linearly. Require both finer samples to agree on threshold membership, with a difference no larger than 0.25 µV or 0.2 nA. Reapply every original gate using the finest waveform sample and compare against the independent calculation. Keep unresolved measurements ungraded. Report point changes, task changes, historical and reviewed counts. This reuses the initial saved boards and is a secondary simulation audit.

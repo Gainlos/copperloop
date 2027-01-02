@@ -1,0 +1,9 @@
+# Paired replay with contact-level evidence
+
+Run the unmodified [second protocol](../v46/PLAN.md) twice again on fresh copies. Retain its original input identity. Pin the new reduction and the earlier failure archives separately. Keep all qualification attempts as public calibration. No holdout or paid model trial.
+
+Generate one [contact record](contacts.json) from an independently saved development copy of each intentionally disconnected escape. Reconstruct possible reports from physical endpoints before the paired runs. Use the unique nearest original track vertex to either end of the first new escape segment on the old input net. Require the original segment to end there or a pad centre to coincide. At the new contact allow the escape and any coincident pad. Do not incorporate other vertices or round nearby positions together. Distances measure endpoint coordinates, not electrical clearance. The native open error is still mandatory.
+
+For each of the four open controls require one new open error, physical failure, exact native board hash, all non-open diagnostic hashes, and all other gates unchanged. Only the two named items and their order may vary within the committed sets. Regenerate every full error digest from item IDs, text and positions. Preserve the two reported digests, raw-equality flag, ordered items and count of possible pairs. No substitution applies to a participant or an electrically evaluated candidate. Reject a witness outside the set even on two identical runs.
+
+Require exact assignments, image and inputs from the earlier study. Preserve both complete measurements. Compare normalized copies only after the individual checks and report byte identity separately. Withhold mismatches. Independently publish the strict byte-comparison outcome. No production approval, circuit-wide compliance or agent capability claim follows from this experiment.

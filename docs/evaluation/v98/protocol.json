@@ -1,0 +1,64 @@
+{
+  "arm_orders": [
+    [
+      "noop",
+      "independent",
+      "reference"
+    ],
+    [
+      "reference",
+      "independent",
+      "noop"
+    ]
+  ],
+  "code": {
+    "audit.py": "465abdc79c40d13ef2b69b44e4aba231179f1479b6eac88d982fd33fae691075",
+    "contract.py": "b99e05050c8cd8d5487458975e8b8979a3a4593c5942ef526c1765fe12b50d74",
+    "leverlab.py": "1ef55fc4239aba7d69f7a4623ca4749148ed4c018271b3e77c4ef4d2e978c7a1",
+    "pcba_public.py": "f1c164c50b4cbe85a6f0fdc8a5cc5517c1629bfc4621b1d02260aa55ff12e361",
+    "pcba_public_controls.py": "e0f8d20eb2ea2bc58ad7703459149f02db01a90b364724089fd9c53da6242ccc",
+    "pcba_velo_trial.py": "406c97b723c6815d94e98125c6746a5be29733f92a2ffe7c67d1d130c6223824",
+    "runner.py": "f1b25e85c5b2d81d15dc43651bf3fc566880d75770610b9ef7c0cf16d8a45648"
+  },
+  "data": "0383533cd812eb9800ed6677898f1a4e25779a730bce6508450b91d8e0327134",
+  "delivery": "d87daa54d820f3e3c36d379b2751950e61105fc74dbda29bfb5b67bea56a0307",
+  "environment": "169dd57a98083aee073d71023df4236538e59af3c6755e450ff8443a59de74bf",
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "inputs": "47a0e885f21169c5f463ee2c926b12dd60c881932f4033b2c427c59c83389b7d",
+  "plan": "63dc5585eb2bfc73c522ec97a620c9d71363f87ea4559a6ca82db7a497d36754",
+  "prior": "d86ebeaecba765e861395aa67d0ae76b02ff789cb8c128b8a9c451295f81eeb8",
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "task": "vp-aux-v0.1-design",
+  "vocabulary": [
+    "build policy could not be installed",
+    "failed to map segment",
+    "file system is read-only",
+    "read-only file system",
+    "permission denied",
+    "operation not permitted",
+    "function not implemented",
+    "no such file",
+    "no module named",
+    "cannot open shared object file",
+    "exec format error",
+    "segmentation fault",
+    "signal 11",
+    "timed out",
+    "timeout",
+    "aborted",
+    "failed to converge",
+    "ngspice failed",
+    "ngspice exited",
+    "no parseable native",
+    "infrastructure_error",
+    "unscored",
+    "importerror",
+    "modulenotfounderror",
+    "runtimeerror",
+    "assertionerror",
+    "keyerror",
+    "valueerror",
+    "oserror",
+    "traceback"
+  ]
+}

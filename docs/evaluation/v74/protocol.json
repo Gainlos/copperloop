@@ -1,0 +1,263 @@
+{
+  "build": {
+    "checks": [
+      {
+        "drc": {
+          "error": {},
+          "warning": {}
+        },
+        "erc": {
+          "error": {},
+          "warning": {}
+        },
+        "parity": 0,
+        "refilled": true,
+        "unconnected": 0,
+        "version": "9.0.8"
+      },
+      {
+        "drc": {
+          "error": {},
+          "warning": {
+            "lib_footprint_mismatch": 13
+          }
+        },
+        "erc": {
+          "error": {},
+          "warning": {}
+        },
+        "parity": 0,
+        "refilled": true,
+        "unconnected": 0,
+        "version": "10.0.8"
+      }
+    ],
+    "guest": "360fe034c8940413bd5d7957e7cd755506ffb590172af9536faf55998691d83f",
+    "receipt": {
+      "archive_bytes": 204800,
+      "archive_sha256": "32c3c9a3920bd4af34bf7584bec5ec42548cdf9a583d4a51cfa1c4ddef0e4348",
+      "binding_sha256": "605d9e7572812e14bd32d53259852a1aec858ada1bce179b420c7027f59ba9b3",
+      "file_count": 7,
+      "files": [
+        {
+          "name": "Dock.kicad_sym",
+          "sha256": "bd2af157cb227c78ffb7f694c6b490909bfc9ecbe4e33f361591add47ac8e5c7",
+          "size": 16891
+        },
+        {
+          "name": "bom.csv",
+          "sha256": "03ff80160ff5994cd825f63578940c3d0e9d0037273ecf19c623f9039101eb5f",
+          "size": 286
+        },
+        {
+          "name": "dock.kicad_pcb",
+          "sha256": "facf9ec06b2e0b434c72ad0a0fc813ffeed274ef82eb3f5c41beaec81f3582e0",
+          "size": 131521
+        },
+        {
+          "name": "dock.kicad_pro",
+          "sha256": "1d7ea5c62b6448554f966f66c7cd903481b187c0746fd0e32a6270b5e3d95b2d",
+          "size": 411
+        },
+        {
+          "name": "dock.kicad_sch",
+          "sha256": "ddf21e881928dfaa2a64ac8e305ebdacca1563bd2c00f77523f9d4e0770f7dd4",
+          "size": 45995
+        },
+        {
+          "name": "host.json",
+          "sha256": "cf006f8b7ddf232c65cf8c51fb7ffa76c41d0793c0d5f77ebc6a14ffdffbb17c",
+          "size": 106
+        },
+        {
+          "name": "sym-lib-table",
+          "sha256": "a53b75d7240507fc39cc9106c577dfe3f3af36269ed7a586b07a08b68e97ac39",
+          "size": 137
+        }
+      ],
+      "payload_bytes": 195347,
+      "schema": "rf-dock-candidate-v1",
+      "target": "/app/output/dock",
+      "task": "rf-dock-v0.1-design"
+    },
+    "selection": {
+      "action": "change",
+      "items": {
+        "C2": {
+          "mpn": "CL31A107MQHNNNE",
+          "mv": 6300,
+          "pf": 100000000,
+          "ppm": 200000,
+          "um": 1800
+        },
+        "C3": {
+          "mpn": "CL31A226KPHNNNE",
+          "mv": 10000,
+          "pf": 22000000,
+          "ppm": 100000,
+          "um": 1800
+        },
+        "C4": {
+          "mpn": "CL31A226KPHNNNE",
+          "mv": 10000,
+          "pf": 22000000,
+          "ppm": 100000,
+          "um": 1800
+        }
+      },
+      "metrics": {
+        "high_pf": 169500000,
+        "limit_ns": 10911.008,
+        "low_pf": 120500000,
+        "nominal_pf": 145000000,
+        "within": true
+      },
+      "replacement": {
+        "C2": "CL31A107MQHNNNE"
+      },
+      "source": "f32d011b5acd1abf6c9ffc3ec75e65f1d57afaadbbb11e39dc25be654ff8f19e",
+      "summary": {
+        "combinations": 4495,
+        "eligible": 29,
+        "feasible": 55,
+        "histogram": {
+          "1": 1,
+          "2": 10,
+          "3": 44
+        },
+        "original": {
+          "high_pf": 73700000,
+          "limit_ns": 5041.638,
+          "low_pf": 60300000,
+          "nominal_pf": 67000000,
+          "within": false
+        },
+        "outside": 36,
+        "rejected": {
+          "pattern_or_family": 158
+        },
+        "rows": 187
+      }
+    }
+  },
+  "diagnostic": "51e8c6b61dd60cd1617bfe97aeed8bc07d89bff4d30fae562672a1c6ab5ef8b3",
+  "driver": "15c8e90f51753052f766b370b900c73429272862f96640f1ee1bf4ef038ef414",
+  "modules": {
+    "changecheck": "ee04e8d4e6c8250f3dfa4b1198458dc7983ed6a87821e991fa192570cd3f52e9",
+    "choose": "f54413662888ffede764c890e5c1d582462c56e1f78404f8981682e4496e0cac",
+    "storage": "9809b5b42da98fe3f78e522d94b6f82b870659340bbcc81685ffc59198884286"
+  },
+  "orders": [
+    [
+      "noop",
+      "reference",
+      "original",
+      "modified"
+    ],
+    [
+      "noop",
+      "reference",
+      "modified",
+      "original"
+    ]
+  ],
+  "plan": "5a8e8f82976220d1f62142f6e134b0bc832f951e7828a928d5362464d9709a21",
+  "prior": "05d587fc2814f65a0dc94d8360e2fa102c7922d1363e21987370451a1e66d63b",
+  "repetitions": [
+    {
+      "build": "e2a832c06ce2980450f1e53faa28b89860613b0a93bd1ee691e936c3f7829daf",
+      "spice": "f9c698992aa8a9b70b6df0130fdf6b528fe491580c03b90d8abcc16112a0f827"
+    },
+    {
+      "build": "e2a832c06ce2980450f1e53faa28b89860613b0a93bd1ee691e936c3f7829daf",
+      "spice": "f9c698992aa8a9b70b6df0130fdf6b528fe491580c03b90d8abcc16112a0f827"
+    }
+  ],
+  "schema": "dock-eco-1",
+  "spice": {
+    "decks": {
+      "10": "42324473d372a727fcb618a2e259e89fe5d3ff205e50c4e69c658e18d4d920bc",
+      "50": "163ca7b5a8264c615bb105a6ff016c45188c383c7433c7216bc8d1723ea6f9cc"
+    },
+    "measured": {
+      "10": {
+        "v25a250c100t10": 3310442,
+        "v25a250c100t20": 3325959,
+        "v25a250c100t5": 3302684,
+        "v25a250c25t10": 3356994,
+        "v25a250c25t20": 3419063,
+        "v25a250c25t5": 3325960,
+        "v25a250c50t10": 3325960,
+        "v25a250c50t20": 3356994,
+        "v25a250c50t5": 3310442,
+        "v25a25c100t10": 3220358,
+        "v25a25c100t20": 3204841,
+        "v25a25c100t5": 3228116,
+        "v25a25c25t10": 3173806,
+        "v25a25c25t20": 3111737,
+        "v25a25c25t5": 3204840,
+        "v25a25c50t10": 3204840,
+        "v25a25c50t20": 3173806,
+        "v25a25c50t5": 3220358,
+        "v65a250c100t10": 3310457,
+        "v65a250c100t20": 3325975,
+        "v65a250c100t5": 3302699,
+        "v65a250c25t10": 3357009,
+        "v65a250c25t20": 3419078,
+        "v65a250c25t5": 3325975,
+        "v65a250c50t10": 3325975,
+        "v65a250c50t20": 3357009,
+        "v65a250c50t5": 3310457,
+        "v65a25c100t10": 3220206,
+        "v65a25c100t20": 3204689,
+        "v65a25c100t5": 3227965,
+        "v65a25c25t10": 3173654,
+        "v65a25c25t20": 3111586,
+        "v65a25c25t5": 3204689,
+        "v65a25c50t10": 3204689,
+        "v65a25c50t20": 3173655,
+        "v65a25c50t5": 3220206
+      },
+      "50": {
+        "v25a250c100t10": 3310442,
+        "v25a250c100t20": 3325959,
+        "v25a250c100t5": 3302684,
+        "v25a250c25t10": 3356994,
+        "v25a250c25t20": 3419063,
+        "v25a250c25t5": 3325960,
+        "v25a250c50t10": 3325960,
+        "v25a250c50t20": 3356994,
+        "v25a250c50t5": 3310442,
+        "v25a25c100t10": 3220358,
+        "v25a25c100t20": 3204841,
+        "v25a25c100t5": 3228116,
+        "v25a25c25t10": 3173806,
+        "v25a25c25t20": 3111737,
+        "v25a25c25t5": 3204840,
+        "v25a25c50t10": 3204840,
+        "v25a25c50t20": 3173806,
+        "v25a25c50t5": 3220358,
+        "v65a250c100t10": 3310457,
+        "v65a250c100t20": 3325975,
+        "v65a250c100t5": 3302699,
+        "v65a250c25t10": 3357009,
+        "v65a250c25t20": 3419078,
+        "v65a250c25t5": 3325975,
+        "v65a250c50t10": 3325975,
+        "v65a250c50t20": 3357009,
+        "v65a250c50t5": 3310457,
+        "v65a25c100t10": 3220206,
+        "v65a25c100t20": 3204689,
+        "v65a25c100t5": 3227965,
+        "v65a25c25t10": 3173654,
+        "v65a25c25t20": 3111586,
+        "v65a25c25t5": 3204689,
+        "v65a25c50t10": 3204689,
+        "v65a25c50t20": 3173655,
+        "v65a25c50t5": 3220206
+      }
+    }
+  },
+  "task": "rf-dock-v0.1-design",
+  "treatment": "scratch"
+}

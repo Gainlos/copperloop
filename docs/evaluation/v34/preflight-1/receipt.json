@@ -1,0 +1,123 @@
+{
+  "finished": 1798800061.241272,
+  "passed": false,
+  "plan": "28e510f60d7a4ca8ccaace434f4809efcb022a23c1bec39bcdaa43ba7b4ca399",
+  "trials": [
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 2.027,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1497,
+            392
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3704,
+          "stop": "tool_use",
+          "tokens": [
+            923,
+            391
+          ]
+        }
+      ],
+      "input_tokens": 2420,
+      "model": "deepseek-flash",
+      "output_tokens": 783,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 7.517,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1587,
+            392
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3704,
+          "stop": "tool_use",
+          "tokens": [
+            1087,
+            392
+          ]
+        }
+      ],
+      "input_tokens": 2674,
+      "model": "qwen4-max",
+      "output_tokens": 784,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 0.34,
+      "events": [
+        {
+          "action": null,
+          "http": 400,
+          "limit": 4096,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "input_tokens": null,
+      "model": "glm-5.4",
+      "output_tokens": null,
+      "previews": 0,
+      "provider": "rededa",
+      "reason": "http",
+      "reasoning_effort": "provider_default",
+      "status": "runtime_error"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 0.371,
+      "events": [
+        {
+          "action": null,
+          "http": 400,
+          "limit": 4096,
+          "stop": null,
+          "tokens": null
+        }
+      ],
+      "input_tokens": null,
+      "model": "MiniMax/MiniMax-M4",
+      "output_tokens": null,
+      "previews": 0,
+      "provider": "rededa",
+      "reason": "http",
+      "reasoning_effort": "provider_default",
+      "status": "runtime_error"
+    }
+  ]
+}

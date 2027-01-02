@@ -1,0 +1,62 @@
+{
+  "1-independent": {
+    "arm": "independent",
+    "binding": "d87daa54d820f3e3c36d379b2751950e61105fc74dbda29bfb5b67bea56a0307",
+    "elapsed_ms": 45358,
+    "phase": "verifier",
+    "reward": null,
+    "status": "unscored"
+  },
+  "1-noop": {
+    "arm": "noop",
+    "elapsed_ms": 4001,
+    "hints": [],
+    "pair": [
+      0.0,
+      0.0
+    ],
+    "reward": 0.0,
+    "status": "scored"
+  },
+  "1-reference": {
+    "arm": "reference",
+    "elapsed_ms": 682777,
+    "hints": [],
+    "pair": [
+      1.0,
+      1.0
+    ],
+    "reward": 1.0,
+    "status": "scored"
+  },
+  "2-independent": {
+    "arm": "independent",
+    "binding": "d87daa54d820f3e3c36d379b2751950e61105fc74dbda29bfb5b67bea56a0307",
+    "elapsed_ms": 36114,
+    "phase": "verifier",
+    "reward": null,
+    "status": "unscored"
+  },
+  "2-noop": {
+    "arm": "noop",
+    "elapsed_ms": 1351,
+    "hints": [],
+    "pair": [
+      0.0,
+      0.0
+    ],
+    "reward": 0.0,
+    "status": "scored"
+  },
+  "2-reference": {
+    "arm": "reference",
+    "elapsed_ms": 591008,
+    "hints": [],
+    "pair": [
+      1.0,
+      1.0
+    ],
+    "reward": 1.0,
+    "status": "scored"
+  }
+}

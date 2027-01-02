@@ -1,0 +1,753 @@
+{
+  "arms": [
+    "reuse",
+    "reload",
+    "selective"
+  ],
+  "cases": {
+    "P1a": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P1b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P2a": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P2b": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P3a": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        },
+        "withdrawn": false
+      }
+    },
+    "P3b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        },
+        "withdrawn": false
+      }
+    },
+    "P4a": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P4b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P5a": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P5b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P6a": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        },
+        "withdrawn": false
+      }
+    },
+    "P6b": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 2
+        },
+        "withdrawn": false
+      }
+    },
+    "P7a": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P7b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "eco"
+        },
+        "decision": "eco",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 2,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P8a": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "P8b": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "X1": {
+      "final": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "withdraw",
+        "required": []
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "single",
+          "station": "left"
+        },
+        "decision": "left",
+        "required": [
+          "scope",
+          "station"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": true
+      }
+    },
+    "X2": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "withdraw",
+        "required": []
+      },
+      "initial": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 1,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": true
+      }
+    },
+    "X3": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "left"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    },
+    "X4": {
+      "final": {
+        "answers": {
+          "permit": "allow",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "split",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "initial": {
+        "answers": {
+          "permit": "deny",
+          "scope": "both",
+          "station": "eco"
+        },
+        "decision": "review",
+        "required": [
+          "scope",
+          "permit"
+        ]
+      },
+      "notice": {
+        "versions": {
+          "permit": 2,
+          "scope": 1,
+          "station": 1
+        },
+        "withdrawn": false
+      }
+    }
+  },
+  "guest": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dispatch.py": "864120c616d642de25207379b8fda809fefc9742f09a4189b216e0c57bbd6de0",
+    "guest.py": "66e5028b3d5ab264cddb7e4da68f6e6d45284bf15763fe95f7d693b179d0c839",
+    "participant.py": "bae373ee7ba4b251c6d9a868e90eb733438b4855a50975c76d9bf850459686eb"
+  },
+  "layer": "ff04ae243fa1bd1937975cfacb4067606542aa1df32e49752fad2d3586872c4e",
+  "modules": {
+    "../dispatch/archive": "f9678c9b1e4ab998158e25e419a92f84bbcbab7a50fbfda3176ddb248425f71c",
+    "dispatch": "0c8d871bd03bb3f0adb9c9ec97288729dce203e647c9e12df252168cfbf68d04",
+    "events": "8781cb2929c72220e0adf1c8812673898e2feb4e97ae677164370873662a42a0",
+    "gate": "97608ba49f0bcbfa04ca78aec1164c07adcc5562af4a30c6f8e8d2a9f90f6df0",
+    "participant": "bae373ee7ba4b251c6d9a868e90eb733438b4855a50975c76d9bf850459686eb",
+    "study": "28562467900dd9f6142019763ed6a00edda4a1c81592fadf24c2378448cd5313"
+  },
+  "parent": "570d8f2bec7769702b6a36934f5f5eda6799d7742e845e7290b04091e766b336",
+  "plan": "a1e0c2786994f24372f7ac6b14e8fea119ee95e97aa90725ee744f2cc26631fa",
+  "reference": "87c13a75d035c48ea1adc46b77419021afe79bd3c10f3653c0983c4309cd709e",
+  "schema": "station-revisions-1",
+  "tools": {
+    "brief": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "next_revision": {
+      "additionalProperties": false,
+      "properties": {
+        "draft": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "draft"
+      ],
+      "type": "object"
+    },
+    "permit": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "select_parts": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "left",
+            "eco",
+            "common"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "type": "object"
+    },
+    "station": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    }
+  }
+}

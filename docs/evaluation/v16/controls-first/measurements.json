@@ -1,0 +1,1380 @@
+[
+  {
+    "task": "D01",
+    "arm": "blank",
+    "evidence": {
+      "native": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 0,
+          "segments": 0,
+          "mechanical": []
+        },
+        "saved_sha256": "0c1b64f9ae69e018ab77d403575e2b969906f16bc09232b8ea76d4662cbb4ccd",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 0,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "",
+        "topology": [
+          "single_pin/VIN",
+          "single_pin/OUT",
+          "no_signal_path"
+        ]
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "link",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 3,
+          "mechanical": []
+        },
+        "saved_sha256": "74ebcccbd529c0c4322b93290dc24c38d5a6de8b62144760a66635b2c4900ec5",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 2,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        4.950495,
+        4.950495e-06,
+        4.950985,
+        4.950985e-06,
+        4.950005,
+        4.950005e-06,
+        4.545455,
+        4.545455e-05,
+        4.549591,
+        4.549591e-05,
+        4.541326,
+        4.541326e-05
+      ]
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "divider",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "e79f7456793e33906d1213fac93c7af0904e8a341cd46f40ce8798447961a2bd",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        1.683057,
+        0.0003316943,
+        1.683114,
+        0.000335039,
+        1.705404,
+        0.0003327875,
+        1.660856,
+        0.0003306083,
+        1.683001,
+        0.0003284158,
+        1.633568,
+        0.0003366432,
+        1.634102,
+        0.0003399897,
+        1.655105,
+        0.0003378682,
+        1.612177,
+        0.000335428,
+        1.633035,
+        0.0003333629
+      ]
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "joint",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "1723908bae585a8237aa372caae9694c76977c3b89f14675c2e9b3d79d97bb98",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        1.683057,
+        0.0003316943,
+        1.683114,
+        0.000335039,
+        1.705404,
+        0.0003327875,
+        1.660856,
+        0.0003306083,
+        1.683001,
+        0.0003284158,
+        1.633568,
+        0.0003366432,
+        1.634102,
+        0.0003399897,
+        1.655105,
+        0.0003378682,
+        1.612177,
+        0.000335428,
+        1.633035,
+        0.0003333629
+      ]
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "alternate",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 81.28,
+          "segments": 6,
+          "mechanical": []
+        },
+        "saved_sha256": "c3c6b378d3085a7372a99e1e13aaca4e5ede31510241395a3daea36d425d3eb9",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 6,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,n1) R(VIN,n1)",
+        "topology": []
+      },
+      "values": [
+        1.671966,
+        0.0003295084,
+        1.672022,
+        0.0003328311,
+        1.69424,
+        0.000330609,
+        1.664708,
+        0.0003313752,
+        1.686879,
+        0.0003291725,
+        1.657021,
+        0.000329845,
+        1.67914,
+        0.0003276625,
+        1.649838,
+        0.0003284151,
+        1.671909,
+        0.0003262514,
+        1.622643,
+        0.0003343918,
+        1.623175,
+        0.0003377162,
+        1.644106,
+        0.000335623,
+        1.615971,
+        0.0003362174,
+        1.636854,
+        0.0003341426,
+        1.608401,
+        0.0003346423,
+        1.629233,
+        0.0003325868,
+        1.601327,
+        0.0003331706,
+        1.622112,
+        0.0003311331
+      ]
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "open",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 1,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 74.93,
+          "segments": 4,
+          "mechanical": []
+        },
+        "saved_sha256": "b11820fb76acf64f28aa8886668c9d46b5c50b9b73351d708aa9adb5e27cc0e5",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "short",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {
+          "tracks_crossing": 1,
+          "shorting_items": 1,
+          "solder_mask_bridge": 1
+        },
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 96.52,
+          "segments": 6,
+          "mechanical": []
+        },
+        "saved_sha256": "0e2fa8b69efcce4cbdf181cda6e1a8e14ba9f5571499cca3a610fecaf686b8db",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "collision",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": [
+            "overlap/R1/R2"
+          ]
+        },
+        "saved_sha256": "b354544fe0df661094368adbef1228938792d5841b8dc304526b1e661c3eafb6",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D01",
+    "arm": "unknown",
+    "evidence": {
+      "invalid": "catalogue"
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "blank",
+    "evidence": {
+      "native": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 0,
+          "segments": 0,
+          "mechanical": []
+        },
+        "saved_sha256": "291a9e633730f8b374c0d1cd19b251aa2d1d4f52d639850a607264be7b70b249",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 0,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "",
+        "topology": [
+          "single_pin/VIN",
+          "single_pin/OUT",
+          "no_signal_path"
+        ]
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "link",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 3,
+          "mechanical": []
+        },
+        "saved_sha256": "08ca1066c45ba47778c4ab09c9dd6e925a8728d6bc5f8ea723b48afaa6d55f6c",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 2,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        3.0,
+        0.0,
+        3.00273,
+        0.0,
+        2.997275,
+        0.0,
+        3.267327,
+        3.267327,
+        3.26765,
+        3.26765,
+        3.267003,
+        3.267003
+      ]
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "divider",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "c7f9c7c5aec787938339de4f3abcef00ae10556fca12991c01a8032f679ae321",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        2.513776,
+        0.0,
+        2.515693,
+        0.0,
+        2.523799,
+        0.0,
+        2.503672,
+        0.0,
+        2.511863,
+        0.0,
+        2.698799,
+        2.698799,
+        2.69902,
+        2.69902,
+        2.708353,
+        2.708353,
+        2.689127,
+        2.689127,
+        2.698579,
+        2.698579
+      ]
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "joint",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "f0c818a508067a99d163b1b972df986f3b732e423d2bbdc3ca2ce1cd81c1ceaa",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 5,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        0.4427692,
+        0.009009169,
+        0.4924953,
+        0.006232431,
+        0.4834974,
+        0.00664638,
+        0.4090574,
+        0.01146429,
+        0.4014726,
+        0.01203984,
+        2.813897,
+        3.25905,
+        2.913561,
+        3.27063,
+        2.896991,
+        3.268726,
+        2.732986,
+        3.24676,
+        2.712987,
+        3.242969
+      ]
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "alternate",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 81.28,
+          "segments": 6,
+          "mechanical": []
+        },
+        "saved_sha256": "03e0448705e4ec5087e5c344d62c54e032732905bf4292a62443ca1991d80b93",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 9,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(GND,n1) R(OUT,n1) R(VIN,n1)",
+        "topology": []
+      },
+      "values": [
+        0.4037966,
+        0.009714768,
+        0.449708,
+        0.006855355,
+        0.4488913,
+        0.006843007,
+        0.4414927,
+        0.007310692,
+        0.4406908,
+        0.007297524,
+        0.3732861,
+        0.01218288,
+        0.3726081,
+        0.0121609,
+        0.366365,
+        0.01279452,
+        0.3656996,
+        0.01277144,
+        2.794447,
+        3.240687,
+        2.894226,
+        3.252594,
+        2.893653,
+        3.251951,
+        2.877846,
+        3.250952,
+        2.877277,
+        3.250309,
+        2.713859,
+        3.228444,
+        2.713322,
+        3.227805,
+        2.694054,
+        3.224892,
+        2.69352,
+        3.224253
+      ]
+    }
+  },
+  {
+    "task": "D02",
+    "arm": "stock",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 9,
+          "mechanical": []
+        },
+        "saved_sha256": "4fbdcf196d2edfd94928fe6cc684cbadb6935529cc7d7834e0b58f505df247ed",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 11,
+          "lot": 50,
+          "shortage": {
+            "68n": 50
+          },
+          "within_budget": true
+        },
+        "graph": "C(GND,OUT) C(GND,OUT) C(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        0.440122,
+        0.009037878,
+        0.4895623,
+        0.006260427,
+        0.4806134,
+        0.006672775,
+        0.4583969,
+        0.007919601,
+        0.4499708,
+        0.008392619,
+        0.4583969,
+        0.007919601,
+        0.4499708,
+        0.008392619,
+        0.4309546,
+        0.009676063,
+        0.4229944,
+        0.01020253,
+        0.4583969,
+        0.007919601,
+        0.4499708,
+        0.008392619,
+        0.4309546,
+        0.009676063,
+        0.4229944,
+        0.01020253,
+        0.4309546,
+        0.009676063,
+        0.4229944,
+        0.01020253,
+        0.4066071,
+        0.01149352,
+        0.3990646,
+        0.01206541,
+        2.807486,
+        3.25703,
+        2.907724,
+        3.268892,
+        2.891036,
+        3.266923,
+        2.847139,
+        3.262306,
+        2.829152,
+        3.259768,
+        2.847139,
+        3.262306,
+        2.829152,
+        3.259768,
+        2.786463,
+        3.25418,
+        2.767346,
+        3.251,
+        2.847139,
+        3.262306,
+        2.829152,
+        3.259768,
+        2.786463,
+        3.25418,
+        2.767346,
+        3.251,
+        2.786463,
+        3.25418,
+        2.767346,
+        3.251,
+        2.726213,
+        3.244494,
+        2.706122,
+        3.24061
+      ]
+    }
+  },
+  {
+    "task": "D03",
+    "arm": "blank",
+    "evidence": {
+      "native": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 0,
+          "segments": 0,
+          "mechanical": []
+        },
+        "saved_sha256": "31609639e444caf0d0cc23eba8f6b77f3bba60e8558e1ec43fa2c71d8f10a3ee",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 0,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "",
+        "topology": [
+          "single_pin/VIN",
+          "single_pin/OUT",
+          "no_signal_path"
+        ]
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D03",
+    "arm": "link",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 3,
+          "mechanical": []
+        },
+        "saved_sha256": "949ea4dc4c76ba3c63bbb15f17d205a9c12f3758775ed6a7fca6e1bfdfb0f6a0",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 2,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        3.267327,
+        3.267327,
+        0.0,
+        0.0,
+        3.26765,
+        3.26765,
+        0.0,
+        0.0,
+        3.267003,
+        3.267003,
+        0.0,
+        0.0,
+        2.721053,
+        2.721053,
+        0.0,
+        0.0,
+        2.725835,
+        2.725835,
+        0.0,
+        0.0,
+        2.716287,
+        2.716287,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "task": "D03",
+    "arm": "divider",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "3d38f493d968457b4fb42071d0b34b82c57bbf8ffaa3019c4f716eb574b28f0c",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        0.42304,
+        0.42304,
+        0.0,
+        0.0,
+        0.4230404,
+        0.4230404,
+        0.0,
+        0.0,
+        0.4304711,
+        0.4304711,
+        0.0,
+        0.0,
+        0.4157187,
+        0.4157187,
+        0.0,
+        0.0,
+        0.4230397,
+        0.4230397,
+        0.0,
+        0.0,
+        0.4222936,
+        0.4222936,
+        0.0,
+        0.0,
+        0.4223014,
+        0.4223014,
+        0.0,
+        0.0,
+        0.429706,
+        0.429706,
+        0.0,
+        0.0,
+        0.4149906,
+        0.4149906,
+        0.0,
+        0.0,
+        0.4222858,
+        0.4222858,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "task": "D03",
+    "arm": "joint",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "4039d85926fbb90642cd0c0fa7ba68cbc698ee544b04ad3befb7f2bb615c20bd",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 5,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(OUT,VIN) R(GND,OUT)",
+        "topology": []
+      },
+      "values": [
+        2.731823,
+        0.07269973,
+        -2.731794,
+        -0.001598519,
+        2.669427,
+        0.04559466,
+        -2.669419,
+        -0.0006286112,
+        2.680608,
+        0.04960976,
+        -2.680598,
+        -0.000744229,
+        2.774359,
+        0.09931687,
+        -2.774283,
+        -0.002983725,
+        2.783863,
+        0.1064172,
+        -2.78377,
+        -0.003425699,
+        2.683297,
+        0.05062456,
+        -2.683287,
+        -0.0007749953,
+        2.616793,
+        0.03049853,
+        -2.61679,
+        -0.0002812065,
+        2.627753,
+        0.03318426,
+        -2.62775,
+        -0.0003329278,
+        2.729521,
+        0.07147263,
+        -2.729493,
+        -0.001544999,
+        2.738871,
+        0.07658236,
+        -2.738837,
+        -0.001773864
+      ]
+    }
+  },
+  {
+    "task": "D03",
+    "arm": "alternate",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 81.28,
+          "segments": 6,
+          "mechanical": []
+        },
+        "saved_sha256": "6b269e2563670165f40eab1757fa8da398e6fbcc2430ae5472720f45843bf37e",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 7,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(VIN,n1) R(GND,n1) R(OUT,n1)",
+        "topology": []
+      },
+      "values": [
+        2.73155,
+        0.07269259,
+        -2.731521,
+        -0.001598365,
+        2.669163,
+        0.04559023,
+        -2.669155,
+        -0.0006285515,
+        2.669157,
+        0.04559014,
+        -2.66915,
+        -0.0006285503,
+        2.680343,
+        0.04960495,
+        -2.680333,
+        -0.0007441582,
+        2.680337,
+        0.04960485,
+        -2.680328,
+        -0.0007441568,
+        2.774085,
+        0.09930719,
+        -2.774009,
+        -0.00298344,
+        2.774079,
+        0.099307,
+        -2.774003,
+        -0.002983434,
+        2.783588,
+        0.1064069,
+        -2.783494,
+        -0.00342537,
+        2.783582,
+        0.1064067,
+        -2.783489,
+        -0.003425364,
+        2.677707,
+        0.05055782,
+        -2.677697,
+        -0.0007745982,
+        2.611407,
+        0.03046143,
+        -2.611404,
+        -0.0002811137,
+        2.611298,
+        0.03046068,
+        -2.611296,
+        -0.0002811119,
+        2.622345,
+        0.03314389,
+        -2.622342,
+        -0.0003328179,
+        2.622236,
+        0.03314307,
+        -2.622233,
+        -0.0003328157,
+        2.723882,
+        0.07137417,
+        -2.723854,
+        -0.001543991,
+        2.723768,
+        0.07137218,
+        -2.72374,
+        -0.001543971,
+        2.733213,
+        0.07647686,
+        -2.733178,
+        -0.001772706,
+        2.733099,
+        0.07647473,
+        -2.733064,
+        -0.001772683
+      ]
+    }
+  },
+  {
+    "task": "D04",
+    "arm": "blank",
+    "evidence": {
+      "native": {
+        "erc": {
+          "isolated_pin_label": 2
+        },
+        "drc": {},
+        "opens": 1,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 0,
+          "segments": 0,
+          "mechanical": []
+        },
+        "saved_sha256": "9052652c4085b245176bbdac82c7d60e4afbb9957704f9553039cbe76849739d",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 0,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "",
+        "topology": [
+          "single_pin/VIN",
+          "single_pin/OUT",
+          "no_signal_path"
+        ]
+      },
+      "values": []
+    }
+  },
+  {
+    "task": "D04",
+    "arm": "link",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 3,
+          "mechanical": []
+        },
+        "saved_sha256": "a937ff5fd07c461202cc9c750001ced20acd8ba5be04c6a170b116c9322b855f",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 2,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        3.181818,
+        4.545455,
+        4.545455,
+        3.184713,
+        4.549591,
+        4.549591,
+        3.178928,
+        4.541326,
+        4.541326,
+        0.0,
+        4.545455,
+        0.04549591,
+        4.549591,
+        -0.04541326,
+        4.541326
+      ]
+    }
+  },
+  {
+    "task": "D04",
+    "arm": "divider",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "064919d840b3ace842602352ad59e5efae7638e21c5153a4299cdd7f42e85c09",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 4,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "R(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        3.489087,
+        4.98441,
+        4.98441,
+        3.489122,
+        4.98446,
+        4.98446,
+        3.489269,
+        4.98467,
+        4.98467,
+        3.488903,
+        4.984147,
+        4.984147,
+        3.489053,
+        4.984361,
+        4.984361,
+        4.934566,
+        4.98441,
+        4.935114,
+        4.98446,
+        4.935321,
+        4.98467,
+        4.933807,
+        4.984147,
+        4.934019,
+        4.984361
+      ]
+    }
+  },
+  {
+    "task": "D04",
+    "arm": "joint",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 88.9,
+          "segments": 5,
+          "mechanical": []
+        },
+        "saved_sha256": "b9165e06337b083c99442e3bfafb19b59b76461424e3db427a75fd55af4d7636",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 7,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(GND,OUT) R(OUT,VIN)",
+        "topology": []
+      },
+      "values": [
+        4.847106,
+        4.863327,
+        4.953552,
+        4.832287,
+        4.852484,
+        4.956008,
+        4.834544,
+        4.853992,
+        4.955138,
+        4.857487,
+        4.871267,
+        4.952366,
+        4.85929,
+        4.872552,
+        4.951603,
+        4.929075,
+        4.961346,
+        4.924726,
+        4.962279,
+        4.924135,
+        4.961407,
+        4.933241,
+        4.961477,
+        4.932689,
+        4.960661
+      ]
+    }
+  },
+  {
+    "task": "D04",
+    "arm": "alternate",
+    "evidence": {
+      "native": {
+        "erc": {},
+        "drc": {},
+        "opens": 0,
+        "parity": {},
+        "geometry": {
+          "outline": true,
+          "placement": true,
+          "copper": true,
+          "trace_mm": 81.28,
+          "segments": 6,
+          "mechanical": []
+        },
+        "saved_sha256": "7b97ef293af7b3846c266cbf4384274713f2388ecb95ff57049ea59af8c509ec",
+        "pin_match": true,
+        "component_match": true,
+        "bom_match": true,
+        "purchase": {
+          "unit_cents": 9,
+          "lot": 50,
+          "shortage": {},
+          "within_budget": true
+        },
+        "graph": "C(GND,OUT) R(OUT,n1) R(VIN,n1)",
+        "topology": []
+      },
+      "values": [
+        4.861264,
+        4.873274,
+        4.94718,
+        4.848493,
+        4.863481,
+        4.949174,
+        4.849231,
+        4.86399,
+        4.948825,
+        4.849594,
+        4.864241,
+        4.948652,
+        4.85031,
+        4.864736,
+        4.948307,
+        4.870318,
+        4.880504,
+        4.946446,
+        4.870895,
+        4.880924,
+        4.946148,
+        4.871178,
+        4.88113,
+        4.946,
+        4.871736,
+        4.881536,
+        4.945705,
+        4.924356,
+        4.954367,
+        4.919874,
+        4.955091,
+        4.919611,
+        4.954702,
+        4.919481,
+        4.954508,
+        4.91922,
+        4.954121,
+        4.928679,
+        4.954787,
+        4.928431,
+        4.954427,
+        4.928307,
+        4.954247,
+        4.928059,
+        4.953889
+      ]
+    }
+  }
+]

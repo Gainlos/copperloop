@@ -1,0 +1,32 @@
+{
+  "typical": {
+    "name": "cl-readback-typical",
+    "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+    "agent": "participants.reviewers:Typical",
+    "kind": "script",
+    "provider": null,
+    "model": null,
+    "api_protocol": null,
+    "reasoning_effort": null
+  },
+  "observe": {
+    "name": "cl-readback-observe",
+    "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+    "agent": "participants.reviewers:Observe",
+    "kind": "script",
+    "provider": null,
+    "model": null,
+    "api_protocol": null,
+    "reasoning_effort": null
+  },
+  "respond": {
+    "name": "cl-readback-respond",
+    "version": "476d76496aeb79e3213336e52f0c5e05bce3ba19c7867d4d304c490b74487810",
+    "agent": "participants.reviewers:Respond",
+    "kind": "script",
+    "provider": null,
+    "model": null,
+    "api_protocol": null,
+    "reasoning_effort": null
+  }
+}

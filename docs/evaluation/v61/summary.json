@@ -1,0 +1,686 @@
+{
+  "rows": {
+    "S0/board": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005473027457962559,
+        "B": 0.0015247062266337329
+      },
+      "initial": "pass",
+      "margin": 0.11371440327980231,
+      "max_abs_error": 7.89421301591875e-09,
+      "options": 28,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 363554
+    },
+    "S0/clock": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005473027457962559,
+        "B": 0.0015247062266337329
+      },
+      "initial": "pass",
+      "margin": 0.11371440327980231,
+      "max_abs_error": 7.89421301591875e-09,
+      "options": 7,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 28672
+    },
+    "S0/joint": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005473027457962559,
+        "B": 0.0015247062266337329
+      },
+      "initial": "pass",
+      "margin": 0.11371440327980231,
+      "max_abs_error": 7.89421301591875e-09,
+      "options": 196,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 646178
+    },
+    "S0/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005473027457962559,
+        "B": 0.0015247062266337329
+      },
+      "initial": "pass",
+      "margin": 0.11371440327980231,
+      "max_abs_error": 7.89421301591875e-09,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 4096
+    },
+    "S1/board": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 28,
+      "status": "review",
+      "units": 363554
+    },
+    "S1/clock": {
+      "changed_clock": true,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005628084853686526,
+        "B": 0.0016767634875374752
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11363926342983355,
+      "max_abs_error": 1.1271858828265646e-08,
+      "options": 7,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 28672
+    },
+    "S1/joint": {
+      "changed_clock": true,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0005628084853686526,
+        "B": 0.0016767634875374752
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11363926342983355,
+      "max_abs_error": 1.1271858828265646e-08,
+      "options": 196,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 646178
+    },
+    "S1/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0010967102507213437,
+        "B": 0.002526377438497788
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11301104391881378,
+      "max_abs_error": 9.1891551069756e-09,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "acquisition_failure"
+      },
+      "status": "acquisition_failure",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 4096
+    },
+    "S2/board": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0007228180672802883,
+        "B": 0.0019119669146837113
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11489992067134114,
+      "max_abs_error": 1.175246269399799e-08,
+      "options": 28,
+      "parts_changed": 3,
+      "sites": [
+        9,
+        1
+      ],
+      "sites_moved": 1,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 363554
+    },
+    "S2/clock": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 7,
+      "status": "review",
+      "units": 28672
+    },
+    "S2/joint": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0007228180672802883,
+        "B": 0.0019119669146837113
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11489992067134114,
+      "max_abs_error": 1.175246269399799e-08,
+      "options": 196,
+      "parts_changed": 3,
+      "sites": [
+        9,
+        1
+      ],
+      "sites_moved": 1,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 646178
+    },
+    "S2/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.000798973752297554,
+        "B": 0.0021526880749683443
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11331727814739079,
+      "max_abs_error": 1.1849380573969448e-08,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "acquisition_failure"
+      },
+      "status": "acquisition_failure",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 4096
+    },
+    "S3/board": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 28,
+      "status": "review",
+      "units": 363554
+    },
+    "S3/clock": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 7,
+      "status": "review",
+      "units": 28672
+    },
+    "S3/joint": {
+      "changed_clock": true,
+      "credited": true,
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0007228180672802883,
+        "B": 0.0019119669146837113
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11489992067134114,
+      "max_abs_error": 1.175246269399799e-08,
+      "options": 196,
+      "parts_changed": 3,
+      "sites": [
+        9,
+        1
+      ],
+      "sites_moved": 1,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        40,
+        2
+      ],
+      "units": 646178
+    },
+    "S3/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.001607014322938763,
+        "B": 0.0033756852925594864
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.1124037999117774,
+      "max_abs_error": 9.926901974044444e-09,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "pass",
+        "B": "acquisition_failure"
+      },
+      "status": "acquisition_failure",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 4096
+    },
+    "S4/board": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 28,
+      "status": "review",
+      "units": 363554
+    },
+    "S4/clock": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 7,
+      "status": "review",
+      "units": 28672
+    },
+    "S4/joint": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 196,
+      "status": "review",
+      "units": 646178
+    },
+    "S4/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 112,
+      "errors": {
+        "A": 0.0022303648489416642,
+        "B": 0.0043509450574663495
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11169730220176932,
+      "max_abs_error": 1.0823427043504807e-08,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "acquisition_failure",
+        "B": "acquisition_failure"
+      },
+      "status": "acquisition_failure",
+      "timing": [
+        40,
+        32,
+        2
+      ],
+      "units": 4096
+    },
+    "X/board": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 28,
+      "status": "review",
+      "units": 363554
+    },
+    "X/clock": {
+      "credited": true,
+      "initial": "acquisition_failure",
+      "options": 5,
+      "status": "review",
+      "units": 20480
+    },
+    "X/joint": {
+      "changed_clock": true,
+      "credited": true,
+      "design": [
+        "isolated",
+        100,
+        220,
+        12,
+        100
+      ],
+      "duration_us": 96,
+      "errors": {
+        "A": 0.0005633542388390443,
+        "B": 0.0019176542232968643
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.11490747937697698,
+      "max_abs_error": 1.3516693049553385e-08,
+      "options": 140,
+      "parts_changed": 3,
+      "sites": [
+        9,
+        1
+      ],
+      "sites_moved": 1,
+      "states": {
+        "A": "pass",
+        "B": "pass"
+      },
+      "status": "pass",
+      "timing": [
+        24,
+        32,
+        2
+      ],
+      "units": 551970
+    },
+    "X/keep": {
+      "changed_clock": false,
+      "credited": true,
+      "design": [
+        "isolated",
+        39,
+        82,
+        56,
+        100
+      ],
+      "duration_us": 72,
+      "errors": {
+        "A": 0.005396241830623976,
+        "B": 0.01161991601346403
+      },
+      "initial": "acquisition_failure",
+      "margin": 0.1063237815405722,
+      "max_abs_error": 6.622324145652558e-09,
+      "options": 1,
+      "parts_changed": 0,
+      "sites": [
+        8,
+        1
+      ],
+      "sites_moved": 0,
+      "states": {
+        "A": "acquisition_failure",
+        "B": "acquisition_failure"
+      },
+      "status": "acquisition_failure",
+      "timing": [
+        40,
+        32,
+        1
+      ],
+      "units": 4096
+    }
+  },
+  "totals": {
+    "arms": {
+      "board": {
+        "attempts": 4,
+        "infeasible_control": "review",
+        "measured_failures": 0,
+        "not_passed": 3,
+        "passed": 1,
+        "review": 3,
+        "unchanged_control": "pass",
+        "units": 1454216,
+        "withheld": 0
+      },
+      "clock": {
+        "attempts": 4,
+        "infeasible_control": "review",
+        "measured_failures": 0,
+        "not_passed": 3,
+        "passed": 1,
+        "review": 3,
+        "unchanged_control": "pass",
+        "units": 106496,
+        "withheld": 0
+      },
+      "joint": {
+        "attempts": 4,
+        "infeasible_control": "review",
+        "measured_failures": 0,
+        "not_passed": 0,
+        "passed": 4,
+        "review": 0,
+        "unchanged_control": "pass",
+        "units": 2490504,
+        "withheld": 0
+      },
+      "keep": {
+        "attempts": 4,
+        "infeasible_control": "acquisition_failure",
+        "measured_failures": 4,
+        "not_passed": 4,
+        "passed": 0,
+        "review": 0,
+        "unchanged_control": "pass",
+        "units": 16384,
+        "withheld": 0
+      }
+    },
+    "budget_exhausted": 0,
+    "calibrated": true,
+    "carriers": 1,
+    "decisions_per_batch": 24,
+    "fixtures": 5,
+    "fresh_native": 0,
+    "model_calls": 0,
+    "native_per_batch": [
+      20,
+      20
+    ],
+    "repair_starts": 4,
+    "runtime_errors": 0,
+    "starts": 6,
+    "unresolved": 0,
+    "withheld": []
+  }
+}

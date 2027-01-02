@@ -1,0 +1,30 @@
+{
+  "closure": "75e92b0418ca953fc3d94557cf8a9ea9bb3dbb47540a26b09bb19101d15b5bfc",
+  "engine": {
+    "engineering/audit.py": "53d42ab52d29cd230d93f0732bbeba185ec3fcf85c61d8c264258f9383053f1f",
+    "engineering/native.py": "86029ad9c43eb17e9e1f01239a6a9f6647d2ee73965fe46e2738dc4109548ee7",
+    "expansion/__init__.py": "e429d930e1d42861113807dcdf7d27a1c7858bc467190efa149cc23aa78a6b97",
+    "expansion/audit.py": "df7808ac57554c3dfe66610146df4717095e2412cb0dedd1f08d1ed2c92b2193",
+    "expansion/bench.py": "6df27461cefc076eba04a533304a8fe70a074293ffbe98d2841c3e47d1a9603c",
+    "expansion/controls.py": "8548a0868ce1fb304391858860a66122dbca4b4d09e678744e65d4b06047ca51",
+    "expansion/grade.py": "0feb407d27058b481efdfa6113fdbdb5d155b72309a306a7143ab6e9ee19da85",
+    "expansion/model.py": "95c2a5a7967aa4689b53ad6a23098723f5072f3c964dab374030888612a0b70b",
+    "expansion/physical.py": "e5e956cbf18bc4d71692eca9c14766974d3646ea65d424b13576e5dee98ad9ab",
+    "expansion/precision.py": "0b5b829c820c540dd13773c174b74c8543f0037f1e401402816d615dc685474a",
+    "expansion/reviewed.py": "3ead72390402dd4913b84bbd132df7ad27deaf2e6564a3146ac3be1b92c05bd9",
+    "expansion/runner.py": "99c9bcade5fa42b9b33180bc39657969a0fab497dd13925590f1c0010e837936",
+    "expansion/sensitivity.py": "d9fd10fdc658088edabb0ec21ac3d9fe8bc145c83d0ad996f22aa7a3333ee817",
+    "expansion/spec.py": "f66e255a6e7e9e4a31dfc7dc6f6304a6a2efba54dad14f37c8a10f5047f64fac",
+    "expansion/study.py": "cbef7e738ba76cbe7491a49354abb0f274eb9739f89aaa90de1f2af4b42d9f38",
+    "intervention/native.py": "759b8ce05de33b5a178eb6229b48485da60f3a2781485da1d62503038c745770",
+    "replacement/__init__.py": "e9d4f24519e378eb477e82d250d771e982042dfd02bd740955aa902ae56b9eeb",
+    "replacement/assembly.py": "2809d1a9d3ceb1a132e2f66ad6ac74f980ce5db483073e87575ad984ee3e86f2",
+    "replacement/assessment.py": "ed8b719542c190d61b4fedea84edbbe05e504030185a7f3885e6b596597ee51a",
+    "replacement/audit.py": "9500142969e21637c7e480388b167ead8dc09df61276efdfd1c926036a6985a4",
+    "replacement/grade.py": "ef8911b53067e7664066ee29deefb65b2ff6b0f844e292dd02f486235b6d0564",
+    "replacement/runner.py": "d12450ae6e51176d833aef21794aa6c659977c7bf9658e4f48ea9aa5dc773e57",
+    "replacement/spec.py": "887a257d729f4db9e33ea41682b516fe8022589e406f68a47479a345571faeb9",
+    "replacement/study.py": "c9062cf56e2f47843047b59f3bbe20194e2a5514bbd2a603a9b9c92a79674b42"
+  },
+  "protocol": "a021f3664be141b9aeabf84d4b103cf94fd4d63b1f7b997d0aaa55aa24977539"
+}

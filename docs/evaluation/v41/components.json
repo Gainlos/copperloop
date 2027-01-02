@@ -1,0 +1,380 @@
+{
+  "schema": "copperloop.sns07.public-mlcc-evidence.v1",
+  "purpose": "offline_first_order_rc_proxy_only",
+  "review_date_local": "2027-01-02",
+  "project": {
+    "id": "SNS07",
+    "repo": "sametgokmen/ppg-pulse-sensor",
+    "commit": "10972f26e397df76ddcf0cfcb2ffcd6cd7496e81",
+    "circuit": "c6fe9aeb659d4b48045d07349697d95e16c596a673da6e42009e7d69a420e774",
+    "source": "v39 development project SNS07. See v41 source and branch commitments.",
+    "ref": "C5",
+    "original_mpn": null,
+    "original_nominal_uf": 4.7,
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "series_r8_ohm": 10000,
+    "shunt_r11_ohm": 2490,
+    "rail_pin": "J1.3 +3V3",
+    "pwm_pin": "J1.2 LED_PWM",
+    "ctrl_node": [
+      "C5.1",
+      "R8.2",
+      "R11.1",
+      "U2.5"
+    ],
+    "return": "C5.2 and R11.2 to GND",
+    "return_evidence": "Native KiCad netlist nodes and saved PCB pads for C5 and R11.",
+    "pcb_or_schematic_opened_by_cataloguer": false
+  },
+  "proxy": {
+    "source": "Nominal divider estimates only. See PLAN.md for the complete input and load envelope.",
+    "high_v": 3.3,
+    "low_v": 0,
+    "frequency_hz": 20000,
+    "duty": 0.5,
+    "ideal_driver": true,
+    "loading": "high_impedance",
+    "nominal_rth_ohm": 1993.5948759007206,
+    "nominal_ctrl_high_steady_v": 0.6578863090472378,
+    "nominal_ctrl_mean_v": 0.3289431545236189,
+    "nominal_window_uf_display_only": [
+      1.446745,
+      2.068231
+    ],
+    "combined_effective_factor": [
+      0.8,
+      1.2
+    ],
+    "apply_vendor_tolerance_again": false,
+    "assumption_is_vendor_guarantee": false
+  },
+  "scope": {
+    "manufacturer_specs": "Published catalog specifications only. No device measured and no simultaneous effective-capacitance bound verified.",
+    "lifecycle": "Product labels are a snapshot. A distributor Active label does not establish the manufacturer's lifecycle classification or stock.",
+    "footprint": "Nominal package class only. No land-pattern fit, placement height, assembly or third-party part substitution certified.",
+    "bias": "No curve digitization or extrapolation. Theoretical CTRL voltages are separate from the interface rail.",
+    "unresolved": "Original C5 manufacturer part number, effective operating capacitance, supply and stock remain unverified."
+  },
+  "references": {
+    "tdk_bias_faq": "https://product.tdk.com/en/contact/faq/capacitors-0096.html",
+    "kemet_family": "https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf#page=5"
+  },
+  "components": [
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E474K125AA",
+      "nominal_uf": 0.47,
+      "nominal_nf": 470,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E474K125AA",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E474K125AA",
+      "manufacturer_status_evidence": "manufacturer_page",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "specific_curve_unconfirmed",
+      "dc_bias_source_url": null,
+      "dc_bias_source_detail": "No verified curve for this exact MPN. Other grades were excluded.",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E105K125AB",
+      "nominal_uf": 1,
+      "nominal_nf": 1000,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E105K125AB",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E105K125AB",
+      "manufacturer_status_evidence": "manufacturer_page",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_reference_curve",
+      "dc_bias_source_url": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1e105k125ab.pdf#page=1",
+      "dc_bias_source_detail": "TDK Characterization Sheet, DC Bias Characteristic, page 1",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E155K125AC",
+      "nominal_uf": 1.5,
+      "nominal_nf": 1500,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E155K125AC",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production (NRND)",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E155K125AC",
+      "manufacturer_status_evidence": "manufacturer_page_indexed_excerpt",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_reference_curve",
+      "dc_bias_source_url": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1e155k125ac.pdf#page=1",
+      "dc_bias_source_detail": "TDK Characterization Sheet, DC Bias Characteristic, page 1",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "KEMET (YAGEO Group)",
+      "mpn": "C0805C185K4RACTU",
+      "nominal_uf": 1.8,
+      "nominal_nf": 1800,
+      "tolerance_pct": 10,
+      "rated_vdc": 16,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.15
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://search.kemet.com/component-documentation/download/specsheet/C0805C185K4RACTU#page=1",
+      "spec_evidence": "KEMET individual spec sheet, page 1, 1 kHz 1.0 Vrms",
+      "spec_pdf_retrieved_sha256": "9293c1a11663185924038d6e7a33193f5db240efc000863d7e4d541103706fa3",
+      "manufacturer_status": null,
+      "manufacturer_status_url": null,
+      "manufacturer_status_evidence": "no_explicit_lifecycle_statement_in_individual_sheet",
+      "distributor_status": "Active",
+      "distributor_status_url": "https://www.digikey.com/en/products/detail/kemet/C0805C185K4RACTU/1090928",
+      "distributor_status_evidence": "DigiKey Part Status, indexed excerpt",
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_simulation_reference",
+      "dc_bias_source_url": "https://search.kemet.com/component-documentation/download/specsheet/C0805C185K4RACTU#page=2",
+      "dc_bias_source_detail": "Capacitance Change vs. DC Voltage Bias, page 2. K-SIM modelling limits on page 4.",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "KEMET (YAGEO Group)",
+      "mpn": "C0805C185J4RACTU",
+      "nominal_uf": 1.8,
+      "nominal_nf": 1800,
+      "tolerance_pct": 5,
+      "rated_vdc": 16,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.15
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://search.kemet.com/component-documentation/download/specsheet/C0805C185J4RACTU#page=1",
+      "spec_evidence": "KEMET individual spec sheet, page 1, 1 kHz 1.0 Vrms",
+      "spec_pdf_retrieved_sha256": "9d85216ef2bae81071781d14fb911d017fdf81a9bc03eb3ebf88c8b84906ea7a",
+      "manufacturer_status": null,
+      "manufacturer_status_url": null,
+      "manufacturer_status_evidence": "no_explicit_lifecycle_statement_in_individual_sheet",
+      "distributor_status": "Active",
+      "distributor_status_url": "https://www.digikey.com/en/products/detail/kemet/C0805C185J4RACTU/18194032",
+      "distributor_status_evidence": "DigiKey Part Status, indexed excerpt",
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_simulation_reference",
+      "dc_bias_source_url": "https://search.kemet.com/component-documentation/download/specsheet/C0805C185J4RACTU#page=2",
+      "dc_bias_source_detail": "Capacitance Change vs. DC Voltage Bias, page 2. K-SIM modelling limits on page 4.",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E225K125AB",
+      "nominal_uf": 2.2,
+      "nominal_nf": 2200,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB",
+      "manufacturer_status_evidence": "manufacturer_page",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_reference_curve",
+      "dc_bias_source_url": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1e225k125ab.pdf#page=1",
+      "dc_bias_source_detail": "TDK Characterization Sheet, DC Bias Characteristic, page 1",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E335K125AB",
+      "nominal_uf": 3.3,
+      "nominal_nf": 3300,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E335K125AB",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production (NRND)",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E335K125AB",
+      "manufacturer_status_evidence": "manufacturer_page",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_reference_curve",
+      "dc_bias_source_url": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1e335k125ab.pdf#page=1",
+      "dc_bias_source_detail": "TDK Characterization Sheet, DC Bias Characteristic, page 1",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    },
+    {
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1E475K125AB",
+      "nominal_uf": 4.7,
+      "nominal_nf": 4700,
+      "tolerance_pct": 10,
+      "rated_vdc": 25,
+      "dielectric": "X7R",
+      "package_eia": "0805",
+      "package_metric": "2012",
+      "body_mm": [
+        2,
+        1.25,
+        1.25
+      ],
+      "body_tolerance_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "operating_c": [
+        -55,
+        125
+      ],
+      "manufacturer_spec_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E475K125AB",
+      "spec_evidence": "TDK Product Center, Size and Electrical Characteristics",
+      "manufacturer_status": "Production",
+      "manufacturer_status_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E475K125AB",
+      "manufacturer_status_evidence": "manufacturer_page",
+      "distributor_status": null,
+      "distributor_status_url": null,
+      "stock_verified": false,
+      "procurement_verified": false,
+      "dc_bias_evidence": "manufacturer_reference_curve",
+      "dc_bias_source_url": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1e475k125ab.pdf#page=1",
+      "dc_bias_source_detail": "TDK Characterization Sheet, DC Bias Characteristic, page 1",
+      "effective_uf": null,
+      "guaranteed_effective_interval_uf": null
+    }
+  ]
+}

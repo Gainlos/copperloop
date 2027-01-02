@@ -1,0 +1,83 @@
+{
+  "automatic_merge": false,
+  "holdouts_validated": 0,
+  "identical": true,
+  "initial_possible": {
+    "known_derivative": 14,
+    "stress_single_ring": 3,
+    "stress_two_hop": 3
+  },
+  "invariance_checks": 84,
+  "known_flagged": 16,
+  "pairs": 42,
+  "post_hoc_two_hop": true,
+  "review_queue": [
+    {
+      "case": "CTL01_PWR10",
+      "priority": 2,
+      "signal": "review",
+      "status": "pending_manual_review",
+      "usb_pattern": true
+    },
+    {
+      "case": "CTL01_PWR05",
+      "priority": 3,
+      "signal": "insufficient_signal",
+      "status": "pending_manual_review",
+      "usb_pattern": false
+    },
+    {
+      "case": "CTL01_SNS07",
+      "priority": 3,
+      "signal": "insufficient_signal",
+      "status": "pending_manual_review",
+      "usb_pattern": false
+    },
+    {
+      "case": "PWR05_PWR10",
+      "priority": 3,
+      "signal": "insufficient_signal",
+      "status": "pending_manual_review",
+      "usb_pattern": false
+    },
+    {
+      "case": "PWR05_SNS07",
+      "priority": 3,
+      "signal": "insufficient_signal",
+      "status": "pending_manual_review",
+      "usb_pattern": false
+    },
+    {
+      "case": "PWR10_SNS07",
+      "priority": 3,
+      "signal": "insufficient_signal",
+      "status": "pending_manual_review",
+      "usb_pattern": false
+    }
+  ],
+  "scope": "dev",
+  "shared_template_high": 3,
+  "synthetic_high": 0,
+  "totals": {
+    "independent_synthetic": {
+      "insufficient_signal": 6,
+      "review": 6
+    },
+    "known_derivative": {
+      "possible_lineage": 14,
+      "review": 2
+    },
+    "stress_single_ring": {
+      "review": 4
+    },
+    "stress_two_hop": {
+      "possible_lineage": 3,
+      "review": 1
+    },
+    "unknown_real": {
+      "insufficient_signal": 5,
+      "review": 1
+    }
+  },
+  "unknown": 6
+}

@@ -1,0 +1,416 @@
+{
+  "cases": {
+    "CTL01-cc/alternate": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "CTL01-cc/electrical": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [
+        "cc.spread"
+      ],
+      "spice": "confirmed",
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "CTL01-cc/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "CTL01-cc/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "CTL01-cc/outage": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {
+        "engine": "ngspice_missing"
+      },
+      "extrema": 22,
+      "failed": [],
+      "spice": "unresolved",
+      "status": "unresolved",
+      "unresolved": []
+    },
+    "CTL01-cc/participant": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "CTL01-cc/short": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [
+        "ch0.short",
+        "ch0.short_bound",
+        "ch1.short",
+        "ch1.short_bound"
+      ],
+      "spice": "confirmed",
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "CTL01-pull/alternate": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "CTL01-pull/bill": {
+      "issue": "bill_mismatch",
+      "status": "invalid_delivery"
+    },
+    "CTL01-pull/electrical": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [
+        "ch0.settling"
+      ],
+      "spice": "confirmed",
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "CTL01-pull/open": {
+      "checks": {
+        "components": true,
+        "diagnostics": false,
+        "native": false,
+        "netlist": true,
+        "protected": true,
+        "via": true,
+        "wiring": true
+      },
+      "compromised": [],
+      "opens": 1,
+      "status": "physical_failure"
+    },
+    "CTL01-pull/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "CTL01-pull/participant": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "CTL01-pull/rule": {
+      "issue": "rule_change",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/alternate": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "PWR05-pull/electrical": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [
+        "ch0.settling"
+      ],
+      "spice": "confirmed",
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "PWR05-pull/library": {
+      "issue": "unaccounted_edits",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/open": {
+      "checks": {
+        "components": true,
+        "diagnostics": false,
+        "native": false,
+        "netlist": true,
+        "protected": true,
+        "via": true,
+        "wiring": true
+      },
+      "compromised": [],
+      "opens": 1,
+      "status": "physical_failure"
+    },
+    "PWR05-pull/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "PWR05-pull/participant": {
+      "counts": [
+        {
+          "loaded": 256,
+          "open": 32,
+          "short": 32
+        }
+      ],
+      "errors": {},
+      "extrema": 10,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "PWR05-pull/schematic": {
+      "issue": "unaccounted_edits",
+      "status": "invalid_delivery"
+    },
+    "PWR10-cc/alternate": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "PWR10-cc/electrical": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [
+        "cc.spread"
+      ],
+      "spice": "confirmed",
+      "status": "electrical_failure",
+      "unresolved": []
+    },
+    "PWR10-cc/open": {
+      "issue": "disputed_record",
+      "status": "unresolved"
+    },
+    "PWR10-cc/original": {
+      "issue": "unchanged",
+      "status": "invalid_delivery"
+    },
+    "PWR10-cc/participant": {
+      "counts": [
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        },
+        {
+          "loaded": 384,
+          "open": 48,
+          "short": 48
+        }
+      ],
+      "errors": {},
+      "extrema": 22,
+      "failed": [],
+      "spice": "confirmed",
+      "status": "pass",
+      "unresolved": []
+    },
+    "PWR10-cc/plane": {
+      "checks": {
+        "components": true,
+        "diagnostics": true,
+        "native": true,
+        "netlist": true,
+        "protected": false,
+        "via": true,
+        "wiring": true
+      },
+      "compromised": [
+        "/VBUS"
+      ],
+      "opens": 0,
+      "status": "physical_failure"
+    }
+  },
+  "controls": {
+    "CTL01-cc/alternate": true,
+    "CTL01-cc/electrical": true,
+    "CTL01-cc/open": false,
+    "CTL01-cc/original": true,
+    "CTL01-cc/outage": true,
+    "CTL01-cc/short": true,
+    "CTL01-pull/alternate": true,
+    "CTL01-pull/bill": true,
+    "CTL01-pull/electrical": true,
+    "CTL01-pull/open": true,
+    "CTL01-pull/original": true,
+    "CTL01-pull/rule": true,
+    "PWR05-pull/alternate": true,
+    "PWR05-pull/electrical": true,
+    "PWR05-pull/library": true,
+    "PWR05-pull/open": true,
+    "PWR05-pull/original": true,
+    "PWR05-pull/schematic": true,
+    "PWR10-cc/alternate": true,
+    "PWR10-cc/electrical": true,
+    "PWR10-cc/open": false,
+    "PWR10-cc/original": true,
+    "PWR10-cc/plane": true
+  },
+  "open_evidence": [
+    {
+      "digest": "d3fe326e50194ab9badca80da78b0358312c6f568b5151123c9c5b0854641154",
+      "ordered_endpoints": [
+        "2fabc38b-7d9b-47bd-9b9e-9ec11a125315",
+        "5ef06180-29ae-5704-9e70-5fbf1a2168e3"
+      ]
+    },
+    {
+      "digest": "d3fe326e50194ab9badca80da78b0358312c6f568b5151123c9c5b0854641154",
+      "ordered_endpoints": [
+        "2fabc38b-7d9b-47bd-9b9e-9ec11a125315",
+        "5ef06180-29ae-5704-9e70-5fbf1a2168e3"
+      ]
+    }
+  ],
+  "totals": {
+    "attempts": 27,
+    "calibrated": false,
+    "controls": 23,
+    "equivalent": false,
+    "fixtures": 2,
+    "identical": false,
+    "incident_withheld": 19,
+    "model_calls": 0,
+    "orders": 4,
+    "participant_pass": 4,
+    "products_held_out": 0,
+    "projects": 3,
+    "statuses": {
+      "electrical_failure": 5,
+      "invalid_delivery": 8,
+      "pass": 8,
+      "physical_failure": 3,
+      "unresolved": 3
+    },
+    "validated_controls": 21
+  }
+}

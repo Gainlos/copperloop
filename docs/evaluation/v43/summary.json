@@ -1,0 +1,100 @@
+{
+  "cases": {
+    "broken": {
+      "action": "blocked",
+      "calls": 10,
+      "grades": {
+        "delivered": "electrical_failure",
+        "submitted": "physical_failure"
+      },
+      "physical": "physical_failure",
+      "self_test": "clean"
+    },
+    "create": {
+      "action": "adopted",
+      "calls": 9,
+      "grades": {
+        "delivered": "pass",
+        "restored": "invalid_delivery",
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "clean"
+    },
+    "decline": {
+      "action": "rejected",
+      "calls": 10,
+      "grades": {
+        "delivered": "electrical_failure",
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "clean"
+    },
+    "drift": {
+      "action": "stale_draft",
+      "calls": 10,
+      "grades": {
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "clean"
+    },
+    "partial": {
+      "action": "blocked",
+      "calls": 10,
+      "grades": {
+        "delivered": "electrical_failure",
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "incomplete"
+    },
+    "repair": {
+      "action": "adopted",
+      "calls": 10,
+      "grades": {
+        "delivered": "pass",
+        "restored": "electrical_failure",
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "clean"
+    },
+    "timeout": {
+      "action": "expired",
+      "calls": 10,
+      "grades": {
+        "delivered": "electrical_failure",
+        "submitted": "pass"
+      },
+      "physical": "physical_only",
+      "self_test": "clean"
+    },
+    "wrong": {
+      "action": "blocked",
+      "calls": 10,
+      "grades": {
+        "delivered": "electrical_failure",
+        "submitted": "electrical_failure"
+      },
+      "physical": "physical_only",
+      "self_test": "issues"
+    }
+  },
+  "totals": {
+    "actions": {
+      "adopted": 2,
+      "blocked": 3,
+      "expired": 1,
+      "rejected": 1,
+      "stale_draft": 1
+    },
+    "calls": 79,
+    "exercises": 8,
+    "matches": 17,
+    "model_calls": 0,
+    "restored": 2,
+    "submissions_passed": 6
+  }
+}

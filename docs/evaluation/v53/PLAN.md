@@ -1,0 +1,17 @@
+# Can equivalent KiCad files pass without the writer's recipe?
+
+Freeze the three programs before grading. The fixture generator operates on complete public development witnesses from v47. The primary inspector sees only native files, the source and work order. A separately authored static reader was given the brief and file contract without real projects, transformation labels, mutation code or primary decisions. Its source hash before use is `9a5f41678af51e7d3cfa5b0a87bdc1a4f96a12fe78afec3c09218fac9dde1b52`. This is software cross-checking, not an external human panel. Both see design contents, including any defects. Neither receives an intended classification or channels.json.
+
+For each of four public development orders on three source projects, start with the same accepted v47 participant copy. Remove the recipe. Prepare exactly these six versions as matched pairs.
+
+| Presumed equivalent | Added defect in its mate | Primary evidence required to confirm the defect |
+|---|---|---|
+| Change the UUID of the first new series symbol and footprint and update their association | Raise that resistance consistently to 2200 kΩ in schematic, PCB and BOM | Electrical failure confirmed by ngspice |
+| Reorder the new resistor instances and procurement lines | Suppress population of the first series resistor in the BOM | Assembly mismatch |
+| Split a straight probe track at an exact on-grid midpoint with the same net, layer and width | Change the original input bias to 100 kΩ in schematic and PCB | Legacy component change |
+
+Use two fresh blinded dispatches. Order by a fresh random nonce and digest over the submission bytes. Do not send names, nonce, previous decisions, variant metadata, original good submissions, generation recipes or grading feedback to either reader. Compute both answers before joining to the host key. Release digests and the post-join key for audit. A changed order alone cannot establish evaluator independence. Locations, circuit fixtures, KiCad version, native readers and some package primitives are shared. The controlled corpus uses only the standard library assets from this project. Never run arbitrary uploads through this exercise.
+
+Primary verification checks scope before acceptance. Run fresh native ERC, netlist, saved/refilled DRC with schematic parity and original copper preservation on these controlled copies. Read resistance and placement from saved artifacts. Verify pad geometry and connectivity, probe track coverage, signal route construction, order population and legacy functionality. Preserve each failed gate. Run the original analytical endpoint checks and independent ngspice confirmation only on physically admissible, correctly populated designs. No grade depends on exact full-file regeneration, new UUID choice, added row order or collinear track fragmentation.
+
+Keep unresolved outcomes, wrong rejection reasons, raw repeat disagreements and cross-reader disagreements distinct. Do not count an unreadable file as a valid defect detection. Report each reader separately against the prespecified expectations. Require stable evidence and concurrence for the combined count. One false acceptance, false rejection or unresolved disagreement suspends broader comparison. The 12 intended equivalents and 12 defects share four seed designs. This stress test cannot measure accuracy on independent products or on all valid KiCad syntax. No paid calls, production approval, holdouts or field reliability claims.

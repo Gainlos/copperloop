@@ -1,0 +1,3923 @@
+{
+  "data": {
+    "cache": {
+      "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29": {
+        "active": 203193,
+        "islands": 0,
+        "kcl_na": 0.004218,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6521027228
+        },
+        "nodes": 203193,
+        "power_error_nw": 5e-06
+      },
+      "036bd0ea0907eae9533ddd95b0b094e9479f403f557ad799a24105d9766a3b1d": {
+        "active": 114596,
+        "islands": 0,
+        "kcl_na": 0.001849,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6215168822
+        },
+        "nodes": 114596,
+        "power_error_nw": 2e-06
+      },
+      "08033f44b2f69d16a6a630919407747863fbfd1d23d58a2f9c8b79b043493d5b": {
+        "active": 878958,
+        "islands": 0,
+        "kcl_na": 0.004766,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8627023635,
+          "U1.2": 0.3749254069,
+          "U2.5": 0.8581146934
+        },
+        "nodes": 878958,
+        "power_error_nw": 2e-06
+      },
+      "09257132c7fb15ef9ac0c56c7c14694ae454ea6851a23b3a506a130179c4db93": {
+        "active": 219323,
+        "islands": 0,
+        "kcl_na": 0.002791,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6459930972,
+          "U1.2": 0.3695856135,
+          "U2.5": 0.8549691466
+        },
+        "nodes": 219323,
+        "power_error_nw": 2e-06
+      },
+      "093273846a5f3bb149f1fdc0bf86c1b0c4adb33d109aff8b89cf7914b99044c4": {
+        "issue": "open_port"
+      },
+      "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55": {
+        "active": 458373,
+        "islands": 0,
+        "kcl_na": 0.006938,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6390097698
+        },
+        "nodes": 458373,
+        "power_error_nw": 9e-06
+      },
+      "1375cc46c623686e73b773d8d8ab14e4cbcd12bf510bfe2a15c89ca427d62c43": {
+        "issue": "open_port"
+      },
+      "15380dff18e8301402e3e029c4d0494da881a4409748560f83138d9030c6321f": {
+        "issue": "open_port"
+      },
+      "16a1c3cd76757ba5f31ae6e410d7a0677cd539c408e81f45c1fcfdfffd7854a6": {
+        "active": 4761,
+        "islands": 0,
+        "kcl_na": 0.000641,
+        "mv": {
+          "J2.2": 1.8146490243,
+          "R1.1": 0.0,
+          "U2.4": 0.0751667542
+        },
+        "nodes": 4761,
+        "power_error_nw": 1e-06
+      },
+      "1e9530094d16c9b45144cca89ae5d8b183834ab329f0ba901d2c2305fd636a82": {
+        "active": 878458,
+        "islands": 0,
+        "kcl_na": 0.004814,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6698220934,
+          "U1.2": 0.3749254065,
+          "U2.5": 0.8581147255
+        },
+        "nodes": 878458,
+        "power_error_nw": 2e-06
+      },
+      "1f6b1ba35f08eaff652b88a8f473275fbadccdc4f87106ff5a5d019f850bdf06": {
+        "active": 2080,
+        "islands": 0,
+        "kcl_na": 0.000137,
+        "mv": {
+          "J2.2": 1.8250264555,
+          "R1.1": 0.0,
+          "U2.4": 0.0871536398
+        },
+        "nodes": 2080,
+        "power_error_nw": 0.0
+      },
+      "21a389ab59bd98e19432dd7e4db582d837faceed38d1ad13fbbc92b8575244ed": {
+        "active": 879126,
+        "islands": 0,
+        "kcl_na": 0.004526,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8547235546,
+          "U1.2": 0.3737651063,
+          "U2.5": 0.8573984663
+        },
+        "nodes": 879126,
+        "power_error_nw": 2e-06
+      },
+      "249b06ff0ed89a08a40bf6c22af5359e2bab65ec3bc0a1d5abfa69fa246780db": {
+        "active": 458855,
+        "islands": 0,
+        "kcl_na": 0.000752,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6445428206
+        },
+        "nodes": 458855,
+        "power_error_nw": 1e-06
+      },
+      "28fc763cf67a53906faa583f66654a66b98fbfc8b62dcaee689a58ba52f133a7": {
+        "active": 219381,
+        "islands": 0,
+        "kcl_na": 0.002667,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.655029631,
+          "U1.2": 0.3721390328,
+          "U2.5": 2.655029631
+        },
+        "nodes": 219381,
+        "power_error_nw": 2e-06
+      },
+      "31135caa46562f40564a9dc8308d4080617e5eaa722f0f539ccebd6445640c31": {
+        "active": 389823,
+        "islands": 0,
+        "kcl_na": 0.003942,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6448995073,
+          "U1.2": 0.3728589036,
+          "U2.5": 1.6448995073
+        },
+        "nodes": 389823,
+        "power_error_nw": 2e-06
+      },
+      "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327": {
+        "active": 204117,
+        "islands": 0,
+        "kcl_na": 0.004418,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6242021616
+        },
+        "nodes": 204117,
+        "power_error_nw": 5e-06
+      },
+      "365bbc84651dee33566abe9a11135b3a701ea42edc711ca1fdd2fff8fd4966e0": {
+        "issue": "open_port"
+      },
+      "3a619bfb1e985daa4c157e8ea1cb2f35adb12f1b07c9bb1d69f6bf6fe9e6a8b5": {
+        "active": 878579,
+        "islands": 0,
+        "kcl_na": 0.00411,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6698220934,
+          "U1.2": 0.3749254065,
+          "U2.5": 1.6698220934
+        },
+        "nodes": 878579,
+        "power_error_nw": 2e-06
+      },
+      "3b251c21c32e84b2e6eaacd98060e5e59c87b6048f31bd915f78cc9bde95aa24": {
+        "active": 878746,
+        "islands": 0,
+        "kcl_na": 0.004208,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.648862751,
+          "U1.2": 0.373765107,
+          "U2.5": 1.648862751
+        },
+        "nodes": 878746,
+        "power_error_nw": 2e-06
+      },
+      "3ba9b03b632f202c91ddd4ed085223fea64d8e2ec6b56d6aa46eea5a9faf4600": {
+        "issue": "open_port"
+      },
+      "3c4ab0ec61f4a3a264b639807fd2dc1a76e99ddcac77b9e184e92caa48a09255": {
+        "active": 4784,
+        "islands": 0,
+        "kcl_na": 0.000188,
+        "mv": {
+          "J2.2": 1.8166753661,
+          "R1.1": 0.0,
+          "U2.4": 0.0764513798
+        },
+        "nodes": 4784,
+        "power_error_nw": 0.0
+      },
+      "3d9c9d56a34223e8d4602f698de631893791fac5bc3e43342071ab3a71e18811": {
+        "active": 1101,
+        "islands": 0,
+        "kcl_na": 9.8e-05,
+        "mv": {
+          "J2.2": 1.6248966155,
+          "R1.1": 0.0,
+          "U2.4": 1.6230421811
+        },
+        "nodes": 1101,
+        "power_error_nw": 0.0
+      },
+      "3e1b719a84f321bca0409d85f4a500ffb09bb32aa8fca5a4f4e50ccf09e75a3c": {
+        "active": 1225,
+        "islands": 0,
+        "kcl_na": 0.00013,
+        "mv": {
+          "J2.2": 1.8080421267,
+          "R1.1": 0.0,
+          "U2.4": 1.8061876922
+        },
+        "nodes": 1225,
+        "power_error_nw": 0.0
+      },
+      "42085c4fada6cf3fbedc7b8a836212be3a223d9766870b4fa027385a8d401124": {
+        "active": 219341,
+        "islands": 0,
+        "kcl_na": 0.002991,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.615580316,
+          "U1.2": 0.3710746656,
+          "U2.5": 1.615580316
+        },
+        "nodes": 219341,
+        "power_error_nw": 2e-06
+      },
+      "42d2f2a7c426a60318c7d062edb97b732186cbb3d719cc39afca2f2cb2081203": {
+        "active": 879267,
+        "islands": 0,
+        "kcl_na": 0.00457,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8544280782,
+          "U1.2": 0.3737651064,
+          "U2.5": 1.7799329184
+        },
+        "nodes": 879267,
+        "power_error_nw": 2e-06
+      },
+      "478b8cd1a22aa6566e9c64b61db7158a6c9039766997d0954a0e8c72d4b1e486": {
+        "active": 219526,
+        "islands": 0,
+        "kcl_na": 0.002666,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.9779470509,
+          "U1.2": 0.3706431092,
+          "U2.5": 2.9018014453
+        },
+        "nodes": 219526,
+        "power_error_nw": 2e-06
+      },
+      "515c8de31f9f4f3c6d833431ecc447615f1392979f313a3a8965bfc8d0ff1eab": {
+        "active": 1857,
+        "islands": 0,
+        "kcl_na": 0.000316,
+        "mv": {
+          "J2.2": 1.6270995295,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 1857,
+        "power_error_nw": 0.0
+      },
+      "56bcb512fd68753b2034bfb99f88fbea407de6b66da693039985bcd233a4684c": {
+        "active": 4697,
+        "islands": 0,
+        "kcl_na": 0.000507,
+        "mv": {
+          "J2.2": 1.6273862376,
+          "R1.1": 0.0,
+          "U2.4": 1.6237933697
+        },
+        "nodes": 4697,
+        "power_error_nw": 1e-06
+      },
+      "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e": {
+        "active": 458411,
+        "islands": 0,
+        "kcl_na": 0.000571,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6474686385
+        },
+        "nodes": 458411,
+        "power_error_nw": 1e-06
+      },
+      "5d5241b415efba2257d40d1d79929adaf43d2c80ae5b30009a0357cf63f8c6ef": {
+        "issue": "open_port"
+      },
+      "65c2f43edef2e869abe906ca507728dedbae0f7f015309299f9ffa81c7dc6038": {
+        "issue": "open_port"
+      },
+      "69e6b388852cb249456533e0285bad3ba117ef270a49773454ada0a61fca3e72": {
+        "active": 389862,
+        "islands": 0,
+        "kcl_na": 0.003896,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.705256661,
+          "U1.2": 0.373928083,
+          "U2.5": 2.705256661
+        },
+        "nodes": 389862,
+        "power_error_nw": 2e-06
+      },
+      "6b3f87f9a2f5659db12bc29e3661f5a470855879477f8bc42105b8f13fa536ea": {
+        "active": 391069,
+        "islands": 0,
+        "kcl_na": 0.003876,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6563847845,
+          "U1.2": 0.3728880036,
+          "U2.5": 0.857381745
+        },
+        "nodes": 391069,
+        "power_error_nw": 2e-06
+      },
+      "6d9b5485a7ae4e0536d4833d866ad7c1d473b0afcc25d8938e069bb4f7f74912": {
+        "issue": "open_port"
+      },
+      "6dfdfa66f64f4cf19eaaf6860d162592812d8e295e1b080bae6c16d11ad24e96": {
+        "active": 4700,
+        "islands": 0,
+        "kcl_na": 0.00026,
+        "mv": {
+          "J2.2": 1.6187079547,
+          "R1.1": 0.0,
+          "U2.4": 1.614183315
+        },
+        "nodes": 4700,
+        "power_error_nw": 1e-06
+      },
+      "6e5f145f84dffa0296b1293f86129b942393c6e96fc29333cf962fb63071853c": {
+        "active": 219355,
+        "islands": 0,
+        "kcl_na": 0.002944,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6459930972,
+          "U1.2": 0.3695856135,
+          "U2.5": 1.6459930972
+        },
+        "nodes": 219355,
+        "power_error_nw": 2e-06
+      },
+      "6fa7a00bbbb56e3879456739a03ec9c4576dd0ed06d143e0bb96a9f860e90e6a": {
+        "active": 219466,
+        "islands": 0,
+        "kcl_na": 0.003043,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8184969965,
+          "U1.2": 0.3710746642,
+          "U2.5": 1.7336993544
+        },
+        "nodes": 219466,
+        "power_error_nw": 2e-06
+      },
+      "715367f705b468d4e37c3779f90f5e81c85b14ef0cf0c8d91dd55e727e7760af": {
+        "active": 878630,
+        "islands": 0,
+        "kcl_na": 0.004551,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.7336055278,
+          "U1.2": 0.3759835029,
+          "U2.5": 2.7336055278
+        },
+        "nodes": 878630,
+        "power_error_nw": 2e-06
+      },
+      "733e6746dcc79a0e58b4aa976306b0c2c4e58e847b3bcb25c1bda48cb3e25fc5": {
+        "active": 390061,
+        "islands": 0,
+        "kcl_na": 0.003867,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8603629675,
+          "U1.2": 0.372858899,
+          "U2.5": 1.7722231297
+        },
+        "nodes": 390061,
+        "power_error_nw": 2e-06
+      },
+      "75a404c2f1822427e4edf9ceddebecd60d1cf9de27d8231af7c1abeae18235eb": {
+        "active": 390023,
+        "islands": 0,
+        "kcl_na": 0.003763,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8604263688,
+          "U1.2": 0.372858899,
+          "U2.5": 0.8576151231
+        },
+        "nodes": 390023,
+        "power_error_nw": 2e-06
+      },
+      "75ef5351fa7d9e5351819223781e798ec03fb7f209ecce68c24d9cbef9e0ea0e": {
+        "active": 391283,
+        "islands": 0,
+        "kcl_na": 0.003965,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8512773145,
+          "U1.2": 0.3728880034,
+          "U2.5": 0.8573817594
+        },
+        "nodes": 391283,
+        "power_error_nw": 2e-06
+      },
+      "7900ec3433944fc18b322c357e8453e08610adb15e6999651d183641b63bbcf1": {
+        "active": 4257,
+        "islands": 0,
+        "kcl_na": 0.000599,
+        "mv": {
+          "J2.2": 1.6273882332,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 4257,
+        "power_error_nw": 1e-06
+      },
+      "7d2a226b680884c911eceac98bc8b71f51f2f5141b4b4637cea4e2c62e7d09a5": {
+        "active": 1968,
+        "islands": 0,
+        "kcl_na": 0.000305,
+        "mv": {
+          "J2.2": 1.6270991688,
+          "R1.1": 0.0,
+          "U2.4": 1.6242787908
+        },
+        "nodes": 1968,
+        "power_error_nw": 0.0
+      },
+      "7d5357ce5e69ab183d58793b18556ebc7fbc8a530040a07929ee79898cc2f19d": {
+        "active": 458812,
+        "islands": 0,
+        "kcl_na": 0.00655,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6361207363
+        },
+        "nodes": 458812,
+        "power_error_nw": 9e-06
+      },
+      "7eee62f2660641e8c619e7f7294e72daae112d29af00a3517e0551aa2572f358": {
+        "active": 879079,
+        "islands": 0,
+        "kcl_na": 0.00499,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.862570116,
+          "U1.2": 0.3749254068,
+          "U2.5": 1.7873711421
+        },
+        "nodes": 879079,
+        "power_error_nw": 3e-06
+      },
+      "80122dbab0b97e342fb0184a3b1bb766c64cea6483bda1647922cf2e53029ce7": {
+        "active": 203386,
+        "islands": 0,
+        "kcl_na": 0.004083,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6491718686
+        },
+        "nodes": 203386,
+        "power_error_nw": 5e-06
+      },
+      "81b30154fc1afe51fd1dd34ed4602a3072920c4f088126a8ef4e7362f3ce9a2e": {
+        "active": 4261,
+        "islands": 0,
+        "kcl_na": 0.000224,
+        "mv": {
+          "J2.2": 1.6187089645,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 4261,
+        "power_error_nw": 0.0
+      },
+      "860ad71ededbeede55830f709c83510f8d26790450aa4615263ed2f6ff0a8956": {
+        "active": 999,
+        "islands": 0,
+        "kcl_na": 0.000137,
+        "mv": {
+          "J2.2": 1.6248972621,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 999,
+        "power_error_nw": 0.0
+      },
+      "9f19d080f9935c99a7839d1806cd8542ae70eaa922b87db4d18cbb92e4400c24": {
+        "issue": "open_port"
+      },
+      "a3a2cc037d0ca37403f8ba88a4dc26bed478553568b1d735e6292ee4572f6622": {
+        "active": 1129,
+        "islands": 0,
+        "kcl_na": 0.000131,
+        "mv": {
+          "J2.2": 1.6458908901,
+          "R1.1": 0.0,
+          "U2.4": 1.6443393821
+        },
+        "nodes": 1129,
+        "power_error_nw": 0.0
+      },
+      "a3c2cb95360cc77a7051ef9800a2270deef756fb2ca75ac67b87f0454596f238": {
+        "active": 5223,
+        "islands": 0,
+        "kcl_na": 0.000109,
+        "mv": {
+          "J2.2": 1.8168283786,
+          "R1.1": 0.0,
+          "U2.4": 1.8123037415
+        },
+        "nodes": 5223,
+        "power_error_nw": 0.0
+      },
+      "a3c4c54cac2ff8ef54a5e4ddcc349b28c3cb94a73b509c5007a3965f0d6ca595": {
+        "active": 879130,
+        "islands": 0,
+        "kcl_na": 0.004462,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.9263450484,
+          "U1.2": 0.3759835029,
+          "U2.5": 2.8511375319
+        },
+        "nodes": 879130,
+        "power_error_nw": 2e-06
+      },
+      "a44372ed4b84f23df5559e9c754899342955cf52e731dc75a734e57a1c1b837d": {
+        "active": 1153,
+        "islands": 0,
+        "kcl_na": 0.000161,
+        "mv": {
+          "J2.2": 1.8295959768,
+          "R1.1": 0.0,
+          "U2.4": 0.0787162096
+        },
+        "nodes": 1153,
+        "power_error_nw": 0.0
+      },
+      "a7ac3792d4188485043de602cc964a76f5aae834d9cc1ce7a1dc9bb6860d4974": {
+        "active": 219390,
+        "islands": 0,
+        "kcl_na": 0.002744,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.7430271969,
+          "U1.2": 0.3706431092,
+          "U2.5": 2.7430271969
+        },
+        "nodes": 219390,
+        "power_error_nw": 2e-06
+      },
+      "a806fdb1bad8bcf9591a475567cf244f1c5c8ca6364859c612dd4aba72042b40": {
+        "active": 1850,
+        "islands": 0,
+        "kcl_na": 0.000135,
+        "mv": {
+          "J2.2": 1.6167113044,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 1850,
+        "power_error_nw": 0.0
+      },
+      "a83fd23f80c33b2641c879cb219edcaa7a079d70e33a0ee17328939c9f6a93d8": {
+        "issue": "open_port"
+      },
+      "acea6aae851fbb80f92fa23b5e0038d52b1d265a062a64c9233a96e9882c284a": {
+        "active": 878605,
+        "islands": 0,
+        "kcl_na": 0.004186,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.648862751,
+          "U1.2": 0.373765107,
+          "U2.5": 0.8573983979
+        },
+        "nodes": 878605,
+        "power_error_nw": 2e-06
+      },
+      "ad68568576737d0329c603d92018af5aa0ecd34aa6161f897aa7892c5a83a170": {
+        "issue": "open_port"
+      },
+      "b22f9aeb33ec8450a9223e65b0c1f708f05b445dab6dcad5f9c4156a18803695": {
+        "active": 879325,
+        "islands": 0,
+        "kcl_na": 0.004109,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.9171060896,
+          "U1.2": 0.3748221035,
+          "U2.5": 2.8422905187
+        },
+        "nodes": 879325,
+        "power_error_nw": 2e-06
+      },
+      "b326a7c68929ea009df5352340e704586751abeaca5ececbb2c610b84ea86bfe": {
+        "active": 2076,
+        "islands": 0,
+        "kcl_na": 0.000332,
+        "mv": {
+          "J2.2": 1.8050297376,
+          "R1.1": 0.0,
+          "U2.4": 0.080134734
+        },
+        "nodes": 2076,
+        "power_error_nw": 1e-06
+      },
+      "b3ac9c2a92251d75d1ecbe62b5f1deb5c38fcc96cb093956f78904315f663e8e": {
+        "active": 219459,
+        "islands": 0,
+        "kcl_na": 0.002782,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8810809812,
+          "U1.2": 0.3695856175,
+          "U2.5": 0.8549687498
+        },
+        "nodes": 219459,
+        "power_error_nw": 2e-06
+      },
+      "b5e769589550a931c256cfa188a3722d7b86aa4d2532f23778e158afb604b943": {
+        "active": 204316,
+        "islands": 0,
+        "kcl_na": 0.003804,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6212430788
+        },
+        "nodes": 204316,
+        "power_error_nw": 5e-06
+      },
+      "b6248deb1b0edaa85bca30eeac6abfd73bf1465c56d60703ea2aac88d7fadec2": {
+        "active": 2187,
+        "islands": 0,
+        "kcl_na": 0.00031,
+        "mv": {
+          "J2.2": 1.8052313815,
+          "R1.1": 0.0,
+          "U2.4": 1.8024110151
+        },
+        "nodes": 2187,
+        "power_error_nw": 0.0
+      },
+      "b79cba5ab82d4d36dcfbd47ce2308fd4fc9f320b5a047703ca4b97e18b7e1cc1": {
+        "active": 390100,
+        "islands": 0,
+        "kcl_na": 0.003433,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.9208082508,
+          "U1.2": 0.373928083,
+          "U2.5": 2.8322005905
+        },
+        "nodes": 390100,
+        "power_error_nw": 2e-06
+      },
+      "b9157f8743d5d9b83a811571b6ce63a5fa42fe25fb166964578b94ebbc2f4219": {
+        "active": 391180,
+        "islands": 0,
+        "kcl_na": 0.004001,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.7150898795,
+          "U1.2": 0.3739638715,
+          "U2.5": 2.7150898795
+        },
+        "nodes": 391180,
+        "power_error_nw": 2e-06
+      },
+      "c100c04241a69534a5adbfecd24ecf4db5aae7715896c56b807f5897f706422b": {
+        "active": 391339,
+        "islands": 0,
+        "kcl_na": 0.003955,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8510712177,
+          "U1.2": 0.3728880034,
+          "U2.5": 1.7672329282
+        },
+        "nodes": 391339,
+        "power_error_nw": 2e-06
+      },
+      "c17a0c887085d6e2884b73ff8bc821f5d122a7888b268db45c9a04fc14a85b89": {
+        "active": 5201,
+        "islands": 0,
+        "kcl_na": 0.000506,
+        "mv": {
+          "J2.2": 1.8148314297,
+          "R1.1": 0.0,
+          "U2.4": 1.811238559
+        },
+        "nodes": 5201,
+        "power_error_nw": 2e-06
+      },
+      "c623e5be5d0d6df4bcff3fdc6b7172835649b485cc61bd941b33921c7bf2dfd8": {
+        "active": 2301,
+        "islands": 0,
+        "kcl_na": 0.000219,
+        "mv": {
+          "J2.2": 1.8251032324,
+          "R1.1": 0.0,
+          "U2.4": 1.8225086097
+        },
+        "nodes": 2301,
+        "power_error_nw": 0.0
+      },
+      "c638dee67997369feb8ee1af9f77e95599df72f401a08dfcc5c2f63485a89e17": {
+        "active": 219491,
+        "islands": 0,
+        "kcl_na": 0.002786,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8809966417,
+          "U1.2": 0.3695856175,
+          "U2.5": 1.8049739555
+        },
+        "nodes": 219491,
+        "power_error_nw": 2e-06
+      },
+      "cdeaf82f88cd5cc421085f1a72e16fac442aa828293855dfa082d097c9be19ca": {
+        "active": 2071,
+        "islands": 0,
+        "kcl_na": 0.000133,
+        "mv": {
+          "J2.2": 1.6167094407,
+          "R1.1": 0.0,
+          "U2.4": 1.614114818
+        },
+        "nodes": 2071,
+        "power_error_nw": 0.0
+      },
+      "cf6c9baf788490ced8302409d40a8e9450821ca6657b83f3042146eca041cede": {
+        "active": 219436,
+        "islands": 0,
+        "kcl_na": 0.003008,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.8186387081,
+          "U1.2": 0.3710746641,
+          "U2.5": 0.8578756978
+        },
+        "nodes": 219436,
+        "power_error_nw": 2e-06
+      },
+      "d0b34b0e91d6795232ca9d16db21594d4255db92e350737e3ce4642d0472d9e9": {
+        "active": 1254,
+        "islands": 0,
+        "kcl_na": 0.000126,
+        "mv": {
+          "J2.2": 1.8296936942,
+          "R1.1": 0.0,
+          "U2.4": 1.8281421788
+        },
+        "nodes": 1254,
+        "power_error_nw": 0.0
+      },
+      "d5104a1986740de8d3e71bc6e797de585363c2d5e336d15d05171245ec60c75e": {
+        "active": 391125,
+        "islands": 0,
+        "kcl_na": 0.003882,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6563847845,
+          "U1.2": 0.3728880036,
+          "U2.5": 1.6563847845
+        },
+        "nodes": 391125,
+        "power_error_nw": 2e-06
+      },
+      "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c": {
+        "active": 114483,
+        "islands": 0,
+        "kcl_na": 0.001904,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6245764945
+        },
+        "nodes": 114483,
+        "power_error_nw": 2e-06
+      },
+      "d8fb016378e2c00fe4c637cb26673179960606b89701ae0065efc609592b73d8": {
+        "active": 219506,
+        "islands": 0,
+        "kcl_na": 0.002641,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.858012024,
+          "U1.2": 0.3721390328,
+          "U2.5": 2.7730465865
+        },
+        "nodes": 219506,
+        "power_error_nw": 1e-06
+      },
+      "d942001b54cafaa698b504a4a214e70559e1bed853ca1860318d19cc7710af2e": {
+        "active": 114291,
+        "islands": 0,
+        "kcl_na": 0.002708,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6785079355
+        },
+        "nodes": 114291,
+        "power_error_nw": 3e-06
+      },
+      "dbaf2cd8ef6284d7d99906fbda91a59e64b6a3153d75db72eb3ff6126ca6b15e": {
+        "active": 391394,
+        "islands": 0,
+        "kcl_na": 0.003921,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.9097847636,
+          "U1.2": 0.3739638715,
+          "U2.5": 2.8258367179
+        },
+        "nodes": 391394,
+        "power_error_nw": 2e-06
+      },
+      "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5": {
+        "active": 114183,
+        "islands": 0,
+        "kcl_na": 0.002993,
+        "mv": {
+          "J2.1": 0.0,
+          "U1.5": 2.6814257895
+        },
+        "nodes": 114183,
+        "power_error_nw": 4e-06
+      },
+      "f03536982b23b39900d12733d356eccefada8187104914dce98b67d4a92b249f": {
+        "active": 389785,
+        "islands": 0,
+        "kcl_na": 0.003859,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.6448995073,
+          "U1.2": 0.3728589036,
+          "U2.5": 0.85761467
+        },
+        "nodes": 389785,
+        "power_error_nw": 2e-06
+      },
+      "f2b029ecf18d04697eca756813de4380276e247f95dd79548eb10c6ce27801cd": {
+        "active": 219311,
+        "islands": 0,
+        "kcl_na": 0.002971,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 1.615580316,
+          "U1.2": 0.3710746656,
+          "U2.5": 0.8578755543
+        },
+        "nodes": 219311,
+        "power_error_nw": 2e-06
+      },
+      "f5aa938b89351293dbcd2cf36c60d7162e3356d34bf72b1d80d843146d012f84": {
+        "active": 1028,
+        "islands": 0,
+        "kcl_na": 0.000129,
+        "mv": {
+          "J2.2": 1.6458910533,
+          "R1.1": 0.0,
+          "U2.4": 0.0
+        },
+        "nodes": 1028,
+        "power_error_nw": 0.0
+      },
+      "f9de1197959abce94f7ea6ab4c1d36073a26036d8e4b76ff2abfa9510597fe42": {
+        "active": 878804,
+        "islands": 0,
+        "kcl_na": 0.004415,
+        "mv": {
+          "J1.2": 0.0,
+          "R1.2": 2.7115203713,
+          "U1.2": 0.3748221035,
+          "U2.5": 2.7115203713
+        },
+        "nodes": 878804,
+        "power_error_nw": 2e-06
+      },
+      "faa3c4f7a4d7f99bc21927d0c9d891b89af69af8ad290f12874d34965a8364b0": {
+        "active": 1123,
+        "islands": 0,
+        "kcl_na": 0.000159,
+        "mv": {
+          "J2.2": 1.8079341532,
+          "R1.1": 0.0,
+          "U2.4": 0.0781836574
+        },
+        "nodes": 1123,
+        "power_error_nw": 0.0
+      },
+      "fbda2c9848644e8cde3282f147f00ea3a402bb6339f73d29785ffa617dcca744": {
+        "issue": "open_port"
+      }
+    },
+    "cases": [
+      {
+        "case": "direct",
+        "native": {
+          "errors": {},
+          "input": "6a9e64892b233be6b3824c5846bb7e6003ddff7f02a2ddaca15393c852e64e38",
+          "parity": 0,
+          "segments": 44,
+          "sheets": "7b0437f028b0b6ae7f4c1b104ac1a8fb91937214432d065bf60e2338f02e742e",
+          "unconnected": 0,
+          "version": "10.0.8",
+          "vias": 18,
+          "warnings": {
+            "lib_footprint_issues": 13
+          },
+          "zones": 3
+        },
+        "observations": [
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "6e5f145f84dffa0296b1293f86129b942393c6e96fc29333cf962fb63071853c",
+              "SENSE": "860ad71ededbeede55830f709c83510f8d26790450aa4615263ed2f6ff0a8956",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.62489726,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002944,
+              "local_ground_mohm": 0.36958561,
+              "loop_mohm": 5.52588124,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 138.14703,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861853
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1381.47031,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.61853
+                }
+              ],
+              "return_mohm": 1.6459931,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "c638dee67997369feb8ee1af9f77e95599df72f401a08dfcc5c2f63485a89e17",
+              "SENSE": "faa3c4f7a4d7f99bc21927d0c9d891b89af69af8ad290f12874d34965a8364b0",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.80793415,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002786,
+              "local_ground_mohm": 0.36958562,
+              "loop_mohm": 5.94392167,
+              "readings": [
+                {
+                  "added_uv": 3.855159,
+                  "bias_ma": 0.0192758,
+                  "copper_loss_uv": 148.59804,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851402
+                },
+                {
+                  "added_uv": 38.551586,
+                  "bias_ma": 0.1927579,
+                  "copper_loss_uv": 1485.98042,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.51402
+                }
+              ],
+              "return_mohm": 1.88099664,
+              "tap_high_mohm": 0.07818366,
+              "tap_low_mohm": 0.07602269
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "42085c4fada6cf3fbedc7b8a836212be3a223d9766870b4fa027385a8d401124",
+              "SENSE": "f5aa938b89351293dbcd2cf36c60d7162e3356d34bf72b1d80d843146d012f84",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.64589105,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.002993,
+              "local_ground_mohm": 0.37107467,
+              "loop_mohm": 5.57182249,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 139.29556,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.860704
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1392.95562,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.607044
+                }
+              ],
+              "return_mohm": 1.61558032,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "6fa7a00bbbb56e3879456739a03ec9c4576dd0ed06d143e0bb96a9f860e90e6a",
+              "SENSE": "a44372ed4b84f23df5559e9c754899342955cf52e731dc75a734e57a1c1b837d",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.82959598,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.003043,
+              "local_ground_mohm": 0.37107466,
+              "loop_mohm": 5.9584441,
+              "readings": [
+                {
+                  "added_uv": 4.087846,
+                  "bias_ma": 0.0204392,
+                  "copper_loss_uv": 148.9611,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851039
+                },
+                {
+                  "added_uv": 40.878463,
+                  "bias_ma": 0.2043923,
+                  "copper_loss_uv": 1489.61102,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.510389
+                }
+              ],
+              "return_mohm": 1.818497,
+              "tap_high_mohm": 0.07871621,
+              "tap_low_mohm": 0.08479764
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "31135caa46562f40564a9dc8308d4080617e5eaa722f0f539ccebd6445640c31",
+              "SENSE": "515c8de31f9f4f3c6d833431ecc447615f1392979f313a3a8965bfc8d0ff1eab",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.62709953,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.55124286,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 138.78107,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861219
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1387.81071,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612189
+                }
+              ],
+              "return_mohm": 1.64489951,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "733e6746dcc79a0e58b4aa976306b0c2c4e58e847b3bcb25c1bda48cb3e25fc5",
+              "SENSE": "b326a7c68929ea009df5352340e704586751abeaca5ececbb2c610b84ea86bfe",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.80502974,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.94463653,
+              "readings": [
+                {
+                  "added_uv": 4.206864,
+                  "bias_ma": 0.0210343,
+                  "copper_loss_uv": 148.61591,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851384
+                },
+                {
+                  "added_uv": 42.068643,
+                  "bias_ma": 0.2103432,
+                  "copper_loss_uv": 1486.15913,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.513841
+                }
+              ],
+              "return_mohm": 1.86036297,
+              "tap_high_mohm": 0.08013473,
+              "tap_low_mohm": 0.08813984
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "d5104a1986740de8d3e71bc6e797de585363c2d5e336d15d05171245ec60c75e",
+              "SENSE": "a806fdb1bad8bcf9591a475567cf244f1c5c8ca6364859c612dd4aba72042b40",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.6167113,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.52441025,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 138.11026,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.86189
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1381.10256,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.618897
+                }
+              ],
+              "return_mohm": 1.65638478,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "c100c04241a69534a5adbfecd24ecf4db5aae7715896c56b807f5897f706422b",
+              "SENSE": "1f6b1ba35f08eaff652b88a8f473275fbadccdc4f87106ff5a5d019f850bdf06",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.82502646,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.92741183,
+              "readings": [
+                {
+                  "added_uv": 4.274798,
+                  "bias_ma": 0.021374,
+                  "copper_loss_uv": 148.1853,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851815
+                },
+                {
+                  "added_uv": 42.747982,
+                  "bias_ma": 0.2137399,
+                  "copper_loss_uv": 1481.85296,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.518147
+                }
+              ],
+              "return_mohm": 1.85107122,
+              "tap_high_mohm": 0.08715364,
+              "tap_low_mohm": 0.08383829
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "3a619bfb1e985daa4c157e8ea1cb2f35adb12f1b07c9bb1d69f6bf6fe9e6a8b5",
+              "SENSE": "81b30154fc1afe51fd1dd34ed4602a3072920c4f088126a8ef4e7362f3ce9a2e",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.61870896,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.55261542,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 138.81539,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861185
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1388.15386,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.611846
+                }
+              ],
+              "return_mohm": 1.66982209,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "7eee62f2660641e8c619e7f7294e72daae112d29af00a3517e0551aa2572f358",
+              "SENSE": "3c4ab0ec61f4a3a264b639807fd2dc1a76e99ddcac77b9e184e92caa48a09255",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81667537,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.94332985,
+              "readings": [
+                {
+                  "added_uv": 3.791259,
+                  "bias_ma": 0.0189563,
+                  "copper_loss_uv": 148.58325,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851417
+                },
+                {
+                  "added_uv": 37.912588,
+                  "bias_ma": 0.1895629,
+                  "copper_loss_uv": 1485.83246,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514168
+                }
+              ],
+              "return_mohm": 1.86257012,
+              "tap_high_mohm": 0.07645138,
+              "tap_low_mohm": 0.07519897
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "3b251c21c32e84b2e6eaacd98060e5e59c87b6048f31bd915f78cc9bde95aa24",
+              "SENSE": "7900ec3433944fc18b322c357e8453e08610adb15e6999651d183641b63bbcf1",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.62738823,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.004208,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.54995452,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 138.74886,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861251
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1387.48863,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612511
+                }
+              ],
+              "return_mohm": 1.64886275,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "42d2f2a7c426a60318c7d062edb97b732186cbb3d719cc39afca2f2cb2081203",
+              "SENSE": "16a1c3cd76757ba5f31ae6e410d7a0677cd539c408e81f45c1fcfdfffd7854a6",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81464902,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.00457,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.94278063,
+              "readings": [
+                {
+                  "added_uv": 3.741548,
+                  "bias_ma": 0.0187077,
+                  "copper_loss_uv": 148.56952,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.85143
+                },
+                {
+                  "added_uv": 37.415479,
+                  "bias_ma": 0.1870774,
+                  "copper_loss_uv": 1485.69516,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514305
+                }
+              ],
+              "return_mohm": 1.85442808,
+              "tap_high_mohm": 0.07516675,
+              "tap_low_mohm": 0.07449516
+            }
+          }
+        ],
+        "status": "admitted"
+      },
+      {
+        "case": "far_high",
+        "native": {
+          "errors": {},
+          "input": "41f3f8aa60973328710aee32f4e832a62394b031ea1c669cad24d854190512c7",
+          "parity": 0,
+          "segments": 44,
+          "sheets": "541cad23f1a2d23f5f9a99d06939cd03c7bb21e88aa597cd96faad2d49208745",
+          "unconnected": 0,
+          "version": "10.0.8",
+          "vias": 18,
+          "warnings": {
+            "lib_footprint_issues": 13
+          },
+          "zones": 3
+        },
+        "observations": [
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "6e5f145f84dffa0296b1293f86129b942393c6e96fc29333cf962fb63071853c",
+              "SENSE": "3d9c9d56a34223e8d4602f698de631893791fac5bc3e43342071ab3a71e18811",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.62489662,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002944,
+              "local_ground_mohm": 0.36958561,
+              "loop_mohm": 5.52588059,
+              "readings": [
+                {
+                  "added_uv": 40.576055,
+                  "bias_ma": 0.2028803,
+                  "copper_loss_uv": 138.14701,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861853
+                },
+                {
+                  "added_uv": 405.760545,
+                  "bias_ma": 2.0288027,
+                  "copper_loss_uv": 1381.47015,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.61853
+                }
+              ],
+              "return_mohm": 1.6459931,
+              "tap_high_mohm": 1.62304218,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "c638dee67997369feb8ee1af9f77e95599df72f401a08dfcc5c2f63485a89e17",
+              "SENSE": "3e1b719a84f321bca0409d85f4a500ffb09bb32aa8fca5a4f4e50ccf09e75a3c",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.80804213,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002786,
+              "local_ground_mohm": 0.36958562,
+              "loop_mohm": 5.94402965,
+              "readings": [
+                {
+                  "added_uv": 47.055259,
+                  "bias_ma": 0.2352763,
+                  "copper_loss_uv": 148.60074,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851399
+                },
+                {
+                  "added_uv": 470.552595,
+                  "bias_ma": 2.352763,
+                  "copper_loss_uv": 1486.00741,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.513993
+                }
+              ],
+              "return_mohm": 1.88099664,
+              "tap_high_mohm": 1.80618769,
+              "tap_low_mohm": 0.07602269
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "42085c4fada6cf3fbedc7b8a836212be3a223d9766870b4fa027385a8d401124",
+              "SENSE": "a3a2cc037d0ca37403f8ba88a4dc26bed478553568b1d735e6292ee4572f6622",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.64589089,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.002993,
+              "local_ground_mohm": 0.37107467,
+              "loop_mohm": 5.57182233,
+              "readings": [
+                {
+                  "added_uv": 41.108485,
+                  "bias_ma": 0.2055424,
+                  "copper_loss_uv": 139.29556,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.860704
+                },
+                {
+                  "added_uv": 411.084846,
+                  "bias_ma": 2.0554242,
+                  "copper_loss_uv": 1392.95558,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.607044
+                }
+              ],
+              "return_mohm": 1.61558032,
+              "tap_high_mohm": 1.64433938,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "6fa7a00bbbb56e3879456739a03ec9c4576dd0ed06d143e0bb96a9f860e90e6a",
+              "SENSE": "d0b34b0e91d6795232ca9d16db21594d4255db92e350737e3ce4642d0472d9e9",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.82969369,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.003043,
+              "local_ground_mohm": 0.37107466,
+              "loop_mohm": 5.95854182,
+              "readings": [
+                {
+                  "added_uv": 47.823496,
+                  "bias_ma": 0.2391175,
+                  "copper_loss_uv": 148.96355,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851036
+                },
+                {
+                  "added_uv": 478.234955,
+                  "bias_ma": 2.3911748,
+                  "copper_loss_uv": 1489.63545,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.510365
+                }
+              ],
+              "return_mohm": 1.818497,
+              "tap_high_mohm": 1.82814218,
+              "tap_low_mohm": 0.08479764
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "31135caa46562f40564a9dc8308d4080617e5eaa722f0f539ccebd6445640c31",
+              "SENSE": "7d2a226b680884c911eceac98bc8b71f51f2f5141b4b4637cea4e2c62e7d09a5",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.62709917,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.5512425,
+              "readings": [
+                {
+                  "added_uv": 40.60697,
+                  "bias_ma": 0.2030348,
+                  "copper_loss_uv": 138.78106,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861219
+                },
+                {
+                  "added_uv": 406.069698,
+                  "bias_ma": 2.0303485,
+                  "copper_loss_uv": 1387.81062,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612189
+                }
+              ],
+              "return_mohm": 1.64489951,
+              "tap_high_mohm": 1.62427879,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "733e6746dcc79a0e58b4aa976306b0c2c4e58e847b3bcb25c1bda48cb3e25fc5",
+              "SENSE": "b6248deb1b0edaa85bca30eeac6abfd73bf1465c56d60703ea2aac88d7fadec2",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.80523138,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.94483817,
+              "readings": [
+                {
+                  "added_uv": 47.263771,
+                  "bias_ma": 0.2363189,
+                  "copper_loss_uv": 148.62095,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851379
+                },
+                {
+                  "added_uv": 472.637713,
+                  "bias_ma": 2.3631886,
+                  "copper_loss_uv": 1486.20954,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.51379
+                }
+              ],
+              "return_mohm": 1.86036297,
+              "tap_high_mohm": 1.80241102,
+              "tap_low_mohm": 0.08813984
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "d5104a1986740de8d3e71bc6e797de585363c2d5e336d15d05171245ec60c75e",
+              "SENSE": "cdeaf82f88cd5cc421085f1a72e16fac442aa828293855dfa082d097c9be19ca",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.61670944,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.52440838,
+              "readings": [
+                {
+                  "added_uv": 40.35287,
+                  "bias_ma": 0.2017644,
+                  "copper_loss_uv": 138.11021,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.86189
+                },
+                {
+                  "added_uv": 403.528705,
+                  "bias_ma": 2.0176435,
+                  "copper_loss_uv": 1381.1021,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.618898
+                }
+              ],
+              "return_mohm": 1.65638478,
+              "tap_high_mohm": 1.61411482,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "c100c04241a69534a5adbfecd24ecf4db5aae7715896c56b807f5897f706422b",
+              "SENSE": "c623e5be5d0d6df4bcff3fdc6b7172835649b485cc61bd941b33921c7bf2dfd8",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.82510323,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.92748861,
+              "readings": [
+                {
+                  "added_uv": 47.658672,
+                  "bias_ma": 0.2382934,
+                  "copper_loss_uv": 148.18722,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851813
+                },
+                {
+                  "added_uv": 476.586725,
+                  "bias_ma": 2.3829336,
+                  "copper_loss_uv": 1481.87215,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.518128
+                }
+              ],
+              "return_mohm": 1.85107122,
+              "tap_high_mohm": 1.82250861,
+              "tap_low_mohm": 0.08383829
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "3a619bfb1e985daa4c157e8ea1cb2f35adb12f1b07c9bb1d69f6bf6fe9e6a8b5",
+              "SENSE": "6dfdfa66f64f4cf19eaaf6860d162592812d8e295e1b080bae6c16d11ad24e96",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.61870795,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.55261441,
+              "readings": [
+                {
+                  "added_uv": 40.354583,
+                  "bias_ma": 0.2017729,
+                  "copper_loss_uv": 138.81536,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861185
+                },
+                {
+                  "added_uv": 403.545829,
+                  "bias_ma": 2.0177291,
+                  "copper_loss_uv": 1388.1536,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.611846
+                }
+              ],
+              "return_mohm": 1.66982209,
+              "tap_high_mohm": 1.61418332,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "7eee62f2660641e8c619e7f7294e72daae112d29af00a3517e0551aa2572f358",
+              "SENSE": "a3c2cb95360cc77a7051ef9800a2270deef756fb2ca75ac67b87f0454596f238",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81682838,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.94348286,
+              "readings": [
+                {
+                  "added_uv": 47.187568,
+                  "bias_ma": 0.2359378,
+                  "copper_loss_uv": 148.58707,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851413
+                },
+                {
+                  "added_uv": 471.875679,
+                  "bias_ma": 2.3593784,
+                  "copper_loss_uv": 1485.87071,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514129
+                }
+              ],
+              "return_mohm": 1.86257012,
+              "tap_high_mohm": 1.81230374,
+              "tap_low_mohm": 0.07519897
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "3b251c21c32e84b2e6eaacd98060e5e59c87b6048f31bd915f78cc9bde95aa24",
+              "SENSE": "56bcb512fd68753b2034bfb99f88fbea407de6b66da693039985bcd233a4684c",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.62738624,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.004208,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.54995252,
+              "readings": [
+                {
+                  "added_uv": 40.594834,
+                  "bias_ma": 0.2029742,
+                  "copper_loss_uv": 138.74881,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861251
+                },
+                {
+                  "added_uv": 405.948342,
+                  "bias_ma": 2.0297417,
+                  "copper_loss_uv": 1387.48813,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612512
+                }
+              ],
+              "return_mohm": 1.64886275,
+              "tap_high_mohm": 1.62379337,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "42d2f2a7c426a60318c7d062edb97b732186cbb3d719cc39afca2f2cb2081203",
+              "SENSE": "c17a0c887085d6e2884b73ff8bc821f5d122a7888b268db45c9a04fc14a85b89",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81483143,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.00457,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.94296304,
+              "readings": [
+                {
+                  "added_uv": 47.143343,
+                  "bias_ma": 0.2357167,
+                  "copper_loss_uv": 148.57408,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851426
+                },
+                {
+                  "added_uv": 471.43343,
+                  "bias_ma": 2.3571671,
+                  "copper_loss_uv": 1485.74076,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514259
+                }
+              ],
+              "return_mohm": 1.85442808,
+              "tap_high_mohm": 1.81123856,
+              "tap_low_mohm": 0.07449516
+            }
+          }
+        ],
+        "status": "admitted"
+      },
+      {
+        "case": "local_low",
+        "native": {
+          "errors": {},
+          "input": "c4977dc26c3e2128fca357fbfd65c16322c00732c5eaecb5af14d0eec16215d9",
+          "parity": 0,
+          "segments": 44,
+          "sheets": "c3042801e1fb64fc337a7bc7b031dd342650214bacd91c8c3cf7e880cbf045bb",
+          "unconnected": 0,
+          "version": "10.0.8",
+          "vias": 18,
+          "warnings": {
+            "lib_footprint_issues": 13
+          },
+          "zones": 3
+        },
+        "observations": [
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "09257132c7fb15ef9ac0c56c7c14694ae454ea6851a23b3a506a130179c4db93",
+              "SENSE": "860ad71ededbeede55830f709c83510f8d26790450aa4615263ed2f6ff0a8956",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.62489726,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002791,
+              "local_ground_mohm": 0.36958561,
+              "loop_mohm": 5.52588124,
+              "readings": [
+                {
+                  "added_uv": 19.775599,
+                  "bias_ma": 0.098878,
+                  "copper_loss_uv": 138.14703,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861853
+                },
+                {
+                  "added_uv": 197.755988,
+                  "bias_ma": 0.9887799,
+                  "copper_loss_uv": 1381.47031,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.61853
+                }
+              ],
+              "return_mohm": 1.6459931,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.79102395
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "b3ac9c2a92251d75d1ecbe62b5f1deb5c38fcc96cb093956f78904315f663e8e",
+              "SENSE": "faa3c4f7a4d7f99bc21927d0c9d891b89af69af8ad290f12874d34965a8364b0",
+              "VOUT": "d5afc81729f3f633ca3f91153bb686d2cbc7d37159a4a9e0fec1dcf3db04d69c"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.80793415,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62457649,
+              "kcl_na": 0.002782,
+              "local_ground_mohm": 0.36958562,
+              "loop_mohm": 5.94400601,
+              "readings": [
+                {
+                  "added_uv": 27.607397,
+                  "bias_ma": 0.138037,
+                  "copper_loss_uv": 148.60015,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.8514
+                },
+                {
+                  "added_uv": 276.073972,
+                  "bias_ma": 1.3803699,
+                  "copper_loss_uv": 1486.0015,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.513998
+                }
+              ],
+              "return_mohm": 1.88108098,
+              "tap_high_mohm": 0.07818366,
+              "tap_low_mohm": 1.02611223
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "f2b029ecf18d04697eca756813de4380276e247f95dd79548eb10c6ce27801cd",
+              "SENSE": "f5aa938b89351293dbcd2cf36c60d7162e3356d34bf72b1d80d843146d012f84",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.64589105,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.002993,
+              "local_ground_mohm": 0.37107467,
+              "loop_mohm": 5.57182249,
+              "readings": [
+                {
+                  "added_uv": 18.942619,
+                  "bias_ma": 0.0947131,
+                  "copper_loss_uv": 139.29556,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.860704
+                },
+                {
+                  "added_uv": 189.42619,
+                  "bias_ma": 0.947131,
+                  "copper_loss_uv": 1392.95562,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.607044
+                }
+              ],
+              "return_mohm": 1.61558032,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.75770476
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "cf6c9baf788490ced8302409d40a8e9450821ca6657b83f3042146eca041cede",
+              "SENSE": "a44372ed4b84f23df5559e9c754899342955cf52e731dc75a734e57a1c1b837d",
+              "VOUT": "ea37ffd8f1f6f0587d7182d9cd0c37e05d18b7a242d677bd66d7fe43136a69a5"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.82959598,
+              "energy_nw": 4e-06,
+              "feed_mohm": 2.68142579,
+              "kcl_na": 0.003008,
+              "local_ground_mohm": 0.37107466,
+              "loop_mohm": 5.95858581,
+              "readings": [
+                {
+                  "added_uv": 25.98698,
+                  "bias_ma": 0.1299349,
+                  "copper_loss_uv": 148.96465,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851035
+                },
+                {
+                  "added_uv": 259.869805,
+                  "bias_ma": 1.299349,
+                  "copper_loss_uv": 1489.64645,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.510354
+                }
+              ],
+              "return_mohm": 1.81863871,
+              "tap_high_mohm": 0.07871621,
+              "tap_low_mohm": 0.96076301
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "f03536982b23b39900d12733d356eccefada8187104914dce98b67d4a92b249f",
+              "SENSE": "515c8de31f9f4f3c6d833431ecc447615f1392979f313a3a8965bfc8d0ff1eab",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.62709953,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.55124286,
+              "readings": [
+                {
+                  "added_uv": 19.682121,
+                  "bias_ma": 0.0984106,
+                  "copper_loss_uv": 138.78107,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861219
+                },
+                {
+                  "added_uv": 196.821209,
+                  "bias_ma": 0.984106,
+                  "copper_loss_uv": 1387.81071,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612189
+                }
+              ],
+              "return_mohm": 1.64489951,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.78728484
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "75a404c2f1822427e4edf9ceddebecd60d1cf9de27d8231af7c1abeae18235eb",
+              "SENSE": "b326a7c68929ea009df5352340e704586751abeaca5ececbb2c610b84ea86bfe",
+              "VOUT": "022ac463c441c55549e1d818994b443c6e3e54a3b1eb0ef86a7aff2217befd29"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.80502974,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.65210272,
+              "kcl_na": 0.004218,
+              "local_ground_mohm": 0.3728589,
+              "loop_mohm": 5.94469993,
+              "readings": [
+                {
+                  "added_uv": 27.073649,
+                  "bias_ma": 0.1353682,
+                  "copper_loss_uv": 148.6175,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851383
+                },
+                {
+                  "added_uv": 270.736495,
+                  "bias_ma": 1.3536825,
+                  "copper_loss_uv": 1486.17498,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.513825
+                }
+              ],
+              "return_mohm": 1.86042637,
+              "tap_high_mohm": 0.08013473,
+              "tap_low_mohm": 1.00281125
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "6b3f87f9a2f5659db12bc29e3661f5a470855879477f8bc42105b8f13fa536ea",
+              "SENSE": "a806fdb1bad8bcf9591a475567cf244f1c5c8ca6364859c612dd4aba72042b40",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.6167113,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.52441025,
+              "readings": [
+                {
+                  "added_uv": 19.975076,
+                  "bias_ma": 0.0998754,
+                  "copper_loss_uv": 138.11026,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.86189
+                },
+                {
+                  "added_uv": 199.75076,
+                  "bias_ma": 0.9987538,
+                  "copper_loss_uv": 1381.10256,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.618897
+                }
+              ],
+              "return_mohm": 1.65638478,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.79900304
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "75ef5351fa7d9e5351819223781e798ec03fb7f209ecce68c24d9cbef9e0ea0e",
+              "SENSE": "1f6b1ba35f08eaff652b88a8f473275fbadccdc4f87106ff5a5d019f850bdf06",
+              "VOUT": "31cf329f46ff80d7859f25c14e99b0b95e4dbb2b142045f2fb6683e47452b327"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.82502646,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62420216,
+              "kcl_na": 0.004418,
+              "local_ground_mohm": 0.372888,
+              "loop_mohm": 5.92761793,
+              "readings": [
+                {
+                  "added_uv": 27.02623,
+                  "bias_ma": 0.1351311,
+                  "copper_loss_uv": 148.19045,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.85181
+                },
+                {
+                  "added_uv": 270.262299,
+                  "bias_ma": 1.3513115,
+                  "copper_loss_uv": 1481.90448,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.518096
+                }
+              ],
+              "return_mohm": 1.85127731,
+              "tap_high_mohm": 0.08715364,
+              "tap_low_mohm": 0.99389556
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "1e9530094d16c9b45144cca89ae5d8b183834ab329f0ba901d2c2305fd636a82",
+              "SENSE": "81b30154fc1afe51fd1dd34ed4602a3072920c4f088126a8ef4e7362f3ce9a2e",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.61870896,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.55261542,
+              "readings": [
+                {
+                  "added_uv": 20.292684,
+                  "bias_ma": 0.1014634,
+                  "copper_loss_uv": 138.81539,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861185
+                },
+                {
+                  "added_uv": 202.926842,
+                  "bias_ma": 1.0146342,
+                  "copper_loss_uv": 1388.15386,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.611846
+                }
+              ],
+              "return_mohm": 1.66982209,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.81170737
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "08033f44b2f69d16a6a630919407747863fbfd1d23d58a2f9c8b79b043493d5b",
+              "SENSE": "3c4ab0ec61f4a3a264b639807fd2dc1a76e99ddcac77b9e184e92caa48a09255",
+              "VOUT": "1218c0e5ea06c4057c177dd1338f45ad15a3a97c86f76935da5587f252e81a55"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81667537,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63900977,
+              "kcl_na": 0.006938,
+              "local_ground_mohm": 0.37492541,
+              "loop_mohm": 5.94346209,
+              "readings": [
+                {
+                  "added_uv": 27.025976,
+                  "bias_ma": 0.1351299,
+                  "copper_loss_uv": 148.58655,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851413
+                },
+                {
+                  "added_uv": 270.259762,
+                  "bias_ma": 1.3512988,
+                  "copper_loss_uv": 1485.86552,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514134
+                }
+              ],
+              "return_mohm": 1.86270236,
+              "tap_high_mohm": 0.07645138,
+              "tap_low_mohm": 1.00458767
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "acea6aae851fbb80f92fa23b5e0038d52b1d265a062a64c9233a96e9882c284a",
+              "SENSE": "7900ec3433944fc18b322c357e8453e08610adb15e6999651d183641b63bbcf1",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.62738823,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.004186,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.54995452,
+              "readings": [
+                {
+                  "added_uv": 19.786609,
+                  "bias_ma": 0.098933,
+                  "copper_loss_uv": 138.74886,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.861251
+                },
+                {
+                  "added_uv": 197.866088,
+                  "bias_ma": 0.9893304,
+                  "copper_loss_uv": 1387.48863,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.612511
+                }
+              ],
+              "return_mohm": 1.64886275,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.79146435
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "21a389ab59bd98e19432dd7e4db582d837faceed38d1ad13fbbc92b8575244ed",
+              "SENSE": "16a1c3cd76757ba5f31ae6e410d7a0677cd539c408e81f45c1fcfdfffd7854a6",
+              "VOUT": "5c33879d6b09ec9b1e7de412b4959348af4e87cd61173e0b09c4bcef56e0c08e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81464902,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64746864,
+              "kcl_na": 0.004526,
+              "local_ground_mohm": 0.37376511,
+              "loop_mohm": 5.94307611,
+              "readings": [
+                {
+                  "added_uv": 26.812296,
+                  "bias_ma": 0.1340615,
+                  "copper_loss_uv": 148.5769,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.851423
+                },
+                {
+                  "added_uv": 268.122961,
+                  "bias_ma": 1.3406148,
+                  "copper_loss_uv": 1485.76903,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.514231
+                }
+              ],
+              "return_mohm": 1.85472355,
+              "tap_high_mohm": 0.07516675,
+              "tap_low_mohm": 0.99732509
+            }
+          }
+        ],
+        "status": "admitted"
+      },
+      {
+        "case": "single_return",
+        "native": {
+          "errors": {},
+          "input": "d520af455ce09d98c50081384e0653700dad57f06f6700a80353f00712cb2103",
+          "parity": 0,
+          "segments": 44,
+          "sheets": "414939be694413edc6d340ff98d02fe398a1826c39b5bbbf3aff69c265fb1c3b",
+          "unconnected": 0,
+          "version": "10.0.8",
+          "vias": 17,
+          "warnings": {
+            "lib_footprint_issues": 13
+          },
+          "zones": 3
+        },
+        "observations": [
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "a7ac3792d4188485043de602cc964a76f5aae834d9cc1ce7a1dc9bb6860d4974",
+              "SENSE": "860ad71ededbeede55830f709c83510f8d26790450aa4615263ed2f6ff0a8956",
+              "VOUT": "036bd0ea0907eae9533ddd95b0b094e9479f403f557ad799a24105d9766a3b1d"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.62489726,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62151688,
+              "kcl_na": 0.002744,
+              "local_ground_mohm": 0.37064311,
+              "loop_mohm": 6.61879823,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 165.46996,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.83453
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1654.69956,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.3453
+                }
+              ],
+              "return_mohm": 2.7430272,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "478b8cd1a22aa6566e9c64b61db7158a6c9039766997d0954a0e8c72d4b1e486",
+              "SENSE": "faa3c4f7a4d7f99bc21927d0c9d891b89af69af8ad290f12874d34965a8364b0",
+              "VOUT": "036bd0ea0907eae9533ddd95b0b094e9479f403f557ad799a24105d9766a3b1d"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.80793415,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.62151688,
+              "kcl_na": 0.002666,
+              "local_ground_mohm": 0.37064311,
+              "loop_mohm": 7.03675498,
+              "readings": [
+                {
+                  "added_uv": 3.858232,
+                  "bias_ma": 0.0192912,
+                  "copper_loss_uv": 175.91887,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.824081
+                },
+                {
+                  "added_uv": 38.582316,
+                  "bias_ma": 0.1929116,
+                  "copper_loss_uv": 1759.18874,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.240811
+                }
+              ],
+              "return_mohm": 2.97794705,
+              "tap_high_mohm": 0.07818366,
+              "tap_low_mohm": 0.07614561
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "28fc763cf67a53906faa583f66654a66b98fbfc8b62dcaee689a58ba52f133a7",
+              "SENSE": "f5aa938b89351293dbcd2cf36c60d7162e3356d34bf72b1d80d843146d012f84",
+              "VOUT": "d942001b54cafaa698b504a4a214e70559e1bed853ca1860318d19cc7710af2e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.64589105,
+              "energy_nw": 3e-06,
+              "feed_mohm": 2.67850794,
+              "kcl_na": 0.002708,
+              "local_ground_mohm": 0.37213903,
+              "loop_mohm": 6.60728959,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 165.18224,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.834818
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1651.8224,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.348178
+                }
+              ],
+              "return_mohm": 2.65502963,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "d8fb016378e2c00fe4c637cb26673179960606b89701ae0065efc609592b73d8",
+              "SENSE": "a44372ed4b84f23df5559e9c754899342955cf52e731dc75a734e57a1c1b837d",
+              "VOUT": "d942001b54cafaa698b504a4a214e70559e1bed853ca1860318d19cc7710af2e"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 100,
+            "values": {
+              "contact_mohm": 1.82959598,
+              "energy_nw": 3e-06,
+              "feed_mohm": 2.67850794,
+              "kcl_na": 0.002708,
+              "local_ground_mohm": 0.37213903,
+              "loop_mohm": 6.9939769,
+              "readings": [
+                {
+                  "added_uv": 4.092041,
+                  "bias_ma": 0.0204602,
+                  "copper_loss_uv": 174.84942,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.825151
+                },
+                {
+                  "added_uv": 40.920412,
+                  "bias_ma": 0.2046021,
+                  "copper_loss_uv": 1748.49423,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.251506
+                }
+              ],
+              "return_mohm": 2.85801202,
+              "tap_high_mohm": 0.07871621,
+              "tap_low_mohm": 0.08496544
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "69e6b388852cb249456533e0285bad3ba117ef270a49773454ada0a61fca3e72",
+              "SENSE": "515c8de31f9f4f3c6d833431ecc447615f1392979f313a3a8965bfc8d0ff1eab",
+              "VOUT": "80122dbab0b97e342fb0184a3b1bb766c64cea6483bda1647922cf2e53029ce7"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.62709953,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.64917187,
+              "kcl_na": 0.004083,
+              "local_ground_mohm": 0.37392808,
+              "loop_mohm": 6.60759998,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 165.19,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.83481
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1651.89999,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.3481
+                }
+              ],
+              "return_mohm": 2.70525666,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "b79cba5ab82d4d36dcfbd47ce2308fd4fc9f320b5a047703ca4b97e18b7e1cc1",
+              "SENSE": "b326a7c68929ea009df5352340e704586751abeaca5ececbb2c610b84ea86bfe",
+              "VOUT": "80122dbab0b97e342fb0184a3b1bb766c64cea6483bda1647922cf2e53029ce7"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.80502974,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.64917187,
+              "kcl_na": 0.004083,
+              "local_ground_mohm": 0.37392808,
+              "loop_mohm": 7.00108177,
+              "readings": [
+                {
+                  "added_uv": 4.21856,
+                  "bias_ma": 0.0210928,
+                  "copper_loss_uv": 175.02704,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.824973
+                },
+                {
+                  "added_uv": 42.185599,
+                  "bias_ma": 0.210928,
+                  "copper_loss_uv": 1750.27044,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.24973
+                }
+              ],
+              "return_mohm": 2.92080825,
+              "tap_high_mohm": 0.08013473,
+              "tap_low_mohm": 0.08860766
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "b9157f8743d5d9b83a811571b6ce63a5fa42fe25fb166964578b94ebbc2f4219",
+              "SENSE": "a806fdb1bad8bcf9591a475567cf244f1c5c8ca6364859c612dd4aba72042b40",
+              "VOUT": "b5e769589550a931c256cfa188a3722d7b86aa4d2532f23778e158afb604b943"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.6167113,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62124308,
+              "kcl_na": 0.004001,
+              "local_ground_mohm": 0.37396387,
+              "loop_mohm": 6.57908039,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 164.47701,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.835523
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1644.7701,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.35523
+                }
+              ],
+              "return_mohm": 2.71508988,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "dbaf2cd8ef6284d7d99906fbda91a59e64b6a3153d75db72eb3ff6126ca6b15e",
+              "SENSE": "1f6b1ba35f08eaff652b88a8f473275fbadccdc4f87106ff5a5d019f850bdf06",
+              "VOUT": "b5e769589550a931c256cfa188a3722d7b86aa4d2532f23778e158afb604b943"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 75,
+            "values": {
+              "contact_mohm": 1.82502646,
+              "energy_nw": 5e-06,
+              "feed_mohm": 2.62124308,
+              "kcl_na": 0.003921,
+              "local_ground_mohm": 0.37396387,
+              "loop_mohm": 6.98209043,
+              "readings": [
+                {
+                  "added_uv": 4.277542,
+                  "bias_ma": 0.0213877,
+                  "copper_loss_uv": 174.55226,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.825448
+                },
+                {
+                  "added_uv": 42.775421,
+                  "bias_ma": 0.2138771,
+                  "copper_loss_uv": 1745.52261,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.254477
+                }
+              ],
+              "return_mohm": 2.90978476,
+              "tap_high_mohm": 0.08715364,
+              "tap_low_mohm": 0.08394805
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "715367f705b468d4e37c3779f90f5e81c85b14ef0cf0c8d91dd55e727e7760af",
+              "SENSE": "81b30154fc1afe51fd1dd34ed4602a3072920c4f088126a8ef4e7362f3ce9a2e",
+              "VOUT": "7d5357ce5e69ab183d58793b18556ebc7fbc8a530040a07929ee79898cc2f19d"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.61870896,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63612074,
+              "kcl_na": 0.00655,
+              "local_ground_mohm": 0.3759835,
+              "loop_mohm": 6.61245173,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 165.31129,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.834689
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1653.11293,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.346887
+                }
+              ],
+              "return_mohm": 2.73360553,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "a3c4c54cac2ff8ef54a5e4ddcc349b28c3cb94a73b509c5007a3965f0d6ca595",
+              "SENSE": "3c4ab0ec61f4a3a264b639807fd2dc1a76e99ddcac77b9e184e92caa48a09255",
+              "VOUT": "7d5357ce5e69ab183d58793b18556ebc7fbc8a530040a07929ee79898cc2f19d"
+            },
+            "outcome": "measured",
+            "phase": 0.25,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81667537,
+              "energy_nw": 9e-06,
+              "feed_mohm": 2.63612074,
+              "kcl_na": 0.00655,
+              "local_ground_mohm": 0.3759835,
+              "loop_mohm": 7.00315765,
+              "readings": [
+                {
+                  "added_uv": 3.791472,
+                  "bias_ma": 0.0189574,
+                  "copper_loss_uv": 175.07894,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.824921
+                },
+                {
+                  "added_uv": 37.914724,
+                  "bias_ma": 0.1895736,
+                  "copper_loss_uv": 1750.78941,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.249211
+                }
+              ],
+              "return_mohm": 2.92634505,
+              "tap_high_mohm": 0.07645138,
+              "tap_low_mohm": 0.07520752
+            }
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "GND": "f9de1197959abce94f7ea6ab4c1d36073a26036d8e4b76ff2abfa9510597fe42",
+              "SENSE": "7900ec3433944fc18b322c357e8453e08610adb15e6999651d183641b63bbcf1",
+              "VOUT": "249b06ff0ed89a08a40bf6c22af5359e2bab65ec3bc0a1d5abfa69fa246780db"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.62738823,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64454282,
+              "kcl_na": 0.004415,
+              "local_ground_mohm": 0.3748221,
+              "loop_mohm": 6.60862932,
+              "readings": [
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 165.21573,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.834784
+                },
+                {
+                  "added_uv": 0.0,
+                  "bias_ma": 0.0,
+                  "copper_loss_uv": 1652.15733,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.347843
+                }
+              ],
+              "return_mohm": 2.71152037,
+              "tap_high_mohm": 0.0,
+              "tap_low_mohm": 0.0
+            }
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "GND": "b22f9aeb33ec8450a9223e65b0c1f708f05b445dab6dcad5f9c4156a18803695",
+              "SENSE": "16a1c3cd76757ba5f31ae6e410d7a0677cd539c408e81f45c1fcfdfffd7854a6",
+              "VOUT": "249b06ff0ed89a08a40bf6c22af5359e2bab65ec3bc0a1d5abfa69fa246780db"
+            },
+            "outcome": "measured",
+            "phase": 0.75,
+            "um": 50,
+            "values": {
+              "contact_mohm": 1.81464902,
+              "energy_nw": 2e-06,
+              "feed_mohm": 2.64454282,
+              "kcl_na": 0.004109,
+              "local_ground_mohm": 0.3748221,
+              "loop_mohm": 7.00147583,
+              "readings": [
+                {
+                  "added_uv": 3.749558,
+                  "bias_ma": 0.0187478,
+                  "copper_loss_uv": 175.0369,
+                  "load_ma": 25,
+                  "terminal_mv": 3294.824963
+                },
+                {
+                  "added_uv": 37.495581,
+                  "bias_ma": 0.1874779,
+                  "copper_loss_uv": 1750.36896,
+                  "load_ma": 250,
+                  "terminal_mv": 3248.249631
+                }
+              ],
+              "return_mohm": 2.91710609,
+              "tap_high_mohm": 0.07516675,
+              "tap_low_mohm": 0.07481557
+            }
+          }
+        ],
+        "status": "admitted"
+      },
+      {
+        "case": "open",
+        "native": {
+          "errors": {},
+          "input": "3da1aee5b3c0698c944f78c506e0908eafb032f521a08bcd6d5404942c2cc1aa",
+          "parity": 0,
+          "segments": 43,
+          "sheets": "16c015a54efc0c1bc3d3868ab637d15ab59b499cd76a3d0a4d8aa45a46a86f4a",
+          "unconnected": 1,
+          "version": "10.0.8",
+          "vias": 18,
+          "warnings": {
+            "lib_footprint_issues": 13
+          },
+          "zones": 3
+        },
+        "observations": [
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "ad68568576737d0329c603d92018af5aa0ecd34aa6161f897aa7892c5a83a170"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 100,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "093273846a5f3bb149f1fdc0bf86c1b0c4adb33d109aff8b89cf7914b99044c4"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 100,
+            "values": null
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "a83fd23f80c33b2641c879cb219edcaa7a079d70e33a0ee17328939c9f6a93d8"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 100,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "9f19d080f9935c99a7839d1806cd8542ae70eaa922b87db4d18cbb92e4400c24"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 100,
+            "values": null
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "3ba9b03b632f202c91ddd4ed085223fea64d8e2ec6b56d6aa46eea5a9faf4600"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 75,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "365bbc84651dee33566abe9a11135b3a701ea42edc711ca1fdd2fff8fd4966e0"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 75,
+            "values": null
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "65c2f43edef2e869abe906ca507728dedbae0f7f015309299f9ffa81c7dc6038"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 75,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "5d5241b415efba2257d40d1d79929adaf43d2c80ae5b30009a0357cf63f8c6ef"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 75,
+            "values": null
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "fbda2c9848644e8cde3282f147f00ea3a402bb6339f73d29785ffa617dcca744"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 50,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "6d9b5485a7ae4e0536d4833d866ad7c1d473b0afcc25d8938e069bb4f7f74912"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.25,
+            "um": 50,
+            "values": null
+          },
+          {
+            "contact": "full",
+            "keys": {
+              "SENSE": "1375cc46c623686e73b773d8d8ab14e4cbcd12bf510bfe2a15c89ca427d62c43"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 50,
+            "values": null
+          },
+          {
+            "contact": "local",
+            "keys": {
+              "SENSE": "15380dff18e8301402e3e029c4d0494da881a4409748560f83138d9030c6321f"
+            },
+            "outcome": "unmeasurable",
+            "phase": 0.75,
+            "um": 50,
+            "values": null
+          }
+        ],
+        "status": "open"
+      }
+    ],
+    "scipy": "1.18.1"
+  },
+  "policy": {
+    "cases": [
+      "direct",
+      "far_high",
+      "local_low",
+      "single_return",
+      "open"
+    ],
+    "input": "a14ffb4724d3749fb2ac9e3314a602faa50be514b04fa5fa14a38c067b3f8009",
+    "naive": {
+      "far_high_ma": 2.519531,
+      "high_mohm": 2.015625,
+      "output_mohm": 10.864449
+    },
+    "plan": "d09df03a85750b86562545f51a0d952608bd5559652f72242811114f675fc04d",
+    "settings": [
+      {
+        "contact": "full",
+        "phase": 0.25,
+        "um": 100
+      },
+      {
+        "contact": "local",
+        "phase": 0.25,
+        "um": 100
+      },
+      {
+        "contact": "full",
+        "phase": 0.75,
+        "um": 100
+      },
+      {
+        "contact": "local",
+        "phase": 0.75,
+        "um": 100
+      },
+      {
+        "contact": "full",
+        "phase": 0.25,
+        "um": 75
+      },
+      {
+        "contact": "local",
+        "phase": 0.25,
+        "um": 75
+      },
+      {
+        "contact": "full",
+        "phase": 0.75,
+        "um": 75
+      },
+      {
+        "contact": "local",
+        "phase": 0.75,
+        "um": 75
+      },
+      {
+        "contact": "full",
+        "phase": 0.25,
+        "um": 50
+      },
+      {
+        "contact": "local",
+        "phase": 0.25,
+        "um": 50
+      },
+      {
+        "contact": "full",
+        "phase": 0.75,
+        "um": 50
+      },
+      {
+        "contact": "local",
+        "phase": 0.75,
+        "um": 50
+      }
+    ],
+    "sources": {
+      "audit": "236bf62b40098f678dae692c7ba159ca92b3e96b03d0fd8f73bf73c51bb1262d",
+      "measure": "50a34539d2a40e3396e9a41444ad12707c03a6033a1be762625e3666bda8d1b3",
+      "native": "01ea99a56adaa88c06113e36ba084da5d254f61a8135be1fa98daff5e1f5a9be",
+      "shapes": "c376c875fe3d297617f079d5d6136f9567b1f61637d2d894e87a56be32033c99",
+      "solver": "4401966adc923d5f22d29c6e12930fbb8fb73e746bf4521066733cfed9b32c3e"
+    }
+  },
+  "summary": {
+    "analytic": {
+      "far_high_ma": 2.519531,
+      "high_mohm": 2.015625,
+      "output_mohm": 10.864449
+    },
+    "max_nodes": 879325,
+    "models": {
+      "direct": {
+        "full": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              0.0,
+              0.0
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.10256,
+              1392.95562
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.64589105
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958561,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52441025,
+                5.57182249
+              ],
+              "return_mohm": [
+                1.61558032,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              0.0,
+              0.0
+            ],
+            "voltage_mv": [
+              3248.607044,
+              3248.618897
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              0.0,
+              0.0
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.10256,
+              1388.15386
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.62738823
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52441025,
+                5.55261542
+              ],
+              "return_mohm": [
+                1.64489951,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              0.0,
+              0.0
+            ],
+            "voltage_mv": [
+              3248.611846,
+              3248.618897
+            ]
+          },
+          "missing": 0
+        },
+        "local": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              0.1870774,
+              0.2137399
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.85296,
+              1489.61102
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82959598
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958562,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92741183,
+                5.9584441
+              ],
+              "return_mohm": [
+                1.818497,
+                1.88099664
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.07449516,
+                0.08813984
+              ]
+            },
+            "sense_uv": [
+              37.415479,
+              42.747982
+            ],
+            "voltage_mv": [
+              3248.510389,
+              3248.518147
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              0.1870774,
+              0.2137399
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.85296,
+              1486.15913
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82502646
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92741183,
+                5.94463653
+              ],
+              "return_mohm": [
+                1.85107122,
+                1.86257012
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.07449516,
+                0.08813984
+              ]
+            },
+            "sense_uv": [
+              37.415479,
+              42.747982
+            ],
+            "voltage_mv": [
+              3248.513841,
+              3248.518147
+            ]
+          },
+          "missing": 0
+        }
+      },
+      "far_high": {
+        "full": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              2.0176435,
+              2.0554242
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.1021,
+              1392.95558
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.61670944,
+                1.64589089
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958561,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52440838,
+                5.57182233
+              ],
+              "return_mohm": [
+                1.61558032,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                1.61411482,
+                1.64433938
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              403.528705,
+              411.084846
+            ],
+            "voltage_mv": [
+              3248.607044,
+              3248.618898
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              2.0176435,
+              2.0303485
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.1021,
+              1388.1536
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.61670944,
+                1.62738624
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52440838,
+                5.55261441
+              ],
+              "return_mohm": [
+                1.64489951,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                1.61411482,
+                1.62427879
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              403.528705,
+              406.069698
+            ],
+            "voltage_mv": [
+              3248.611846,
+              3248.618898
+            ]
+          },
+          "missing": 0
+        },
+        "local": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              2.352763,
+              2.3911748
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.87215,
+              1489.63545
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80523138,
+                1.82969369
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958562,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92748861,
+                5.95854182
+              ],
+              "return_mohm": [
+                1.818497,
+                1.88099664
+              ],
+              "tap_high_mohm": [
+                1.80241102,
+                1.82814218
+              ],
+              "tap_low_mohm": [
+                0.07449516,
+                0.08813984
+              ]
+            },
+            "sense_uv": [
+              470.552595,
+              478.234955
+            ],
+            "voltage_mv": [
+              3248.510365,
+              3248.518128
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              2.3571671,
+              2.3829336
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.87215,
+              1486.20954
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80523138,
+                1.82510323
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92748861,
+                5.94483817
+              ],
+              "return_mohm": [
+                1.85107122,
+                1.86257012
+              ],
+              "tap_high_mohm": [
+                1.80241102,
+                1.82250861
+              ],
+              "tap_low_mohm": [
+                0.07449516,
+                0.08813984
+              ]
+            },
+            "sense_uv": [
+              471.43343,
+              476.586725
+            ],
+            "voltage_mv": [
+              3248.51379,
+              3248.518128
+            ]
+          },
+          "missing": 0
+        }
+      },
+      "local_low": {
+        "full": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              0.947131,
+              1.0146342
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.10256,
+              1392.95562
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.64589105
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958561,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52441025,
+                5.57182249
+              ],
+              "return_mohm": [
+                1.61558032,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.75770476,
+                0.81170737
+              ]
+            },
+            "sense_uv": [
+              189.42619,
+              202.926842
+            ],
+            "voltage_mv": [
+              3248.607044,
+              3248.618897
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              0.984106,
+              1.0146342
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1381.10256,
+              1388.15386
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.62738823
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.52441025,
+                5.55261542
+              ],
+              "return_mohm": [
+                1.64489951,
+                1.66982209
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.78728484,
+                0.81170737
+              ]
+            },
+            "sense_uv": [
+              196.821209,
+              202.926842
+            ],
+            "voltage_mv": [
+              3248.611846,
+              3248.618897
+            ]
+          },
+          "missing": 0
+        },
+        "local": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              1.299349,
+              1.3803699
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.90448,
+              1489.64645
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82959598
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.68142579
+              ],
+              "local_ground_mohm": [
+                0.36958562,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92761793,
+                5.95858581
+              ],
+              "return_mohm": [
+                1.81863871,
+                1.88108098
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.96076301,
+                1.02611223
+              ]
+            },
+            "sense_uv": [
+              259.869805,
+              276.073972
+            ],
+            "voltage_mv": [
+              3248.510354,
+              3248.518096
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              1.3406148,
+              1.3536825
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.006938,
+            "loss_uv": [
+              1481.90448,
+              1486.17498
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82502646
+              ],
+              "feed_mohm": [
+                2.62420216,
+                2.65210272
+              ],
+              "local_ground_mohm": [
+                0.3728589,
+                0.37492541
+              ],
+              "loop_mohm": [
+                5.92761793,
+                5.94469993
+              ],
+              "return_mohm": [
+                1.85127731,
+                1.86270236
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.99389556,
+                1.00458767
+              ]
+            },
+            "sense_uv": [
+              268.122961,
+              270.736495
+            ],
+            "voltage_mv": [
+              3248.513825,
+              3248.518096
+            ]
+          },
+          "missing": 0
+        }
+      },
+      "single_return": {
+        "full": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              0.0,
+              0.0
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.00655,
+            "loss_uv": [
+              1644.7701,
+              1654.69956
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.64589105
+              ],
+              "feed_mohm": [
+                2.62124308,
+                2.67850794
+              ],
+              "local_ground_mohm": [
+                0.37064311,
+                0.3759835
+              ],
+              "loop_mohm": [
+                6.57908039,
+                6.61879823
+              ],
+              "return_mohm": [
+                2.65502963,
+                2.7430272
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              0.0,
+              0.0
+            ],
+            "voltage_mv": [
+              3248.3453,
+              3248.35523
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              0.0,
+              0.0
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.00655,
+            "loss_uv": [
+              1644.7701,
+              1653.11293
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.6167113,
+                1.62738823
+              ],
+              "feed_mohm": [
+                2.62124308,
+                2.64917187
+              ],
+              "local_ground_mohm": [
+                0.37392808,
+                0.3759835
+              ],
+              "loop_mohm": [
+                6.57908039,
+                6.61245173
+              ],
+              "return_mohm": [
+                2.70525666,
+                2.73360553
+              ],
+              "tap_high_mohm": [
+                0.0,
+                0.0
+              ],
+              "tap_low_mohm": [
+                0.0,
+                0.0
+              ]
+            },
+            "sense_uv": [
+              0.0,
+              0.0
+            ],
+            "voltage_mv": [
+              3248.346887,
+              3248.35523
+            ]
+          },
+          "missing": 0
+        },
+        "local": {
+          "all": {
+            "alert": false,
+            "bias_ma": [
+              0.1874779,
+              0.2138771
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.00655,
+            "loss_uv": [
+              1745.52261,
+              1759.18874
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82959598
+              ],
+              "feed_mohm": [
+                2.62124308,
+                2.67850794
+              ],
+              "local_ground_mohm": [
+                0.37064311,
+                0.3759835
+              ],
+              "loop_mohm": [
+                6.98209043,
+                7.03675498
+              ],
+              "return_mohm": [
+                2.85801202,
+                2.97794705
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.07481557,
+                0.08860766
+              ]
+            },
+            "sense_uv": [
+              37.495581,
+              42.775421
+            ],
+            "voltage_mv": [
+              3248.240811,
+              3248.254477
+            ]
+          },
+          "fine": {
+            "alert": false,
+            "bias_ma": [
+              0.1874779,
+              0.2138771
+            ],
+            "energy_nw": 9e-06,
+            "kcl_na": 0.00655,
+            "loss_uv": [
+              1745.52261,
+              1750.78941
+            ],
+            "resistance": {
+              "contact_mohm": [
+                1.80502974,
+                1.82502646
+              ],
+              "feed_mohm": [
+                2.62124308,
+                2.64917187
+              ],
+              "local_ground_mohm": [
+                0.37392808,
+                0.3759835
+              ],
+              "loop_mohm": [
+                6.98209043,
+                7.00315765
+              ],
+              "return_mohm": [
+                2.90978476,
+                2.92634505
+              ],
+              "tap_high_mohm": [
+                0.07516675,
+                0.08715364
+              ],
+              "tap_low_mohm": [
+                0.07481557,
+                0.08860766
+              ]
+            },
+            "sense_uv": [
+              37.495581,
+              42.775421
+            ],
+            "voltage_mv": [
+              3248.249211,
+              3248.254477
+            ]
+          },
+          "missing": 0
+        }
+      }
+    },
+    "observations": 60,
+    "open_detected": 12,
+    "unique": 84
+  }
+}

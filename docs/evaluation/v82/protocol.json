@@ -1,0 +1,75 @@
+{
+  "arm_orders": [
+    [
+      "noop",
+      "independent",
+      "reference"
+    ],
+    [
+      "reference",
+      "independent",
+      "noop"
+    ]
+  ],
+  "code": {
+    "contract.py": "b99e05050c8cd8d5487458975e8b8979a3a4593c5942ef526c1765fe12b50d74",
+    "pcba_hub.py": "4572f5bbc108520532506e734e6211cf4a06b284e34db51dddfe1f8ab6079ea7",
+    "pcba_hub_trial.py": "af2f911244ed99e6723d098e8ede36389a07fe54ba35dd7830f8e10721f5a942",
+    "pcba_public.py": "f1c164c50b4cbe85a6f0fdc8a5cc5517c1629bfc4621b1d02260aa55ff12e361",
+    "pcba_public_controls.py": "e0f8d20eb2ea2bc58ad7703459149f02db01a90b364724089fd9c53da6242ccc",
+    "safeguard.py": "389dbf2fafd5a0eb76acc51a2da026bddf35837308baff133e8021f08f6bc3b8"
+  },
+  "data": "460f3b28584f1be9b334452374fa305d28200ad1055c4a5c877951e262006392",
+  "delivery": "aa4ca5c9b244d684717d8b5ac6793d9db8d559f8d1443a748ab3c05d45070cfb",
+  "environment": "d78c724cffcf6fc1606b9b4e944e9289f1ceb90d5b3cb0e718796e4354ac478a",
+  "guard": {
+    "net_ids": 80,
+    "packages": 19,
+    "pads": 50,
+    "reassigned": 4,
+    "rejected": [
+      "duplicate",
+      "drill",
+      "paste",
+      "renumber"
+    ]
+  },
+  "image": "sha256:e773ec58269cdc98a8619f0a6065c7a107f05c910ca362e249a42c8261ee1803",
+  "inputs": "c348ebb55709b0f0e1b61bdaec4cc44fb4f10ab75f9a56c218d275a935b6846b",
+  "plan": "a4b63eb0cd0cc30c463301c8c8e678ea49e36d859483034a9f3328097be79518",
+  "prior": "75a08cac4a7af5118190b9554d59723dbebc4a31614cc6b6f423f0d174e89f68",
+  "revision": "fbccbf2c5963aa622b4497722a574a8c49b25cec",
+  "task": "dw-hub-v2.0-upgrade",
+  "vocabulary": [
+    "build policy could not be installed",
+    "failed to map segment",
+    "file system is read-only",
+    "read-only file system",
+    "permission denied",
+    "operation not permitted",
+    "function not implemented",
+    "no such file",
+    "no module named",
+    "cannot open shared object file",
+    "exec format error",
+    "segmentation fault",
+    "signal 11",
+    "timed out",
+    "timeout",
+    "aborted",
+    "failed to converge",
+    "ngspice failed",
+    "ngspice exited",
+    "no parseable native",
+    "infrastructure_error",
+    "unscored",
+    "importerror",
+    "modulenotfounderror",
+    "runtimeerror",
+    "assertionerror",
+    "keyerror",
+    "valueerror",
+    "oserror",
+    "traceback"
+  ]
+}

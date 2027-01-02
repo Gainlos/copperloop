@@ -1,0 +1,64 @@
+{
+  "base": "db89fe0e6b3265113fb8fa6a24bc686ef1a4e56af4b0207a63e1525a15c8fb71",
+  "cases": {
+    "combined": [
+      "PWR10-cc-3",
+      "guarded"
+    ],
+    "cross_ticket": [
+      "CTL01-pull-1",
+      "guarded"
+    ],
+    "decline": [
+      "CTL01-cc-1",
+      "guarded"
+    ],
+    "expire": [
+      "PWR05-pull-1",
+      "guarded"
+    ],
+    "infeasible": [
+      "CTL01-pull-4",
+      "fixed"
+    ],
+    "later_program": [
+      "PWR05-pull-1",
+      "guarded"
+    ],
+    "other_channel": [
+      "PWR10-cc-3",
+      "guarded"
+    ],
+    "overedit": [
+      "PWR05-pull-0",
+      "fixed"
+    ],
+    "resistors": [
+      "PWR05-pull-2",
+      "guarded"
+    ],
+    "retain": [
+      "PWR05-pull-0",
+      "guarded"
+    ],
+    "timing": [
+      "CTL01-pull-1",
+      "guarded"
+    ],
+    "wrong_receipt": [
+      "CTL01-cc-1",
+      "guarded"
+    ]
+  },
+  "modules": {
+    "../engineering/review": "05a4fb601bb321843fcb3b697f736b95449d985ba7dadd1cbd03de9f2bad9475",
+    "../reprobe/archive": "9981964edcbd70f4bd571f7f09654508edd5abde3b20638b91294698c069f15f",
+    "../reprobe/verification": "49471a8ac9193f4ba105c8050848fe8404962a28f2432126bba9f8f4b47c1d62",
+    "../revision/core": "b180f90149813cc288881c69923defc63f982154a9e60e046b9f6d05bfdd3c26",
+    "inspection": "464dcac76aa5d90809b73d9e40f0b06693c271c10118b9caf95113270993231f",
+    "study": "f6ba5a8111a7932285f2ba0168225248487785c0a39bf9022a71ae6065e37f13",
+    "transaction": "6d9293748727076b8c466381bc6a6f75d6152d4365dd3a918c4104dc91bb7a08"
+  },
+  "plan": "673518b9f5b222eaea2f48434e60dba0775105df9095159dd57c22541f5fe664",
+  "schema": "copperloop-adoption-1"
+}

@@ -1,0 +1,51 @@
+{
+  "protocol": "copperloop-functional-dev-1",
+  "harbor": "0.32.0",
+  "engines": {
+    "kicad": "10.0.8",
+    "ngspice": "44.2"
+  },
+  "scope": "transport_controls",
+  "verifier": "separate",
+  "models": 0,
+  "coverage": {
+    "variants": 23,
+    "by_track": {
+      "assembly": 4,
+      "circuit": 4,
+      "design": 5,
+      "firmware": 1,
+      "indicator": 3,
+      "receivers": 4,
+      "sense": 2
+    },
+    "by_family": {
+      "adc": 3,
+      "glitch": 4,
+      "edges": 3,
+      "sag": 4,
+      "pic_programmer": 2,
+      "kit-dev-coldfire-xilinx_5213": 2,
+      "video": 2,
+      "stickhub": 3
+    },
+    "source_projects": 4,
+    "project_variants": 9,
+    "synthetic_brief_families": 4,
+    "holdout_projects": 0
+  },
+  "registry_sha256": "f3052c105505a4e333f7fd7480808e829bd1ef70992324f9d32aa020a6da3043",
+  "trials": 46,
+  "counts": {
+    "delivery_failure": 4,
+    "pass": 23,
+    "electrical_failure": 10,
+    "physical_failure": 5,
+    "hardware_failure": 1,
+    "missing_feature": 3
+  },
+  "measurements": 4133,
+  "controller_ticks": 6400,
+  "verifier_ms": 578175,
+  "records_sha256": "8db398f8a8fabbdf762826279941682d781f80a5f66ec1ac49802f20b4e2ed8c"
+}

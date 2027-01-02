@@ -1,0 +1,568 @@
+{
+  "circuits": {
+    "alternative1": {
+      "C3": {
+        "mpn": "C3216X7R1E475K160AC",
+        "nets": [
+          "V12",
+          "GND"
+        ]
+      },
+      "C4": {
+        "mpn": "CL10B104KB8NNNC",
+        "nets": [
+          "V5",
+          "GND"
+        ]
+      },
+      "D1": {
+        "mpn": "SS14-E3/61T",
+        "nets": [
+          "V12",
+          "SWL"
+        ]
+      },
+      "J4": {
+        "mpn": "1715721",
+        "nets": [
+          "I_LED",
+          "LED_K"
+        ]
+      },
+      "L1": {
+        "mpn": "SDR0604-331KL",
+        "nets": [
+          "LED_K",
+          "SWL"
+        ]
+      },
+      "R10": {
+        "mpn": "WSL2010R5000FEA",
+        "nets": [
+          "V12",
+          "I_LED"
+        ]
+      },
+      "R11": {
+        "mpn": "TNPW06032K23BEEA",
+        "nets": [
+          "V3",
+          "TAIL"
+        ]
+      },
+      "R12": {
+        "mpn": "TNPW0402560RBEED",
+        "nets": [
+          "TAIL",
+          "GND"
+        ]
+      },
+      "R13": {
+        "mpn": "TNPW06032K23BEEA",
+        "nets": [
+          "V3",
+          "DIM"
+        ]
+      },
+      "R14": {
+        "mpn": "TNPW0402267RBEED",
+        "nets": [
+          "DIM",
+          "MID"
+        ]
+      },
+      "R9": {
+        "mpn": "CRCW0603620RFKEA",
+        "nets": [
+          "V5",
+          "V3"
+        ]
+      },
+      "TH1": {
+        "mpn": "NTCSI0603E3103FHHT",
+        "nets": [
+          "MID",
+          "GND"
+        ]
+      },
+      "U2": {
+        "mpn": "AL8805W5-7",
+        "nets": [
+          "SWL",
+          "GND",
+          "CTRL",
+          "I_LED",
+          "V12"
+        ]
+      },
+      "U3": {
+        "mpn": "SN74LVC1G3157DBVR",
+        "nets": [
+          "DIM",
+          "GND",
+          "TAIL",
+          "CTRL",
+          "V5",
+          "BRAKE"
+        ]
+      },
+      "U4": {
+        "mpn": "LM4040D30IDBZR",
+        "nets": [
+          "V3",
+          "GND",
+          "GND"
+        ]
+      }
+    },
+    "fixed": {
+      "C3": {
+        "mpn": "C3216X7R1E475K160AC",
+        "nets": [
+          "V12",
+          "GND"
+        ]
+      },
+      "C4": {
+        "mpn": "CL10B104KB8NNNC",
+        "nets": [
+          "V5",
+          "GND"
+        ]
+      },
+      "D1": {
+        "mpn": "SS14-E3/61T",
+        "nets": [
+          "V12",
+          "SWL"
+        ]
+      },
+      "J4": {
+        "mpn": "1715721",
+        "nets": [
+          "I_LED",
+          "LED_K"
+        ]
+      },
+      "L1": {
+        "mpn": "SDR0604-331KL",
+        "nets": [
+          "LED_K",
+          "SWL"
+        ]
+      },
+      "R10": {
+        "mpn": "WSL2010R5000FEA",
+        "nets": [
+          "V12",
+          "I_LED"
+        ]
+      },
+      "R11": {
+        "mpn": "TNPW060325K8BEEA",
+        "nets": [
+          "V3",
+          "TAIL"
+        ]
+      },
+      "R12": {
+        "mpn": "TNPW04024K81BEED",
+        "nets": [
+          "TAIL",
+          "GND"
+        ]
+      },
+      "R13": {
+        "mpn": "TNPW0402267RBEED",
+        "nets": [
+          "V3",
+          "DIM"
+        ]
+      },
+      "R14": {
+        "mpn": "TNPW12061K40BEEA",
+        "nets": [
+          "DIM",
+          "GND"
+        ]
+      },
+      "R9": {
+        "mpn": "CRCW0603620RFKEA",
+        "nets": [
+          "V5",
+          "V3"
+        ]
+      },
+      "U2": {
+        "mpn": "AL8805W5-7",
+        "nets": [
+          "SWL",
+          "GND",
+          "CTRL",
+          "I_LED",
+          "V12"
+        ]
+      },
+      "U3": {
+        "mpn": "SN74LVC1G3157DBVR",
+        "nets": [
+          "DIM",
+          "GND",
+          "TAIL",
+          "CTRL",
+          "V5",
+          "BRAKE"
+        ]
+      },
+      "U4": {
+        "mpn": "LM4040D30IDBZR",
+        "nets": [
+          "V3",
+          "GND",
+          "GND"
+        ]
+      }
+    },
+    "joint": {
+      "C3": {
+        "mpn": "C3216X7R1E475K160AC",
+        "nets": [
+          "V12",
+          "GND"
+        ]
+      },
+      "C4": {
+        "mpn": "CL10B104KB8NNNC",
+        "nets": [
+          "V5",
+          "GND"
+        ]
+      },
+      "D1": {
+        "mpn": "SS14-E3/61T",
+        "nets": [
+          "V12",
+          "SWL"
+        ]
+      },
+      "J4": {
+        "mpn": "1715721",
+        "nets": [
+          "I_LED",
+          "LED_K"
+        ]
+      },
+      "L1": {
+        "mpn": "SDR0604-331KL",
+        "nets": [
+          "LED_K",
+          "SWL"
+        ]
+      },
+      "R10": {
+        "mpn": "WSL2010R5000FEA",
+        "nets": [
+          "V12",
+          "I_LED"
+        ]
+      },
+      "R11": {
+        "mpn": "TNPW06032K23BEEA",
+        "nets": [
+          "V3",
+          "TAIL"
+        ]
+      },
+      "R12": {
+        "mpn": "TNPW0402560RBEED",
+        "nets": [
+          "TAIL",
+          "GND"
+        ]
+      },
+      "R13": {
+        "mpn": "0402WGF2001TCE",
+        "nets": [
+          "V3",
+          "DIM"
+        ]
+      },
+      "R9": {
+        "mpn": "CRCW0603620RFKEA",
+        "nets": [
+          "V5",
+          "V3"
+        ]
+      },
+      "TH1": {
+        "mpn": "NTCSI0603E3103FHHT",
+        "nets": [
+          "DIM",
+          "GND"
+        ]
+      },
+      "U2": {
+        "mpn": "AL8805W5-7",
+        "nets": [
+          "SWL",
+          "GND",
+          "CTRL",
+          "I_LED",
+          "V12"
+        ]
+      },
+      "U3": {
+        "mpn": "SN74LVC1G3157DBVR",
+        "nets": [
+          "DIM",
+          "GND",
+          "TAIL",
+          "CTRL",
+          "V5",
+          "BRAKE"
+        ]
+      },
+      "U4": {
+        "mpn": "LM4040D30IDBZR",
+        "nets": [
+          "V3",
+          "GND",
+          "GND"
+        ]
+      }
+    },
+    "nominal": {
+      "C3": {
+        "mpn": "C3216X7R1E475K160AC",
+        "nets": [
+          "V12",
+          "GND"
+        ]
+      },
+      "C4": {
+        "mpn": "CL10B104KB8NNNC",
+        "nets": [
+          "V5",
+          "GND"
+        ]
+      },
+      "D1": {
+        "mpn": "SS14-E3/61T",
+        "nets": [
+          "V12",
+          "SWL"
+        ]
+      },
+      "J4": {
+        "mpn": "1715721",
+        "nets": [
+          "I_LED",
+          "LED_K"
+        ]
+      },
+      "L1": {
+        "mpn": "SDR0604-331KL",
+        "nets": [
+          "LED_K",
+          "SWL"
+        ]
+      },
+      "R10": {
+        "mpn": "WSL2010R5000FEA",
+        "nets": [
+          "V12",
+          "I_LED"
+        ]
+      },
+      "R11": {
+        "mpn": "TNPW060325K8BEEA",
+        "nets": [
+          "V3",
+          "TAIL"
+        ]
+      },
+      "R12": {
+        "mpn": "TNPW04024K81BEED",
+        "nets": [
+          "TAIL",
+          "GND"
+        ]
+      },
+      "R13": {
+        "mpn": "0402WGF2001TCE",
+        "nets": [
+          "V3",
+          "DIM"
+        ]
+      },
+      "R9": {
+        "mpn": "CRCW0603620RFKEA",
+        "nets": [
+          "V5",
+          "V3"
+        ]
+      },
+      "TH1": {
+        "mpn": "NTCSI0603E3103FHHT",
+        "nets": [
+          "DIM",
+          "GND"
+        ]
+      },
+      "U2": {
+        "mpn": "AL8805W5-7",
+        "nets": [
+          "SWL",
+          "GND",
+          "CTRL",
+          "I_LED",
+          "V12"
+        ]
+      },
+      "U3": {
+        "mpn": "SN74LVC1G3157DBVR",
+        "nets": [
+          "DIM",
+          "GND",
+          "TAIL",
+          "CTRL",
+          "V5",
+          "BRAKE"
+        ]
+      },
+      "U4": {
+        "mpn": "LM4040D30IDBZR",
+        "nets": [
+          "V3",
+          "GND",
+          "GND"
+        ]
+      }
+    }
+  },
+  "search": {
+    "combinations": 3068928,
+    "counts": [
+      {
+        "brake": {
+          "fixed": 0,
+          "lower": 0,
+          "parallel": 2,
+          "series": 0,
+          "upper": 0
+        },
+        "pairs": 0,
+        "shunt": 0.33,
+        "tail": 0
+      },
+      {
+        "brake": {
+          "fixed": 0,
+          "lower": 1,
+          "parallel": 0,
+          "series": 1,
+          "upper": 0
+        },
+        "pairs": 2,
+        "shunt": 0.5,
+        "tail": 1
+      },
+      {
+        "brake": {
+          "fixed": 0,
+          "lower": 0,
+          "parallel": 0,
+          "series": 0,
+          "upper": 0
+        },
+        "pairs": 0,
+        "shunt": 1.0,
+        "tail": 1
+      }
+    ],
+    "dividers": [
+      576,
+      1776
+    ],
+    "finalists": [
+      {
+        "brake": [
+          "lower",
+          2000,
+          0
+        ],
+        "shunt": 0.5,
+        "tail": [
+          "fixed",
+          2230,
+          560
+        ]
+      },
+      {
+        "brake": [
+          "series",
+          2230,
+          267
+        ],
+        "shunt": 0.5,
+        "tail": [
+          "fixed",
+          2230,
+          560
+        ]
+      }
+    ],
+    "selections": {
+      "fixed": {
+        "brake": [
+          "fixed",
+          267,
+          1400
+        ],
+        "score": [
+          0.0020225701
+        ],
+        "shunt": 0.5,
+        "tail": [
+          "fixed",
+          25800,
+          4810
+        ]
+      },
+      "joint": {
+        "brake": [
+          "lower",
+          2000,
+          0
+        ],
+        "score": [
+          -0.0037318436,
+          0.0485610625,
+          0.0023391723
+        ],
+        "shunt": 0.5,
+        "tail": [
+          "fixed",
+          2230,
+          560
+        ]
+      },
+      "nominal": {
+        "brake": [
+          "lower",
+          2000,
+          0
+        ],
+        "score": [
+          0.041264761
+        ],
+        "shunt": 0.5,
+        "tail": [
+          "fixed",
+          25800,
+          4810
+        ]
+      }
+    }
+  }
+}

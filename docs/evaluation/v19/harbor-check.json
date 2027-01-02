@@ -1,0 +1,61 @@
+{
+  "protocol": "copperloop-harbor-controls-1",
+  "verifier_environment_mode": "separate",
+  "trials": [
+    {
+      "track": "indicator",
+      "case": "L01",
+      "agent": "nop",
+      "task_checksum": "397cb2f611e6d9ce114914fce78d9ad851b370c8800827e8870940de84552669",
+      "reward": 0.0,
+      "status": "missing_feature",
+      "measurements": 0
+    },
+    {
+      "track": "indicator",
+      "case": "L01",
+      "agent": "oracle",
+      "task_checksum": "397cb2f611e6d9ce114914fce78d9ad851b370c8800827e8870940de84552669",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 19
+    },
+    {
+      "track": "indicator",
+      "case": "L02",
+      "agent": "nop",
+      "task_checksum": "daa79711cd3614dbcc2d1e4cbea8561c8048884aae5478f1c3f6c762d0f99fe4",
+      "reward": 0.0,
+      "status": "missing_feature",
+      "measurements": 0
+    },
+    {
+      "track": "indicator",
+      "case": "L02",
+      "agent": "oracle",
+      "task_checksum": "daa79711cd3614dbcc2d1e4cbea8561c8048884aae5478f1c3f6c762d0f99fe4",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 19
+    },
+    {
+      "track": "indicator",
+      "case": "L03",
+      "agent": "nop",
+      "task_checksum": "87338b51290c3b3723a7004575e724f5cc26f15accab55409b16d5744391592a",
+      "reward": 0.0,
+      "status": "missing_feature",
+      "measurements": 0
+    },
+    {
+      "track": "indicator",
+      "case": "L03",
+      "agent": "oracle",
+      "task_checksum": "87338b51290c3b3723a7004575e724f5cc26f15accab55409b16d5744391592a",
+      "reward": 1.0,
+      "status": "pass",
+      "measurements": 19
+    }
+  ],
+  "measurements": 57
+}

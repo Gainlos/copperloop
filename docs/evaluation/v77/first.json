@@ -1,0 +1,5078 @@
+{
+  "rows": [
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 4.4e-05
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 0.001427
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 5e-05
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 6.6e-05
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000257
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 0.000606
+      },
+      "grid": {
+        "mohm": 26.75,
+        "nodes": 214,
+        "residual_na": 2.1e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 5.6e-05
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000257
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 0.00039
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000206
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 0.000312
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000206
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 5.7e-05
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000206
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 19.9999999999,
+        "nodes": 3200,
+        "residual_na": 0.00399
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 8.5e-05
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 3200,
+        "residual_na": 0.000143
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 8.5e-05
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 3200,
+        "residual_na": 0.001184
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 8.5e-05
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2371794872,
+        "nodes": 163,
+        "residual_na": 8.3e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.6875,
+        "nodes": 164,
+        "residual_na": 8.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2371794872,
+        "nodes": 163,
+        "residual_na": 4.8e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.6801185058,
+        "nodes": 287,
+        "residual_na": 6.4e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.5163036271,
+        "nodes": 288,
+        "residual_na": 6.2e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.6801185058,
+        "nodes": 287,
+        "residual_na": 9.7e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.9080007549,
+        "nodes": 641,
+        "residual_na": 0.000234
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.8812744231,
+        "nodes": 642,
+        "residual_na": 0.000286
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.9080007549,
+        "nodes": 641,
+        "residual_na": 0.000119
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3116919575,
+        "nodes": 2562,
+        "residual_na": 0.001029
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3487083682,
+        "nodes": 2562,
+        "residual_na": 0.000913
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3116919575,
+        "nodes": 2562,
+        "residual_na": 0.001065
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 287,
+        "residual_na": 4.5e-05
+      },
+      "grid": {
+        "mohm": 31.8409090909,
+        "nodes": 162,
+        "residual_na": 8.1e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 288,
+        "residual_na": 0.000139
+      },
+      "grid": {
+        "mohm": 32.0,
+        "nodes": 160,
+        "residual_na": 9.6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 287,
+        "residual_na": 7.8e-05
+      },
+      "grid": {
+        "mohm": 31.8409090909,
+        "nodes": 162,
+        "residual_na": 7.2e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2298889312,
+        "nodes": 287,
+        "residual_na": 0.000142
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.4916638264,
+        "nodes": 286,
+        "residual_na": 8.2e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2298889312,
+        "nodes": 287,
+        "residual_na": 0.000129
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 895,
+        "residual_na": 0.000276
+      },
+      "grid": {
+        "mohm": 24.3902161467,
+        "nodes": 642,
+        "residual_na": 0.000482
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 894,
+        "residual_na": 0.00033
+      },
+      "grid": {
+        "mohm": 24.3445419437,
+        "nodes": 642,
+        "residual_na": 0.000164
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 895,
+        "residual_na": 0.000758
+      },
+      "grid": {
+        "mohm": 24.3902161467,
+        "nodes": 642,
+        "residual_na": 0.000283
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 3069,
+        "residual_na": 0.000132
+      },
+      "grid": {
+        "mohm": 21.9752538299,
+        "nodes": 2562,
+        "residual_na": 0.003587
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330222,
+        "nodes": 3068,
+        "residual_na": 0.001347
+      },
+      "grid": {
+        "mohm": 21.9673712672,
+        "nodes": 2562,
+        "residual_na": 0.003875
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 3069,
+        "residual_na": 0.000383
+      },
+      "grid": {
+        "mohm": 21.9752538299,
+        "nodes": 2562,
+        "residual_na": 0.003678
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 330,
+        "residual_na": 0.000108
+      },
+      "grid": {
+        "mohm": 28.75,
+        "nodes": 173,
+        "residual_na": 0.0
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 332,
+        "residual_na": 0.000556
+      },
+      "grid": {
+        "mohm": 28.5,
+        "nodes": 172,
+        "residual_na": 2e-06
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 330,
+        "residual_na": 0.000256
+      },
+      "grid": {
+        "mohm": 28.75,
+        "nodes": 173,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 439,
+        "residual_na": 0.000244
+      },
+      "grid": {
+        "mohm": 37.75,
+        "nodes": 227,
+        "residual_na": 0.0
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 440,
+        "residual_na": 0.000118
+      },
+      "grid": {
+        "mohm": 38.0,
+        "nodes": 228,
+        "residual_na": 2.8e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 439,
+        "residual_na": 7.1e-05
+      },
+      "grid": {
+        "mohm": 37.75,
+        "nodes": 227,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 887,
+        "residual_na": 0.000114
+      },
+      "grid": {
+        "mohm": 28.375,
+        "nodes": 567,
+        "residual_na": 7.9e-05
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 884,
+        "residual_na": 0.000652
+      },
+      "grid": {
+        "mohm": 28.5,
+        "nodes": 570,
+        "residual_na": 5.7e-05
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 887,
+        "residual_na": 0.000586
+      },
+      "grid": {
+        "mohm": 28.375,
+        "nodes": 567,
+        "residual_na": 7.2e-05
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 3128,
+        "residual_na": 0.001386
+      },
+      "grid": {
+        "mohm": 22.6500000001,
+        "nodes": 2488,
+        "residual_na": 0.003566
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 3122,
+        "residual_na": 0.001067
+      },
+      "grid": {
+        "mohm": 22.7000000001,
+        "nodes": 2494,
+        "residual_na": 0.004124
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 20.0002121341,
+        "nodes": 3128,
+        "residual_na": 0.001725
+      },
+      "grid": {
+        "mohm": 22.6500000002,
+        "nodes": 2488,
+        "residual_na": 0.011501
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 287,
+        "residual_na": 0.000136
+      },
+      "grid": {
+        "mohm": 31.8409090909,
+        "nodes": 162,
+        "residual_na": 8.1e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 288,
+        "residual_na": 0.000298
+      },
+      "grid": {
+        "mohm": 32.0,
+        "nodes": 160,
+        "residual_na": 9.6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 287,
+        "residual_na": 0.000165
+      },
+      "grid": {
+        "mohm": 31.8409090909,
+        "nodes": 162,
+        "residual_na": 7.2e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2298889312,
+        "nodes": 287,
+        "residual_na": 0.000142
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.4916638264,
+        "nodes": 286,
+        "residual_na": 8e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2298889312,
+        "nodes": 287,
+        "residual_na": 0.000129
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 895,
+        "residual_na": 0.000255
+      },
+      "grid": {
+        "mohm": 24.3902161467,
+        "nodes": 642,
+        "residual_na": 0.000479
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 894,
+        "residual_na": 7.1e-05
+      },
+      "grid": {
+        "mohm": 24.3445419437,
+        "nodes": 642,
+        "residual_na": 0.000179
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 895,
+        "residual_na": 0.000772
+      },
+      "grid": {
+        "mohm": 24.3902161467,
+        "nodes": 642,
+        "residual_na": 0.000179
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 3069,
+        "residual_na": 0.000211
+      },
+      "grid": {
+        "mohm": 21.9752538299,
+        "nodes": 2562,
+        "residual_na": 0.003507
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 3068,
+        "residual_na": 0.000668
+      },
+      "grid": {
+        "mohm": 21.9673712672,
+        "nodes": 2562,
+        "residual_na": 0.003325
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 20.0004330221,
+        "nodes": 3069,
+        "residual_na": 0.000143
+      },
+      "grid": {
+        "mohm": 21.9752538299,
+        "nodes": 2562,
+        "residual_na": 0.003562
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2371794872,
+        "nodes": 163,
+        "residual_na": 8.3e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.6875,
+        "nodes": 164,
+        "residual_na": 8.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 27.2371794872,
+        "nodes": 163,
+        "residual_na": 4.8e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.6801185058,
+        "nodes": 287,
+        "residual_na": 5.9e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.5163036271,
+        "nodes": 288,
+        "residual_na": 6.1e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 24.6801185058,
+        "nodes": 287,
+        "residual_na": 9.8e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.9080007549,
+        "nodes": 641,
+        "residual_na": 0.000204
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.8812744231,
+        "nodes": 642,
+        "residual_na": 0.000287
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 22.9080007549,
+        "nodes": 641,
+        "residual_na": 0.000271
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3116919575,
+        "nodes": 2562,
+        "residual_na": 0.001111
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3487083682,
+        "nodes": 2562,
+        "residual_na": 0.00113
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 21.3116919575,
+        "nodes": 2562,
+        "residual_na": 0.001373
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 0.000276
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 0.001488
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 320,
+        "residual_na": 0.000336
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 8.3e-05
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000254
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 0.000516
+      },
+      "grid": {
+        "mohm": 26.75,
+        "nodes": 214,
+        "residual_na": 2.1e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 426,
+        "residual_na": 0.000149
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000254
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 6.6e-05
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000429
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 6.7e-05
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000429
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 960,
+        "residual_na": 0.000593
+      },
+      "grid": {
+        "mohm": 20.125,
+        "nodes": 642,
+        "residual_na": 0.000429
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 19.9999999999,
+        "nodes": 3200,
+        "residual_na": 0.004292
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 0.000329
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 3200,
+        "residual_na": 8.6e-05
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 0.000329
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 20.0,
+        "nodes": 3200,
+        "residual_na": 0.000619
+      },
+      "grid": {
+        "mohm": 20.0625,
+        "nodes": 2562,
+        "residual_na": 0.000329
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 200
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000564
+      },
+      "grid": {
+        "mohm": 13.5,
+        "nodes": 242,
+        "residual_na": 0.000174
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000585
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000457
+      },
+      "grid": {
+        "mohm": 13.5,
+        "nodes": 242,
+        "residual_na": 0.000174
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 532,
+        "residual_na": 0.000619
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000257
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 426,
+        "residual_na": 0.000297
+      },
+      "grid": {
+        "mohm": 13.375,
+        "nodes": 426,
+        "residual_na": 0.00011
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 532,
+        "residual_na": 0.000775
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000257
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 1120,
+        "residual_na": 0.000345
+      },
+      "grid": {
+        "mohm": 16.1,
+        "nodes": 802,
+        "residual_na": 0.000615
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 960,
+        "residual_na": 0.000507
+      },
+      "grid": {
+        "mohm": 13.4166666667,
+        "nodes": 962,
+        "residual_na": 0.000243
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 1120,
+        "residual_na": 0.000363
+      },
+      "grid": {
+        "mohm": 16.1,
+        "nodes": 802,
+        "residual_na": 0.000615
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.001264
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.00091
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.000158
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.00091
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.001448
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.00091
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.8103975383,
+        "nodes": 203,
+        "residual_na": 9.3e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.9759339569,
+        "nodes": 202,
+        "residual_na": 3.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.8103975383,
+        "nodes": 203,
+        "residual_na": 8.3e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.9264704466,
+        "nodes": 357,
+        "residual_na": 0.000195
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7499566824,
+        "nodes": 358,
+        "residual_na": 0.00011
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.9264704466,
+        "nodes": 357,
+        "residual_na": 5.9e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.783179217,
+        "nodes": 802,
+        "residual_na": 0.000387
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.7512108988,
+        "nodes": 804,
+        "residual_na": 0.000311
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.783179217,
+        "nodes": 802,
+        "residual_na": 0.000304
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.8450491069,
+        "nodes": 3202,
+        "residual_na": 0.001621
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.840626864,
+        "nodes": 3204,
+        "residual_na": 0.001476
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.8450491069,
+        "nodes": 3202,
+        "residual_na": 0.001479
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 327,
+        "residual_na": 6.2e-05
+      },
+      "grid": {
+        "mohm": 22.5618170356,
+        "nodes": 203,
+        "residual_na": 3.2e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 328,
+        "residual_na": 0.000225
+      },
+      "grid": {
+        "mohm": 22.4069944608,
+        "nodes": 202,
+        "residual_na": 3.6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 327,
+        "residual_na": 5.6e-05
+      },
+      "grid": {
+        "mohm": 22.5618170356,
+        "nodes": 203,
+        "residual_na": 6.1e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4489841832,
+        "nodes": 357,
+        "residual_na": 0.000156
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4117509903,
+        "nodes": 358,
+        "residual_na": 0.000325
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4489841832,
+        "nodes": 357,
+        "residual_na": 0.000213
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7152192587,
+        "nodes": 802,
+        "residual_na": 0.000732
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.6815924546,
+        "nodes": 802,
+        "residual_na": 0.000654
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7152192587,
+        "nodes": 802,
+        "residual_na": 0.00071
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 3709,
+        "residual_na": 0.000501
+      },
+      "grid": {
+        "mohm": 17.2444037083,
+        "nodes": 3202,
+        "residual_na": 0.001794
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 3706,
+        "residual_na": 0.000372
+      },
+      "grid": {
+        "mohm": 17.2546265522,
+        "nodes": 3202,
+        "residual_na": 0.001407
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.2444037083,
+        "nodes": 3202,
+        "residual_na": 0.001763
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 330,
+        "residual_na": 8.1e-05
+      },
+      "grid": {
+        "mohm": 28.75,
+        "nodes": 173,
+        "residual_na": 0.0
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 332,
+        "residual_na": 5.5e-05
+      },
+      "grid": {
+        "mohm": 28.5,
+        "nodes": 172,
+        "residual_na": 2e-06
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 330,
+        "residual_na": 0.000148
+      },
+      "grid": {
+        "mohm": 28.75,
+        "nodes": 173,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 589,
+        "residual_na": 0.000365
+      },
+      "grid": {
+        "mohm": 18.875,
+        "nodes": 377,
+        "residual_na": 0.00011
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 592,
+        "residual_na": 0.000432
+      },
+      "grid": {
+        "mohm": 19.0,
+        "nodes": 380,
+        "residual_na": 3.6e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 589,
+        "residual_na": 0.000247
+      },
+      "grid": {
+        "mohm": 18.875,
+        "nodes": 377,
+        "residual_na": 2.8e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 1113,
+        "residual_na": 0.001093
+      },
+      "grid": {
+        "mohm": 18.9166666667,
+        "nodes": 793,
+        "residual_na": 0.001183
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 1110,
+        "residual_na": 0.000471
+      },
+      "grid": {
+        "mohm": 19.0,
+        "nodes": 796,
+        "residual_na": 0.001216
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 1113,
+        "residual_na": 0.000889
+      },
+      "grid": {
+        "mohm": 18.9166666667,
+        "nodes": 793,
+        "residual_na": 0.00107
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 3580,
+        "residual_na": 0.000118
+      },
+      "grid": {
+        "mohm": 16.1785714286,
+        "nodes": 3392,
+        "residual_na": 0.0031
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 3574,
+        "residual_na": 0.000116
+      },
+      "grid": {
+        "mohm": 16.2142857143,
+        "nodes": 3400,
+        "residual_na": 0.003212
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 15.9997171626,
+        "nodes": 3580,
+        "residual_na": 0.000836
+      },
+      "grid": {
+        "mohm": 16.1785714287,
+        "nodes": 3392,
+        "residual_na": 0.01019
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 327,
+        "residual_na": 0.000188
+      },
+      "grid": {
+        "mohm": 22.5618170356,
+        "nodes": 203,
+        "residual_na": 3.2e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 328,
+        "residual_na": 0.00018
+      },
+      "grid": {
+        "mohm": 22.4069944608,
+        "nodes": 202,
+        "residual_na": 3.6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 327,
+        "residual_na": 9.4e-05
+      },
+      "grid": {
+        "mohm": 22.5618170356,
+        "nodes": 203,
+        "residual_na": 6.1e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4489841832,
+        "nodes": 357,
+        "residual_na": 0.000157
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4117509903,
+        "nodes": 358,
+        "residual_na": 0.000324
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 20.4489841832,
+        "nodes": 357,
+        "residual_na": 0.000215
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7152192587,
+        "nodes": 802,
+        "residual_na": 0.000541
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.6815924546,
+        "nodes": 802,
+        "residual_na": 0.000693
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7152192587,
+        "nodes": 802,
+        "residual_na": 0.000696
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 3709,
+        "residual_na": 0.000775
+      },
+      "grid": {
+        "mohm": 17.2444037083,
+        "nodes": 3202,
+        "residual_na": 0.001976
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 3706,
+        "residual_na": 0.000205
+      },
+      "grid": {
+        "mohm": 17.2546265522,
+        "nodes": 3202,
+        "residual_na": 0.001833
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 16.0003464177,
+        "nodes": 3709,
+        "residual_na": 0.000378
+      },
+      "grid": {
+        "mohm": 17.2444037083,
+        "nodes": 3202,
+        "residual_na": 0.00189
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.8103975383,
+        "nodes": 203,
+        "residual_na": 9.1e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.9759339569,
+        "nodes": 202,
+        "residual_na": 6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 19.8103975383,
+        "nodes": 203,
+        "residual_na": 5e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.9264704466,
+        "nodes": 357,
+        "residual_na": 0.000195
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.7499566824,
+        "nodes": 358,
+        "residual_na": 0.000178
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 18.9264704466,
+        "nodes": 357,
+        "residual_na": 0.000185
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.783179217,
+        "nodes": 802,
+        "residual_na": 0.000175
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.7512108988,
+        "nodes": 804,
+        "residual_na": 0.000124
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 17.783179217,
+        "nodes": 802,
+        "residual_na": 0.000198
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.8450491069,
+        "nodes": 3202,
+        "residual_na": 0.000736
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.840626864,
+        "nodes": 3204,
+        "residual_na": 0.000528
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 16.8450491069,
+        "nodes": 3202,
+        "residual_na": 0.000443
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000693
+      },
+      "grid": {
+        "mohm": 13.5,
+        "nodes": 242,
+        "residual_na": 0.000156
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000558
+      },
+      "grid": {
+        "mohm": 20.25,
+        "nodes": 162,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 320,
+        "residual_na": 0.000608
+      },
+      "grid": {
+        "mohm": 13.5,
+        "nodes": 242,
+        "residual_na": 0.000156
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 532,
+        "residual_na": 0.000301
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000254
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 426,
+        "residual_na": 0.000369
+      },
+      "grid": {
+        "mohm": 13.375,
+        "nodes": 426,
+        "residual_na": 0.000212
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 532,
+        "residual_na": 0.000865
+      },
+      "grid": {
+        "mohm": 18.0,
+        "nodes": 323,
+        "residual_na": 0.000254
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 1120,
+        "residual_na": 0.000462
+      },
+      "grid": {
+        "mohm": 16.1,
+        "nodes": 802,
+        "residual_na": 5.6e-05
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 960,
+        "residual_na": 0.001037
+      },
+      "grid": {
+        "mohm": 13.4166666667,
+        "nodes": 962,
+        "residual_na": 0.000504
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 1120,
+        "residual_na": 8.5e-05
+      },
+      "grid": {
+        "mohm": 16.1,
+        "nodes": 802,
+        "residual_na": 5.6e-05
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.000438
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.000383
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.000323
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.000383
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 16.0,
+        "nodes": 3840,
+        "residual_na": 0.001671
+      },
+      "grid": {
+        "mohm": 16.05,
+        "nodes": 3202,
+        "residual_na": 0.000383
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 250
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000363
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 4.1e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000713
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 4.1e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000245
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 4.1e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 744,
+        "residual_na": 0.000636
+      },
+      "grid": {
+        "mohm": 10.8,
+        "nodes": 537,
+        "residual_na": 0.000296
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 638,
+        "residual_na": 0.000351
+      },
+      "grid": {
+        "mohm": 8.9166666667,
+        "nodes": 638,
+        "residual_na": 0.000139
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 744,
+        "residual_na": 0.000453
+      },
+      "grid": {
+        "mohm": 10.8,
+        "nodes": 537,
+        "residual_na": 0.000296
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 0.000164
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 4.5e-05
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 0.000178
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 4.5e-05
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 3e-05
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 4.5e-05
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.002113
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.000757
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.00344
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.000757
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.000897
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.000757
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5075100106,
+        "nodes": 322,
+        "residual_na": 2.1e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.4557788656,
+        "nodes": 324,
+        "residual_na": 1.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5075100106,
+        "nodes": 322,
+        "residual_na": 6.5e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0476280926,
+        "nodes": 571,
+        "residual_na": 0.000154
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0695153135,
+        "nodes": 570,
+        "residual_na": 0.000114
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0476280926,
+        "nodes": 571,
+        "residual_na": 0.000154
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.6873922729,
+        "nodes": 1282,
+        "residual_na": 0.000275
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.7097910403,
+        "nodes": 1282,
+        "residual_na": 0.000386
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.6873922729,
+        "nodes": 1282,
+        "residual_na": 0.000177
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.332270718,
+        "nodes": 5122,
+        "residual_na": 0.002442
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.3363926399,
+        "nodes": 5122,
+        "residual_na": 0.002451
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.332270718,
+        "nodes": 5122,
+        "residual_na": 0.002393
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 447,
+        "residual_na": 4.9e-05
+      },
+      "grid": {
+        "mohm": 12.231888018,
+        "nodes": 322,
+        "residual_na": 0.000147
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 446,
+        "residual_na": 0.00016
+      },
+      "grid": {
+        "mohm": 12.2734548708,
+        "nodes": 322,
+        "residual_na": 7.6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 447,
+        "residual_na": 3e-05
+      },
+      "grid": {
+        "mohm": 12.231888018,
+        "nodes": 322,
+        "residual_na": 0.000112
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5894564976,
+        "nodes": 571,
+        "residual_na": 2.5e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.573098401,
+        "nodes": 570,
+        "residual_na": 0.000298
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5894564976,
+        "nodes": 571,
+        "residual_na": 0.000305
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0104541611,
+        "nodes": 1282,
+        "residual_na": 0.000898
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0170369574,
+        "nodes": 1282,
+        "residual_na": 0.000968
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0104541611,
+        "nodes": 1282,
+        "residual_na": 0.000922
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4825114,
+        "nodes": 5122,
+        "residual_na": 0.000334
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4816341329,
+        "nodes": 5122,
+        "residual_na": 0.000422
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4825114,
+        "nodes": 5122,
+        "residual_na": 0.000361
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 442,
+        "residual_na": 4.4e-05
+      },
+      "grid": {
+        "mohm": 14.375,
+        "nodes": 287,
+        "residual_na": 6.4e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 444,
+        "residual_na": 3.3e-05
+      },
+      "grid": {
+        "mohm": 14.25,
+        "nodes": 284,
+        "residual_na": 1.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 442,
+        "residual_na": 2.3e-05
+      },
+      "grid": {
+        "mohm": 14.375,
+        "nodes": 287,
+        "residual_na": 3.2e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 739,
+        "residual_na": 6e-05
+      },
+      "grid": {
+        "mohm": 12.5833333333,
+        "nodes": 527,
+        "residual_na": 0.000476
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 742,
+        "residual_na": 6e-05
+      },
+      "grid": {
+        "mohm": 12.6666666667,
+        "nodes": 530,
+        "residual_na": 0.000584
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 739,
+        "residual_na": 0.000186
+      },
+      "grid": {
+        "mohm": 12.5833333333,
+        "nodes": 527,
+        "residual_na": 0.000524
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 1565,
+        "residual_na": 4.1e-05
+      },
+      "grid": {
+        "mohm": 11.35,
+        "nodes": 1245,
+        "residual_na": 0.002838
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 1560,
+        "residual_na": 0.000505
+      },
+      "grid": {
+        "mohm": 11.4,
+        "nodes": 1250,
+        "residual_na": 0.002735
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 1565,
+        "residual_na": 0.000238
+      },
+      "grid": {
+        "mohm": 11.35,
+        "nodes": 1245,
+        "residual_na": 0.000954
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.0001060671,
+        "nodes": 5840,
+        "residual_na": 0.002349
+      },
+      "grid": {
+        "mohm": 10.2954545455,
+        "nodes": 5200,
+        "residual_na": 0.001854
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.0001060671,
+        "nodes": 5828,
+        "residual_na": 0.002295
+      },
+      "grid": {
+        "mohm": 10.3181818182,
+        "nodes": 5212,
+        "residual_na": 0.002132
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 10.000106067,
+        "nodes": 5840,
+        "residual_na": 0.001745
+      },
+      "grid": {
+        "mohm": 10.2954545455,
+        "nodes": 5200,
+        "residual_na": 0.00583
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 447,
+        "residual_na": 0.000152
+      },
+      "grid": {
+        "mohm": 12.231888018,
+        "nodes": 322,
+        "residual_na": 0.000138
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 446,
+        "residual_na": 0.000256
+      },
+      "grid": {
+        "mohm": 12.2734548708,
+        "nodes": 322,
+        "residual_na": 0.000101
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "mohm": 9.9997834982,
+        "nodes": 447,
+        "residual_na": 0.000102
+      },
+      "grid": {
+        "mohm": 12.231888018,
+        "nodes": 322,
+        "residual_na": 0.000117
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5894564976,
+        "nodes": 571,
+        "residual_na": 2.1e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.573098401,
+        "nodes": 570,
+        "residual_na": 0.00029
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5894564976,
+        "nodes": 571,
+        "residual_na": 0.000254
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0104541611,
+        "nodes": 1282,
+        "residual_na": 0.00093
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0170369574,
+        "nodes": 1282,
+        "residual_na": 0.001117
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0104541611,
+        "nodes": 1282,
+        "residual_na": 0.00098
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4825114,
+        "nodes": 5122,
+        "residual_na": 0.000812
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4816341329,
+        "nodes": 5122,
+        "residual_na": 0.000716
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.4825114,
+        "nodes": 5122,
+        "residual_na": 0.000792
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5075100106,
+        "nodes": 322,
+        "residual_na": 1.8e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.4557788656,
+        "nodes": 324,
+        "residual_na": 1.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.5075100106,
+        "nodes": 322,
+        "residual_na": 2.1e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0476280926,
+        "nodes": 571,
+        "residual_na": 0.000143
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0695153135,
+        "nodes": 570,
+        "residual_na": 0.000144
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 11.0476280926,
+        "nodes": 571,
+        "residual_na": 0.000157
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.6873922729,
+        "nodes": 1282,
+        "residual_na": 0.000285
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.7097910403,
+        "nodes": 1282,
+        "residual_na": 0.000401
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.6873922729,
+        "nodes": 1282,
+        "residual_na": 0.000108
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.332270718,
+        "nodes": 5122,
+        "residual_na": 0.001757
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.3363926399,
+        "nodes": 5122,
+        "residual_na": 0.001908
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 10.332270718,
+        "nodes": 5122,
+        "residual_na": 0.001779
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000518
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 0.00013
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000845
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 0.00013
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 480,
+        "residual_na": 0.000444
+      },
+      "grid": {
+        "mohm": 10.125,
+        "nodes": 322,
+        "residual_na": 0.00013
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 744,
+        "residual_na": 0.000536
+      },
+      "grid": {
+        "mohm": 10.8,
+        "nodes": 537,
+        "residual_na": 7.7e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 638,
+        "residual_na": 0.00016
+      },
+      "grid": {
+        "mohm": 8.9166666667,
+        "nodes": 638,
+        "residual_na": 0.000246
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 744,
+        "residual_na": 0.000797
+      },
+      "grid": {
+        "mohm": 10.8,
+        "nodes": 537,
+        "residual_na": 7.7e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 0.000694
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 0.000153
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 0.000141
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 0.000153
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 1600,
+        "residual_na": 4.6e-05
+      },
+      "grid": {
+        "mohm": 10.0625,
+        "nodes": 1282,
+        "residual_na": 0.000153
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.002645
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.001855
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.002428
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.001855
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 10.0,
+        "nodes": 5760,
+        "residual_na": 0.001555
+      },
+      "grid": {
+        "mohm": 10.03125,
+        "nodes": 5122,
+        "residual_na": 0.001855
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 400
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000465
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 5.8e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000369
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 5.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000402
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 5.8e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1592,
+        "residual_na": 0.000355
+      },
+      "grid": {
+        "mohm": 4.1538461538,
+        "nodes": 1393,
+        "residual_na": 9.1e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1486,
+        "residual_na": 0.000582
+      },
+      "grid": {
+        "mohm": 3.8214285714,
+        "nodes": 1486,
+        "residual_na": 8.7e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1592,
+        "residual_na": 0.000446
+      },
+      "grid": {
+        "mohm": 4.1538461538,
+        "nodes": 1393,
+        "residual_na": 9.1e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 0.000742
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000472
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 0.000179
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000472
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 0.000297
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000472
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.003633
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.001578
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.005669
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.001578
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 0,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.004845
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.001578
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2351197104,
+        "nodes": 802,
+        "residual_na": 7.2e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2485667105,
+        "nodes": 804,
+        "residual_na": 8.8e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2351197104,
+        "nodes": 802,
+        "residual_na": 9.5e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1784333923,
+        "nodes": 1424,
+        "residual_na": 0.000137
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1799196776,
+        "nodes": 1424,
+        "residual_na": 0.00011
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1784333923,
+        "nodes": 1424,
+        "residual_na": 0.000126
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1183951769,
+        "nodes": 3202,
+        "residual_na": 0.000293
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.115533025,
+        "nodes": 3202,
+        "residual_na": 0.000278
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1183951769,
+        "nodes": 3202,
+        "residual_na": 0.000325
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0579646561,
+        "nodes": 12802,
+        "residual_na": 0.003434
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0587291039,
+        "nodes": 12802,
+        "residual_na": 0.003321
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 15,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0579646561,
+        "nodes": 12802,
+        "residual_na": 0.003509
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 925,
+        "residual_na": 0.000145
+      },
+      "grid": {
+        "mohm": 4.3337676042,
+        "nodes": 802,
+        "residual_na": 9.9e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 924,
+        "residual_na": 8.9e-05
+      },
+      "grid": {
+        "mohm": 4.3557962119,
+        "nodes": 802,
+        "residual_na": 0.000138
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 925,
+        "residual_na": 1.2e-05
+      },
+      "grid": {
+        "mohm": 4.3337676042,
+        "nodes": 802,
+        "residual_na": 0.000138
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2502118221,
+        "nodes": 1425,
+        "residual_na": 0.000151
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2472493013,
+        "nodes": 1424,
+        "residual_na": 9.8e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2502118221,
+        "nodes": 1425,
+        "residual_na": 0.000126
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 3449,
+        "residual_na": 0.000168
+      },
+      "grid": {
+        "mohm": 4.163591997,
+        "nodes": 3202,
+        "residual_na": 8.5e-05
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 3446,
+        "residual_na": 6.6e-05
+      },
+      "grid": {
+        "mohm": 4.1625537819,
+        "nodes": 3202,
+        "residual_na": 1.6e-05
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 3449,
+        "residual_na": 0.000106
+      },
+      "grid": {
+        "mohm": 4.163591997,
+        "nodes": 3202,
+        "residual_na": 3.9e-05
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 13295,
+        "residual_na": 0.000366
+      },
+      "grid": {
+        "mohm": 4.0799054536,
+        "nodes": 12802,
+        "residual_na": 0.000327
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 13296,
+        "residual_na": 0.000597
+      },
+      "grid": {
+        "mohm": 4.0806261268,
+        "nodes": 12804,
+        "residual_na": 0.000171
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 30,
+      "fem": {
+        "mohm": 4.0000173206,
+        "nodes": 13295,
+        "residual_na": 0.000137
+      },
+      "grid": {
+        "mohm": 4.0799054536,
+        "nodes": 12802,
+        "residual_na": 0.000375
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 888,
+        "residual_na": 5.2e-05
+      },
+      "grid": {
+        "mohm": 4.1071428571,
+        "nodes": 857,
+        "residual_na": 0.000617
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 894,
+        "residual_na": 3.9e-05
+      },
+      "grid": {
+        "mohm": 4.0714285714,
+        "nodes": 850,
+        "residual_na": 0.000169
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 888,
+        "residual_na": 0.000162
+      },
+      "grid": {
+        "mohm": 4.1071428571,
+        "nodes": 857,
+        "residual_na": 0.000204
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 1639,
+        "residual_na": 0.000263
+      },
+      "grid": {
+        "mohm": 4.1944444444,
+        "nodes": 1427,
+        "residual_na": 0.000701
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 1648,
+        "residual_na": 9e-05
+      },
+      "grid": {
+        "mohm": 4.2222222222,
+        "nodes": 1436,
+        "residual_na": 0.000688
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 1639,
+        "residual_na": 0.000336
+      },
+      "grid": {
+        "mohm": 4.1944444444,
+        "nodes": 1427,
+        "residual_na": 0.000181
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 3371,
+        "residual_na": 0.000309
+      },
+      "grid": {
+        "mohm": 4.0535714286,
+        "nodes": 3279,
+        "residual_na": 0.000763
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 3358,
+        "residual_na": 0.000263
+      },
+      "grid": {
+        "mohm": 4.0714285714,
+        "nodes": 3294,
+        "residual_na": 0.000723
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "mohm": 3.9999787869,
+        "nodes": 3371,
+        "residual_na": 0.000208
+      },
+      "grid": {
+        "mohm": 4.0535714286,
+        "nodes": 3279,
+        "residual_na": 0.001322
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0446428572,
+        "nodes": 12884,
+        "residual_na": 0.003014
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0535714286,
+        "nodes": 12912,
+        "residual_na": 0.002298
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 45,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0446428571,
+        "nodes": 12884,
+        "residual_na": 0.001825
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.3337676042,
+        "nodes": 802,
+        "residual_na": 7.9e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.3557962119,
+        "nodes": 802,
+        "residual_na": 0.000125
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.3337676042,
+        "nodes": 802,
+        "residual_na": 8.4e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2502118221,
+        "nodes": 1425,
+        "residual_na": 0.000219
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2472493013,
+        "nodes": 1424,
+        "residual_na": 0.000156
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2502118221,
+        "nodes": 1425,
+        "residual_na": 0.000185
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.163591997,
+        "nodes": 3202,
+        "residual_na": 8.9e-05
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1625537819,
+        "nodes": 3202,
+        "residual_na": 0.000253
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.163591997,
+        "nodes": 3202,
+        "residual_na": 7.2e-05
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0799054536,
+        "nodes": 12802,
+        "residual_na": 0.000671
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0806261268,
+        "nodes": 12804,
+        "residual_na": 0.000781
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 60,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0799054536,
+        "nodes": 12802,
+        "residual_na": 0.000721
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2351197104,
+        "nodes": 802,
+        "residual_na": 6.2e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2485667105,
+        "nodes": 804,
+        "residual_na": 1.4e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.2351197104,
+        "nodes": 802,
+        "residual_na": 1.8e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1784333923,
+        "nodes": 1424,
+        "residual_na": 0.00021
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1799196776,
+        "nodes": 1424,
+        "residual_na": 0.000209
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1784333923,
+        "nodes": 1424,
+        "residual_na": 0.000243
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1183951769,
+        "nodes": 3202,
+        "residual_na": 0.000449
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.115533025,
+        "nodes": 3202,
+        "residual_na": 0.000412
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.1183951769,
+        "nodes": 3202,
+        "residual_na": 0.000274
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0579646561,
+        "nodes": 12802,
+        "residual_na": 0.003256
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0587291039,
+        "nodes": 12802,
+        "residual_na": 0.003254
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 75,
+      "fem": {
+        "issue": "boundary"
+      },
+      "grid": {
+        "mohm": 4.0579646561,
+        "nodes": 12802,
+        "residual_na": 0.003465
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000414
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 6e-05
+      },
+      "phase": 0.25,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000395
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 6e-05
+      },
+      "phase": 0.5,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 960,
+        "residual_na": 0.000341
+      },
+      "grid": {
+        "mohm": 4.05,
+        "nodes": 802,
+        "residual_na": 6e-05
+      },
+      "phase": 0.75,
+      "step": 100,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1592,
+        "residual_na": 0.000459
+      },
+      "grid": {
+        "mohm": 4.1538461538,
+        "nodes": 1393,
+        "residual_na": 8.4e-05
+      },
+      "phase": 0.25,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1486,
+        "residual_na": 0.00041
+      },
+      "grid": {
+        "mohm": 3.8214285714,
+        "nodes": 1486,
+        "residual_na": 6.9e-05
+      },
+      "phase": 0.5,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 1592,
+        "residual_na": 0.000314
+      },
+      "grid": {
+        "mohm": 4.1538461538,
+        "nodes": 1393,
+        "residual_na": 8.4e-05
+      },
+      "phase": 0.75,
+      "step": 75,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 0.000304
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000475
+      },
+      "phase": 0.25,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 0.000311
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000475
+      },
+      "phase": 0.5,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 3520,
+        "residual_na": 5.6e-05
+      },
+      "grid": {
+        "mohm": 4.025,
+        "nodes": 3202,
+        "residual_na": 0.000475
+      },
+      "phase": 0.75,
+      "step": 50,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.003382
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.002264
+      },
+      "phase": 0.25,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.005768
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.002264
+      },
+      "phase": 0.5,
+      "step": 25,
+      "um": 1000
+    },
+    {
+      "angle": 90,
+      "fem": {
+        "mohm": 4.0,
+        "nodes": 13440,
+        "residual_na": 0.004717
+      },
+      "grid": {
+        "mohm": 4.0125,
+        "nodes": 12802,
+        "residual_na": 0.002264
+      },
+      "phase": 0.75,
+      "step": 25,
+      "um": 1000
+    }
+  ]
+}

@@ -21,6 +21,11 @@ def arguments(cmd):
     for name, help_text in (
         ("list", "List historical task splits at first release"),
         ("schema", "Print the stable paired archive JSON Schema"),
+        ("overlap", "Check two local screen inventories for shared projects offline"),
+        ("networks", "Screen local paired schematics and boards for passive networks"),
+        ("screen", "Screen local KiCad source families with native DRC before task selection"),
+        ("diagnose", "Trace v1 or ECO ablation results to submissions and feedback offline"),
+        ("audit-diff", "Compare labeled grader audits and check gate sensitivity offline"),
         ("check", "Validate a paired archive offline and print JSON coverage"),
         ("fetch", "Download and verify pinned project files"),
         ("audit", "Rebuild the v0.9.3 false-acceptance and false-rejection fixtures in KiCad"),
@@ -36,6 +41,33 @@ def arguments(cmd):
     ):
         p = actions.add_parser(name, help=help_text)
         if name == "schema":
+            continue
+        if name == "overlap":
+            p.add_argument("first", type=Path)
+            p.add_argument("second", type=Path)
+            p.add_argument("--out", type=Path, required=True)
+            continue
+        if name == "networks":
+            p.add_argument("source", type=Path)
+            p.add_argument("--inventory", type=Path, required=True)
+            p.add_argument(
+                "--match-by-pins",
+                action="store_true",
+                help="Reconcile escaped slashes only when complete terminal sets agree",
+            )
+            p.add_argument("--out", type=Path, required=True)
+            continue
+        if name == "screen":
+            p.add_argument("source", type=Path)
+            p.add_argument("--out", type=Path, required=True)
+            continue
+        if name in ("diagnose", "audit-diff"):
+            p.add_argument(
+                "summary", type=Path, metavar="baseline" if name == "audit-diff" else "summary"
+            )
+            if name == "audit-diff":
+                p.add_argument("candidate", type=Path)
+            p.add_argument("--out", type=Path, required=True, help="New evidence directory")
             continue
         if name == "check":
             p.add_argument("summary", type=Path)
@@ -144,6 +176,22 @@ def main(args):
     if getattr(args, "cohort", None) and not args.live:
         raise ValueError("--cohort requires --live")
     tasks = getattr(args, "case", None) or list(records)
+    if action == "overlap":
+        from ..corpus import overlap
+
+        return overlap.run(args)
+    if action == "networks":
+        from ..corpus import networks
+
+        return networks.run(args)
+    if action == "screen":
+        from ..corpus import screen
+
+        return screen.run(args)
+    if action in ("diagnose", "audit-diff"):
+        from . import evidence
+
+        return evidence.run(args)
     if action == "schema":
         print(Path(__file__).with_name("paired.schema.json").read_text(encoding="utf-8").strip())
         return 0

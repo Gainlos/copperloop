@@ -1,0 +1,64 @@
+{
+  "kit-dev-coldfire-xilinx_5213": {
+    "source": {
+      "family": "kit-dev-coldfire-xilinx_5213",
+      "board": "kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+      "hashes": {
+        ".kicad_pcb": "454cca80798a8e44ec5edc8f8045f0c0092241462305d901d58180ddc7638f70",
+        ".kicad_pro": "239797d8c9863de7a8d6f10cdab8b2ebeda00d4ae3ee0ebbcdc79a5111690cb0"
+      }
+    },
+    "digest": "497d21fb4af3de607197ef9100de4e6be612a05418727f12b4ccd10ad9e462ae",
+    "drc": {
+      "warning/lib_footprint_issues": 103
+    },
+    "erc": {
+      "warning/footprint_link_issues": 103
+    }
+  },
+  "pic_programmer": {
+    "source": {
+      "family": "pic_programmer",
+      "board": "pic_programmer/pic_programmer.kicad_pcb",
+      "hashes": {
+        ".kicad_pcb": "1ca70b620506818eb0227e2863bbd573d1fec1672072dc43d0dbe8475e69c8fb",
+        ".kicad_pro": "6030132b7fdb0cf9c00967e173359fb2aeb735b9b6e6ea392fcea84e14c787a3"
+      }
+    },
+    "digest": "b72dbc825fe59357f86a4a1b16adee8f852aee9ca1d5c8d178a46c1ff5d25213",
+    "drc": {
+      "warning/lib_footprint_issues": 41
+    },
+    "erc": {
+      "warning/footprint_link_issues": 44
+    }
+  },
+  "stickhub": {
+    "source": {
+      "family": "stickhub",
+      "board": "stickhub/StickHub.kicad_pcb",
+      "hashes": {
+        ".kicad_pcb": "cee5a90f8803791cc55498d2576ed1f3416060d37701a02d4ec2937073c76051",
+        ".kicad_pro": "6aab11fbfb87800e24865f043716eb881e06b7ba6f20aac97192098e6afbd1b7"
+      }
+    },
+    "digest": "400574d7a004df725120fafb1ac5af534477cd25ce9115236aae81578f69283c",
+    "drc": {},
+    "erc": {}
+  },
+  "video": {
+    "source": {
+      "family": "video",
+      "board": "video/video.kicad_pcb",
+      "hashes": {
+        ".kicad_pcb": "b8ff7a949e6b744da59b48f0a8455f61d3f36990d632e9c76e83c2cd5db9e6d9",
+        ".kicad_pro": "3ae869985688e410f7c8501cc310db5eaa35cb591f33d272d478ac33d7fbdca9"
+      }
+    },
+    "digest": "09fe7d46ba5d9b4578230e6f71a92a57377a55a1e386bb438dbfaff7ddf35863",
+    "drc": {},
+    "erc": {
+      "warning/lib_symbol_issues": 18
+    }
+  }
+}

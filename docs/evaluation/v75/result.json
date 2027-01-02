@@ -1,0 +1,131 @@
+{
+  "batch": {
+    "policy": "cdf41dea1ed7b9c045a71e6944349f0b281c38dd984a8317d39097704f04e652",
+    "runs": [
+      {
+        "elapsed_ms": 1536,
+        "hints": [],
+        "key": "noop",
+        "pair": [
+          0.0,
+          0.0
+        ],
+        "reward": 0.0,
+        "states": null,
+        "status": "scored"
+      },
+      {
+        "elapsed_ms": 20816,
+        "hints": [],
+        "key": "reference",
+        "pair": [
+          1.0,
+          1.0
+        ],
+        "reward": 1.0,
+        "states": null,
+        "status": "scored"
+      },
+      {
+        "elapsed_ms": 141333,
+        "hints": [],
+        "key": "original",
+        "pair": [
+          0.29,
+          0.29
+        ],
+        "reward": 0.29,
+        "states": {
+          "assembly": "unknown",
+          "current": "unknown",
+          "delivery": "unknown",
+          "fabrication": "unknown",
+          "interface": "unknown",
+          "mechanical": "unknown",
+          "schematic": "unknown",
+          "thermal": "unknown",
+          "timing": "unknown",
+          "voltage": "unknown"
+        },
+        "status": "scored"
+      },
+      {
+        "elapsed_ms": 120890,
+        "hints": [],
+        "key": "modified",
+        "pair": [
+          0.29,
+          0.29
+        ],
+        "reward": 0.29,
+        "states": {
+          "assembly": "unknown",
+          "current": "unknown",
+          "delivery": "unknown",
+          "fabrication": "unknown",
+          "interface": "unknown",
+          "mechanical": "unknown",
+          "schematic": "unknown",
+          "thermal": "unknown",
+          "timing": "unknown",
+          "voltage": "unknown"
+        },
+        "status": "scored"
+      }
+    ],
+    "tools": [
+      "9.0.8",
+      "ngspice-44.2",
+      "absent",
+      "Python 3.13.5",
+      "-1 38 65532"
+    ]
+  },
+  "summary": {
+    "calibrated": true,
+    "changed": [],
+    "counts": {
+      "scored": 4,
+      "timeout": 0,
+      "unscored": 0
+    },
+    "explicit": {
+      "modified": 0,
+      "original": 0
+    },
+    "paired": [],
+    "replicated": true,
+    "scores": {
+      "modified": 0.29,
+      "noop": 0.0,
+      "original": 0.29,
+      "reference": 1.0
+    },
+    "states": {
+      "modified": {
+        "assembly": "unknown",
+        "current": "unknown",
+        "delivery": "unknown",
+        "fabrication": "unknown",
+        "interface": "unknown",
+        "mechanical": "unknown",
+        "schematic": "unknown",
+        "thermal": "unknown",
+        "timing": "unknown",
+        "voltage": "unknown"
+      },
+      "original": {
+        "assembly": "unknown",
+        "current": "unknown",
+        "delivery": "unknown",
+        "fabrication": "unknown",
+        "interface": "unknown",
+        "mechanical": "unknown",
+        "schematic": "unknown",
+        "thermal": "unknown",
+        "timing": "unknown",
+        "voltage": "unknown"
+      }
+    }
+  }
+}

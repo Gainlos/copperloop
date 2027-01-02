@@ -1,0 +1,13 @@
+# Receiver inspection and feedback controls
+
+## Gap after the four-project study
+
+The closed-form solvers in v14 already know which references to edit. The missing observation is whether a participant can derive those roles from a live read of the PCB, transfer through changed identifiers, and recover after a diagnosis. Keep all four existing projects as development data. No model requests.
+
+## Contract before running
+
+- One read-only, session-scoped MCP server. Give the participant a public work order and a query for the net at a terminal. Provide a component query to inspect its connections. The client cannot access a path, private netlist, grading artifacts or a reference solution through a tool. All controls share the public instructions and limits of 12 tool calls, including at most two physical submissions. A submission is a bounded reference-to-stock map. Every acceptance requires a new KiCad and ngspice execution.
+- Test named references against a repeatable pseudonymous view. Keep port identifiers, passive type prefixes, bench node labels, connectivity and values. Replace other device identifiers and anonymize private net labels in the latter view. The client must resolve current references rather than read the mapping. This transformation measures sensitivity to names. No additional PCB samples are created.
+- Freeze four scripted controls. The no-query reference replay is an intentional leakage probe with access to a known original answer. The topology-aware solver derives component roles entirely from the current responses. The single-pass local policy submits each local optimum. The repair policy starts with the same local selection and may recompute after failed gates. Compare named and pseudonymous sessions with the same catalogue, physics and limits. Report leakage controls separately. Never count any control as an LLM.
+- Record tool names, actual inputs and returned observations, monotonic ordering, submission number, native evidence, final state and precise reasons. Classify invalid proposals, physical and electrical failure, solver or runtime error, timeout, exhausted budgets, early stop and successful recovery separately. No automatic credit for a suggested value. Replay public reasoning inputs and physical evidence offline and flag missing or altered records.
+- Run all four boards in both views and all four control modes. Keep failures, missing sessions and duplicates visible. The first and second submissions from one board do not establish a causal effect of feedback. The standard interface may later be used with authorized models under matched public conditions.

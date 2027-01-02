@@ -1,0 +1,3023 @@
+{
+  "protocol": "copperloop-network-screen-1",
+  "kicad": "10.0.8",
+  "screen_sha256": "05cf2cc8589dfc5f08f4f59e0b9984cf1b19da538845d0c988036fcca765efe5",
+  "rows": [
+    {
+      "board": "cm5_minima/CM5_MINIMA_3.kicad_pcb",
+      "family": "cm5_minima",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "complex_hierarchy/complex_hierarchy.kicad_pcb",
+      "family": "complex_hierarchy",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "ecc83/ecc83-pp.kicad_pcb",
+      "family": "ecc83",
+      "prior": "no_reference",
+      "project_sha256": "9f05c08d7b6f3639b5c705d5d69cd0f106325a92ce16f260407cf46500801c31",
+      "status": "parity_issues",
+      "drc": {
+        "warning/silk_edge_clearance": 2
+      },
+      "erc": {
+        "warning/footprint_link_issues": 6
+      },
+      "parity": {
+        "warning/footprint_symbol_mismatch": 6
+      },
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C1",
+          "value": "10uF",
+          "si": 9.999999999999999e-06,
+          "nets": [
+            "Net-(P3-P1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "680nF",
+          "si": 6.800000000000001e-07,
+          "nets": [
+            "Net-(P2-P1)",
+            "Net-(U1A-K)"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "1.5K",
+          "si": 1500.0,
+          "nets": [
+            "Net-(U1A-G)",
+            "Net-(U1A-K)"
+          ]
+        },
+        {
+          "ref": "R2",
+          "value": "1.5K",
+          "si": 1500.0,
+          "nets": [
+            "Net-(U1B-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R3",
+          "value": "100K",
+          "si": 100000.0,
+          "nets": [
+            "Net-(P2-P1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "47K",
+          "si": 47000.0,
+          "nets": [
+            "Net-(P1-PM)",
+            "GND"
+          ]
+        }
+      ],
+      "excluded": {},
+      "motifs": []
+    },
+    {
+      "board": "ecc83/ecc83-pp_v2.kicad_pcb",
+      "family": "ecc83",
+      "prior": "no_reference",
+      "project_sha256": "9f05c08d7b6f3639b5c705d5d69cd0f106325a92ce16f260407cf46500801c31",
+      "status": "parity_issues",
+      "drc": {},
+      "erc": {
+        "warning/footprint_link_issues": 10
+      },
+      "parity": {
+        "warning/footprint_symbol_mismatch": 10
+      },
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C1",
+          "value": "10uF",
+          "si": 9.999999999999999e-06,
+          "nets": [
+            "Net-(P3-P1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "680nF",
+          "si": 6.800000000000001e-07,
+          "nets": [
+            "Net-(P2-P1)",
+            "Net-(U1A-K)"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "1.5K",
+          "si": 1500.0,
+          "nets": [
+            "Net-(U1A-G)",
+            "Net-(U1A-K)"
+          ]
+        },
+        {
+          "ref": "R2",
+          "value": "1.5K",
+          "si": 1500.0,
+          "nets": [
+            "Net-(U1B-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R3",
+          "value": "100K",
+          "si": 100000.0,
+          "nets": [
+            "Net-(P2-P1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "47K",
+          "si": 47000.0,
+          "nets": [
+            "Net-(P1-PM)",
+            "GND"
+          ]
+        }
+      ],
+      "excluded": {},
+      "motifs": []
+    },
+    {
+      "board": "interf_u/interf_u.kicad_pcb",
+      "family": "interf_u",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "jetson-agx-thor-baseboard/jetson-agx-thor-baseboard.kicad_pcb",
+      "family": "jetson-agx-thor-baseboard",
+      "prior": "size_limit",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+      "family": "kit-dev-coldfire-xilinx_5213",
+      "prior": "layer_count",
+      "project_sha256": "497d21fb4af3de607197ef9100de4e6be612a05418727f12b4ccd10ad9e462ae",
+      "status": "parity_issues",
+      "drc": {
+        "warning/lib_footprint_issues": 103
+      },
+      "erc": {
+        "warning/footprint_link_issues": 103
+      },
+      "parity": {},
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C101",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "GND",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "C102",
+          "value": "1nF",
+          "si": 1e-09,
+          "nets": [
+            "/VDDPLL",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C103",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/VDDPLL",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C104",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(C104-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C105",
+          "value": "1nF",
+          "si": 1e-09,
+          "nets": [
+            "Net-(D102-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C106",
+          "value": "10pF",
+          "si": 1e-11,
+          "nets": [
+            "/XTAL",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C108",
+          "value": "10uF",
+          "si": 9.999999999999999e-06,
+          "nets": [
+            "/VCCA",
+            "GNDA"
+          ]
+        },
+        {
+          "ref": "C109",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/VCCA",
+            "GNDA"
+          ]
+        },
+        {
+          "ref": "C110",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C111",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C112",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C113",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C114",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C115",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C116",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C117",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C118",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C119",
+          "value": "100uF",
+          "si": 9.999999999999999e-05,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C201",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "GND",
+            "Net-(MCU_PORT201-P1)"
+          ]
+        },
+        {
+          "ref": "C202",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C203",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C204",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "Net-(U202-V+)"
+          ]
+        },
+        {
+          "ref": "C205",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U202-C1+)",
+            "Net-(U202-C1-)"
+          ]
+        },
+        {
+          "ref": "C206",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U202-C2+)",
+            "Net-(U202-C2-)"
+          ]
+        },
+        {
+          "ref": "C207",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U202-V-)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C208",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C209",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "Net-(U203-V+)"
+          ]
+        },
+        {
+          "ref": "C210",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U203-C1+)",
+            "Net-(U203-C1-)"
+          ]
+        },
+        {
+          "ref": "C211",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U203-C2+)",
+            "Net-(U203-C2-)"
+          ]
+        },
+        {
+          "ref": "C212",
+          "value": "10uF",
+          "si": 9.999999999999999e-06,
+          "nets": [
+            "Net-(D201-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C213",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(D201-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C214",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U203-V-)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C215",
+          "value": "220uF",
+          "si": 0.00021999999999999998,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C216",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C217",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "Net-(U204-V+)"
+          ]
+        },
+        {
+          "ref": "C218",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U204-C1+)",
+            "Net-(U204-C1-)"
+          ]
+        },
+        {
+          "ref": "C219",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C220",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U204-C2+)",
+            "Net-(U204-C2-)"
+          ]
+        },
+        {
+          "ref": "C221",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U204-V-)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C301",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C302",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C303",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C304",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C305",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C306",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C307",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C308",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C309",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C310",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C311",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R103",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LEDABRT101-K)",
+            "Net-(D101-K)"
+          ]
+        },
+        {
+          "ref": "R104",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(ABRT_SW101-Pad1)",
+            "Net-(C104-Pad1)"
+          ]
+        },
+        {
+          "ref": "R105",
+          "value": "20K",
+          "si": 20000.0,
+          "nets": [
+            "Net-(C104-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R115",
+          "value": "4.7K",
+          "si": 4700.0,
+          "nets": [
+            "/RSTO-",
+            "Net-(Q101-B)"
+          ]
+        },
+        {
+          "ref": "R116",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(Q101-C)",
+            "Net-(LED_RST101-A)"
+          ]
+        },
+        {
+          "ref": "R117",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/TCLK",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R118",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-1",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R119",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-2",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R120",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-3",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R121",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-4",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R122",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-5",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R123",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-6",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R124",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/IRQ-7",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R201",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "+3.3V",
+            "Net-(U201A-E)"
+          ]
+        },
+        {
+          "ref": "R202",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LED201-A)",
+            "Net-(U201A-O)"
+          ]
+        },
+        {
+          "ref": "R203",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LED202-A)",
+            "Net-(U201B-O)"
+          ]
+        },
+        {
+          "ref": "R204",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LED203-A)",
+            "Net-(U201D-O)"
+          ]
+        },
+        {
+          "ref": "R205",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "GND",
+            "Net-(U202-T2IN)"
+          ]
+        },
+        {
+          "ref": "R206",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LED204-A)",
+            "Net-(U201C-O)"
+          ]
+        },
+        {
+          "ref": "R207",
+          "value": "270",
+          "si": 270.0,
+          "nets": [
+            "Net-(LED205-A)",
+            "+3.3V"
+          ]
+        },
+        {
+          "ref": "R208",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "GND",
+            "Net-(U203-T2IN)"
+          ]
+        },
+        {
+          "ref": "R209",
+          "value": "62",
+          "si": 62.0,
+          "nets": [
+            "/inout_user/CAN_L",
+            "Net-(CAN_TERM201-Pad2)"
+          ]
+        },
+        {
+          "ref": "R210",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(U205-Rsl)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R215",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "GND",
+            "Net-(U204-T1IN)"
+          ]
+        },
+        {
+          "ref": "R301",
+          "value": "4K7",
+          "si": 4700.0,
+          "nets": [
+            "+3.3V",
+            "/xilinx/TCK"
+          ]
+        },
+        {
+          "ref": "R303",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "/xilinx/LED_TEST1",
+            "Net-(D301-A)"
+          ]
+        },
+        {
+          "ref": "R304",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "/xilinx/LED_TEST2",
+            "Net-(D302-A)"
+          ]
+        }
+      ],
+      "excluded": {
+        "schematic_mismatch": 3,
+        "units": 15
+      },
+      "motifs": [
+        {
+          "type": "divider",
+          "signal": "Net-(C104-Pad1)",
+          "source": "Net-(ABRT_SW101-Pad1)",
+          "series": "R104",
+          "shunt": "R105",
+          "ground": "GND"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-1",
+          "series": "R118",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-2",
+          "series": "R119",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-3",
+          "series": "R120",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-4",
+          "series": "R121",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-5",
+          "series": "R122",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-6",
+          "series": "R123",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/IRQ-7",
+          "series": "R124",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/xilinx/TCK",
+          "series": "R301",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(LED205-A)",
+          "series": "R207",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U201A-E)",
+          "series": "R201",
+          "source": "+3.3V"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(C104-Pad1)",
+          "source": "Net-(ABRT_SW101-Pad1)",
+          "series": "R104",
+          "shunt": "C104",
+          "ground": "GND"
+        }
+      ]
+    },
+    {
+      "board": "microwave/microwave.kicad_pcb",
+      "family": "microwave",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "multichannel/multichannel_mixer-unrouted.kicad_pcb",
+      "family": "multichannel",
+      "prior": "missing_project",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "multichannel/multichannel_mixer.kicad_pcb",
+      "family": "multichannel",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "openair-max/One-Air-Max.kicad_pcb",
+      "family": "openair-max",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "pic_programmer/pic_programmer.kicad_pcb",
+      "family": "pic_programmer",
+      "prior": "no_reference",
+      "project_sha256": "b72dbc825fe59357f86a4a1b16adee8f852aee9ca1d5c8d178a46c1ff5d25213",
+      "status": "parity_issues",
+      "drc": {
+        "warning/lib_footprint_issues": 41
+      },
+      "erc": {
+        "warning/footprint_link_issues": 44
+      },
+      "parity": {},
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C1",
+          "value": "100\u00b5F",
+          "si": 9.999999999999999e-05,
+          "nets": [
+            "VCC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "220uF",
+          "si": 0.00021999999999999998,
+          "nets": [
+            "Net-(D1-K)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C5",
+          "value": "10nF",
+          "si": 1e-08,
+          "nets": [
+            "Net-(C5-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C6",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pic_sockets/VCC_PIC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C7",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pic_sockets/VCC_PIC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C9",
+          "value": "220nF",
+          "si": 2.2e-07,
+          "nets": [
+            "VPP",
+            "Net-(Q2-B)"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/VPP_ON",
+            "Net-(D2-A)"
+          ]
+        },
+        {
+          "ref": "R11",
+          "value": "22K",
+          "si": 22000.0,
+          "nets": [
+            "Net-(D11-K)",
+            "Net-(Q2-B)"
+          ]
+        },
+        {
+          "ref": "R12",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(R12-Pad1)",
+            "/DATA-RB7"
+          ]
+        },
+        {
+          "ref": "R13",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(R13-Pad1)",
+            "/CLOCK-RB6"
+          ]
+        },
+        {
+          "ref": "R14",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "VCC",
+            "Net-(D9-A)"
+          ]
+        },
+        {
+          "ref": "R15",
+          "value": "6.2K",
+          "si": 6200.0,
+          "nets": [
+            "Net-(R15-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R16",
+          "value": "62K",
+          "si": 62000.0,
+          "nets": [
+            "Net-(R16-Pad1)",
+            "VPP"
+          ]
+        },
+        {
+          "ref": "R17",
+          "value": "22K",
+          "si": 22000.0,
+          "nets": [
+            "Net-(Q2-C)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R19",
+          "value": "2.2K",
+          "si": 2200.0,
+          "nets": [
+            "Net-(D11-A)",
+            "Net-(Q3-B)"
+          ]
+        },
+        {
+          "ref": "R2",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/VPP_ON",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R20",
+          "value": "2.2K",
+          "si": 2200.0,
+          "nets": [
+            "VCC",
+            "Net-(Q3-B)"
+          ]
+        },
+        {
+          "ref": "R21",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D12-A)",
+            "/pic_sockets/VCC_PIC"
+          ]
+        },
+        {
+          "ref": "R3",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/PC-DATA-OUT",
+            "Net-(D4-A)"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/PC-DATA-OUT",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R5",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/PC-CLOCK-OUT",
+            "Net-(D6-A)"
+          ]
+        },
+        {
+          "ref": "R6",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "/PC-CLOCK-OUT",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R7",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "VPP",
+            "Net-(Q2-B)"
+          ]
+        },
+        {
+          "ref": "R8",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(R8-Pad1)",
+            "Net-(Q1-B)"
+          ]
+        },
+        {
+          "ref": "R9",
+          "value": "2.2K",
+          "si": 2200.0,
+          "nets": [
+            "Net-(Q2-C)",
+            "Net-(D8-A)"
+          ]
+        }
+      ],
+      "excluded": {
+        "schematic_mismatch": 1,
+        "units": 3
+      },
+      "motifs": [
+        {
+          "type": "divider",
+          "signal": "/PC-CLOCK-OUT",
+          "source": "Net-(D6-A)",
+          "series": "R5",
+          "shunt": "R6",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "/PC-DATA-OUT",
+          "source": "Net-(D4-A)",
+          "series": "R3",
+          "shunt": "R4",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "/VPP_ON",
+          "source": "Net-(D2-A)",
+          "series": "R1",
+          "shunt": "R2",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "Net-(Q2-C)",
+          "source": "Net-(D8-A)",
+          "series": "R9",
+          "shunt": "R17",
+          "ground": "GND"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(D12-A)",
+          "series": "R21",
+          "source": "/pic_sockets/VCC_PIC"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(D9-A)",
+          "series": "R14",
+          "source": "VCC"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(Q3-B)",
+          "series": "R20",
+          "source": "VCC"
+        }
+      ]
+    },
+    {
+      "board": "royalblue54L_feather/RoyalBlue54L-Feather.kicad_pcb",
+      "family": "royalblue54L_feather",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "royalblue54L_feather/nfc_antenna/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb",
+      "family": "royalblue54L_feather",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "sonde xilinx/sonde xilinx.kicad_pcb",
+      "family": "sonde xilinx",
+      "prior": "no_reference",
+      "project_sha256": "26ffc7d868e9aebd0094e496705ff06fa55d9d267cefd9f2a2f8c4ed37ed71b2",
+      "status": "parity_issues",
+      "drc": {
+        "warning/lib_footprint_mismatch": 1
+      },
+      "erc": {
+        "warning/footprint_link_issues": 31
+      },
+      "parity": {
+        "warning/footprint_symbol_mismatch": 25
+      },
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C1",
+          "value": "1uF",
+          "si": 1e-06,
+          "nets": [
+            "VCC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "100pF",
+          "si": 1e-10,
+          "nets": [
+            "Net-(U1B-O)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C3",
+          "value": "100pF",
+          "si": 1e-10,
+          "nets": [
+            "Net-(U1A-O)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C4",
+          "value": "100pF",
+          "si": 1e-10,
+          "nets": [
+            "Net-(U1D-O)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C5",
+          "value": "100pF",
+          "si": 1e-10,
+          "nets": [
+            "Net-(U1C-O)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(D1-K)",
+            "/VCC_SENSE-ERROR*"
+          ]
+        },
+        {
+          "ref": "R10",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(U1C-D)",
+            "/CLK-D1"
+          ]
+        },
+        {
+          "ref": "R11",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/TDI-DIN",
+            "Net-(U1B-O)"
+          ]
+        },
+        {
+          "ref": "R12",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/TCK-CCLK",
+            "Net-(U1C-O)"
+          ]
+        },
+        {
+          "ref": "R13",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/TMS-PROG",
+            "Net-(U1D-O)"
+          ]
+        },
+        {
+          "ref": "R14",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/TD0-DONE",
+            "Net-(U1A-O)"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "47",
+          "si": 47.0,
+          "nets": [
+            "Net-(U2A-O)",
+            "/DONE-SELECT*"
+          ]
+        },
+        {
+          "ref": "R5",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "VCC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R6",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(U1A-E)",
+            "/TD0-PROG-D4"
+          ]
+        },
+        {
+          "ref": "R7",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(U1B-D)",
+            "/TDI-DIN-D0"
+          ]
+        },
+        {
+          "ref": "R8",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(U1B-E)",
+            "/CTRL-D3"
+          ]
+        },
+        {
+          "ref": "R9",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "Net-(U1D-D)",
+            "/TMS-PROG-D2"
+          ]
+        }
+      ],
+      "excluded": {
+        "units": 1
+      },
+      "motifs": [
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(D1-K)",
+          "series": "R1",
+          "source": "/VCC_SENSE-ERROR*"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U1A-O)",
+          "source": "/TD0-DONE",
+          "series": "R14",
+          "shunt": "C3",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U1B-O)",
+          "source": "/TDI-DIN",
+          "series": "R11",
+          "shunt": "C2",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U1C-O)",
+          "source": "/TCK-CCLK",
+          "series": "R12",
+          "shunt": "C5",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U1D-O)",
+          "source": "/TMS-PROG",
+          "series": "R13",
+          "shunt": "C4",
+          "ground": "GND"
+        }
+      ]
+    },
+    {
+      "board": "stickhub/StickHub.kicad_pcb",
+      "family": "stickhub",
+      "prior": "no_signal",
+      "project_sha256": "400574d7a004df725120fafb1ac5af534477cd25ce9115236aae81578f69283c",
+      "status": "candidate",
+      "drc": {},
+      "erc": {},
+      "parity": {},
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C10",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C11",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+1V8",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C12",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+1V8",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C13",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+1V8",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "Net-(U1-VBUS_SENSE)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C28",
+          "value": "15nF",
+          "si": 1.5000000000000002e-08,
+          "nets": [
+            "Net-(U2-CAP)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C5",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C6",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C7",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C8",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C9",
+          "value": "0.1uF",
+          "si": 1e-07,
+          "nets": [
+            "+3.3V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "10k",
+          "si": 10000.0,
+          "nets": [
+            "+5V",
+            "Net-(U1-VBUS_SENSE)"
+          ]
+        },
+        {
+          "ref": "R10",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D18-1)",
+            "/LED4"
+          ]
+        },
+        {
+          "ref": "R11",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D19-1)",
+            "/LED5"
+          ]
+        },
+        {
+          "ref": "R12",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D20-1)",
+            "/LED6"
+          ]
+        },
+        {
+          "ref": "R13",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D21-1)",
+            "/LED7"
+          ]
+        },
+        {
+          "ref": "R2",
+          "value": "100k",
+          "si": 100000.0,
+          "nets": [
+            "Net-(U1-VBUS_SENSE)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R3",
+          "value": "100k",
+          "si": 100000.0,
+          "nets": [
+            "+3.3V",
+            "Net-(U1-EXT_RST#)"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "100k",
+          "si": 100000.0,
+          "nets": [
+            "+3.3V",
+            "Net-(U1-TEST3#)"
+          ]
+        },
+        {
+          "ref": "R5",
+          "value": "100k",
+          "si": 100000.0,
+          "nets": [
+            "+3.3V",
+            "Net-(U1-TEST1#)"
+          ]
+        },
+        {
+          "ref": "R6",
+          "value": "2.7k",
+          "si": 2700.0,
+          "nets": [
+            "Net-(U1-REXT)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R7",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D15-1)",
+            "/LED1"
+          ]
+        },
+        {
+          "ref": "R8",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D16-1)",
+            "/LED2"
+          ]
+        },
+        {
+          "ref": "R9",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(D17-1)",
+            "/LED3"
+          ]
+        }
+      ],
+      "excluded": {
+        "units": 27
+      },
+      "motifs": [
+        {
+          "type": "divider",
+          "signal": "Net-(U1-VBUS_SENSE)",
+          "source": "+5V",
+          "series": "R1",
+          "shunt": "R2",
+          "ground": "GND"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U1-EXT_RST#)",
+          "series": "R3",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U1-TEST1#)",
+          "series": "R5",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U1-TEST3#)",
+          "series": "R4",
+          "source": "+3.3V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U1-VBUS_SENSE)",
+          "series": "R1",
+          "source": "+5V"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U1-VBUS_SENSE)",
+          "source": "+5V",
+          "series": "R1",
+          "shunt": "C2",
+          "ground": "GND"
+        }
+      ]
+    },
+    {
+      "board": "tiny_tapeout/tinytapeout-demo.kicad_pcb",
+      "family": "tiny_tapeout",
+      "prior": "drc_or_open",
+      "status": "prior_excluded"
+    },
+    {
+      "board": "video/video.kicad_pcb",
+      "family": "video",
+      "prior": "layer_count",
+      "project_sha256": "09fe7d46ba5d9b4578230e6f71a92a57377a55a1e386bb438dbfaff7ddf35863",
+      "status": "parity_issues",
+      "drc": {},
+      "erc": {
+        "warning/lib_symbol_issues": 18
+      },
+      "parity": {},
+      "errors": 0,
+      "opens": 0,
+      "passives": [
+        {
+          "ref": "C1",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(C1-Pad1)",
+            "Net-(U10-SYNC_DET)"
+          ]
+        },
+        {
+          "ref": "C10",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C11",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C12",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pal-ntsc.sch/VAF",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C13",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pal-ntsc.sch/VAF",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C14",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pal-ntsc.sch/VAF",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C15",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C17",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C18",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C19",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C2",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/pal-ntsc.sch/VAF",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C20",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C21",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C22",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C23",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/graphic/VOSC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C24",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C25",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C26",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C27",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C28",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C29",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C3",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(C3-Pad1)",
+            "/GREEN_IN"
+          ]
+        },
+        {
+          "ref": "C30",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C31",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C32",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "GND",
+            "Net-(U9-VREF)"
+          ]
+        },
+        {
+          "ref": "C33",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C34",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "Net-(U9-IREF)"
+          ]
+        },
+        {
+          "ref": "C35",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "Net-(U9-COMP)"
+          ]
+        },
+        {
+          "ref": "C36",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U8-CEXT2)",
+            "Net-(C36-Pad2)"
+          ]
+        },
+        {
+          "ref": "C37",
+          "value": "100pF",
+          "si": 1e-10,
+          "nets": [
+            "GND",
+            "Net-(C36-Pad2)"
+          ]
+        },
+        {
+          "ref": "C39",
+          "value": "1uF",
+          "si": 1e-06,
+          "nets": [
+            "Net-(U8-RVID0)",
+            "Net-(C39-Pad2)"
+          ]
+        },
+        {
+          "ref": "C4",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(C4-Pad1)",
+            "/RED_IN"
+          ]
+        },
+        {
+          "ref": "C40",
+          "value": "1uF",
+          "si": 1e-06,
+          "nets": [
+            "Net-(U8-GVID0)",
+            "Net-(C40-Pad2)"
+          ]
+        },
+        {
+          "ref": "C41",
+          "value": "1uF",
+          "si": 1e-06,
+          "nets": [
+            "Net-(U8-BVID0)",
+            "Net-(C41-Pad2)"
+          ]
+        },
+        {
+          "ref": "C42",
+          "value": "2.2uF",
+          "si": 2.2e-06,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "Net-(U9-IREF)"
+          ]
+        },
+        {
+          "ref": "C43",
+          "value": "220nF",
+          "si": 2.2e-07,
+          "nets": [
+            "Net-(U20-VOFF)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C44",
+          "value": "220nF",
+          "si": 2.2e-07,
+          "nets": [
+            "Net-(U20-UOFF)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C45",
+          "value": "220nF",
+          "si": 2.2e-07,
+          "nets": [
+            "Net-(U20-FLT)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C46",
+          "value": "220pF",
+          "si": 2.2e-10,
+          "nets": [
+            "Net-(C46-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C47",
+          "value": "220pF",
+          "si": 2.2e-10,
+          "nets": [
+            "Net-(C1-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C48",
+          "value": "22nF",
+          "si": 2.2000000000000002e-08,
+          "nets": [
+            "GND",
+            "Net-(U20-VREF)"
+          ]
+        },
+        {
+          "ref": "C49",
+          "value": "22pF",
+          "si": 2.1999999999999998e-11,
+          "nets": [
+            "Net-(C49-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C5",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U10-VIN_C)",
+            "Net-(C5-Pad2)"
+          ]
+        },
+        {
+          "ref": "C50",
+          "value": "22pF",
+          "si": 2.1999999999999998e-11,
+          "nets": [
+            "/graphic/XTAL_I",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C51",
+          "value": "22uF",
+          "si": 2.2e-05,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C52",
+          "value": "22uF",
+          "si": 2.2e-05,
+          "nets": [
+            "/ESVIDEO-RVB/VAA",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C53",
+          "value": "330pF",
+          "si": 3.3e-10,
+          "nets": [
+            "Net-(C46-Pad1)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C54",
+          "value": "4.7uF",
+          "si": 4.7e-06,
+          "nets": [
+            "Net-(U20-VCC)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C55",
+          "value": "4.7uF",
+          "si": 4.7e-06,
+          "nets": [
+            "+5F",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C56",
+          "value": "4.7uF",
+          "si": 4.7e-06,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C57",
+          "value": "4.7uF",
+          "si": 4.7e-06,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C58",
+          "value": "47nF",
+          "si": 4.7000000000000004e-08,
+          "nets": [
+            "Net-(U20-B)",
+            "/RED_OUT"
+          ]
+        },
+        {
+          "ref": "C59",
+          "value": "47nF",
+          "si": 4.7000000000000004e-08,
+          "nets": [
+            "Net-(U20-G)",
+            "/GREEN_OUT"
+          ]
+        },
+        {
+          "ref": "C6",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U10-CREF+)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C60",
+          "value": "47nF",
+          "si": 4.7000000000000004e-08,
+          "nets": [
+            "Net-(U20-R)",
+            "/BLUE_OUT"
+          ]
+        },
+        {
+          "ref": "C61",
+          "value": "47nF",
+          "si": 4.7000000000000004e-08,
+          "nets": [
+            "Net-(C61-Pad1)",
+            "Net-(U20-CS)"
+          ]
+        },
+        {
+          "ref": "C62",
+          "value": "47uF",
+          "si": 4.7e-05,
+          "nets": [
+            "/pal-ntsc.sch/VAF",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C63",
+          "value": "47uF",
+          "si": 4.7e-05,
+          "nets": [
+            "/graphic/VOSC",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C65",
+          "value": "22pF",
+          "si": 2.1999999999999998e-11,
+          "nets": [
+            "GND",
+            "Net-(U10-XTAL1_OUT)"
+          ]
+        },
+        {
+          "ref": "C66",
+          "value": "22pF",
+          "si": 2.1999999999999998e-11,
+          "nets": [
+            "GND",
+            "Net-(U10-XTAL1_IN)"
+          ]
+        },
+        {
+          "ref": "C7",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "Net-(U10-CLEVEL)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C70",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C71",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C72",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C73",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "C9",
+          "value": "100nF",
+          "si": 1.0000000000000001e-07,
+          "nets": [
+            "+5V",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R1",
+          "value": "10",
+          "si": 10.0,
+          "nets": [
+            "/graphic/VOSC",
+            "+5V"
+          ]
+        },
+        {
+          "ref": "R10",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(L6-Pad1)",
+            "Net-(U20-Y+SOUT)"
+          ]
+        },
+        {
+          "ref": "R11",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(U20-Y+SIN)",
+            "Net-(U20-VREF)"
+          ]
+        },
+        {
+          "ref": "R12",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "Net-(U10-CREF+)",
+            "/pal-ntsc.sch/VAF"
+          ]
+        },
+        {
+          "ref": "R13",
+          "value": "1K",
+          "si": 1000.0,
+          "nets": [
+            "+5V",
+            "Net-(D6-A)"
+          ]
+        },
+        {
+          "ref": "R14",
+          "value": "1M",
+          "si": 1000000.0,
+          "nets": [
+            "Net-(U10-SYNC_DET)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R15",
+          "value": "1M",
+          "si": 1000000.0,
+          "nets": [
+            "GND",
+            "Net-(U8-CEXT2)"
+          ]
+        },
+        {
+          "ref": "R16",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(Q1-B)",
+            "/modul/CHROM"
+          ]
+        },
+        {
+          "ref": "R17",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(Q2-B)",
+            "/modul/LUM"
+          ]
+        },
+        {
+          "ref": "R18",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(Q3-B)",
+            "/modul/CVBS"
+          ]
+        },
+        {
+          "ref": "R19",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(C5-Pad2)",
+            "Net-(U10-OUT_C)"
+          ]
+        },
+        {
+          "ref": "R2",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/pal-ntsc.sch/C-VIDEO",
+            "Net-(C4-Pad1)"
+          ]
+        },
+        {
+          "ref": "R20",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(C8-Pad2)",
+            "/pal-ntsc.sch/Y_SYNC"
+          ]
+        },
+        {
+          "ref": "R21",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "Net-(C49-Pad1)",
+            "/graphic/CLK10MHz"
+          ]
+        },
+        {
+          "ref": "R22",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "/BLUE_IN",
+            "Net-(C41-Pad2)"
+          ]
+        },
+        {
+          "ref": "R23",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "/GREEN_IN",
+            "Net-(C40-Pad2)"
+          ]
+        },
+        {
+          "ref": "R24",
+          "value": "220",
+          "si": 220.0,
+          "nets": [
+            "/RED_IN",
+            "Net-(C39-Pad2)"
+          ]
+        },
+        {
+          "ref": "R25",
+          "value": "220K",
+          "si": 220000.0,
+          "nets": [
+            "Net-(U10-XTAL1_IN)",
+            "Net-(U10-XTAL1_OUT)"
+          ]
+        },
+        {
+          "ref": "R26",
+          "value": "220K",
+          "si": 220000.0,
+          "nets": [
+            "/graphic/XTAL_I",
+            "Net-(C49-Pad1)"
+          ]
+        },
+        {
+          "ref": "R3",
+          "value": "100",
+          "si": 100.0,
+          "nets": [
+            "/pal-ntsc.sch/Y-VIDEO",
+            "Net-(C3-Pad1)"
+          ]
+        },
+        {
+          "ref": "R31",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "GND",
+            "Net-(C61-Pad1)"
+          ]
+        },
+        {
+          "ref": "R32",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(Q1-E)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R33",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(Q2-E)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R34",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(Q3-E)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R35",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(C1-Pad1)",
+            "/pal-ntsc.sch/Y_SYNC"
+          ]
+        },
+        {
+          "ref": "R36",
+          "value": "470",
+          "si": 470.0,
+          "nets": [
+            "Net-(C36-Pad2)",
+            "Net-(U8-CEXT1)"
+          ]
+        },
+        {
+          "ref": "R37",
+          "value": "510",
+          "si": 510.0,
+          "nets": [
+            "GND",
+            "/ESVIDEO-RVB/REF+"
+          ]
+        },
+        {
+          "ref": "R38",
+          "value": "510",
+          "si": 510.0,
+          "nets": [
+            "Net-(U8-RSET)",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R39",
+          "value": "68",
+          "si": 68.0,
+          "nets": [
+            "/C_OUT",
+            "Net-(Q1-E)"
+          ]
+        },
+        {
+          "ref": "R4",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "Net-(U20-MCTR)",
+            "+5V"
+          ]
+        },
+        {
+          "ref": "R40",
+          "value": "68",
+          "si": 68.0,
+          "nets": [
+            "Net-(Q2-E)",
+            "/Y_OUT"
+          ]
+        },
+        {
+          "ref": "R41",
+          "value": "68",
+          "si": 68.0,
+          "nets": [
+            "/modul/CVBSOUT",
+            "Net-(Q3-E)"
+          ]
+        },
+        {
+          "ref": "R42",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "GND",
+            "/RED_OUT"
+          ]
+        },
+        {
+          "ref": "R43",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "GND",
+            "/GREEN_OUT"
+          ]
+        },
+        {
+          "ref": "R44",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "GND",
+            "/BLUE_OUT"
+          ]
+        },
+        {
+          "ref": "R45",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "/GREEN_IN",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R46",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "/BLUE_IN",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R47",
+          "value": "75",
+          "si": 75.0,
+          "nets": [
+            "/RED_IN",
+            "GND"
+          ]
+        },
+        {
+          "ref": "R48",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "+5V",
+            "Net-(P4-P1)"
+          ]
+        },
+        {
+          "ref": "R6",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "Net-(U11-FLT#)",
+            "+5V"
+          ]
+        },
+        {
+          "ref": "R7",
+          "value": "10K",
+          "si": 10000.0,
+          "nets": [
+            "Net-(U11-SNV)",
+            "+5V"
+          ]
+        },
+        {
+          "ref": "R8",
+          "value": "150",
+          "si": 150.0,
+          "nets": [
+            "Net-(U9-IREF)",
+            "GND"
+          ]
+        }
+      ],
+      "excluded": {
+        "units": 8,
+        "schematic_mismatch": 5
+      },
+      "motifs": [
+        {
+          "type": "divider",
+          "signal": "/BLUE_IN",
+          "source": "Net-(C41-Pad2)",
+          "series": "R22",
+          "shunt": "R46",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "/GREEN_IN",
+          "source": "Net-(C40-Pad2)",
+          "series": "R23",
+          "shunt": "R45",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "/RED_IN",
+          "source": "Net-(C39-Pad2)",
+          "series": "R24",
+          "shunt": "R47",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "Net-(Q1-E)",
+          "source": "/C_OUT",
+          "series": "R39",
+          "shunt": "R32",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "Net-(Q2-E)",
+          "source": "/Y_OUT",
+          "series": "R40",
+          "shunt": "R33",
+          "ground": "GND"
+        },
+        {
+          "type": "divider",
+          "signal": "Net-(Q3-E)",
+          "source": "/modul/CVBSOUT",
+          "series": "R41",
+          "shunt": "R34",
+          "ground": "GND"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "/graphic/VOSC",
+          "series": "R1",
+          "source": "+5V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(D6-A)",
+          "series": "R13",
+          "source": "+5V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(P4-P1)",
+          "series": "R48",
+          "source": "+5V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U11-FLT#)",
+          "series": "R6",
+          "source": "+5V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U11-SNV)",
+          "series": "R7",
+          "source": "+5V"
+        },
+        {
+          "type": "pull_candidate",
+          "signal": "Net-(U20-MCTR)",
+          "series": "R4",
+          "source": "+5V"
+        },
+        {
+          "type": "rc",
+          "signal": "/graphic/VOSC",
+          "source": "+5V",
+          "series": "R1",
+          "shunt": "C23",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/graphic/VOSC",
+          "source": "+5V",
+          "series": "R1",
+          "shunt": "C63",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/graphic/XTAL_I",
+          "source": "Net-(C49-Pad1)",
+          "series": "R26",
+          "shunt": "C50",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/pal-ntsc.sch/VAF",
+          "source": "Net-(U10-CREF+)",
+          "series": "R12",
+          "shunt": "C12",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/pal-ntsc.sch/VAF",
+          "source": "Net-(U10-CREF+)",
+          "series": "R12",
+          "shunt": "C13",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/pal-ntsc.sch/VAF",
+          "source": "Net-(U10-CREF+)",
+          "series": "R12",
+          "shunt": "C14",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/pal-ntsc.sch/VAF",
+          "source": "Net-(U10-CREF+)",
+          "series": "R12",
+          "shunt": "C2",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "/pal-ntsc.sch/VAF",
+          "source": "Net-(U10-CREF+)",
+          "series": "R12",
+          "shunt": "C62",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(C1-Pad1)",
+          "source": "/pal-ntsc.sch/Y_SYNC",
+          "series": "R35",
+          "shunt": "C47",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(C36-Pad2)",
+          "source": "Net-(U8-CEXT1)",
+          "series": "R36",
+          "shunt": "C37",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(C49-Pad1)",
+          "source": "/graphic/CLK10MHz",
+          "series": "R21",
+          "shunt": "C49",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(C49-Pad1)",
+          "source": "/graphic/XTAL_I",
+          "series": "R26",
+          "shunt": "C49",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U10-CREF+)",
+          "source": "/pal-ntsc.sch/VAF",
+          "series": "R12",
+          "shunt": "C6",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U10-XTAL1_IN)",
+          "source": "Net-(U10-XTAL1_OUT)",
+          "series": "R25",
+          "shunt": "C66",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U10-XTAL1_OUT)",
+          "source": "Net-(U10-XTAL1_IN)",
+          "series": "R25",
+          "shunt": "C65",
+          "ground": "GND"
+        },
+        {
+          "type": "rc",
+          "signal": "Net-(U20-VREF)",
+          "source": "Net-(U20-Y+SIN)",
+          "series": "R11",
+          "shunt": "C48",
+          "ground": "GND"
+        }
+      ]
+    },
+    {
+      "board": "vme-wren/vme-wren.kicad_pcb",
+      "family": "vme-wren",
+      "prior": "size_limit",
+      "status": "prior_excluded"
+    }
+  ],
+  "counts": {
+    "prior_excluded": 12,
+    "parity_issues": 6,
+    "candidate": 1
+  }
+}

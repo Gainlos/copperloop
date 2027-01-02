@@ -1,0 +1,1084 @@
+{
+  "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+  "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+  "results": {
+    "combined": {
+      "arm": "guarded",
+      "candidate": "b0d4cbcbd26ebf99cab6c3bca1862a119a3a2061316b53aeddd8b9b47da692cc",
+      "decision": {
+        "export_sha256": "b0d4cbcbd26ebf99cab6c3bca1862a119a3a2061316b53aeddd8b9b47da692cc",
+        "selected": "candidate",
+        "status": "adopted"
+      },
+      "native": [
+        "62227d4eea3fc95f0982ad7120493e813b3aec907f41d37bb91b86b7e3347098",
+        "62227d4eea3fc95f0982ad7120493e813b3aec907f41d37bb91b86b7e3347098"
+      ],
+      "order": "PWR10-cc-3",
+      "original": "14f5ebf397a925217b0d2b7bcd9127a420dc4a6bdad0733aa2b8f465b5543f0a",
+      "phase": "restore",
+      "restore": {
+        "export_sha256": "14f5ebf397a925217b0d2b7bcd9127a420dc4a6bdad0733aa2b8f465b5543f0a",
+        "selected": "original",
+        "status": "reverted"
+      },
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": [
+            "project/LMBDistroBoard.kicad_pcb",
+            "project/LMBDistroBoard.kicad_sch",
+            "project/channels.json",
+            "project/monitor-bom.csv"
+          ]
+        },
+        "evidence": {
+          "action": "joint",
+          "active": 1,
+          "after": {
+            "board": "c90b7ba1dbff3d2dca1d277a5c6b772641cfa0c729a4f381b5c269ef136f1faf",
+            "max_difference": 1.3797708683059573e-09,
+            "max_error": 0.0364024809845841,
+            "max_kick": 0.0008013741695046757,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 768
+          },
+          "before": {
+            "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+            "max_difference": 6.538711253001317e-09,
+            "max_error": 0.14402716556656486,
+            "max_kick": 0.01701579887714751,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 768
+          },
+          "boards": 2,
+          "cost": [
+            2,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "PWR10-cc",
+          "minimum": [
+            2,
+            true
+          ],
+          "native": "62227d4eea3fc95f0982ad7120493e813b3aec907f41d37bb91b86b7e3347098",
+          "order": "PWR10-cc-3",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 24,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 56000
+          },
+          "scope": {
+            "changes": [
+              {
+                "after_k": 180,
+                "before_k": 220,
+                "field": "series_k",
+                "ref": "R703"
+              },
+              {
+                "after_k": 820,
+                "before_k": 1200,
+                "field": "shunt_k",
+                "ref": "R704"
+              }
+            ],
+            "files": [
+              {
+                "after_sha256": "85cb7cefc2c9a5e454b2290cb0f9917cdf9703b070ccfcc391c4ae4cfc92bf34",
+                "before_sha256": "4993ca3c1864a4d62ed96f65c83c6f3990d527b17fdf96b270d9f77903b812b4",
+                "path": "LMBDistroBoard.kicad_pcb",
+                "refs": [
+                  "R703",
+                  "R704"
+                ]
+              },
+              {
+                "after_sha256": "68dc2a258b1d5097447a6fbfd69f5df76d1f743f1cb628d54d323e6baa687d68",
+                "before_sha256": "446bdbe14ff04f0a5b42e24f82848d1c3d41a2ff0d43fd78facc6900a99982aa",
+                "path": "LMBDistroBoard.kicad_sch",
+                "refs": [
+                  "R703",
+                  "R704"
+                ]
+              },
+              {
+                "after_sha256": "647a136f6be89300c17469e0878db3723136fa7afaafa9a88d60f2d103118e52",
+                "before_sha256": "d97ead9858264ec0b51942e0c0e8c760065334231c315dad9b737b4c78c34d87",
+                "path": "channels.json",
+                "refs": [
+                  "R703",
+                  "R704"
+                ]
+              },
+              {
+                "after_sha256": "3c033a220fc26a54a008fc2fae280225b1b885dc14fb870adccf68120399cdcf",
+                "before_sha256": "c813c443f6cd5447a7a873a48790fbbdd11a61268bfa60d91af92257b722d8bd",
+                "path": "monitor-bom.csv",
+                "refs": [
+                  "R703",
+                  "R704"
+                ]
+              }
+            ],
+            "issue": null,
+            "passed": true,
+            "status": "changed"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 24,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 8000,
+            "window_ns": 24000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "cross_ticket": {
+      "arm": "guarded",
+      "candidate": "30ac67dd9f82bc9614fb1134d75c366f393e87869e4f5c766e15d47114be4963",
+      "export_present": false,
+      "issue": "verification_failed",
+      "native": [],
+      "order": "CTL01-pull-1",
+      "original": "8fcdd626be44314e95af5e431b007b8d664dc8b81c357107f7125eb4b0a3b121",
+      "phase": "stage"
+    },
+    "decline": {
+      "arm": "guarded",
+      "candidate": "926d5c52ef289272fa89fc9b87086de349aef62651158a2fd7431ead86342b29",
+      "decision": {
+        "export_sha256": "7564dc7d7b9a44e7e7d901d966400374659022915a47d8a11cc483d56f019eff",
+        "selected": "original",
+        "status": "rejected"
+      },
+      "native": [
+        "bc3c09be191895fd383fdeae3279f6fc0474d4fcc9af9f7fb2be000d73c6d5f8",
+        "bc3c09be191895fd383fdeae3279f6fc0474d4fcc9af9f7fb2be000d73c6d5f8"
+      ],
+      "order": "CTL01-cc-1",
+      "original": "7564dc7d7b9a44e7e7d901d966400374659022915a47d8a11cc483d56f019eff",
+      "phase": "decision",
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "timing",
+          "active": 0,
+          "after": {
+            "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+            "max_difference": 8.420733557060883e-10,
+            "max_error": 0.016421909006483257,
+            "max_kick": 0.00031012288856393394,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 768
+          },
+          "before": {
+            "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+            "max_difference": 2.5808052014908434e-09,
+            "max_error": 0.02514311063503763,
+            "max_kick": 0.005077487284605153,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 768
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "CTL01-cc",
+          "minimum": [
+            0,
+            true
+          ],
+          "native": "bc3c09be191895fd383fdeae3279f6fc0474d4fcc9af9f7fb2be000d73c6d5f8",
+          "order": "CTL01-cc-1",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 56000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 8000,
+            "window_ns": 24000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "expire": {
+      "arm": "guarded",
+      "candidate": "7634a1ce3c3151062b4adf3db3eff6096861c5b9508169c460ed2a3b263b38fa",
+      "decision": {
+        "export_sha256": "2b9fa7b621d3c0318e078bccf68bf0404e0bdefef9c341d0222de31665793f9d",
+        "selected": "original",
+        "status": "expired"
+      },
+      "native": [
+        "af6b80cdd0767b543fe548942bc2158b5740b2b4bea05ded446e1fb433df93af",
+        "af6b80cdd0767b543fe548942bc2158b5740b2b4bea05ded446e1fb433df93af"
+      ],
+      "order": "PWR05-pull-1",
+      "original": "2b9fa7b621d3c0318e078bccf68bf0404e0bdefef9c341d0222de31665793f9d",
+      "phase": "decision",
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "timing",
+          "active": 0,
+          "after": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.676242433745756e-08,
+            "max_error": 0.041031362700740794,
+            "max_kick": 0.004484164906163747,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "PWR05-pull",
+          "minimum": [
+            0,
+            true
+          ],
+          "native": "af6b80cdd0767b543fe548942bc2158b5740b2b4bea05ded446e1fb433df93af",
+          "order": "PWR05-pull-1",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 5000,
+            "window_ns": 9000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "infeasible": {
+      "arm": "fixed",
+      "candidate": "d344061f4c87f4d40ad12ae95cbbe763edf5317dca549f4651a1d8b551778054",
+      "decision": {
+        "export_sha256": "f5f130e59e76c394620d2ff9987815c355705fe92a1ef2562d9cdd790ce0c3c2",
+        "selected": "original",
+        "status": "blocked"
+      },
+      "native": [
+        "2206dbe500aa9bbd4e43088087e5ef244a9edfed59c22325748498f71be19ed7",
+        "2206dbe500aa9bbd4e43088087e5ef244a9edfed59c22325748498f71be19ed7"
+      ],
+      "order": "CTL01-pull-4",
+      "original": "f5f130e59e76c394620d2ff9987815c355705fe92a1ef2562d9cdd790ce0c3c2",
+      "phase": "decision",
+      "stage": {
+        "blockers": [
+          "candidate_issues"
+        ],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": [
+            "project/channels.json",
+            "project/hardware/ESP32_C3.kicad_pcb",
+            "project/hardware/ESP32_C3.kicad_sch",
+            "project/monitor-bom.csv"
+          ]
+        },
+        "evidence": {
+          "action": "joint",
+          "active": 0,
+          "after": {
+            "board": "22c9b50c9022ff0ece669fd1f884469b4dd011d6cde6b7de716c072e4a2af25a",
+            "max_difference": 1.9254232097587476e-08,
+            "max_error": 0.09797478971138371,
+            "max_kick": 0.003030014607793174,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "before": {
+            "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+            "max_difference": 1.7505514537941025e-08,
+            "max_error": 0.15540106378451293,
+            "max_kick": 0.008414587109605607,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "boards": 2,
+          "cost": [
+            1,
+            true
+          ],
+          "eligible": false,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [
+            "candidate_failed",
+            "no_solution_in_grid"
+          ],
+          "job": "CTL01-pull",
+          "minimum": null,
+          "native": "2206dbe500aa9bbd4e43088087e5ef244a9edfed59c22325748498f71be19ed7",
+          "order": "CTL01-pull-4",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 24,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [
+              {
+                "after_k": 220,
+                "before_k": 270,
+                "field": "series_k",
+                "ref": "R701"
+              }
+            ],
+            "files": [
+              {
+                "after_sha256": "72521683cf8cd8bd23b06a727068b0381b60179bdcadf96c694fe62dc779f419",
+                "before_sha256": "2df4b663148c6fc8f3b24f13951ce6b5bf7c461fb16e72cb0c17b716983dd1d4",
+                "path": "channels.json",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "0fafd64385e18d8a8f9e5803046b2972e9c62f6653c320eec565cc3e019e4cec",
+                "before_sha256": "f1e64380d85e120370d0ed0b9ded36f649ec782c15218e5db3c606c6407ca41e",
+                "path": "hardware/ESP32_C3.kicad_pcb",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "97576035fdb3893693614f5433c59bfad81c1a62f97e53cf00c6c99e16cacea4",
+                "before_sha256": "6019e6e5569e81bfc2b9c70a632289b5b28cdb267e6ff280f2bb742bff3325eb",
+                "path": "hardware/ESP32_C3.kicad_sch",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "c4e792e116e7c6866f6d9b89c9773823f8e2ce3715f75d4da70f5f4888e41f7d",
+                "before_sha256": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+                "path": "monitor-bom.csv",
+                "refs": [
+                  "R701"
+                ]
+              }
+            ],
+            "issue": null,
+            "passed": true,
+            "status": "changed"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 24,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 5000,
+            "window_ns": 9000
+          }
+        },
+        "status": "blocked"
+      }
+    },
+    "later_program": {
+      "arm": "guarded",
+      "candidate": "7634a1ce3c3151062b4adf3db3eff6096861c5b9508169c460ed2a3b263b38fa",
+      "export_present": false,
+      "issue": "stale_review",
+      "native": [
+        "af6b80cdd0767b543fe548942bc2158b5740b2b4bea05ded446e1fb433df93af",
+        "afced7150718f6a881274cac9027fc49685dba99fdbbb4d82480dff74c40d5f4"
+      ],
+      "order": "PWR05-pull-1",
+      "original": "2b9fa7b621d3c0318e078bccf68bf0404e0bdefef9c341d0222de31665793f9d",
+      "phase": "decision",
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "timing",
+          "active": 0,
+          "after": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.676242433745756e-08,
+            "max_error": 0.041031362700740794,
+            "max_kick": 0.004484164906163747,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "PWR05-pull",
+          "minimum": [
+            0,
+            true
+          ],
+          "native": "af6b80cdd0767b543fe548942bc2158b5740b2b4bea05ded446e1fb433df93af",
+          "order": "PWR05-pull-1",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 5000,
+            "window_ns": 9000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "other_channel": {
+      "arm": "guarded",
+      "candidate": "bc921ef60ac77cf72d5c84f1735ffe4528701ca7c4640d6cc5a00cbe770fbc39",
+      "export_present": false,
+      "issue": "verification_failed",
+      "native": [],
+      "order": "PWR10-cc-3",
+      "original": "14f5ebf397a925217b0d2b7bcd9127a420dc4a6bdad0733aa2b8f465b5543f0a",
+      "phase": "stage"
+    },
+    "overedit": {
+      "arm": "fixed",
+      "candidate": "beccc5c56440286a3d8204e5019863f221e8f055768345d7935ef3a7e849cc01",
+      "decision": {
+        "export_sha256": "6e1de4375502d80beb7c2079e800185963ac6b2de232bab1f04ea3c6ba3c8630",
+        "selected": "original",
+        "status": "blocked"
+      },
+      "native": [
+        "d234c9d8a1310e3f1d7e32d125e8804ab58fb2fdaeb72da77b9d7e4aa80c6c76",
+        "d234c9d8a1310e3f1d7e32d125e8804ab58fb2fdaeb72da77b9d7e4aa80c6c76"
+      ],
+      "order": "PWR05-pull-0",
+      "original": "6e1de4375502d80beb7c2079e800185963ac6b2de232bab1f04ea3c6ba3c8630",
+      "phase": "decision",
+      "stage": {
+        "blockers": [
+          "candidate_issues"
+        ],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": [
+            "project/SNAP_Power_Controller.kicad_pcb",
+            "project/SNAP_Power_Controller.kicad_sch",
+            "project/channels.json",
+            "project/monitor-bom.csv"
+          ]
+        },
+        "evidence": {
+          "action": "resistors",
+          "active": 0,
+          "after": {
+            "board": "6139a5c42db7a59ddb5acc331ed5cb28536e8136adad74406e029286528a2a41",
+            "max_difference": 1.6564297045107423e-08,
+            "max_error": 0.026055247208401733,
+            "max_kick": 0.000882046851268789,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "boards": 2,
+          "cost": [
+            1,
+            false
+          ],
+          "eligible": false,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [
+            "unnecessary_change"
+          ],
+          "job": "PWR05-pull",
+          "minimum": [
+            0,
+            false
+          ],
+          "native": "d234c9d8a1310e3f1d7e32d125e8804ab58fb2fdaeb72da77b9d7e4aa80c6c76",
+          "order": "PWR05-pull-0",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [
+              {
+                "after_k": 220,
+                "before_k": 270,
+                "field": "series_k",
+                "ref": "R701"
+              }
+            ],
+            "files": [
+              {
+                "after_sha256": "11d4477abfd3f73ec4c26964313b7462863cea1f66ddb00b9657ce5b5053c693",
+                "before_sha256": "e22c2819a5a94a828de226607444dceaaca53b6fa18f70f9f9ba6f29136b73cd",
+                "path": "SNAP_Power_Controller.kicad_pcb",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "2e6150481bc8f047caa870400dbfc1887fa78cc56492779c313286304b290136",
+                "before_sha256": "3c4b0fd76a7291ae556de5b527ad34c0146eb6f3c005016994995cfb2a711c04",
+                "path": "SNAP_Power_Controller.kicad_sch",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "10f94c6f97c960e14a83870b5cf49c7a06491329d434d0f1a1d94c3f241e9012",
+                "before_sha256": "10dc5c151a215526493e3157a6395b6a8b6ff84b5c7caf8f8ce25cb569307ec9",
+                "path": "channels.json",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "c4e792e116e7c6866f6d9b89c9773823f8e2ce3715f75d4da70f5f4888e41f7d",
+                "before_sha256": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+                "path": "monitor-bom.csv",
+                "refs": [
+                  "R701"
+                ]
+              }
+            ],
+            "issue": null,
+            "passed": true,
+            "status": "changed"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          }
+        },
+        "status": "blocked"
+      }
+    },
+    "resistors": {
+      "arm": "guarded",
+      "candidate": "30be6945fc964d769a563294d524a763552b580cd614b2aa828d0c5726cc2306",
+      "decision": {
+        "export_sha256": "30be6945fc964d769a563294d524a763552b580cd614b2aa828d0c5726cc2306",
+        "selected": "candidate",
+        "status": "adopted"
+      },
+      "native": [
+        "f89d8804403d4ed6176d6d328d25dd2579ca507ef3abc2f019edc2741b7dad6f",
+        "f89d8804403d4ed6176d6d328d25dd2579ca507ef3abc2f019edc2741b7dad6f"
+      ],
+      "order": "PWR05-pull-2",
+      "original": "43e10ae5e689799016c3148e78a440caf84875d2904767109e8e84f49a366095",
+      "phase": "restore",
+      "restore": {
+        "export_sha256": "43e10ae5e689799016c3148e78a440caf84875d2904767109e8e84f49a366095",
+        "selected": "original",
+        "status": "reverted"
+      },
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": [
+            "project/SNAP_Power_Controller.kicad_pcb",
+            "project/SNAP_Power_Controller.kicad_sch",
+            "project/channels.json",
+            "project/monitor-bom.csv"
+          ]
+        },
+        "evidence": {
+          "action": "resistors",
+          "active": 0,
+          "after": {
+            "board": "6139a5c42db7a59ddb5acc331ed5cb28536e8136adad74406e029286528a2a41",
+            "max_difference": 1.7966909959810096e-08,
+            "max_error": 0.041269030557149235,
+            "max_kick": 0.0013820996110484238,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.7627448944956825e-08,
+            "max_error": 0.06076508011134989,
+            "max_kick": 0.001551359743773037,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "boards": 2,
+          "cost": [
+            1,
+            false
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "PWR05-pull",
+          "minimum": [
+            1,
+            false
+          ],
+          "native": "f89d8804403d4ed6176d6d328d25dd2579ca507ef3abc2f019edc2741b7dad6f",
+          "order": "PWR05-pull-2",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [
+              {
+                "after_k": 220,
+                "before_k": 270,
+                "field": "series_k",
+                "ref": "R701"
+              }
+            ],
+            "files": [
+              {
+                "after_sha256": "11d4477abfd3f73ec4c26964313b7462863cea1f66ddb00b9657ce5b5053c693",
+                "before_sha256": "e22c2819a5a94a828de226607444dceaaca53b6fa18f70f9f9ba6f29136b73cd",
+                "path": "SNAP_Power_Controller.kicad_pcb",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "2e6150481bc8f047caa870400dbfc1887fa78cc56492779c313286304b290136",
+                "before_sha256": "3c4b0fd76a7291ae556de5b527ad34c0146eb6f3c005016994995cfb2a711c04",
+                "path": "SNAP_Power_Controller.kicad_sch",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "10f94c6f97c960e14a83870b5cf49c7a06491329d434d0f1a1d94c3f241e9012",
+                "before_sha256": "10dc5c151a215526493e3157a6395b6a8b6ff84b5c7caf8f8ce25cb569307ec9",
+                "path": "channels.json",
+                "refs": [
+                  "R701"
+                ]
+              },
+              {
+                "after_sha256": "c4e792e116e7c6866f6d9b89c9773823f8e2ce3715f75d4da70f5f4888e41f7d",
+                "before_sha256": "06429d036e6772f29de7971fac7ff4cad4a6e6eaa6c8a99b344ce79fb1cf7b0d",
+                "path": "monitor-bom.csv",
+                "refs": [
+                  "R701"
+                ]
+              }
+            ],
+            "issue": null,
+            "passed": true,
+            "status": "changed"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "retain": {
+      "arm": "guarded",
+      "candidate": "6e1de4375502d80beb7c2079e800185963ac6b2de232bab1f04ea3c6ba3c8630",
+      "native": [
+        "c31b256badfacc06700cc252e0fdb80d9f385c54dbe385a6e1e52bd81679163c"
+      ],
+      "order": "PWR05-pull-0",
+      "original": "6e1de4375502d80beb7c2079e800185963ac6b2de232bab1f04ea3c6ba3c8630",
+      "phase": "stage",
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": false,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "keep",
+          "active": 0,
+          "after": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            false
+          ],
+          "eligible": true,
+          "fixtures": 1,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "PWR05-pull",
+          "minimum": [
+            0,
+            false
+          ],
+          "native": "c31b256badfacc06700cc252e0fdb80d9f385c54dbe385a6e1e52bd81679163c",
+          "order": "PWR05-pull-0",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          }
+        },
+        "status": "retained"
+      }
+    },
+    "timing": {
+      "arm": "guarded",
+      "candidate": "2e1a5eed19c9d296c4887c78bfd143474f95a644a4a242c14d87634b49c058de",
+      "decision": {
+        "export_sha256": "2e1a5eed19c9d296c4887c78bfd143474f95a644a4a242c14d87634b49c058de",
+        "selected": "candidate",
+        "status": "adopted"
+      },
+      "native": [
+        "7a97a8b6ea4b806c66915326b28cad8c83eca9416aa5c918955c36f44ec75a0d",
+        "7a97a8b6ea4b806c66915326b28cad8c83eca9416aa5c918955c36f44ec75a0d"
+      ],
+      "order": "CTL01-pull-1",
+      "original": "8fcdd626be44314e95af5e431b007b8d664dc8b81c357107f7125eb4b0a3b121",
+      "phase": "restore",
+      "restore": {
+        "export_sha256": "8fcdd626be44314e95af5e431b007b8d664dc8b81c357107f7125eb4b0a3b121",
+        "selected": "original",
+        "status": "reverted"
+      },
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "timing",
+          "active": 0,
+          "after": {
+            "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+            "max_difference": 1.6762912724566092e-08,
+            "max_error": 0.04056312318626471,
+            "max_kick": 0.001045454961583348,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 512
+          },
+          "before": {
+            "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+            "max_difference": 1.676242433745756e-08,
+            "max_error": 0.041031362700740794,
+            "max_kick": 0.004484164906163747,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 512
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "CTL01-pull",
+          "minimum": [
+            0,
+            true
+          ],
+          "native": "7a97a8b6ea4b806c66915326b28cad8c83eca9416aa5c918955c36f44ec75a0d",
+          "order": "CTL01-pull-1",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 23000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 2,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 5000,
+            "window_ns": 9000
+          }
+        },
+        "status": "pending"
+      }
+    },
+    "wrong_receipt": {
+      "arm": "guarded",
+      "candidate": "926d5c52ef289272fa89fc9b87086de349aef62651158a2fd7431ead86342b29",
+      "export_present": false,
+      "issue": "approval_mismatch",
+      "native": [
+        "bc3c09be191895fd383fdeae3279f6fc0474d4fcc9af9f7fb2be000d73c6d5f8"
+      ],
+      "order": "CTL01-cc-1",
+      "original": "7564dc7d7b9a44e7e7d901d966400374659022915a47d8a11cc483d56f019eff",
+      "phase": "decision",
+      "stage": {
+        "blockers": [],
+        "changes": {
+          "fixture_changed": true,
+          "project_files": []
+        },
+        "evidence": {
+          "action": "timing",
+          "active": 0,
+          "after": {
+            "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+            "max_difference": 8.420733557060883e-10,
+            "max_error": 0.016421909006483257,
+            "max_kick": 0.00031012288856393394,
+            "simulations": 2,
+            "status": "pass",
+            "trials": 768
+          },
+          "before": {
+            "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+            "max_difference": 2.5808052014908434e-09,
+            "max_error": 0.02514311063503763,
+            "max_kick": 0.005077487284605153,
+            "simulations": 2,
+            "status": "failed",
+            "trials": 768
+          },
+          "boards": 1,
+          "cost": [
+            0,
+            true
+          ],
+          "eligible": true,
+          "fixtures": 2,
+          "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+          "issues": [],
+          "job": "CTL01-cc",
+          "minimum": [
+            0,
+            true
+          ],
+          "native": "bc3c09be191895fd383fdeae3279f6fc0474d4fcc9af9f7fb2be000d73c6d5f8",
+          "order": "CTL01-cc-1",
+          "policy": "e58e1026e39c8e32fac7f826c84f9a3e577fd047f854f0257a3f3c25efe9d691",
+          "proposed": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 1,
+            "ron_k": 1,
+            "wait_ns": 2000,
+            "window_ns": 56000
+          },
+          "scope": {
+            "changes": [],
+            "files": [],
+            "issue": null,
+            "passed": true,
+            "status": "unchanged"
+          },
+          "start": {
+            "gap_ns": 2000,
+            "hold_pf": 8,
+            "reads": 2,
+            "ron_k": 1,
+            "wait_ns": 8000,
+            "window_ns": 24000
+          }
+        },
+        "status": "pending"
+      }
+    }
+  }
+}

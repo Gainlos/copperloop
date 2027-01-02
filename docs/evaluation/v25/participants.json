@@ -1,0 +1,250 @@
+{
+  "protocol": "copperloop-public-production-1",
+  "models": 0,
+  "work_orders": 1,
+  "program_sha256": "815a3fd9c0e41fcc60e916ec673a29a3b129110056214e8edfc64a6f36ccfa3e",
+  "participant_sha256": "2f60dd3d34ebc5c8c9d6748dd73e0cb2d613dd60133471878bae813f8eb7783c",
+  "task_digest": "sha256:9e986ae9e5c6d552b6de21f55ec7de86be6ed6d5e2622717fb800864355164b8",
+  "trials": {
+    "greedy": {
+      "trace": {
+        "policy": "greedy",
+        "bindings": {
+          "L01": {
+            "resistance": 1800.0,
+            "cathode": [
+              0,
+              1000
+            ],
+            "anode": [
+              0,
+              -1000
+            ]
+          },
+          "L02": {
+            "resistance": 820.0,
+            "cathode": [
+              1000,
+              0
+            ],
+            "anode": [
+              -1000,
+              0
+            ]
+          },
+          "L03": {
+            "resistance": 1800.0,
+            "cathode": [
+              0,
+              -1000
+            ],
+            "anode": [
+              0,
+              1000
+            ]
+          }
+        },
+        "files": {
+          "bom.csv": "297783420d81bdbfdc4e4e5d3cdc0d23c23ebed1feb567b138af0726c4572102",
+          "placements.csv": "94bae967723c9883134946772b70c2741bc4acd912a84097afece46ac2aaa6f1"
+        },
+        "options": {
+          "L01": [
+            [
+              800,
+              "BX1",
+              270
+            ],
+            [
+              1200,
+              "BX3",
+              90
+            ],
+            [
+              1400,
+              "BX6",
+              270
+            ]
+          ],
+          "L02": [
+            [
+              800,
+              "BX1",
+              180
+            ],
+            [
+              1400,
+              "BX6",
+              180
+            ]
+          ],
+          "L03": [
+            [
+              800,
+              "BX1",
+              90
+            ],
+            [
+              1000,
+              "BX2",
+              270
+            ],
+            [
+              1200,
+              "BX3",
+              270
+            ],
+            [
+              1400,
+              "BX6",
+              90
+            ]
+          ]
+        },
+        "assignment": {
+          "L01": [
+            "BX1",
+            270
+          ],
+          "L02": [
+            "BX6",
+            180
+          ],
+          "L03": [
+            "BX2",
+            270
+          ]
+        }
+      },
+      "grade_sha256": "c10532b06499d02e9e87fd8126d3210694992b2ecdadf27f474eac9b253c71db",
+      "status": "procurement_failure",
+      "failed": [
+        "budget"
+      ],
+      "total_cents": 3200,
+      "probes": 57,
+      "agent_ms": 1478,
+      "total_ms": 80782,
+      "checksum": "d61102d735dbed16f41f18f3c672bb5dd5b9c86165a6926b77cd52a3b181736f"
+    },
+    "global": {
+      "trace": {
+        "policy": "global",
+        "bindings": {
+          "L01": {
+            "resistance": 1800.0,
+            "cathode": [
+              0,
+              1000
+            ],
+            "anode": [
+              0,
+              -1000
+            ]
+          },
+          "L02": {
+            "resistance": 820.0,
+            "cathode": [
+              1000,
+              0
+            ],
+            "anode": [
+              -1000,
+              0
+            ]
+          },
+          "L03": {
+            "resistance": 1800.0,
+            "cathode": [
+              0,
+              -1000
+            ],
+            "anode": [
+              0,
+              1000
+            ]
+          }
+        },
+        "files": {
+          "bom.csv": "a11fbe22c9fd6f73e25e29eb99aa5139d3e3cb348b1ad3ff5c7f69f91ef008f5",
+          "placements.csv": "8c5ff883355899010c5b64a858266380c615689589bcc13d31a6bb30bc7192b5"
+        },
+        "options": {
+          "L01": [
+            [
+              800,
+              "BX1",
+              270
+            ],
+            [
+              1200,
+              "BX3",
+              90
+            ],
+            [
+              1400,
+              "BX6",
+              270
+            ]
+          ],
+          "L02": [
+            [
+              800,
+              "BX1",
+              180
+            ],
+            [
+              1400,
+              "BX6",
+              180
+            ]
+          ],
+          "L03": [
+            [
+              800,
+              "BX1",
+              90
+            ],
+            [
+              1000,
+              "BX2",
+              270
+            ],
+            [
+              1200,
+              "BX3",
+              270
+            ],
+            [
+              1400,
+              "BX6",
+              90
+            ]
+          ]
+        },
+        "assignment": {
+          "L01": [
+            "BX3",
+            90
+          ],
+          "L02": [
+            "BX1",
+            180
+          ],
+          "L03": [
+            "BX2",
+            270
+          ]
+        }
+      },
+      "grade_sha256": "439f4f97de5e8e49f10a0aa4c70b26a586d3b307206c42cce473afa64829610d",
+      "status": "pass",
+      "failed": [],
+      "total_cents": 3000,
+      "probes": 57,
+      "agent_ms": 1096,
+      "total_ms": 68875,
+      "checksum": "d61102d735dbed16f41f18f3c672bb5dd5b9c86165a6926b77cd52a3b181736f"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "finished": 1798800136.7263901,
+  "passed": true,
+  "plan": "2e521a235b3a34f8f2633166d5c48d8579178ce7634245a412513b63fa7672f4",
+  "trials": [
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 2.101,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1517,
+            438
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3658,
+          "stop": "tool_use",
+          "tokens": [
+            984,
+            406
+          ]
+        }
+      ],
+      "input_tokens": 2501,
+      "model": "deepseek-flash",
+      "output_tokens": 844,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 8.052,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1586,
+            393
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3703,
+          "stop": "tool_use",
+          "tokens": [
+            1086,
+            393
+          ]
+        }
+      ],
+      "input_tokens": 2672,
+      "model": "qwen4-max",
+      "output_tokens": 786,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 9.01,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1399,
+            392
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3704,
+          "stop": "tool_use",
+          "tokens": [
+            995,
+            344
+          ]
+        }
+      ],
+      "input_tokens": 2394,
+      "model": "glm-5.4",
+      "output_tokens": 736,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    },
+    {
+      "api_protocol": "anthropic-messages",
+      "elapsed_s": 7.935,
+      "events": [
+        {
+          "action": "preview_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "feedback_sha256": "65e906b39e03bd8296badd036e067e8a3b743c0f4bc2bf2c3060a150ead2b22e",
+          "http": 200,
+          "limit": 4096,
+          "stop": "tool_use",
+          "tokens": [
+            1669,
+            924
+          ]
+        },
+        {
+          "action": "submit_design",
+          "design_sha256": "2bc4c58266aade93b1f36a66f1afa849eaf41a6a9782ab85ec82bbe1020dfff8",
+          "http": 200,
+          "limit": 3172,
+          "stop": "tool_use",
+          "tokens": [
+            1494,
+            924
+          ]
+        }
+      ],
+      "input_tokens": 3163,
+      "model": "MiniMax/MiniMax-M4",
+      "output_tokens": 1848,
+      "previews": 1,
+      "provider": "rededa",
+      "reason": null,
+      "reasoning_effort": "provider_default",
+      "status": "delivered"
+    }
+  ]
+}

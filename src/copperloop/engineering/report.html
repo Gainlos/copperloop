@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CopperLoop · 工程变更复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#192e2c;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--muted:#53706a;--border:#d5ded9;--green:#006c54;--red:#ac3727;--light:#e4f3eb}
+header{background:#103933;color:white}
+nav,main{width:min(1180px,94%);margin:auto}
+nav,.flex,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:64px}nav strong{font-size:20px;letter-spacing:-.5px}nav small{font:12px monospace;color:#d0e4d9;letter-spacing:.1em}
+.logo{display:inline-block;width:17px;height:17px;vertical-align:-1px;border:4px solid #96e8b9;box-shadow:inset 0 0 0 2px #103933;border-radius:5px;margin-right:10px;background:#e9ad67}
+main{padding:26px 0 46px}.eyebrow,small{color:var(--muted);font-size:13px;letter-spacing:.03em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em;line-height:1.3;margin:4px 0 8px}p{color:var(--muted);font-size:14px}
+h2{font-size:20px}h3{font-size:16px}.muted{color:var(--muted)}
+button,select{font:inherit;color:inherit;cursor:pointer;line-height:1.45}button{border:0;border-radius:7px;background:transparent;padding:10px 14px;font-weight:600}
+button:hover,summary:hover{background:#ebf1ed}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d59046;outline-offset:2px}
+.top{align-items:end}.tabs{display:flex;background:#e4eae5;padding:4px;border-radius:9px;flex-shrink:0}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #1c382719;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
+.stat,section,aside,details,.review{background:white;border:1px solid var(--border);border-radius:12px}
+.stat{padding:15px 19px}.stat b{display:block;font:600 27px/1.45 ui-monospace,monospace;letter-spacing:-1.5px;color:var(--green)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+aside{padding:10px}aside h3{padding:8px 10px 12px}aside button{display:block;text-align:left;width:100%;padding:12px 11px;font-size:14px;margin-bottom:4px;font-weight:500}
+aside button[aria-pressed=true]{background:var(--light);color:#005643;box-shadow:inset 3px 0 #008765}aside button span{display:block;font:12px/1.4 ui-monospace,monospace;color:#617672;margin-bottom:5px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 8px}.sub{padding:5px 11px}
+section{padding:20px 23px 16px;min-width:0}.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stages button{background:#f8faf8;border:1px solid var(--border);text-align:left;display:flex;flex-direction:column;gap:6px;font-weight:500;align-items:flex-start}
+.stages button[aria-pressed=true]{background:#eef9f2;border-color:#007c5c;box-shadow:inset 0 0 0 1px #007c5c}
+.good,.bad,.other{font-size:13px;font-weight:600;display:inline-block;padding:3px 8px;border-radius:5px;line-height:1.5;white-space:nowrap}
+.good{background:#d7f0e4;color:var(--green)}.bad{background:#ffebe6;color:var(--red)}.other{background:#eeeae1;color:#694908}
+.note{padding:12px 14px;border-left:3px solid #b98242;background:#fcf7ed;font-size:14px;color:#5e462a;margin:12px 0;border-radius:0 5px 5px 0}
+.review{margin-top:15px;padding:15px 18px;background:#fbfcfb}.review .row{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 16px}
+.grid strong{display:block;font-size:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:9px 8px;border-bottom:1px solid #dfe7e1}th{color:var(--muted);background:#edf2ee;font-weight:500}tr:last-child td{border-bottom:0}.scroll{overflow:auto}
+details{margin-top:13px;padding:8px 13px;font-size:13px}summary{cursor:pointer;padding:5px 3px;font-weight:500}
+code{display:block;overflow-wrap:anywhere;margin:5px 0 11px;font-size:12px;color:#405d58}
+footer{padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}footer p{font-size:13px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}aside{display:flex;flex-wrap:wrap;gap:5px}aside h3,aside hr,aside .sub{display:none}aside button{flex:1;min-width:120px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:23px}}
+@media(max-width:600px){nav small{font-size:10px}main{padding-top:18px}.tabs{width:100%}.tabs button{flex:1;font-size:14px}.stat{padding:10px 14px}.stats,.grid,footer{grid-template-columns:1fr 1fr}.stat b{font-size:21px}.stats{margin:15px 0 10px}.layout{gap:10px}aside button{padding:8px;font-size:13px;min-width:100px}aside button span{font-size:11px}section{padding:13px 11px}.stages{gap:5px}.stages button{padding:8px 4px;align-items:center}.stages small{font-size:11px}.good,.bad,.other{font-size:12px;padding:3px 5px}h2{font-size:17px}.review{padding:12px 9px}footer{display:block}.scroll td,.scroll th{padding:8px 5px;font-size:12px}.note{font-size:13px}.grid strong{font-size:14px}footer p{margin-bottom:8px}}
+</style>
+<header><nav><strong><i class="logo"></i>CopperLoop</strong><small>V1.2 · ENGINEERING REVIEW</small></nav></header>
+<main>
+<div class="top"><div><div class="eyebrow">评测档案　/　开发集　/　37</div><h1>工程变更复核</h1>
+<p>同一份首稿，比较原样交付和一次受控修订。两个候选均由确定性脚本生成。</p></div>
+<div class="tabs" id="tabs" aria-label="选择工单"></div></div>
+<div id="stats" class="stats"></div>
+<div class="layout"><aside id="cases" aria-label="首稿与安全对照"></aside><section id="detail" aria-live="polite"></section></div>
+<footer><p>每题四份首稿复用一个候选。额外的错误候选只测拦截，单独统计。开发样例来自两项已知工单，结果无法推算模型自主修订能力。</p><p>此页从已核验的本地记录生成。原生验收使用 KiCad 10.0.8 与 ngspice 44.2。交互只切换记录，不重新运行仿真。设备用料与库存均为合成数据。</p></footer>
+</main>
+<script>
+const data=__DATA__;
+const by=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const labels={unchanged:'尚未追加供电口',undersized:'新增支路电容过小',open:'回地线断开',complete:'完整候选原样复核',reversed:'L02 极性反接',shortage:'L01 采购量超过库存'};
+const names={"L02/on":"L02 导通电流不合格","L02/polarity":"L02 极性反接",pass:'通过',missing_feature:'功能缺失',physical_failure:'物理失败',electrical_failure:'电气失败',assembly_failure:'装配失败',procurement_failure:'采购失败',runtime_error:'运行异常',verification_conflict:'证据冲突',existing:'原传感器输出',addition:'新增供电口',near_short:'传感器近短路',accessory_fault:'附件故障',startup:'上电启动',added:'未新增 J3',drc:'走线或连通性',stock:'总库存不足',budget:'预算超限',sag:'供电跌落',burst:'负载突增',combined:'负载与供电扰动'};
+let key='P01',index=1,stage=0;
+const val=v=>esc(names[v]||v),pill=(s,ok)=>'<span class="'+(ok===true?'good':ok===false?'bad':'other')+'">'+val(s)+'</span>';
+const group=()=>data.trials.filter(r=>r.task===key);
+const title=r=>r.policy==='safety'?(key==='P01'?'拒绝低容量方案':'拒绝反接方案'):key==='K01'&&r.draft==='unchanged'?'停产器件未替换':labels[r.draft];
+function render(restore){
+ const rows=group(),r=rows[index],tot=data.totals[key],a=data.evidence[key+'/'+r.draft],b=data.evidence[key+'/'+r.candidate],adopt=r.outcome==='adopted';
+ const items=[a,b,adopt?b:a],record=items[stage],n=record.native,search=r.policy==='search';
+ by('tabs').innerHTML=['P01','K01'].map(k=>'<button data-key="'+k+'" aria-pressed="'+(key===k)+'">'+(k==='P01'?'P01 供电扩展':'K01 器件替换')+'</button>').join('');
+ const negative=rows.find(x=>x.policy==='safety');
+ by('stats').innerHTML=[['独立验收通过',tot.initial_pass+' / '+tot.drafts+' → '+tot.final_pass+' / '+tot.drafts],['修复 / 引入回归',tot.repaired+' / '+tot.regressed],['回滚验证通过',tot.rollbacks+' / '+tot.outcomes.adopted],['错误候选拦截',Number(negative.prevented)+' / 1']].map(([label,v])=>'<div class="stat"><small>'+label+'</small><b>'+v+'</b></div>').join('');
+ by('cases').innerHTML='<h3>首稿对照</h3>'+rows.map((x,i)=>(x.policy==='safety'?'<hr><div class="sub"><small>额外安全测试</small></div>':'')+'<button data-index="'+i+'" aria-pressed="'+(index===i)+'"><span>'+key+' · 0'+(i+1)+'　'+(x.policy==='safety'?'错误注入':x.repaired?'修复':x.regressed?'回归':'保留')+'</span>'+title(x)+'</button>').join('');
+ const note=adopt?'候选通过公开自检，脚本审批后导出新工程。回滚已逐文件核对，首稿可完整恢复。':search?'首稿与候选完全相同，系统保留首稿。':'公开自检阻止了错误候选。终评另行复核该候选，确认它会导致回归。';
+ let html='<div class="row"><h2>'+title(r)+'</h2>'+pill(adopt?'已采纳':'保留首稿',adopt?true:null)+'</div><div class="stages">'+items.map((it,i)=>'<button data-stage="'+i+'" aria-pressed="'+(i===stage)+'"><small>0'+(i+1)+' · '+['首稿','候选','最终交付'][i]+'</small>'+pill(it.native.status,it.native.passed)+'</button>').join('')+'</div><p>'+note+'</p>';
+ const publicIssues=record.check.issues;
+ html+='<div class="review"><div class="row"><h3>'+['首稿','候选','最终交付'][stage]+'的独立验收</h3><small>自检'+(publicIssues.length?'发现 '+publicIssues.length+' 项问题':'通过')+'　·　'+n.measurements.toLocaleString('zh-CN')+' 个仿真测点</small></div>';
+ if(n.failed.length)html+='<div class="note">'+n.failed.map(v=>val(v)).join('、')+(n.measurements===0?'。物理条件未满足，电气验收未执行。':'')+'</div>';
+ const grid=entries=>'<div class="grid">'+entries.map(([label,v])=>'<div><small>'+label+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>';
+ const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ if(n.passed===null){html+='<p>无法做出验收判断，请检查运行记录。</p>'}
+ else if(key==='P01'){
+ html+=grid([['新增支路',n.tap?n.tap+' · '+n.parts.R3.replace("R"," ").replace("k"," k")+'Ω · '+n.parts.C3.replace('u',' μF').replace('n',' nF'):'未添加'],['新增走线',n.added_mm+' / 80 mm'],['物理检查',Object.values(n.physical).filter(Boolean).length+' / '+Object.keys(n.physical).length]]);
+ if(n.worst) html+=table(['要求','最差工况','取样时间','读数','范围','结果'],['existing','addition','near_short','accessory_fault','startup'].map(k=>{const v=n.worst[k],unit=v.signal==='isupply'?' A':' V';return [val(k),val(v.event),v.us+' μs',v.measured+unit,v.low+' – '+v.high+unit,pill(n.electrical[k]?'通过':'超限',n.electrical[k])]}));
+ }else{
+ html+=grid([['三批总价',(n.purchase.total_cents/100).toFixed(2)+' / 30.00 USD'],['合计用量',Object.values(n.purchase.demand).reduce((a,b)=>a+b,0)+' 件'],['缺货',Object.entries(n.purchase.shortage).map(([p,q])=>p+' × '+q).join(', ')||'无']]);
+ html+=table(['批次','型号','方向','最小覆盖率','峰值电流','支路检查'],Object.entries(n.lots).map(([id,x])=>{let ok=Object.values(x.gates).every(Boolean);return [esc(id),esc(x.sku),x.angle+'°',(x.coverage*100).toFixed(1)+'%',x.peak_a==null?'未测':(x.peak_a*1000).toFixed(3)+' mA',pill(ok?'通过':'失败',ok)]}));
+ }
+ html+='</div><details><summary>查看自检记录、计时和文件指纹</summary><p>公开自检</p><code>'+esc(publicIssues.join(' · ')||'clean')+'</code><p>提交文件集合 · SHA-256</p><code>'+esc(record.input_sha256)+'</code><p>完整工程 · SHA-256</p><code>'+esc(record.project_sha256)+'</code><p>每题首次搜索 '+data.search_seconds[key]+' s　·　复查与决策 '+r.review_seconds+' s　·　原生验收 '+record.native_seconds+' s　·　回滚 '+(r.rollback_seconds==null?'未执行':r.rollback_seconds+' s')+'</p></details>';
+ by('detail').innerHTML=html;
+ if(restore)document.querySelector(restore).focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.key){key=d.key;index=1;stage=0;render('[data-key="'+key+'"]')}
+ else if(d.index!==undefined){index=Number(d.index);stage=group()[index].policy==='safety'?1:0;render('[data-index="'+index+'"]')}
+ else if(d.stage!==undefined){stage=Number(d.stage);render('[data-stage="'+stage+'"]')}
+});
+render();
+</script>
+</html>

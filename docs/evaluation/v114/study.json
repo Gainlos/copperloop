@@ -1,0 +1,558 @@
+{
+  "protocol": {
+    "arms": [
+      "sample",
+      "orthogonal",
+      "adaptive",
+      "reserve"
+    ],
+    "budget": 16,
+    "driver": "08cc258d6d39276ae3d3f841c2b408c2b66236973fb664d98f5b21a8e87de996",
+    "parent": "bbc154416d0a599ac5829cf1dd138cf1e14ca34d84a51820bb9fbb295c1af455",
+    "participant": "6742957c453e407229a26bba172fd4e461ea24ef1fff3d7e5f718f2743a33a13",
+    "plan": "d1a5e12bd2fa581c1cff855bc800338fa54f38b4221422e1ef411e4dc04f812f"
+  },
+  "results": {
+    "hub": {
+      "adaptive": {
+        "cases": 9336,
+        "decisions": {
+          "B01": {
+            "actual": 30.223325,
+            "best": "B01.512",
+            "best_mv": 30.223325,
+            "measured": 30.223325,
+            "selected": "B01.512",
+            "status": "optimal"
+          },
+          "B02": {
+            "actual": 0.067645,
+            "best": "B02.169",
+            "best_mv": 0.067645,
+            "measured": 0.067645,
+            "selected": "B02.169",
+            "status": "optimal"
+          },
+          "B03": {
+            "actual": 5.407226,
+            "best": "B03.527",
+            "best_mv": 5.407226,
+            "measured": 5.407226,
+            "selected": "B03.527",
+            "status": "optimal"
+          },
+          "B04": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B05": {
+            "actual": 6.138482,
+            "best": "B05.339",
+            "best_mv": 6.138482,
+            "measured": 6.138482,
+            "selected": "B05.339",
+            "status": "optimal"
+          },
+          "B06": {
+            "actual": 16.228503,
+            "best": "B06.339",
+            "best_mv": 16.228503,
+            "measured": 16.228503,
+            "selected": "B06.339",
+            "status": "optimal"
+          },
+          "B07": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B08": {
+            "actual": 30.223325,
+            "best": "B08.512",
+            "best_mv": 30.223325,
+            "measured": 30.223325,
+            "selected": "B08.512",
+            "status": "optimal"
+          },
+          "B09": {
+            "actual": 6.22838,
+            "best": "B09.024",
+            "best_mv": 6.22838,
+            "measured": 6.22838,
+            "selected": "B09.024",
+            "status": "optimal"
+          },
+          "B10": {
+            "actual": 5.223325,
+            "best": "B10.512",
+            "best_mv": 5.223325,
+            "measured": 5.223325,
+            "selected": "B10.512",
+            "status": "optimal"
+          },
+          "B11": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B12": {
+            "actual": 5.942515,
+            "best": "B12.064",
+            "best_mv": 5.942515,
+            "measured": 5.942515,
+            "selected": "B12.064",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 144,
+        "missed": 0,
+        "over": 1,
+        "witness": {
+          "actual": 3.614782,
+          "name": "B06.170",
+          "observed": 3.614783
+        },
+        "worst": 1e-06
+      },
+      "orthogonal": {
+        "cases": 9336,
+        "decisions": {
+          "B01": {
+            "actual": 30.223325,
+            "best": "B01.512",
+            "best_mv": 30.223325,
+            "measured": 30.22509,
+            "selected": "B01.512",
+            "status": "optimal"
+          },
+          "B02": {
+            "actual": 0.067645,
+            "best": "B02.169",
+            "best_mv": 0.067645,
+            "measured": 0.06837,
+            "selected": "B02.169",
+            "status": "optimal"
+          },
+          "B03": {
+            "actual": 5.407226,
+            "best": "B03.527",
+            "best_mv": 5.407226,
+            "measured": 5.642747,
+            "selected": "B03.527",
+            "status": "optimal"
+          },
+          "B04": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B05": {
+            "actual": 6.138482,
+            "best": "B05.339",
+            "best_mv": 6.138482,
+            "measured": 6.230267,
+            "selected": "B05.339",
+            "status": "optimal"
+          },
+          "B06": {
+            "actual": 16.228503,
+            "best": "B06.339",
+            "best_mv": 16.228503,
+            "measured": 16.230267,
+            "selected": "B06.339",
+            "status": "optimal"
+          },
+          "B07": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B08": {
+            "actual": 30.223325,
+            "best": "B08.512",
+            "best_mv": 30.223325,
+            "measured": 30.22509,
+            "selected": "B08.512",
+            "status": "optimal"
+          },
+          "B09": {
+            "actual": 6.22838,
+            "best": "B09.024",
+            "best_mv": 6.22838,
+            "measured": 6.230146,
+            "selected": "B09.024",
+            "status": "optimal"
+          },
+          "B10": {
+            "actual": 5.223325,
+            "best": "B10.512",
+            "best_mv": 5.223325,
+            "measured": 5.22509,
+            "selected": "B10.512",
+            "status": "optimal"
+          },
+          "B11": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B12": {
+            "actual": 5.942515,
+            "best": "B12.064",
+            "best_mv": 5.942515,
+            "measured": 7.218709,
+            "selected": "B12.064",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 144,
+        "missed": 10,
+        "over": 144,
+        "witness": {
+          "actual": 4.934994,
+          "name": "B06.648",
+          "observed": 7.795112
+        },
+        "worst": 2.860118
+      },
+      "reserve": {
+        "cases": 9336,
+        "decisions": {
+          "B01": {
+            "actual": 30.223325,
+            "best": "B01.512",
+            "best_mv": 30.223325,
+            "measured": 30.223325,
+            "selected": "B01.512",
+            "status": "optimal"
+          },
+          "B02": {
+            "actual": 0.067645,
+            "best": "B02.169",
+            "best_mv": 0.067645,
+            "measured": 0.067645,
+            "selected": "B02.169",
+            "status": "optimal"
+          },
+          "B03": {
+            "actual": 5.407226,
+            "best": "B03.527",
+            "best_mv": 5.407226,
+            "measured": 5.407226,
+            "selected": "B03.527",
+            "status": "optimal"
+          },
+          "B04": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B05": {
+            "actual": 6.138482,
+            "best": "B05.339",
+            "best_mv": 6.138482,
+            "measured": 6.138482,
+            "selected": "B05.339",
+            "status": "optimal"
+          },
+          "B06": {
+            "actual": 16.228503,
+            "best": "B06.339",
+            "best_mv": 16.228503,
+            "measured": 16.228503,
+            "selected": "B06.339",
+            "status": "optimal"
+          },
+          "B07": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B08": {
+            "actual": 30.223325,
+            "best": "B08.512",
+            "best_mv": 30.223325,
+            "measured": 30.223325,
+            "selected": "B08.512",
+            "status": "optimal"
+          },
+          "B09": {
+            "actual": 6.22838,
+            "best": "B09.024",
+            "best_mv": 6.22838,
+            "measured": 6.22838,
+            "selected": "B09.024",
+            "status": "optimal"
+          },
+          "B10": {
+            "actual": 5.223325,
+            "best": "B10.512",
+            "best_mv": 5.223325,
+            "measured": 5.223325,
+            "selected": "B10.512",
+            "status": "optimal"
+          },
+          "B11": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B12": {
+            "actual": 5.942515,
+            "best": "B12.064",
+            "best_mv": 5.942515,
+            "measured": 5.942515,
+            "selected": "B12.064",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 144,
+        "missed": 0,
+        "over": 1,
+        "witness": {
+          "actual": 3.614782,
+          "name": "B06.170",
+          "observed": 3.614783
+        },
+        "worst": 1e-06
+      },
+      "sample": {
+        "cases": 9336,
+        "decisions": {
+          "B01": {
+            "actual": 30.223325,
+            "best": "B01.512",
+            "best_mv": 30.223325,
+            "measured": 31.105819,
+            "selected": "B01.512",
+            "status": "optimal"
+          },
+          "B02": {
+            "actual": 0.067645,
+            "best": "B02.169",
+            "best_mv": 0.067645,
+            "measured": 0.171057,
+            "selected": "B02.169",
+            "status": "optimal"
+          },
+          "B03": {
+            "actual": 5.407226,
+            "best": "B03.527",
+            "best_mv": 5.407226,
+            "measured": 6.023042,
+            "selected": "B03.527",
+            "status": "optimal"
+          },
+          "B04": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B05": {
+            "actual": 6.138482,
+            "best": "B05.339",
+            "best_mv": 6.138482,
+            "measured": 6.653242,
+            "selected": "B05.339",
+            "status": "optimal"
+          },
+          "B06": {
+            "actual": 16.228503,
+            "best": "B06.339",
+            "best_mv": 16.228503,
+            "measured": 16.653242,
+            "selected": "B06.339",
+            "status": "optimal"
+          },
+          "B07": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B08": {
+            "actual": 30.223325,
+            "best": "B08.512",
+            "best_mv": 30.223325,
+            "measured": 31.105819,
+            "selected": "B08.512",
+            "status": "optimal"
+          },
+          "B09": {
+            "actual": 6.22838,
+            "best": "B09.024",
+            "best_mv": 6.22838,
+            "measured": 6.65312,
+            "selected": "B09.024",
+            "status": "optimal"
+          },
+          "B10": {
+            "actual": 5.223325,
+            "best": "B10.512",
+            "best_mv": 5.223325,
+            "measured": 6.105819,
+            "selected": "B10.512",
+            "status": "optimal"
+          },
+          "B11": {
+            "actual": null,
+            "best": null,
+            "best_mv": null,
+            "measured": null,
+            "selected": null,
+            "status": "infeasible"
+          },
+          "B12": {
+            "actual": 5.942515,
+            "best": "B12.064",
+            "best_mv": 5.942515,
+            "measured": 8.306186,
+            "selected": "B12.064",
+            "status": "optimal"
+          }
+        },
+        "escape": 16,
+        "false_alarm": 0,
+        "feasible": 144,
+        "missed": 97,
+        "over": 144,
+        "witness": {
+          "actual": 4.934994,
+          "name": "B06.648",
+          "observed": 7.936858
+        },
+        "worst": 3.001864
+      }
+    },
+    "lever": {
+      "adaptive": {
+        "cases": 512,
+        "decisions": {
+          "lever": {
+            "actual": 294.237366,
+            "best": "L250",
+            "best_mv": 294.237366,
+            "measured": 294.237366,
+            "selected": "L250",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 27,
+        "missed": 0,
+        "over": 0,
+        "witness": null,
+        "worst": 0.0
+      },
+      "orthogonal": {
+        "cases": 512,
+        "decisions": {
+          "lever": {
+            "actual": 294.237366,
+            "best": "L250",
+            "best_mv": 294.237366,
+            "measured": 294.447295,
+            "selected": "L250",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 27,
+        "missed": 0,
+        "over": 10,
+        "witness": {
+          "actual": 23.212897,
+          "name": "L171",
+          "observed": 41.10464
+        },
+        "worst": 17.891743
+      },
+      "reserve": {
+        "cases": 512,
+        "decisions": {
+          "lever": {
+            "actual": 294.237366,
+            "best": "L250",
+            "best_mv": 294.237366,
+            "measured": 294.237366,
+            "selected": "L250",
+            "status": "optimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 27,
+        "missed": 0,
+        "over": 0,
+        "witness": null,
+        "worst": 0.0
+      },
+      "sample": {
+        "cases": 512,
+        "decisions": {
+          "lever": {
+            "actual": 292.873104,
+            "best": "L250",
+            "best_mv": 294.237366,
+            "measured": 326.439842,
+            "selected": "L177",
+            "status": "suboptimal"
+          }
+        },
+        "escape": 0,
+        "false_alarm": 0,
+        "feasible": 27,
+        "missed": 0,
+        "over": 17,
+        "witness": {
+          "actual": 210.850975,
+          "name": "L249",
+          "observed": 281.504858
+        },
+        "worst": 70.653883
+      }
+    }
+  },
+  "traces": "7676c79d907eba8ce93ea7f34bb74a72b8b35e897541866b5e36e60c0983d03b"
+}

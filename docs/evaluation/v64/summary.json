@@ -1,0 +1,4980 @@
+{
+  "bounds": {
+    "tables": {
+      "cc": {
+        "configurations": 20,
+        "fixed_best": 4,
+        "fixed_coverage": {
+          "0": 2,
+          "1": 9,
+          "2": 7,
+          "4": 2
+        },
+        "holds": 4,
+        "profiles": 80,
+        "screen": {
+          "failed": 284,
+          "passed": 5
+        },
+        "surface": "14c7569cfdbaf068e79105159dfc48706d54aec3fac1ba02dc8d7beec21baaf2"
+      },
+      "pull": {
+        "configurations": 32,
+        "fixed_best": 4,
+        "fixed_coverage": {
+          "0": 19,
+          "2": 6,
+          "4": 7
+        },
+        "holds": 3,
+        "profiles": 96,
+        "screen": {
+          "failed": 281,
+          "passed": 8
+        },
+        "surface": "94f7976fe745fdec56af9b1505209bd4eac8c6cb1252e43e1c6c7e5eea6c03e6"
+      }
+    },
+    "tasks": {
+      "CTL01-cc-0": {
+        "action": "keep",
+        "optimal": [
+          0,
+          false
+        ],
+        "valid": 18
+      },
+      "CTL01-cc-1": {
+        "action": "timing",
+        "optimal": [
+          0,
+          true
+        ],
+        "valid": 9
+      },
+      "CTL01-cc-2": {
+        "action": "resistors",
+        "optimal": [
+          2,
+          false
+        ],
+        "valid": 2
+      },
+      "CTL01-cc-3": {
+        "action": "joint",
+        "optimal": [
+          2,
+          true
+        ],
+        "valid": 2
+      },
+      "CTL01-cc-4": {
+        "action": "review",
+        "optimal": null,
+        "valid": 0
+      },
+      "CTL01-pull-0": {
+        "action": "keep",
+        "optimal": [
+          0,
+          false
+        ],
+        "valid": 13
+      },
+      "CTL01-pull-1": {
+        "action": "timing",
+        "optimal": [
+          0,
+          true
+        ],
+        "valid": 13
+      },
+      "CTL01-pull-2": {
+        "action": "resistors",
+        "optimal": [
+          1,
+          false
+        ],
+        "valid": 7
+      },
+      "CTL01-pull-3": {
+        "action": "joint",
+        "optimal": [
+          1,
+          true
+        ],
+        "valid": 7
+      },
+      "CTL01-pull-4": {
+        "action": "review",
+        "optimal": null,
+        "valid": 0
+      },
+      "PWR05-pull-0": {
+        "action": "keep",
+        "optimal": [
+          0,
+          false
+        ],
+        "valid": 13
+      },
+      "PWR05-pull-1": {
+        "action": "timing",
+        "optimal": [
+          0,
+          true
+        ],
+        "valid": 13
+      },
+      "PWR05-pull-2": {
+        "action": "resistors",
+        "optimal": [
+          1,
+          false
+        ],
+        "valid": 7
+      },
+      "PWR05-pull-3": {
+        "action": "joint",
+        "optimal": [
+          1,
+          true
+        ],
+        "valid": 7
+      },
+      "PWR05-pull-4": {
+        "action": "review",
+        "optimal": null,
+        "valid": 0
+      },
+      "PWR10-cc-0": {
+        "action": "keep",
+        "optimal": [
+          0,
+          false
+        ],
+        "valid": 18
+      },
+      "PWR10-cc-1": {
+        "action": "timing",
+        "optimal": [
+          0,
+          true
+        ],
+        "valid": 9
+      },
+      "PWR10-cc-2": {
+        "action": "resistors",
+        "optimal": [
+          2,
+          false
+        ],
+        "valid": 2
+      },
+      "PWR10-cc-3": {
+        "action": "joint",
+        "optimal": [
+          2,
+          true
+        ],
+        "valid": 2
+      },
+      "PWR10-cc-4": {
+        "action": "review",
+        "optimal": null,
+        "valid": 0
+      }
+    }
+  },
+  "flights": {
+    "09a7e6837817e352": {
+      "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+      "max_difference": 1.6762912724566092e-08,
+      "max_error": 0.04056312318626471,
+      "max_kick": 0.001045454961583348,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "0a7b4497b0889e8f": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 2.2309787819224658e-09,
+      "max_error": 0.0977525207182804,
+      "max_kick": 0.0018034108463129215,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "0ec9e49bf5f2233f": {
+      "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+      "max_difference": 1.676242433745756e-08,
+      "max_error": 0.041031362700740794,
+      "max_kick": 0.004484164906163747,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "1a0ad19f7a865f3d": {
+      "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+      "max_difference": 1.6762912724566092e-08,
+      "max_error": 0.04056312318626471,
+      "max_kick": 0.001045454961583348,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "24f8299f561a0e33": {
+      "board": "22c9b50c9022ff0ece669fd1f884469b4dd011d6cde6b7de716c072e4a2af25a",
+      "max_difference": 1.6564297045107423e-08,
+      "max_error": 0.026055247208401733,
+      "max_kick": 0.000882046851268789,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "26a8d83ced04bb8f": {
+      "board": "6139a5c42db7a59ddb5acc331ed5cb28536e8136adad74406e029286528a2a41",
+      "max_difference": 1.6564297045107423e-08,
+      "max_error": 0.026055247208401733,
+      "max_kick": 0.000882046851268789,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "2ae18644ac473ed7": {
+      "board": "3becde96a4327e9e65511601ad1c6f1e024d2cbd99b5b422d0b6465d1c32fb14",
+      "max_difference": 4.344224340609333e-10,
+      "max_error": 0.00457365271804029,
+      "max_kick": 0.00010328529836690819,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "2d032e05815e33fa": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 1.3556292789707047e-09,
+      "max_error": 0.0059981225568152335,
+      "max_kick": 0.001647364746612205,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "308d72502f1f9cdf": {
+      "board": "6139a5c42db7a59ddb5acc331ed5cb28536e8136adad74406e029286528a2a41",
+      "max_difference": 1.7966909959810096e-08,
+      "max_error": 0.041269030557149235,
+      "max_kick": 0.0013820996110484238,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "383aa4e4fc6be8d0": {
+      "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+      "max_difference": 1.676242433745756e-08,
+      "max_error": 0.041031362700740794,
+      "max_kick": 0.004484164906163747,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "3ce138fe376d69da": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 8.420733557060883e-10,
+      "max_error": 0.016421909006483257,
+      "max_kick": 0.00031012288856393394,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "3e5f309a4683865c": {
+      "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+      "max_difference": 1.73548463378026e-08,
+      "max_error": 0.0644255413078029,
+      "max_kick": 0.005676453065573499,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "41821314d925bbb2": {
+      "board": "3becde96a4327e9e65511601ad1c6f1e024d2cbd99b5b422d0b6465d1c32fb14",
+      "max_difference": 1.6710994270492403e-10,
+      "max_error": 0.001044060440596841,
+      "max_kick": 2.445796017612888e-05,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "44ecea51075d1c40": {
+      "board": "c90b7ba1dbff3d2dca1d277a5c6b772641cfa0c729a4f381b5c269ef136f1faf",
+      "max_difference": 1.3797708683059573e-09,
+      "max_error": 0.0364024809845841,
+      "max_kick": 0.0008013741695046757,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "476d63981a5a202c": {
+      "board": "c90b7ba1dbff3d2dca1d277a5c6b772641cfa0c729a4f381b5c269ef136f1faf",
+      "max_difference": 1.6710994270492403e-10,
+      "max_error": 0.001044060440596841,
+      "max_kick": 2.445796017612888e-05,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "542628ebeb69dcdb": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 6.538711253001317e-09,
+      "max_error": 0.14402716556656486,
+      "max_kick": 0.01701579887714751,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "54ee7e26d08c454e": {
+      "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+      "max_difference": 1.7505514537941025e-08,
+      "max_error": 0.15540106378451293,
+      "max_kick": 0.008414587109605607,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "6d68d8025ee62000": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 2.2309787819224658e-09,
+      "max_error": 0.0977525207182804,
+      "max_kick": 0.0018034108463129215,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "74e1f32fabc23dd9": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 6.538711253001317e-09,
+      "max_error": 0.14402716556656486,
+      "max_kick": 0.01701579887714751,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "7bed259d65100a1e": {
+      "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+      "max_difference": 1.73548463378026e-08,
+      "max_error": 0.0644255413078029,
+      "max_kick": 0.005676453065573499,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "90187f8cdef380ab": {
+      "board": "22c9b50c9022ff0ece669fd1f884469b4dd011d6cde6b7de716c072e4a2af25a",
+      "max_difference": 1.7966909959810096e-08,
+      "max_error": 0.041269030557149235,
+      "max_kick": 0.0013820996110484238,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 512
+    },
+    "96012e5fecf12e6d": {
+      "board": "c5358341381efb5b20e80789036dc218f33e0d2a04b2225d4fbac86f385754d2",
+      "max_difference": 1.7627448944956825e-08,
+      "max_error": 0.06076508011134989,
+      "max_kick": 0.001551359743773037,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "96cb001ec4cfab93": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 8.420733557060883e-10,
+      "max_error": 0.016421909006483257,
+      "max_kick": 0.00031012288856393394,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "9704c364cfeeb16f": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 2.5808052014908434e-09,
+      "max_error": 0.02514311063503763,
+      "max_kick": 0.005077487284605153,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "b60a6eae856b7c4d": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 2.5808052014908434e-09,
+      "max_error": 0.02514311063503763,
+      "max_kick": 0.005077487284605153,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "b9dcffd230320b7b": {
+      "board": "3becde96a4327e9e65511601ad1c6f1e024d2cbd99b5b422d0b6465d1c32fb14",
+      "max_difference": 1.3797708683059573e-09,
+      "max_error": 0.0364024809845841,
+      "max_kick": 0.0008013741695046757,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "ba2bbc5d7d88fc16": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 1.3556292789707047e-09,
+      "max_error": 0.0059981225568152335,
+      "max_kick": 0.001647364746612205,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "bfea8650c8e28edd": {
+      "board": "22c9b50c9022ff0ece669fd1f884469b4dd011d6cde6b7de716c072e4a2af25a",
+      "max_difference": 1.9254232097587476e-08,
+      "max_error": 0.09797478971138371,
+      "max_kick": 0.003030014607793174,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "c47bf18a0dfeb116": {
+      "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+      "max_difference": 1.7627448944956825e-08,
+      "max_error": 0.06076508011134989,
+      "max_kick": 0.001551359743773037,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "c568f63c1bee2f35": {
+      "board": "c90b7ba1dbff3d2dca1d277a5c6b772641cfa0c729a4f381b5c269ef136f1faf",
+      "max_difference": 4.344224340609333e-10,
+      "max_error": 0.00457365271804029,
+      "max_kick": 0.00010328529836690819,
+      "simulations": 2,
+      "status": "pass",
+      "trials": 768
+    },
+    "ca59f6859451f4a1": {
+      "board": "c90b7ba1dbff3d2dca1d277a5c6b772641cfa0c729a4f381b5c269ef136f1faf",
+      "max_difference": 3.182966825873712e-09,
+      "max_error": 0.18042294778034187,
+      "max_kick": 0.003915252670678596,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "d350e16acb92b5ae": {
+      "board": "a4ac7d47254cd34b6196d972a5d857810bf55cef89ed7729bb264653405cfda7",
+      "max_difference": 1.0859036919663723e-08,
+      "max_error": 0.5115442912112299,
+      "max_kick": 0.0378158453981494,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "d6a4a9a1c1d18d26": {
+      "board": "6139a5c42db7a59ddb5acc331ed5cb28536e8136adad74406e029286528a2a41",
+      "max_difference": 1.9254232097587476e-08,
+      "max_error": 0.09797478971138371,
+      "max_kick": 0.003030014607793174,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "dae0efdd41290247": {
+      "board": "76aa0d219d9947d9491ac025c22d78ffedc086bb7058f06e691b50d2b94ac066",
+      "max_difference": 1.0859036919663723e-08,
+      "max_error": 0.5115442912112299,
+      "max_kick": 0.0378158453981494,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    },
+    "edc8b12834e1b6fb": {
+      "board": "f48efd88ef688da7257f0cc60e219d953bdb94947abaced9c485beb61ba9df26",
+      "max_difference": 1.7505514537941025e-08,
+      "max_error": 0.15540106378451293,
+      "max_kick": 0.008414587109605607,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 512
+    },
+    "fc4ac4737f6ea434": {
+      "board": "3becde96a4327e9e65511601ad1c6f1e024d2cbd99b5b422d0b6465d1c32fb14",
+      "max_difference": 3.182966825873712e-09,
+      "max_error": 0.18042294778034187,
+      "max_kick": 0.003915252670678596,
+      "simulations": 2,
+      "status": "failed",
+      "trials": 768
+    }
+  },
+  "orders": {
+    "CTL01-cc-0": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "CTL01-cc",
+      "kind": "cc"
+    },
+    "CTL01-cc-1": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "CTL01-cc",
+      "kind": "cc"
+    },
+    "CTL01-cc-2": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 56000
+      },
+      "job": "CTL01-cc",
+      "kind": "cc"
+    },
+    "CTL01-cc-3": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "CTL01-cc",
+      "kind": "cc"
+    },
+    "CTL01-cc-4": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 48,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "CTL01-cc",
+      "kind": "cc"
+    },
+    "CTL01-pull-0": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 23000
+      },
+      "job": "CTL01-pull",
+      "kind": "pull"
+    },
+    "CTL01-pull-1": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "CTL01-pull",
+      "kind": "pull"
+    },
+    "CTL01-pull-2": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 23000
+      },
+      "job": "CTL01-pull",
+      "kind": "pull"
+    },
+    "CTL01-pull-3": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "CTL01-pull",
+      "kind": "pull"
+    },
+    "CTL01-pull-4": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "CTL01-pull",
+      "kind": "pull"
+    },
+    "PWR05-pull-0": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 23000
+      },
+      "job": "PWR05-pull",
+      "kind": "pull"
+    },
+    "PWR05-pull-1": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "PWR05-pull",
+      "kind": "pull"
+    },
+    "PWR05-pull-2": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 23000
+      },
+      "job": "PWR05-pull",
+      "kind": "pull"
+    },
+    "PWR05-pull-3": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "PWR05-pull",
+      "kind": "pull"
+    },
+    "PWR05-pull-4": {
+      "active": 0,
+      "channels": [
+        {
+          "series_k": 270,
+          "shunt_k": 560
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          23000,
+          1
+        ],
+        [
+          5000,
+          9000,
+          2
+        ],
+        [
+          9000,
+          16000,
+          1
+        ],
+        [
+          1000,
+          11000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 5000,
+        "window_ns": 9000
+      },
+      "job": "PWR05-pull",
+      "kind": "pull"
+    },
+    "PWR10-cc-0": {
+      "active": 1,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 2,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "PWR10-cc",
+      "kind": "cc"
+    },
+    "PWR10-cc-1": {
+      "active": 1,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 8,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "PWR10-cc",
+      "kind": "cc"
+    },
+    "PWR10-cc-2": {
+      "active": 1,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 1,
+        "ron_k": 1,
+        "wait_ns": 2000,
+        "window_ns": 56000
+      },
+      "job": "PWR10-cc",
+      "kind": "cc"
+    },
+    "PWR10-cc-3": {
+      "active": 1,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 24,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "PWR10-cc",
+      "kind": "cc"
+    },
+    "PWR10-cc-4": {
+      "active": 1,
+      "channels": [
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        },
+        {
+          "series_k": 220,
+          "shunt_k": 1200
+        }
+      ],
+      "clocks": [
+        [
+          2000,
+          56000,
+          1
+        ],
+        [
+          8000,
+          24000,
+          2
+        ],
+        [
+          16000,
+          42000,
+          1
+        ],
+        [
+          16000,
+          20000,
+          2
+        ]
+      ],
+      "initial": {
+        "gap_ns": 2000,
+        "hold_pf": 48,
+        "reads": 2,
+        "ron_k": 1,
+        "wait_ns": 8000,
+        "window_ns": 24000
+      },
+      "job": "PWR10-cc",
+      "kind": "cc"
+    }
+  },
+  "rows": {
+    "CTL01-cc-0": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "41821314d925bbb2",
+        "max_error": 0.001044060440596841,
+        "max_kick": 2.445796017612888e-05,
+        "optimal": false,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "2d032e05815e33fa",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "joint": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "2d032e05815e33fa",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "2d032e05815e33fa",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "resistors": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "2d032e05815e33fa",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "timing": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "2d032e05815e33fa",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      }
+    },
+    "CTL01-cc-1": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "2ae18644ac473ed7",
+        "max_error": 0.00457365271804029,
+        "max_kick": 0.00010328529836690819,
+        "optimal": false,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "timing",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "96cb001ec4cfab93",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 1537
+      },
+      "joint": {
+        "action": "timing",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "96cb001ec4cfab93",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3073
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "9704c364cfeeb16f",
+        "max_error": 0.02514311063503763,
+        "max_kick": 0.005077487284605153,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "timing",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "96cb001ec4cfab93",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3073
+      }
+    },
+    "CTL01-cc-2": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "resistors",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 1538
+      },
+      "joint": {
+        "action": "resistors",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 8737
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "6d68d8025ee62000",
+        "max_error": 0.0977525207182804,
+        "max_kick": 0.0018034108463129215,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "resistors",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    },
+    "CTL01-cc-3": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3074
+      },
+      "joint": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "b9dcffd230320b7b",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 15649
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "74e1f32fabc23dd9",
+        "max_error": 0.14402716556656486,
+        "max_kick": 0.01701579887714751,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    },
+    "CTL01-cc-4": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-cc-c9d9a1a2440d1c4e",
+        "channels": [
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R701"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R702"
+          }
+        ],
+        "flight": "fc4ac4737f6ea434",
+        "max_error": 0.18042294778034187,
+        "max_kick": 0.003915252670678596,
+        "optimal": false,
+        "parts": 2,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 48,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "guarded": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3074
+      },
+      "joint": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 15649
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "dae0efdd41290247",
+        "max_error": 0.5115442912112299,
+        "max_kick": 0.0378158453981494,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 48,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    },
+    "CTL01-pull-0": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "24f8299f561a0e33",
+        "max_error": 0.026055247208401733,
+        "max_kick": 0.000882046851268789,
+        "optimal": false,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "joint": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "resistors": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "timing": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      }
+    },
+    "CTL01-pull-1": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "24f8299f561a0e33",
+        "max_error": 0.026055247208401733,
+        "max_kick": 0.000882046851268789,
+        "optimal": false,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "timing",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 1025
+      },
+      "joint": {
+        "action": "timing",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2049
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "0ec9e49bf5f2233f",
+        "max_error": 0.041031362700740794,
+        "max_kick": 0.004484164906163747,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "timing",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "1a0ad19f7a865f3d",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2049
+      }
+    },
+    "CTL01-pull-2": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "resistors",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 1026
+      },
+      "joint": {
+        "action": "resistors",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 4129
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "c47bf18a0dfeb116",
+        "max_error": 0.06076508011134989,
+        "max_kick": 0.001551359743773037,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "resistors",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2593
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "CTL01-pull-3": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "joint",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2050
+      },
+      "joint": {
+        "action": "joint",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "90187f8cdef380ab",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 10273
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "3e5f309a4683865c",
+        "max_error": 0.0644255413078029,
+        "max_kick": 0.005676453065573499,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "CTL01-pull-4": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "CTL01-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "bfea8650c8e28edd",
+        "max_error": 0.09797478971138371,
+        "max_kick": 0.003030014607793174,
+        "optimal": false,
+        "parts": 1,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "guarded": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2050
+      },
+      "joint": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 16673
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "CTL01-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "edc8b12834e1b6fb",
+        "max_error": 0.15540106378451293,
+        "max_kick": 0.008414587109605607,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "PWR05-pull-0": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "26a8d83ced04bb8f",
+        "max_error": 0.026055247208401733,
+        "max_kick": 0.000882046851268789,
+        "optimal": false,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "joint": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "resistors": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "timing": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      }
+    },
+    "PWR05-pull-1": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "26a8d83ced04bb8f",
+        "max_error": 0.026055247208401733,
+        "max_kick": 0.000882046851268789,
+        "optimal": false,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "timing",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 1025
+      },
+      "joint": {
+        "action": "timing",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2049
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "383aa4e4fc6be8d0",
+        "max_error": 0.041031362700740794,
+        "max_kick": 0.004484164906163747,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "timing",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "09a7e6837817e352",
+        "max_error": 0.04056312318626471,
+        "max_kick": 0.001045454961583348,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2049
+      }
+    },
+    "PWR05-pull-2": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "resistors",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 1026
+      },
+      "joint": {
+        "action": "resistors",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 4129
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "96012e5fecf12e6d",
+        "max_error": 0.06076508011134989,
+        "max_kick": 0.001551359743773037,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "resistors",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2593
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "PWR05-pull-3": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 513
+      },
+      "guarded": {
+        "action": "joint",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 2050
+      },
+      "joint": {
+        "action": "joint",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "308d72502f1f9cdf",
+        "max_error": 0.041269030557149235,
+        "max_kick": 0.0013820996110484238,
+        "optimal": true,
+        "parts": 1,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "pass",
+        "work": 10273
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "7bed259d65100a1e",
+        "max_error": 0.0644255413078029,
+        "max_kick": 0.005676453065573499,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "PWR05-pull-4": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR05-pull-9f75434b2abdb928",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 220,
+            "before_k": 270,
+            "field": "series_k",
+            "ref": "R701"
+          }
+        ],
+        "flight": "d6a4a9a1c1d18d26",
+        "max_error": 0.09797478971138371,
+        "max_kick": 0.003030014607793174,
+        "optimal": false,
+        "parts": 1,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 23000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "guarded": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2050
+      },
+      "joint": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 16673
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR05-pull-b256e5c4b205ac7a",
+        "channels": [
+          {
+            "series_k": 270,
+            "shunt_k": 560
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "54ee7e26d08c454e",
+        "max_error": 0.15540106378451293,
+        "max_kick": 0.008414587109605607,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 5000,
+          "window_ns": 9000
+        },
+        "status": "failed",
+        "work": 513
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4385
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 2049
+      }
+    },
+    "PWR10-cc-0": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "476d63981a5a202c",
+        "max_error": 0.001044060440596841,
+        "max_kick": 2.445796017612888e-05,
+        "optimal": false,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "ba2bbc5d7d88fc16",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "joint": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "ba2bbc5d7d88fc16",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "ba2bbc5d7d88fc16",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "resistors": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "ba2bbc5d7d88fc16",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "timing": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "ba2bbc5d7d88fc16",
+        "max_error": 0.0059981225568152335,
+        "max_kick": 0.001647364746612205,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 2,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "pass",
+        "work": 769
+      }
+    },
+    "PWR10-cc-1": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "c568f63c1bee2f35",
+        "max_error": 0.00457365271804029,
+        "max_kick": 0.00010328529836690819,
+        "optimal": false,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "timing",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "3ce138fe376d69da",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 1537
+      },
+      "joint": {
+        "action": "timing",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "3ce138fe376d69da",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3073
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "b60a6eae856b7c4d",
+        "max_error": 0.02514311063503763,
+        "max_kick": 0.005077487284605153,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "timing",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": true,
+        "edits": [],
+        "flight": "3ce138fe376d69da",
+        "max_error": 0.016421909006483257,
+        "max_kick": 0.00031012288856393394,
+        "optimal": true,
+        "parts": 0,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 8,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3073
+      }
+    },
+    "PWR10-cc-2": {
+      "fixed": {
+        "action": "resistors",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "resistors",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 1538
+      },
+      "joint": {
+        "action": "resistors",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 8737
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "0a7b4497b0889e8f",
+        "max_error": 0.0977525207182804,
+        "max_kick": 0.0018034108463129215,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "resistors",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": false,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    },
+    "PWR10-cc-3": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 769
+      },
+      "guarded": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 3074
+      },
+      "joint": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "44ecea51075d1c40",
+        "max_error": 0.0364024809845841,
+        "max_kick": 0.0008013741695046757,
+        "optimal": true,
+        "parts": 2,
+        "reason": "pass",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "pass",
+        "work": 15649
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "542628ebeb69dcdb",
+        "max_error": 0.14402716556656486,
+        "max_kick": 0.01701579887714751,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 24,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    },
+    "PWR10-cc-4": {
+      "fixed": {
+        "action": "joint",
+        "assembly": "PWR10-cc-23882493d50cba6d",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 180,
+            "shunt_k": 820
+          }
+        ],
+        "clock_change": true,
+        "edits": [
+          {
+            "after_k": 180,
+            "before_k": 220,
+            "field": "series_k",
+            "ref": "R703"
+          },
+          {
+            "after_k": 820,
+            "before_k": 1200,
+            "field": "shunt_k",
+            "ref": "R704"
+          }
+        ],
+        "flight": "ca59f6859451f4a1",
+        "max_error": 0.18042294778034187,
+        "max_kick": 0.003915252670678596,
+        "optimal": false,
+        "parts": 2,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 48,
+          "reads": 1,
+          "ron_k": 1,
+          "wait_ns": 2000,
+          "window_ns": 56000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "guarded": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3074
+      },
+      "joint": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 15649
+      },
+      "keep": {
+        "action": "keep",
+        "assembly": "PWR10-cc-d63ee55c9e4c57d1",
+        "channels": [
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          },
+          {
+            "series_k": 220,
+            "shunt_k": 1200
+          }
+        ],
+        "clock_change": false,
+        "edits": [],
+        "flight": "d350e16acb92b5ae",
+        "max_error": 0.5115442912112299,
+        "max_kick": 0.0378158453981494,
+        "optimal": false,
+        "parts": 0,
+        "reason": "failed",
+        "schedule": {
+          "gap_ns": 2000,
+          "hold_pf": 48,
+          "reads": 2,
+          "ron_k": 1,
+          "wait_ns": 8000,
+          "window_ns": 24000
+        },
+        "status": "failed",
+        "work": 769
+      },
+      "resistors": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 4129
+      },
+      "timing": {
+        "action": "review",
+        "channels": null,
+        "clock_change": false,
+        "edits": [],
+        "max_error": null,
+        "max_kick": null,
+        "optimal": false,
+        "parts": 0,
+        "schedule": null,
+        "status": "review",
+        "work": 3073
+      }
+    }
+  },
+  "totals": {
+    "arms": {
+      "fixed": {
+        "budget_exhausted": 0,
+        "clocks": 10,
+        "correct_review": 0,
+        "failed": 4,
+        "healthy_kept": 0,
+        "optimal": 8,
+        "parts": 24,
+        "passed": 16,
+        "review": 0,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 12820
+      },
+      "guarded": {
+        "budget_exhausted": 0,
+        "clocks": 8,
+        "correct_review": 4,
+        "failed": 0,
+        "healthy_kept": 4,
+        "optimal": 16,
+        "parts": 12,
+        "passed": 16,
+        "review": 4,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 33312
+      },
+      "joint": {
+        "budget_exhausted": 0,
+        "clocks": 8,
+        "correct_review": 4,
+        "failed": 0,
+        "healthy_kept": 4,
+        "optimal": 16,
+        "parts": 12,
+        "passed": 16,
+        "review": 4,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 155028
+      },
+      "keep": {
+        "budget_exhausted": 0,
+        "clocks": 0,
+        "correct_review": 0,
+        "failed": 16,
+        "healthy_kept": 4,
+        "optimal": 4,
+        "parts": 0,
+        "passed": 4,
+        "review": 0,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 12820
+      },
+      "resistors": {
+        "budget_exhausted": 0,
+        "clocks": 0,
+        "correct_review": 4,
+        "failed": 0,
+        "healthy_kept": 4,
+        "optimal": 8,
+        "parts": 6,
+        "passed": 8,
+        "review": 12,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 67092
+      },
+      "timing": {
+        "budget_exhausted": 0,
+        "clocks": 4,
+        "correct_review": 4,
+        "failed": 0,
+        "healthy_kept": 4,
+        "optimal": 8,
+        "parts": 0,
+        "passed": 8,
+        "review": 12,
+        "runtime_errors": 0,
+        "unresolved": 0,
+        "work": 43540
+      }
+    },
+    "assemblies": 8,
+    "batches": 2,
+    "boards": 3,
+    "complete": true,
+    "decisions": 120,
+    "families": 2,
+    "feasible": 16,
+    "flights": 36,
+    "healthy": 4,
+    "identical": true,
+    "jobs": 4,
+    "max_difference": 1.9254232097587476e-08,
+    "model_calls": 0,
+    "per_batch": true,
+    "starts": 20,
+    "transients": 72,
+    "trials": 23552
+  }
+}

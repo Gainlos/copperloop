@@ -1,0 +1,1192 @@
+{
+  "code": {
+    "copperloop.routeplan.confirm": "ac70d5a26f3d97c0d14ae0cdff667a9b3f46a15f80fb3c8358ac5ccbab548a40",
+    "copperloop.routeplan.study": "ecaa0bf9e2c07b2edd6b29f90d6b67bbb295c8742e25eda858dfe7849eca1a64"
+  },
+  "observed": {
+    "15965/forecast": {
+      "minimum": 30.996923,
+      "mm": 131.749661,
+      "qualified": true,
+      "vias": 13
+    },
+    "15965/headroom": {
+      "minimum": 2.346877,
+      "mm": 37.523759,
+      "qualified": true,
+      "vias": 2
+    },
+    "15965/holes": {
+      "minimum": 2.346877,
+      "mm": 37.523759,
+      "qualified": true,
+      "vias": 2
+    },
+    "15965/length": {
+      "minimum": 2.346877,
+      "mm": 37.523759,
+      "qualified": true,
+      "vias": 2
+    },
+    "15965/minimal": {
+      "minimum": 2.346877,
+      "mm": 37.523759,
+      "qualified": true,
+      "vias": 2
+    },
+    "296/forecast": {
+      "minimum": 188.394102,
+      "mm": 94.225902,
+      "qualified": true,
+      "vias": 11
+    },
+    "296/headroom": {
+      "minimum": 188.394102,
+      "mm": 94.225902,
+      "qualified": true,
+      "vias": 11
+    },
+    "296/holes": {
+      "minimum": 38.365152,
+      "mm": 37.523759,
+      "qualified": true,
+      "vias": 2
+    },
+    "296/length": {
+      "minimum": 30.906586,
+      "mm": 34.687215,
+      "qualified": true,
+      "vias": 4
+    },
+    "296/minimal": {
+      "minimum": 188.394102,
+      "mm": 94.225902,
+      "qualified": true,
+      "vias": 11
+    },
+    "34794/forecast": {
+      "minimum": 294.237366,
+      "mm": 94.225902,
+      "qualified": true,
+      "vias": 11
+    },
+    "34794/headroom": {
+      "minimum": 294.237366,
+      "mm": 94.225902,
+      "qualified": true,
+      "vias": 11
+    },
+    "34794/holes": {
+      "minimum": 6.558978,
+      "mm": 0.0,
+      "qualified": true,
+      "vias": 0
+    },
+    "34794/length": {
+      "minimum": 6.558978,
+      "mm": 0.0,
+      "qualified": true,
+      "vias": 0
+    },
+    "34794/minimal": {
+      "minimum": 6.558978,
+      "mm": 0.0,
+      "qualified": true,
+      "vias": 0
+    }
+  },
+  "policy": "36ceed473afebedeab627c5a20b9b71922f82102f737719f9b9dcbbdb4d5a14b",
+  "previous": "fb67bff1c5cfc55e088aaad44bd36c355ac666d288a9411db476c43c43405e26",
+  "proof": "9d48d16e61fa3e160112d53916298c78713252c22229cc9e5fcc961b6a5b55b2",
+  "receipts": {
+    "links": {
+      "15965/forecast": "3d631cb39cd699fec375d27388534e04cb3eb5084b22e0b7f3377aae521e4745",
+      "15965/headroom": "48dd7b753133549c82519ff46958c0539c1d38ccfd1376aa1e1af855f3dfa468",
+      "15965/holes": "48dd7b753133549c82519ff46958c0539c1d38ccfd1376aa1e1af855f3dfa468",
+      "15965/length": "48dd7b753133549c82519ff46958c0539c1d38ccfd1376aa1e1af855f3dfa468",
+      "15965/minimal": "48dd7b753133549c82519ff46958c0539c1d38ccfd1376aa1e1af855f3dfa468",
+      "296/forecast": "189df8ac99073cc2a98c11a1a179a831d3ce24480027599457a7ae4a3f51bd26",
+      "296/headroom": "189df8ac99073cc2a98c11a1a179a831d3ce24480027599457a7ae4a3f51bd26",
+      "296/holes": "2eaf82ed9a73bfffbdf6bea9916075a4d8ac660f632d601de1bc4360c80ae73d",
+      "296/length": "d5d21877d5132ab61d4cb8a866630fcd8135fa22f792e7b1d94d994b67e7fca8",
+      "296/minimal": "189df8ac99073cc2a98c11a1a179a831d3ce24480027599457a7ae4a3f51bd26",
+      "34794/forecast": "20f6ffb083c373d4c84814542dd2efedf71ee6893e7df35a42958c765d07d5c6",
+      "34794/headroom": "20f6ffb083c373d4c84814542dd2efedf71ee6893e7df35a42958c765d07d5c6",
+      "34794/holes": "f33b3bfccd895859e59942b548eaad9ba12be380465ae35d311fff280e260d2b",
+      "34794/length": "f33b3bfccd895859e59942b548eaad9ba12be380465ae35d311fff280e260d2b",
+      "34794/minimal": "f33b3bfccd895859e59942b548eaad9ba12be380465ae35d311fff280e260d2b"
+    },
+    "projects": {
+      "189df8ac99073cc2a98c11a1a179a831d3ce24480027599457a7ae4a3f51bd26": {
+        "check": {
+          "changed": [
+            "V12",
+            "V5"
+          ],
+          "design": [
+            4930,
+            82000,
+            51000
+          ],
+          "files": {
+            "Sense.kicad_sym": "a810c866d9e8fa2869ab17a1b22d55d06006407eab2640146954a98a823c9577",
+            "board.kicad_pcb": "5fd1735687e853c7dfeb07263d379a7362431541b23a6bb58cb16c279907eaba",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "f07d062644e399a662abae6bb52253c18853a32a813490bd0094eccf479708cd",
+            "bom.csv": "2729fd1f9ebea58fd6aaf774e7819c380f4debc63840f545081a15de834c54d5",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            491.873991,
+            188.394102,
+            1176.236579,
+            3394.83988,
+            304.856171,
+            291.851406,
+            4547.342314,
+            2418.403098,
+            3371.659545,
+            67.471879
+          ],
+          "mm": 234.555,
+          "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+          "points": [
+            2848,
+            145,
+            778,
+            780,
+            69,
+            1222,
+            1807,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 77,
+          "topology": [
+            "V5",
+            "GND",
+            "V12"
+          ],
+          "vias": 12
+        },
+        "geometry": "53b584ae3926e296165f6c46b0082f3c539469528636940b5c9b76daee2d41cc",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "20f6ffb083c373d4c84814542dd2efedf71ee6893e7df35a42958c765d07d5c6": {
+        "check": {
+          "changed": [
+            "V12",
+            "V5"
+          ],
+          "design": [
+            6040,
+            82000,
+            43200
+          ],
+          "files": {
+            "Sense.kicad_sym": "213dc1c7801533c916551c5027aa61fb758d065af503ed57bde35cfa04874212",
+            "board.kicad_pcb": "fefe77f64da37e122f8d05c5f686878e54d8458dbdb7a80e14c7c5be4e6d0292",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "18e33797850de13a2bdad0b83576e777ccdd8b34a17d75fca21e73c71745a8ec",
+            "bom.csv": "94794a91c4ffb48b9bd587edaa6ea41b392206eb4f3c809467fd1b258dc52d2e",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            352.179442,
+            531.253312,
+            706.300851,
+            3021.943015,
+            304.856171,
+            294.237366,
+            4331.569636,
+            2892.835641,
+            3370.678437,
+            73.449729
+          ],
+          "mm": 234.555,
+          "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+          "points": [
+            2848,
+            145,
+            778,
+            780,
+            69,
+            1222,
+            1807,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 77,
+          "topology": [
+            "V5",
+            "GND",
+            "V12"
+          ],
+          "vias": 12
+        },
+        "geometry": "53b584ae3926e296165f6c46b0082f3c539469528636940b5c9b76daee2d41cc",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "f0aef2516c720210c06553c573ff1e27fc6d1197aa85ad4753203db7e9fb44b8",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "2eaf82ed9a73bfffbdf6bea9916075a4d8ac660f632d601de1bc4360c80ae73d": {
+        "check": {
+          "changed": [
+            "HIGH",
+            "V5"
+          ],
+          "design": [
+            4930,
+            10700,
+            6040
+          ],
+          "files": {
+            "Sense.kicad_sym": "1ae423a36383d3ab5dd3f9c1eb91e10c5c026a1ddd85894fc1c469dff4a3255d",
+            "board.kicad_pcb": "cd45e1c561f18a823288c4a8e01ae2cb6ea94eb243cbb80fcfa6f528b41c3a3e",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "adc413628d86ab734ffa3019c44d5959330cd6d612d554f5b5a6ae4d0ab8d2b7",
+            "bom.csv": "4f35b5c364008aa4abdeb29b565a282472311ab3088acbfb61b7bafe5a746f7e",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            38.365152,
+            888.114007,
+            155.660673,
+            2374.263974,
+            694.85171,
+            681.846945,
+            3644.375266,
+            2418.403098,
+            3371.659545,
+            67.471879
+          ],
+          "mm": 233.392,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "points": [
+            2856,
+            1169,
+            2922,
+            2924,
+            85,
+            1238,
+            2415,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 80,
+          "topology": [
+            "HIGH",
+            "GND",
+            "V5"
+          ],
+          "vias": 13
+        },
+        "geometry": "8177e1cdd4f323f64ee7476653fc26ac53f3439dc17f0f0341ba193a45525c5b",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "3d631cb39cd699fec375d27388534e04cb3eb5084b22e0b7f3377aae521e4745": {
+        "check": {
+          "changed": [
+            "HIGH",
+            "V12",
+            "V5"
+          ],
+          "design": [
+            22000,
+            82000,
+            82000
+          ],
+          "files": {
+            "Sense.kicad_sym": "e5dda736cf3dfc156f932f5a677b323016c8fa9075227aa9d7ce6812369b1e2a",
+            "board.kicad_pcb": "7642ee238f77abfc5b71e2916a3080b0f159e22b7ef2ae119657e2c9a4735efb",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "5c8137654909a031f1249fb2882d13598d96d80e3f8a3789f1f53decaefb8c0c",
+            "bom.csv": "5a8b7ac21c107eb7e62d3a9ee3d04cc9e7ad7558d82ee3fc82fe00c265041776",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            155.262796,
+            452.76377,
+            48.810411,
+            2106.167169,
+            33.637813,
+            30.996923,
+            5072.882237,
+            4421.487603,
+            3367.468414,
+            92.710744
+          ],
+          "mm": 231.125,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "points": [
+            808,
+            145,
+            874,
+            876,
+            85,
+            214,
+            1903,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 78,
+          "topology": [
+            "HIGH",
+            "GND",
+            "V12"
+          ],
+          "vias": 14
+        },
+        "geometry": "d7f13826f235cfd0631c55d321730d3af1accd10341d0bf98f850de9708c059c",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "48dd7b753133549c82519ff46958c0539c1d38ccfd1376aa1e1af855f3dfa468": {
+        "check": {
+          "changed": [
+            "HIGH",
+            "V5"
+          ],
+          "design": [
+            22000,
+            82000,
+            82000
+          ],
+          "files": {
+            "Sense.kicad_sym": "e5dda736cf3dfc156f932f5a677b323016c8fa9075227aa9d7ce6812369b1e2a",
+            "board.kicad_pcb": "fc83130e2b6bab3db44f872dfdeb272bfbd24c266b711cd14352b4c1da492a57",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "416c3001bbc71ae1a87eaf9d3b26d32e0aa30d687e232bc40185a458877b3d61",
+            "bom.csv": "5a8b7ac21c107eb7e62d3a9ee3d04cc9e7ad7558d82ee3fc82fe00c265041776",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            183.472919,
+            5.186606,
+            452.876686,
+            2510.233443,
+            5.265755,
+            2.346877,
+            5553.116553,
+            4421.487603,
+            3367.468414,
+            92.710744
+          ],
+          "mm": 233.392,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "points": [
+            2856,
+            1169,
+            2922,
+            2924,
+            85,
+            1238,
+            2415,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 80,
+          "topology": [
+            "HIGH",
+            "GND",
+            "V5"
+          ],
+          "vias": 13
+        },
+        "geometry": "8177e1cdd4f323f64ee7476653fc26ac53f3439dc17f0f0341ba193a45525c5b",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "d5d21877d5132ab61d4cb8a866630fcd8135fa22f792e7b1d94d994b67e7fca8": {
+        "check": {
+          "changed": [
+            "GND",
+            "LOW"
+          ],
+          "design": [
+            4930,
+            82000,
+            51000
+          ],
+          "files": {
+            "Sense.kicad_sym": "a810c866d9e8fa2869ab17a1b22d55d06006407eab2640146954a98a823c9577",
+            "board.kicad_pcb": "0e120a1516872673f7e16368d216a87920e10e39bfb4a25b4236679a13078af5",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "3b60aa5d7d7c8d8a144c104f7803f949e8bbb196bfcb21ed2b6bf61d8f658f06",
+            "bom.csv": "2729fd1f9ebea58fd6aaf774e7819c380f4debc63840f545081a15de834c54d5",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            46.027117,
+            30.906586,
+            1114.79993,
+            3333.403231,
+            695.862754,
+            682.857989,
+            4603.514523,
+            2418.403098,
+            3371.659545,
+            67.471879
+          ],
+          "mm": 257.23,
+          "pinout": "74c3415f08404dbcd3d58d4e33da91591882cc17b649986c04ec1ea31123d3c4",
+          "points": [
+            2848,
+            1233,
+            2858,
+            2860,
+            93,
+            1246,
+            2351,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 89,
+          "topology": [
+            "V5",
+            "LOW",
+            "V5"
+          ],
+          "vias": 15
+        },
+        "geometry": "b6eee103be594689bce51c861ebaa9cc9961e461ca1375e04c6dd188aa361809",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "74c3415f08404dbcd3d58d4e33da91591882cc17b649986c04ec1ea31123d3c4",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "74c3415f08404dbcd3d58d4e33da91591882cc17b649986c04ec1ea31123d3c4",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      },
+      "f33b3bfccd895859e59942b548eaad9ba12be380465ae35d311fff280e260d2b": {
+        "check": {
+          "changed": [],
+          "design": [
+            10700,
+            82000,
+            43200
+          ],
+          "files": {
+            "Sense.kicad_sym": "caa18fcfc2048d817009e7ea57d3d88a0b2bb006e837ebc952dc7e2471af6de2",
+            "board.kicad_pcb": "8509c19c8661baed589519a0379ec74dd27d156b727a1192e734fa65238700b6",
+            "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+            "board.kicad_sch": "12e78b0aebd947fe480d3ac58e60e2b263c833a56181cb47fb2d0c4d61983910",
+            "bom.csv": "618aa00203aac9bb2dd6a397208f67bbe776a8c443db41194e43815400bfee13",
+            "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+          },
+          "margins": [
+            57.347443,
+            6.558978,
+            780.174903,
+            3168.741725,
+            304.856171,
+            298.857644,
+            5241.38512,
+            3810.535259,
+            3368.760392,
+            85.012744
+          ],
+          "mm": 236.822,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "points": [
+            2848,
+            1169,
+            2826,
+            2828,
+            69,
+            1222,
+            2319,
+            1029,
+            647,
+            1029
+          ],
+          "segments": 79,
+          "topology": [
+            "V5",
+            "GND",
+            "V5"
+          ],
+          "vias": 11
+        },
+        "geometry": "d60d90cca241a5b1d987fa651a6c870e524c1ff2a41036ebc94c5195ccfa3af1",
+        "reports": [
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {}
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "9.0.8"
+          },
+          {
+            "components": 13,
+            "connections": 34,
+            "drc": {
+              "error": {},
+              "warning": {
+                "lib_footprint_mismatch": 13
+              }
+            },
+            "erc": {
+              "error": {},
+              "warning": {}
+            },
+            "errors": [],
+            "excellon": 1,
+            "gerbers": [
+              "B_Cu.gbr",
+              "B_Mask.gbr",
+              "B_Paste.gbr",
+              "B_Silkscreen.gbr",
+              "Edge_Cuts.gbr",
+              "F_Cu.gbr",
+              "F_Mask.gbr",
+              "F_Paste.gbr",
+              "F_Silkscreen.gbr"
+            ],
+            "opens": 0,
+            "parity": 0,
+            "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+            "refilled": true,
+            "version": "10.0.8"
+          }
+        ]
+      }
+    }
+  },
+  "results": {
+    "examples": [
+      34794,
+      15965,
+      296
+    ],
+    "pairs": {
+      "forecast/headroom": {
+        "fewer": 88906,
+        "higher": 1215,
+        "increased_mm": 0,
+        "increased_vias": 0,
+        "joint": 172467,
+        "lower": 94575,
+        "mean_delta_mv": -51.066688,
+        "median_delta_mv": -10.519367,
+        "more": 0,
+        "reduced_mm": 95790,
+        "reduced_vias": 95790,
+        "terminal_change": -100592,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": -250.121026
+      },
+      "length/headroom": {
+        "fewer": 0,
+        "higher": 21227,
+        "increased_mm": 21227,
+        "increased_vias": 20458,
+        "joint": 172467,
+        "lower": 0,
+        "mean_delta_mv": 12.72586,
+        "median_delta_mv": 0.0,
+        "more": 18519,
+        "reduced_mm": 0,
+        "reduced_vias": 769,
+        "terminal_change": 19927,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": 0.0
+      },
+      "length/holes": {
+        "fewer": 0,
+        "higher": 1029,
+        "increased_mm": 1092,
+        "increased_vias": 0,
+        "joint": 172467,
+        "lower": 63,
+        "mean_delta_mv": 0.191199,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "reduced_mm": 0,
+        "reduced_vias": 1092,
+        "terminal_change": 0,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": -21.554428
+      },
+      "minimal/length": {
+        "fewer": 0,
+        "higher": 0,
+        "increased_mm": 0,
+        "increased_vias": 0,
+        "joint": 172467,
+        "lower": 7281,
+        "mean_delta_mv": -6.209054,
+        "median_delta_mv": 0.0,
+        "more": 0,
+        "reduced_mm": 7281,
+        "reduced_vias": 7281,
+        "terminal_change": 0,
+        "transitions": {
+          "infeasible->infeasible": 3149,
+          "pass->pass": 172467
+        },
+        "worst_delta_mv": -284.885208
+      }
+    },
+    "reachable": 171296,
+    "stats": {
+      "forecast": {
+        "below": 1171,
+        "best_below": 1171,
+        "centerline_mm": 11689550.229235,
+        "mean_mm": 67.778475,
+        "mean_vias": 6.10133,
+        "predicted_only": 0,
+        "rank": "30fec2d2a91b572853f92ec50c4fc96e493e27751d87fe1f6484d44162e2c381",
+        "reachable_but_below": 0,
+        "summary": {
+          "attempted": 259424,
+          "calls": 1640375,
+          "changed": 146137,
+          "count": 175616,
+          "digest": "76497171b1c8264d8a138f359cdafab16d6a1795a37f7a433c84f7b4cd14358c",
+          "distinct": 166,
+          "extra_orders": 101388,
+          "extra_terminals": 120519,
+          "median_calls": 9.0,
+          "median_mv": 244.512741,
+          "min_mv": 10.015226,
+          "outcomes": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          }
+        },
+        "via_changes": 1052278
+      },
+      "headroom": {
+        "below": 1172,
+        "best_below": 1171,
+        "centerline_mm": 4646061.767362,
+        "mean_mm": 26.938845,
+        "mean_vias": 2.006732,
+        "predicted_only": 0,
+        "rank": "3ab17f6eb222744a7f5c12d9e49a44aec1ab633ee5ce8d2a80b9f701d0331b69",
+        "reachable_but_below": 1,
+        "summary": {
+          "attempted": 259424,
+          "calls": 1640375,
+          "changed": 88128,
+          "count": 175616,
+          "digest": "fb0967bbae58d8de3379241060df2a184af477fd922bfae67a577d0e2e45576a",
+          "distinct": 166,
+          "extra_orders": 18519,
+          "extra_terminals": 19927,
+          "median_calls": 9.0,
+          "median_mv": 160.561034,
+          "min_mv": 2.346877,
+          "outcomes": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          }
+        },
+        "via_changes": 346095
+      },
+      "holes": {
+        "below": 21629,
+        "best_below": 1171,
+        "centerline_mm": 3439255.658679,
+        "mean_mm": 19.941529,
+        "mean_vias": 1.358318,
+        "predicted_only": 0,
+        "rank": "dd3689872f569bf259dd094024b1cf9e6f35a7c19abcb90a385b467bce866e5f",
+        "reachable_but_below": 20458,
+        "summary": {
+          "attempted": 259424,
+          "calls": 1640375,
+          "changed": 72645,
+          "count": 175616,
+          "digest": "643592ef8ce36392a0b81ef1d9d814cab7b71156f691d6d2a84a5ce664fc4054",
+          "distinct": 166,
+          "extra_orders": 0,
+          "extra_terminals": 0,
+          "median_calls": 9.0,
+          "median_mv": 153.178554,
+          "min_mv": 2.346877,
+          "outcomes": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          }
+        },
+        "via_changes": 234265
+      },
+      "length": {
+        "below": 22398,
+        "best_below": 1171,
+        "centerline_mm": 3436158.152631,
+        "mean_mm": 19.923569,
+        "mean_vias": 1.370981,
+        "predicted_only": 0,
+        "rank": "5f75fba400120fb6b4fb17dd8ec312ddf1d81c14005e65b5f4bafdfb52d35bce",
+        "reachable_but_below": 21227,
+        "summary": {
+          "attempted": 259424,
+          "calls": 1640375,
+          "changed": 72645,
+          "count": 175616,
+          "digest": "cb0353da0c13ef3438a0901215ab76a48af41834435dd9d7904d5bc5bd3b88f3",
+          "distinct": 166,
+          "extra_orders": 0,
+          "extra_terminals": 0,
+          "median_calls": 9.0,
+          "median_mv": 153.178554,
+          "min_mv": 2.346877,
+          "outcomes": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          }
+        },
+        "via_changes": 236449
+      },
+      "minimal": {
+        "below": 19690,
+        "best_below": 1171,
+        "centerline_mm": 3852520.93383,
+        "mean_mm": 22.337728,
+        "mean_vias": 1.736564,
+        "predicted_only": 0,
+        "rank": "207041df81e89e42b6add390b21459a8abb64ed628a7cbef8a00929b32733b7b",
+        "reachable_but_below": 18519,
+        "summary": {
+          "attempted": 259424,
+          "calls": 1640375,
+          "changed": 72645,
+          "count": 175616,
+          "digest": "64c9868b887364c7c1d6df6ce39f787bcc1ba499e6f7f9b0f0cad1d2f6e0f78a",
+          "distinct": 166,
+          "extra_orders": 0,
+          "extra_terminals": 0,
+          "median_calls": 9.0,
+          "median_mv": 157.839199,
+          "min_mv": 2.346877,
+          "outcomes": {
+            "escape": 0,
+            "infeasible": 3149,
+            "pass": 172467,
+            "unresolved": 0
+          }
+        },
+        "via_changes": 299500
+      }
+    }
+  },
+  "routing": "d19fb9c52b72e8156afff46c463c0973e7da48bcefa6013f456a8f7beb3913c5"
+}

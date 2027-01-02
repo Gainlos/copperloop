@@ -1,0 +1,83 @@
+{
+  "analog": "e068989ea17b6989d074cfdae43adde745ad58497b8c3557a08b57c3ce96e4aa",
+  "code": {
+    "guest.py": "c732310a21823e7c80ac3425b00c9afafd767181102138cbc873819bbff8308e",
+    "model.py": "f112c4bc3159699d947add96829037c2e1411a720677a0d8a31a419322484f05",
+    "observe.py": "a589c529a3a1d95f8c5060720473d3533e324b15d5123a0d4a3c8b5051b69b25",
+    "signals.py": "56717a9dd2f72483a1a7c1705421fcbda4edbc7b1c2798fc79ed75d5044a54e3"
+  },
+  "curves": "edca739d8cc0be4b8deff9cd472c23af4be14c617f300da10098d6a48ae765e4",
+  "delivery": "75a08cac4a7af5118190b9554d59723dbebc4a31614cc6b6f423f0d174e89f68",
+  "driver": "d1f41bf2bc4161049c655f0573be6fa6a007e33d6edb35cbc5ae0d7fe7134c10",
+  "payload": "0a5582d981cb9af5241d65d28db4c301f49755ea9014bf953148434c596549a8",
+  "plan": "b9d6233323e6c6dc9f4f1aacaed8ba308eb45feb2640a9355716319bd1b2b3d4",
+  "records": [
+    "9b323816a3a1e285c95e606dedb9598bc1cc5fb1efa600cabd55e1700f5d3246",
+    "9b323816a3a1e285c95e606dedb9598bc1cc5fb1efa600cabd55e1700f5d3246"
+  ],
+  "summary": {
+    "arms": {
+      "delayed": {
+        "accepted": 30,
+        "ended_on": 30,
+        "latency_us": [
+          25000,
+          25000
+        ],
+        "risk": 0,
+        "tests": 36,
+        "withheld": 0
+      },
+      "direct": {
+        "accepted": 36,
+        "ended_on": 36,
+        "latency_us": [
+          50,
+          50
+        ],
+        "risk": 0,
+        "tests": 36,
+        "withheld": 0
+      },
+      "early": {
+        "accepted": 0,
+        "ended_on": 0,
+        "latency_us": null,
+        "risk": 0,
+        "tests": 36,
+        "withheld": 0
+      },
+      "observe": {
+        "accepted": 30,
+        "ended_on": 30,
+        "latency_us": [
+          800,
+          8350
+        ],
+        "risk": 0,
+        "tests": 36,
+        "withheld": 6
+      },
+      "persistent": {
+        "accepted": 0,
+        "ended_on": 0,
+        "latency_us": null,
+        "risk": 0,
+        "tests": 3,
+        "withheld": 0
+      },
+      "stuck": {
+        "accepted": 3,
+        "ended_on": 0,
+        "latency_us": null,
+        "risk": 3,
+        "tests": 3,
+        "withheld": 0
+      }
+    },
+    "frames": 109404,
+    "products": 1,
+    "sessions": 150,
+    "upstream": false
+  }
+}

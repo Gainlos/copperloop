@@ -1,0 +1,949 @@
+{
+  "audit": "691b32199966fba55864e5528eb98c8b3a978e0e536a5a4ad80416da3b9407b6",
+  "payload": "8053cafa923d1e8a71a83fa331218fe0e0f6693a6f21d62915c46ece3fa6d3d7",
+  "protocol": "582160c66551ac9931d17b2c85778a3e7752ccb6597fc4079efaf7081c679acd",
+  "receipts": {
+    "2a3b926351f88e218225e8c40b5aeec21b07771ba355e882da623d1acb5a1804": {
+      "files": {
+        "Sense.kicad_sym": "eaa5a29969fd7b463791577d69653e0750bd1e6750aa50868735ecc52072cb40",
+        "board.kicad_pcb": "b4a124bdfc35efe2fb4e3c0ed6150aa7850fa97e2217aa0b61754b5e01d82d0d",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "61d8c6952bcb39f8425b0b2b66f93fa4a0f03cda8e9aafc4765c368ac016adff",
+        "bom.csv": "d7832134df055158e1813bbef358f8aa04f60e98724698cd5ed2f2d1dd75368e",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "4a532c4562bcd2811b2a33be7c30de8a935023aae5a85a255dcc96f14fe62dc9": {
+      "files": {
+        "Sense.kicad_sym": "4562feab649cd136a6e256e1dfbcc08e6b95ee777757b2a459dc4a9671f5600a",
+        "board.kicad_pcb": "a76c37efcab702c7b30b71212102dc041547c621be4d530af3bbeb44cb454e1c",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "45da7dd449c28b028ffdf72a26359a0529f41c8f78273b126bd0a2d9ef9f222a",
+        "bom.csv": "ee3f7fe68b5af99dbead14703be4e3937fd0069e49eff4fd4d4e4a755df3e5c3",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "51fbda583d89f5266446627eb44a002200d26370abf37af4045f92aa59d4e358": {
+      "files": {
+        "Sense.kicad_sym": "adbc88503f07e178dff6f3248b37d6985098b74da8ca7272c4aa68f6ad3528fe",
+        "board.kicad_pcb": "f17ce89f12e044bac3f6251b8a35c69e7f67a2932b84350dc0542f28f6c481ab",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "b119071677c1a2bcf6e275c0f9b8d6fd43b6c4857daa44d343b326e80a34cdaa",
+        "bom.csv": "3a52ffe276e0d1415854ae96113f9aca65a6c0a0e1aded8dbae435bff1b80f62",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "7548116a060b58af9b1bcc60b05b5887fbe2fb99d1abf0a98df9d810dfe57f11",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "741f5c0edb9259b9e4eee193ac03f7f0d8f8596c2ad707110cfb63ca226d5b0e": {
+      "files": {
+        "Sense.kicad_sym": "069d7e6145722507d6b65141b12af27a77523a557e7e105a385bf98146f3c8b9",
+        "board.kicad_pcb": "1b7e16c08850d69e37dd5d059cbe117b43d47eb6ef25b7ce9ec9e7b36406646a",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "bfc50dd115c978aeecb7f771758e97625ec1e98471f4f26fe53bf18262a20ccc",
+        "bom.csv": "98ef2ade72a0d8770d27a727943256cc73d7fa670b8fea3abbe23dda902430f3",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "8e43799cd58ee622b754a3432d23114ad6219c6c6a2880b0a61f57fcd00d4c20": {
+      "files": {
+        "Sense.kicad_sym": "b4cbb834decce494352931d1d77ed79dca0e4584e26751abbc0243c4cde9bf84",
+        "board.kicad_pcb": "638f6dc73d6f8908969d42f147cd875cb9d2032f6d398591ef4ef0fe0678e6d6",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "658db90c5e2262eeecbb403bce7e083baf3c37bd068a1727a1596aa9a9ddd0d4",
+        "bom.csv": "0d44bfea8bdd7e377057570ef862a47a1e8856eef20cbcda857f3c181cc40630",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "903f263f2a89bb907830fa2260247749e06b4dd20244adcb906a9fe36e92764b": {
+      "files": {
+        "Sense.kicad_sym": "6b39289836ce43a1ec175ef7fc83c489c1d43960b78c3e2ecaac52307b17945d",
+        "board.kicad_pcb": "0a925589f2c8fe1f90befa109190af44d7abc0ed34b537227d80e5ba8c8215af",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "b4c10344d1eed443e0398c96b127b80279e3fb246476e18035646b0b7ca62402",
+        "bom.csv": "0e6e045a0af18726eba3d4d85ecb12bccc72e5ac78e184a6d8b63ce4280ecd01",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "9ae93e27911fdc256d1eedc4bb114506c8b4fef063775c28ebe4791c1d5743ff": {
+      "files": {
+        "Sense.kicad_sym": "8a4ce5adb6b7f5e8507db483f216ec5a161d37e730c5dfa0f68eb6314cf96ce0",
+        "board.kicad_pcb": "fb8972f40c41bdb48bbfa243c081782bd585e3701f6a1a84af0eff50dab755bb",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "bea119729bc06d6b23b6df3f51dc023de507028af9552729e34652a6c46aa84b",
+        "bom.csv": "31283f9857e59eaafb2c16fced2586abcb22a2fb5520a0437abf72abf618735e",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "9ef08d812fb5c205c453ed9bc570def45cdb16977437c31de3692ba8b80d3915": {
+      "files": {
+        "Sense.kicad_sym": "f3ca6c7c7d2472e3d5b3cb022170912604a49fdc9688d0e948fec3cbf338fac1",
+        "board.kicad_pcb": "c2e49165fd4e6976f82e09e08bbf489ebf09a549a53c3f460913c5615097eb6d",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "171f87ac41a2626303f41e5e548cb04de8de826f37225f654ce45b2e537136e1",
+        "bom.csv": "995ef315de37b9985a202f6bdd2e856a4195e5fd37829a3ca333c3cdb05f54ed",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "a3bb6da6d17a39d6ca863cf2ae9a5a35b4700b8a10bb6db27f3c0e9c8faaf5e4",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "abedaec9ba806be68c29f90bb29a5541984b97f0fab9f33050dfc81c6517cf9b": {
+      "files": {
+        "Sense.kicad_sym": "f57e3014f9e810ccf081eb0c277c8baa3aa1e0bb28dae20bcad292eda0c9e0e6",
+        "board.kicad_pcb": "04183b352f32059433013f58e10d795ba50d64e43a357220c3c2f28a88a37599",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "e040c69f091bc1c7668a8b311e895dfaa1358a3ef8447dbadf7f2ab4fb4a36fc",
+        "bom.csv": "6f157e782d996e4343f02d50940c8697b71369cbe5f8b8dcd79239adffba8920",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "be0cc819b7dfa4f55372c8e40f9e671c9eb69d81c689783e4ca1ff09a6bd3538": {
+      "files": {
+        "Sense.kicad_sym": "1e03009695ae377b2058f4be22faa2463a7c5e01b6522692f78b2b9b59e83054",
+        "board.kicad_pcb": "c880fbbf8fc94f2f29f388adf64fcfd7991c14ca7fc9fdddaadeb39c38054ae4",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "fed23c19132b19988f8f53a718496edca00ae77ba9aedfbfcfa99b02c03fceba",
+        "bom.csv": "5d2e0833a6ba1550824b68a250d6a45f5d3f25940643f9d9e0ff201624171a96",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "f20b0fbbe6afa2495bf7dc1b09ef0d5a5bc54a9c6f8b9d1aa9e43205dc6276bb": {
+      "files": {
+        "Sense.kicad_sym": "878489572caa2c0ad890e353c93a02e0b37cc42dda1e29a68c265a52afedb581",
+        "board.kicad_pcb": "9cf24863e40469a20b5cf08fc0b41ff4ae625a959d73b5a2a2e56b2f4d707414",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "3fa2a7a201eb0c8c97e8b60453fbf816f524532523b8af4a74596e4ee19f261f",
+        "bom.csv": "8065650107bc6fab705d0dda2b414a9170e76d9cb8d2d345df3d2351d3432499",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    },
+    "f4d374330441157c89d6c72eb833f3a16a871983cbbcbbed0a1262c9657eab9a": {
+      "files": {
+        "Sense.kicad_sym": "2a640d1b185d05d90827b0c044b3195dd703fab1aa6e9cb5eab4112c36f5423a",
+        "board.kicad_pcb": "a1efcf95a01aee71f51a8551e19db538decf6f2b943ae8ec95220bca97d399fd",
+        "board.kicad_pro": "233f480d68cb98f21f23af8ed48152f139ec943777ef6b4977fd1ed29ca20e8f",
+        "board.kicad_sch": "752dd8c86b9cbd21822c98bf6f6a0186f48945bc535ce323555c23ca55d91a17",
+        "bom.csv": "49f056fc9408a67462ed7f56d5efa471e6c56cf83219c629db206568ff831f6f",
+        "sym-lib-table": "7e63ff90d0838e86e9236f2f1d0cec8141be04296f85b8101acdafd0226cfb4f"
+      },
+      "reports": [
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {}
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "9.0.8"
+        },
+        {
+          "components": 13,
+          "connections": 34,
+          "drc": {
+            "error": {},
+            "warning": {
+              "lib_footprint_mismatch": 13
+            }
+          },
+          "erc": {
+            "error": {},
+            "warning": {}
+          },
+          "errors": [],
+          "excellon": 1,
+          "gerbers": [
+            "B_Cu.gbr",
+            "B_Mask.gbr",
+            "B_Paste.gbr",
+            "B_Silkscreen.gbr",
+            "Edge_Cuts.gbr",
+            "F_Cu.gbr",
+            "F_Mask.gbr",
+            "F_Paste.gbr",
+            "F_Silkscreen.gbr"
+          ],
+          "opens": 0,
+          "parity": 0,
+          "pinout": "d6c0df8a98acd2b3543a88f32ce512f2aaa92c5c81a2648f2dfa8e40ba3e2ce9",
+          "refilled": true,
+          "version": "10.0.8"
+        }
+      ]
+    }
+  },
+  "reference": "dcb2db9d5b3e6b56f526e3f7861dfa1747aeefad02e9d839ee7c4f2cc295bb89",
+  "results": {
+    "batches": [
+      {
+        "first": {
+          "escape": 2,
+          "pass": 3,
+          "review": 3
+        },
+        "fixed12": {
+          "pass": 5,
+          "review": 3
+        },
+        "fixed8": {
+          "pass": 5,
+          "review": 3
+        },
+        "free12": {
+          "pass": 8
+        },
+        "free8": {
+          "pass": 8
+        }
+      },
+      {
+        "first": {
+          "escape": 2,
+          "pass": 3,
+          "review": 3
+        },
+        "fixed12": {
+          "pass": 5,
+          "review": 3
+        },
+        "fixed8": {
+          "pass": 5,
+          "review": 3
+        },
+        "free12": {
+          "pass": 8
+        },
+        "free8": {
+          "pass": 8
+        }
+      }
+    ],
+    "calls": 1314,
+    "matched": 40,
+    "projects": 12,
+    "signatures": [
+      "0c4f0a9a72dd206df16e7610b6b19f7b6334375c605cba8fa01965c44ad9120b",
+      "0c4f0a9a72dd206df16e7610b6b19f7b6334375c605cba8fa01965c44ad9120b"
+    ]
+  }
+}

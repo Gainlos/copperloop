@@ -1,0 +1,106 @@
+{
+  "actions": "bd66009a61bff68b2831e1382904ea9f03e9923bce41d1d7ef63a8604578f3bc",
+  "arms": [
+    "bare",
+    "fixed",
+    "dual",
+    "single"
+  ],
+  "batch_sizes": [
+    53,
+    53,
+    24
+  ],
+  "controls": [
+    "reversed",
+    "open",
+    "bom",
+    "decoder"
+  ],
+  "hardware_limit": 2,
+  "image": "sha256:4ab3d20a3cb9419ca7fcb370c249a06e6d44b4be5b9917350df11aee4788634c",
+  "modules": {
+    "../transferlab/isolation": "4c791ad5f81dd6d5db7a3218e0fe7848fd3d01275da0ae46427067e9fc183f01",
+    "../transferlab/readback": "5097bd122ca9cdde5157522b7ed6b018d5764b223a476208fffef269ff672be8",
+    "assembly": "e86bf305fe09604b4368d8c8c727f52483f3677b70ab20ab0a6c6f9c98fe0a0b",
+    "build": "e436368664fbad5437b2a158e4cc24fa670a542e5cec5cb58bff126be06fe8cc",
+    "contact": "5d18600fab39ae38dd2e79c7cf7e7c7b38d8533bb2f7d31a6e161aa8584f0c1d",
+    "decoder": "98ca6d97804e730ece82c0cbc9ea184fd30bf3a3e828da9f132d7c8d4e802fdb",
+    "matrix": "2ed6d6e88136d1d741824389db68f0d7de6ee21c5d6ea2e0d0372a4138311ae7",
+    "native": "3e1eb1ab9df62c0dfbaf9c1cbfa42d90260acbbbe1622818015180a2eb96d549",
+    "physical": "3f92de424a954f294fc6e9acbd1004bcdb47cea4adc0c97bb9e6bebaa0a9b884",
+    "router": "d18c328c35cf7a697a682b56e71cee4ae319d25a3a014c3bf35474797d053e7e",
+    "spice": "a9d245e2589c69ecfaff88f0bac90b8995e2acca01efb9e96b4642421587ec90",
+    "study": "c328913aa2aa36b7456a7e133b0b3d7bf99379655e95029401daf01ee5798628",
+    "symbols": "643a1111f23fcfe6ca1f59e9cd7aa1bb019bb4df027f9dcc30197942bcda917b",
+    "verdict": "826d6116fbf30f5262251ee23263bba04e4a103eb89dd5b4e61c6ec8552a8bfa"
+  },
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "plan": "d0c482a7ce0c83a1c82f751fa3527ec9a905b9c5f919f6e6998e41a882a7b80b",
+  "version": "chord-1"
+}
